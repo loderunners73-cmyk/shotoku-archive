@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>議論アーカイブ一覧｜知恵と二択のAIラジオ</title>
+  <meta name="description" content="「知恵と二択のAIラジオ」で公開した全テーマの深掘り議論アーカイブ一覧です。">
+  <link rel="icon" href="../images/icon.jpg" type="image/jpeg">
+  <style>
+    :root {
+      --bg-base: #fbf6ee;
+      --bg-card: #ffffff;
+      --bg-soft: #f4eadb;
+      --text-main: #33271e;
+      --text-sub: #6b5748;
+      --accent-warm: #d97736;
+      --accent-warm-hover: #be6328;
+      --accent-cool: #3b829e;
+      --border: #e6d7c3;
+      --shadow: 0 8px 24px rgba(51, 39, 30, 0.08);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "BIZ UDPGothic", Meiryo, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ヘッダー */
+    .site-header {
+      background: rgba(251, 246, 238, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent-warm);
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .header-nav a:hover {
+      color: var(--accent-warm);
+    }
+
+    /* メインコンテナ */
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent-cool);
+      margin-bottom: 20px;
+    }
+
+    .back-link:hover {
+      color: var(--accent-warm);
+    }
+
+    /* セクション共通 */
+    .section {
+      margin-bottom: 40px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 24px;
+      border-radius: 3px;
+      background: var(--accent-warm);
+    }
+
+    .archive-note {
+      font-size: 0.92rem;
+      color: var(--text-sub);
+      margin-bottom: 24px;
+    }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .topic-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+
+    .topic-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+      border-color: var(--accent-warm);
+    }
+
+    .topic-thumb-link {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #2f231a;
+      overflow: hidden;
+    }
+
+    .topic-thumb-link img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .topic-card:hover .topic-thumb-link img {
+      transform: scale(1.03);
+    }
+
+    .topic-card-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-grow: 1;
+    }
+
+    .topic-date {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-cool);
+    }
+
+    .topic-card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .topic-card-title a:hover {
+      color: var(--accent-warm);
+    }
+
+    .topic-card-desc {
+      font-size: 0.88rem;
+      color: var(--text-sub);
+      flex-grow: 1;
+    }
+
+    .topic-card-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .link-deep {
+      color: var(--accent-warm);
+    }
+
+    .link-yt {
+      color: var(--accent-cool);
+    }
+
+    /* フッター */
+    .site-footer {
+      text-align: center;
+      padding: 24px 20px 40px;
+      font-size: 0.84rem;
+      color: var(--text-sub);
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .header-nav {
+        gap: 12px;
+        font-size: 0.82rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand">
+        <img src="../images/icon.jpg" alt="知恵と二択のAIラジオ アイコン">
+        <span>知恵と二択のAIラジオ</span>
+      </a>
+      <nav class="header-nav" aria-label="ページ内ナビゲーション">
+        <a href="../index.html">トップページ</a>
+        <a href="https://www.youtube.com/channel/UC_ot1upjKjtl4_R40q0nOcA" target="_blank" rel="noopener noreferrer">YouTube</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <a href="../index.html" class="back-link">← トップページへ戻る</a>
+
+    <!-- 全議論アーカイブ一覧 -->
+    <section class="section">
+      <h1 class="section-title">議論アーカイブ一覧（全件）</h1>
+      <p class="archive-note">
+        これまでに公開したすべての深掘り議論サイトを新しい順にまとめています。サムネイル画像またはリンクから各回の議論ページを開けます。
+      </p>
+
+      <div id="topicGrid" class="topic-grid">
+        <article class="topic-card">
+          <a class="topic-thumb-link" href="./20261224_1.html">
+            <img src="../images/thumbneil.jpg" alt="「失敗ゼロの人生選択ナビ」を、あなたは使うか？｜6人の徹底座談会">
+          </a>
+          <div class="topic-card-body">
+            <div class="topic-date">2026-12-24</div>
+            <h2 class="topic-card-title">
+              <a href="./20261224_1.html">「失敗ゼロの人生選択ナビ」を、あなたは使うか？｜6人の徹底座談会</a>
+            </h2>
+            <p class="topic-card-desc">「3年後の満足度が92%高い選択肢」だけを教えてくれるAIが日常に普及したら——。迷いと損をなくす効率か、ハズレを引く自由か。立場の異なる6人が「自分の人生」の取り戻し方を語り合います。</p>
+            <div class="topic-card-links">
+              <a class="link-deep" href="./20261224_1.html">深掘りサイトを見る →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 知恵と二択のAIラジオ / 制作・運営：ニャービス</p>
+  </footer>
+</body>
+</html>
