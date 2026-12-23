@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>知恵と二択のAIラジオ｜公式アーカイブ</title>
   <meta name="description" content="正解のない「あなたならどうする？」を、ラジオ感覚でゆるく深く語り合うチャンネル「知恵と二択のAIラジオ」の議論アーカイブ＆深掘りサイトです。">
-  <link rel="icon" href="./images/icon.jpg" type="image/jpeg">
+  <link rel="icon" href="./images/icon.jpeg" type="image/jpeg">
   <style>
     :root {
       --bg-base: #fbf6ee;
@@ -293,33 +293,13 @@
       gap: 18px;
     }
 
-    .topic-empty {
-      grid-column: 1 / -1;
-      background: var(--bg-card);
-      border: 2px dashed var(--border);
-      border-radius: var(--radius);
-      padding: 36px 24px;
-      text-align: center;
-      color: var(--text-sub);
-    }
-
-    .topic-empty img {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      object-fit: cover;
-      margin-bottom: 12px;
-      border: 2px solid var(--border);
-    }
-
     .topic-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 10px;
       transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
     }
 
@@ -327,6 +307,34 @@
       transform: translateY(-2px);
       box-shadow: var(--shadow);
       border-color: var(--accent-warm);
+    }
+
+    .topic-thumb-link {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #2f231a;
+      overflow: hidden;
+    }
+
+    .topic-thumb-link img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .topic-card:hover .topic-thumb-link img {
+      transform: scale(1.03);
+    }
+
+    .topic-card-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-grow: 1;
     }
 
     .topic-date {
@@ -341,6 +349,10 @@
       line-height: 1.45;
     }
 
+    .topic-card-title a:hover {
+      color: var(--accent-warm);
+    }
+
     .topic-card-desc {
       font-size: 0.88rem;
       color: var(--text-sub);
@@ -349,7 +361,8 @@
 
     .topic-card-links {
       display: flex;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 12px;
       margin-top: 6px;
       font-size: 0.85rem;
       font-weight: 700;
@@ -425,12 +438,13 @@
   <header class="site-header">
     <div class="header-inner">
       <a href="#" class="brand">
-        <img src="./images/icon.jpg" alt="知恵と二択のAIラジオ アイコン">
+        <img src="./images/icon.jpeg" alt="知恵と二択のAIラジオ アイコン">
         <span>知恵と二択のAIラジオ</span>
       </a>
       <nav class="header-nav" aria-label="ページ内ナビゲーション">
         <a href="#about">番組について</a>
         <a href="#archive">議論アーカイブ</a>
+        <a href="https://www.youtube.com/channel/UC_ot1upjKjtl4_R40q0nOcA" target="_blank" rel="noopener noreferrer">YouTube</a>
         <a href="https://github.com/loderunners73-cmyk/shotoku-archive/tree/main/topics" target="_blank" rel="noopener noreferrer">ファイル置き場</a>
       </nav>
     </div>
@@ -440,7 +454,7 @@
     <!-- ヒーロー -->
     <section class="hero">
       <div class="hero-banner">
-        <img src="./images/banner.jpg" alt="知恵と二択のAIラジオ スタジオビジュアル">
+        <img src="./images/banner.jpeg" alt="知恵と二択のAIラジオ スタジオビジュアル">
       </div>
       <div class="hero-body">
         <span class="hero-tag">思考実験 × ラジオ風AIディスカッション</span>
@@ -451,8 +465,7 @@
         </p>
         <div class="hero-actions">
           <a href="#archive" class="btn btn-primary">議論アーカイブを見る</a>
-          <!-- YouTubeチャンネルURLが決まったら下の # を差し替えてください -->
-          <a href="#" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">YouTubeチャンネルへ</a>
+          <a href="https://www.youtube.com/channel/UC_ot1upjKjtl4_R40q0nOcA" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">YouTubeチャンネルへ</a>
         </div>
       </div>
     </section>
@@ -487,22 +500,32 @@
       </div>
     </section>
 
-    <!-- 議論アーカイブ（将来、GitHub Actionsで自動更新されるエリア） -->
+    <!-- 議論アーカイブ（画像クリックで各深掘りサイトへ遷移） -->
     <section id="archive" class="section">
       <h2 class="section-title">議論アーカイブ（深掘りサイト一覧）</h2>
       <p class="archive-note">
-        動画で気になったテーマをさらに深く知りたい方へ。各回の議論の構造や視点別の比較をインタラクティブに確認できます。<br>
+        動画で気になったテーマをさらに深く知りたい方へ。サムネイル画像またはリンクから、各回の議論の構造や視点別の比較をインタラクティブに確認できます。<br>
         <a class="archive-direct-link" href="https://github.com/loderunners73-cmyk/shotoku-archive/tree/main/topics" target="_blank" rel="noopener noreferrer">
           → GitHubのアーカイブ置き場（topicsフォルダ）を直接開く
         </a>
       </p>
 
       <div id="topicGrid" class="topic-grid">
-        <!-- data/topics.json がない間は準備中カードを表示 -->
-        <div class="topic-empty">
-          <img src="./images/icon.jpg" alt="ニャービス">
-          <p><strong>深掘りアーカイブを準備中です。</strong><br>公開した動画テーマから順次ここに追加されていきます。</p>
-        </div>
+        <article class="topic-card">
+          <a class="topic-thumb-link" href="./topics/「失敗ゼロの人生選択ナビ」を、あなたは使うか？｜6人の徹底座談会.html">
+            <img src="./images/banner.jpeg" alt="「失敗ゼロの人生選択ナビ」を、あなたは使うか？｜6人の徹底座談会">
+          </a>
+          <div class="topic-card-body">
+            <div class="topic-date">2026-12-22</div>
+            <h3 class="topic-card-title">
+              <a href="./topics/「失敗ゼロの人生選択ナビ」を、あなたは使うか？｜6人の徹底座談会.html">「失敗ゼロの人生選択ナビ」を、あなたは使うか？｜6人の徹底座談会</a>
+            </h3>
+            <p class="topic-card-desc">「3年後の満足度が92%高い選択肢」だけを教えてくれるAIが日常に普及したら——。迷いと損をなくす効率か、ハズレを引く自由か。立場の異なる6人が「自分の人生」の取り戻し方を語り合います。</p>
+            <div class="topic-card-links">
+              <a class="link-deep" href="./topics/「失敗ゼロの人生選択ナビ」を、あなたは使うか？｜6人の徹底座談会.html">深掘りサイトを見る →</a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -510,7 +533,7 @@
     <section class="section">
       <h2 class="section-title">制作について</h2>
       <div class="credit-box">
-        <img src="./images/icon.jpg" alt="制作・運営：ニャービス">
+        <img src="./images/icon.jpeg" alt="制作・運営：ニャービス">
         <div>
           <h3>制作・運営：ニャービス</h3>
           <p>
@@ -524,36 +547,5 @@
   <footer class="site-footer">
     <p>&copy; 2026 知恵と二択のAIラジオ / 制作・運営：ニャービス</p>
   </footer>
-
-  <!-- 将来的に GitHub Actions で自動生成する topics.json を読み込んでカード一覧を描画する仕組み -->
-  <script>
-    fetch('./data/topics.json')
-      .then(res => {
-        if (!res.ok) throw new Error('topics.json not found');
-        return res.json();
-      })
-      .then(topics => {
-        if (!Array.isArray(topics) || topics.length === 0) return;
-        const grid = document.getElementById('topicGrid');
-        grid.innerHTML = '';
-        topics.forEach(t => {
-          const card = document.createElement('article');
-          card.className = 'topic-card';
-          card.innerHTML = `
-            <div class="topic-date">${t.date || ''}</div>
-            <h3 class="topic-card-title">${t.title || '無題のテーマ'}</h3>
-            <p class="topic-card-desc">${t.description || ''}</p>
-            <div class="topic-card-links">
-              <a class="link-deep" href="${t.url}">深掘りサイトを見る →</a>
-              ${t.youtube ? `<a class="link-yt" href="${t.youtube}" target="_blank" rel="noopener noreferrer">動画を開く</a>` : ''}
-            </div>
-          `;
-          grid.appendChild(card);
-        });
-      })
-      .catch(() => {
-        // topics.json がまだ無い場合はデフォルトの「準備中」表示をそのまま維持
-      });
-  </script>
 </body>
 </html>
