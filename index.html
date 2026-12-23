@@ -275,16 +275,9 @@
       margin-bottom: 16px;
     }
 
-    .archive-direct-link {
-      display: inline-block;
-      margin-top: 6px;
-      color: var(--accent-warm);
-      font-weight: 700;
-      text-decoration: underline;
-    }
-
-    .archive-direct-link:hover {
-      color: var(--accent-warm-hover);
+    .archive-more {
+      margin-top: 22px;
+      text-align: center;
     }
 
     .topic-grid {
@@ -443,9 +436,8 @@
       </a>
       <nav class="header-nav" aria-label="ページ内ナビゲーション">
         <a href="#about">番組について</a>
-        <a href="#archive">議論アーカイブ</a>
+        <a href="./topics/topic_index.html">アーカイブ一覧</a>
         <a href="https://www.youtube.com/channel/UC_ot1upjKjtl4_R40q0nOcA" target="_blank" rel="noopener noreferrer">YouTube</a>
-        <a href="https://github.com/loderunners73-cmyk/shotoku-archive/tree/main/topics" target="_blank" rel="noopener noreferrer">ファイル置き場</a>
       </nav>
     </div>
   </header>
@@ -464,7 +456,7 @@
           YouTubeで公開した動画解説の「深掘り資料・議論の全容」をまとめています。
         </p>
         <div class="hero-actions">
-          <a href="#archive" class="btn btn-primary">議論アーカイブを見る</a>
+          <a href="./topics/topic_index.html" class="btn btn-primary">議論アーカイブ一覧を見る</a>
           <a href="https://www.youtube.com/channel/UC_ot1upjKjtl4_R40q0nOcA" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">YouTubeチャンネルへ</a>
         </div>
       </div>
@@ -500,14 +492,11 @@
       </div>
     </section>
 
-    <!-- 議論アーカイブ（画像クリックで各深掘りサイトへ遷移） -->
+    <!-- 議論アーカイブ（最新3件のみ表示） -->
     <section id="archive" class="section">
-      <h2 class="section-title">議論アーカイブ（深掘りサイト一覧）</h2>
+      <h2 class="section-title">議論アーカイブ（最新3件）</h2>
       <p class="archive-note">
-        動画で気になったテーマをさらに深く知りたい方へ。サムネイル画像またはリンクから、各回の議論の構造や視点別の比較をインタラクティブに確認できます。<br>
-        <a class="archive-direct-link" href="https://github.com/loderunners73-cmyk/shotoku-archive/tree/main/topics" target="_blank" rel="noopener noreferrer">
-          → GitHubのアーカイブ置き場（topicsフォルダ）を直接開く
-        </a>
+        動画で気になったテーマをさらに深く知りたい方へ。サムネイル画像またはリンクから、各回の議論の構造や視点別の比較をインタラクティブに確認できます。
       </p>
 
       <div id="topicGrid" class="topic-grid">
@@ -526,6 +515,10 @@
             </div>
           </div>
         </article>
+      </div>
+
+      <div class="archive-more">
+        <a href="./topics/topic_index.html" class="btn btn-secondary">すべての議論アーカイブを見る →</a>
       </div>
     </section>
 
