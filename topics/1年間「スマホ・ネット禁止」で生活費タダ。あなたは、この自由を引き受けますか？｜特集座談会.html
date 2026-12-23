@@ -1,0 +1,2360 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>1年間「スマホ・ネット禁止」で生活費タダ。あなたは、この自由を引き受けますか？｜特集座談会</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: unbleached linen and river clay */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Tinted soft washes for stance tags and highlights */
+      --wash-moss: rgba(74, 93, 70, 0.11);
+      --wash-cinnabar: rgba(158, 59, 43, 0.10);
+      --wash-ochre: rgba(138, 111, 72, 0.13);
+      --wash-sumi: rgba(28, 27, 24, 0.06);
+
+      /* Semantic */
+      --positive: #4a5d46;
+      --warning: #8a6f48;
+      --focus: #4a5d46;
+
+      /* Fonts */
+      --font-headline: 'Shippori Mincho', 'Noto Sans JP', serif;
+      --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans JP', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 2px solid var(--secondary);
+      --rule-cinnabar-left: 2px solid var(--tertiary);
+      --rule-ochre-left: 2px solid var(--data-4);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.25rem + 2.8vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout shell */
+    .article-shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+    }
+    .article-shell * { min-width: 0; }
+
+    /* Masthead / Opening block */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-sumi);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin: 0 0 var(--space-sm);
+    }
+    .kicker-jp {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs);
+    }
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.24;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0;
+      max-width: 56ch;
+    }
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.18em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      line-height: 1.3;
+      user-select: none;
+    }
+
+    /* Editorial lead and condition strip */
+    .lead-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) 0;
+      border-bottom: var(--rule-linen);
+      align-items: start;
+    }
+    .prose-measure {
+      max-width: 65ch;
+      margin: 0;
+    }
+    .prose-measure + .prose-measure {
+      margin-top: var(--space-md);
+    }
+    .editorial-note-label {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Washi cards */
+    .washi-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .washi-card.is-moss { border-left: var(--rule-moss-left); }
+    .washi-card.is-cinnabar { border-left: var(--rule-cinnabar-left); }
+    .washi-card.is-ochre { border-left: var(--rule-ochre-left); }
+    .washi-card-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs);
+    }
+    .washi-card-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.375rem;
+      line-height: 1.35;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .washi-card-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+      line-height: 1.6;
+    }
+
+    /* Initial stance split bar */
+    .premise-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .premise-box {
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      border-top: var(--rule-sumi);
+    }
+    .premise-box.is-pro { border-top-color: var(--secondary); }
+    .premise-box.is-con { border-top-color: var(--tertiary); }
+    .premise-box-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      margin: 0 0 var(--space-xs);
+    }
+    .premise-box.is-pro .premise-box-title { color: var(--secondary); }
+    .premise-box.is-con .premise-box-title { color: var(--tertiary); }
+
+    /* Section typography & rhythm */
+    .section-block {
+      padding: var(--space-2xl) 0;
+      border-bottom: var(--rule-linen);
+    }
+    .section-block:last-of-type {
+      border-bottom: none;
+    }
+    .section-header {
+      margin-bottom: var(--space-xl);
+    }
+    .section-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs);
+      display: block;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-sub {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: 1.0625rem;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+      max-width: 62ch;
+    }
+
+    /* Quick TOC / Nav strip */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-bottom: var(--rule-linen);
+      align-items: center;
+    }
+    .toc-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+    .toc-link {
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      text-decoration: none;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    /* Panelists Grid + Interactive Spotlight */
+    .panelists-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+    }
+    .spotlight-status {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .btn {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-secondary[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .panelists-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .panelist-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .panelist-card:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .panelist-card.is-selected {
+      background: var(--surface-container);
+      border-color: var(--outline);
+      box-shadow: inset 0 0 0 1px var(--outline);
+    }
+    .panelist-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      width: 100%;
+    }
+    .panelist-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.1875rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .panelist-role {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      font-weight: 500;
+      margin: 0;
+    }
+    .panelist-bio {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+      margin: var(--space-xs) 0 0;
+    }
+
+    /* Tags */
+    .stance-tag {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      white-space: nowrap;
+    }
+    .tag-pro {
+      background: var(--wash-moss);
+      color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .tag-con {
+      background: var(--wash-cinnabar);
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+    .tag-caution {
+      background: var(--wash-ochre);
+      color: var(--on-surface);
+      border-color: var(--data-4);
+    }
+    .tag-analyst {
+      background: var(--wash-sumi);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+
+    /* Prompt / Question Box ("編集部の問いかけ") */
+    .prompt-box {
+      background: var(--surface-container);
+      border-left: var(--rule-cinnabar-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+    .prompt-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .prompt-question {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);
+      line-height: 1.5;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .prompt-context {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 68ch;
+    }
+
+    /* Speaker Entries (Roundtable Discourse) */
+    .dialogue-stream {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .speaker-entry {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      transition: opacity var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), border-left-color var(--dur-short) var(--ease-out);
+    }
+    .speaker-entry[data-stance="pro"] { border-left-color: var(--secondary); }
+    .speaker-entry[data-stance="con"] { border-left-color: var(--tertiary); }
+    .speaker-entry[data-stance="caution"] { border-left-color: var(--data-4); }
+    .speaker-entry[data-stance="analyst"] { border-left-color: var(--outline); }
+
+    .speaker-entry.is-dimmed {
+      opacity: 0.36;
+    }
+    .speaker-entry.is-highlighted {
+      background: var(--surface-container);
+      box-shadow: inset 0 0 0 1px var(--outline-variant);
+    }
+
+    .speaker-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      margin-bottom: var(--space-md);
+    }
+    .speaker-identity {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .speaker-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .speaker-title {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .speaker-quote {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+    .speaker-quote p {
+      margin: 0;
+    }
+    .speaker-quote p + p {
+      margin-top: var(--space-sm);
+    }
+    .pull-highlight {
+      background: var(--wash-moss);
+      padding: 0.08rem 0.25rem;
+      border-radius: var(--rounded);
+      font-weight: 500;
+    }
+    .speaker-entry[data-stance="con"] .pull-highlight {
+      background: var(--wash-cinnabar);
+    }
+    .speaker-entry[data-stance="caution"] .pull-highlight {
+      background: var(--wash-ochre);
+    }
+
+    /* Editorial Summary Bridge */
+    .editorial-bridge {
+      margin-top: var(--space-xl);
+      padding: var(--space-md) var(--space-lg);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-linen);
+      background: transparent;
+    }
+    .editorial-bridge-head {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+      margin: 0 0 var(--space-xs);
+    }
+    .editorial-bridge p {
+      margin: 0;
+      max-width: 68ch;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Visual Diagram: 3 Axes of Conflict */
+    .axes-figure {
+      margin-top: var(--space-xl);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .axes-figure-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .axes-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .axis-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+    .axis-pole {
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+    .axis-pole strong {
+      display: block;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+    }
+    .axis-pole.left strong { color: var(--secondary); }
+    .axis-pole.right strong { color: var(--tertiary); }
+    .axis-center {
+      text-align: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+    }
+
+    /* Interactive Tool: 2 Walls & 2,000h Allocation */
+    .interactive-studio {
+      margin-top: var(--space-xl);
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-top: 1px solid var(--outline-variant);
+      border-right: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .studio-header {
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .studio-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      margin: var(--space-xs) 0 0;
+    }
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .control-group {
+      margin-bottom: var(--space-lg);
+    }
+    .control-group:last-child {
+      margin-bottom: 0;
+    }
+    .control-label {
+      display: block;
+      font-weight: 500;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-sm);
+    }
+    .radio-stack {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .radio-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+    .radio-option:hover {
+      background: var(--surface-container);
+    }
+    .radio-option input {
+      margin-top: 0.25rem;
+      accent-color: var(--secondary);
+    }
+    .slider-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 78px;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-sm);
+    }
+    .slider-wrap label {
+      display: block;
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .slider-wrap input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 36px;
+    }
+    .num-input-wrap label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .num-input {
+      width: 100%;
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .studio-result {
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .result-badge {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-sm);
+    }
+    .result-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      line-height: 1.4;
+      margin: 0 0 var(--space-sm);
+    }
+    .result-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+      padding: var(--space-sm) 0;
+      border-top: var(--rule-linen);
+      border-bottom: var(--rule-linen);
+    }
+    .metric-mini-label {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .metric-mini-val {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .btn-preset {
+      font-size: 0.75rem;
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 36px;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+    .btn-preset:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    /* Theme 5 Checklist & Roadmap Table */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+      align-items: start;
+    }
+    .checklist-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .checklist-card.is-weekend {
+      border-left-color: var(--data-4);
+    }
+    .checklist-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      margin-bottom: var(--space-md);
+    }
+    .checklist-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      margin: 0;
+    }
+    .checklist-progress {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .check-items {
+      display: grid;
+      gap: var(--space-sm);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .check-item-label {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+      font-size: 0.9375rem;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item-label:hover {
+      background: var(--surface-container);
+    }
+    .check-item-label input {
+      margin-top: 0.3rem;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      accent-color: var(--secondary);
+    }
+    .check-item-label.is-checked {
+      background: var(--wash-moss);
+      border-color: var(--secondary);
+    }
+    .check-item-title {
+      font-weight: 500;
+      display: block;
+      color: var(--on-surface);
+    }
+    .check-item-desc {
+      display: block;
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+    .checklist-feedback {
+      margin-top: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--secondary);
+      min-height: 1.5em;
+      font-weight: 500;
+    }
+
+    /* Synthesis / Insights & Closing Poll */
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+    .insight-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .insight-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs);
+    }
+    .insight-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      margin: 0 0 var(--space-xs);
+    }
+    .insight-body {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    /* Unresolved questions table */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: var(--space-lg) 0;
+      font-size: 0.9375rem;
+    }
+    .data-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      font-weight: 500;
+    }
+    .data-table td {
+      padding: var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+    }
+
+    /* Next steps & reader poll */
+    .next-questions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-lg) 0 var(--space-xl);
+    }
+    .next-q-card {
+      background: var(--surface-container);
+      border-left: var(--rule-cinnabar-left);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .next-q-card p {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      margin: var(--space-xs) 0 0;
+    }
+
+    .poll-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .poll-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .poll-btn {
+      text-align: left;
+      padding: var(--space-md);
+      min-height: 44px;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .poll-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .poll-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .poll-reply {
+      background: var(--background);
+      border-left: var(--rule-moss-left);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-md);
+      font-size: 0.9375rem;
+    }
+
+    /* Footer */
+    .article-footer {
+      padding-top: var(--space-xl);
+      border-top: var(--rule-sumi);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Subtle reveal animation */
+    .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.will-animate {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 780px) {
+      .lead-grid,
+      .studio-grid,
+      .roadmap-grid,
+      .premise-split {
+        grid-template-columns: 1fr;
+      }
+      .axis-row {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+      .axis-center {
+        justify-self: start;
+      }
+    }
+    @media (max-width: 640px) {
+      .article-shell {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      }
+      .masthead {
+        grid-template-columns: 1fr;
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item.will-animate {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="article-shell">
+    <!-- Opening Masthead -->
+    <header class="masthead">
+      <div>
+        <p class="kicker">SPECIAL ROUNDTABLE FEATURE</p>
+        <h1 class="display-title">1年間「スマホ・ネット禁止」で生活費タダ。<br>あなたは、この自由を引き受けますか？</h1>
+        <p class="subhead-moss">手紙と対面だけの365日——「最高のご褒美」か、「取り残される恐怖」か。世代も立場も異なる6人が語り尽くした、現代の幸福とつながりの正体。</p>
+      </div>
+      <div class="seal-stamp" aria-hidden="true">特集座談会・二〇二六</div>
+    </header>
+
+    <!-- Table of contents -->
+    <nav class="toc-strip" aria-label="記事の構成">
+      <span class="toc-label">INDEX</span>
+      <a class="toc-link" href="#panelists">出席者6名</a>
+      <a class="toc-link" href="#theme-1">01 生活とコストの現実</a>
+      <a class="toc-link" href="#theme-2">02 街選びと急変リスク</a>
+      <a class="toc-link" href="#theme-3">03 退屈と2,000時間の壁</a>
+      <a class="toc-link" href="#theme-4">04 「実験」へ変える条件</a>
+      <a class="toc-link" href="#theme-5">05 実践マニュアル</a>
+      <a class="toc-link" href="#conclusion">総括と次なる問い</a>
+    </nav>
+
+    <!-- Lead & Premise Cards -->
+    <section class="lead-grid" aria-label="座談会の前提と問題設定">
+      <div>
+        <span class="editorial-note-label">編集部より｜座談会のテーマ</span>
+        <p class="prose-measure">もし目の前に、こんな提案が差し出されたとしたら、あなたはどう答えるでしょうか。</p>
+        <p class="prose-measure">条件はただひとつ。<strong>「1年間だけ、スマートフォンもインターネットも一切禁止。外部との連絡手段は手紙か対面のみ」</strong>。その代わりに、<strong>「1年間の生活費は全額無料、仕事もしなくてよく、国内の好きな場所に住める」</strong>という破格の交換条件です。</p>
+        <p class="prose-measure">SNSや情報過多から離れて自分の時間を取り戻せる「最高のご褒美」と捉えるか。それとも、現代インフラから切り離された退屈と孤立、そして1年後に世の中へ取り残される恐怖が勝るのか。今回、編集部では価値観もライフステージもまったく異なる6名の論客を招き、5つの論点から徹底的に語り合っていただきました。</p>
+
+        <div class="premise-split">
+          <div class="premise-box is-pro">
+            <h2 class="premise-box-title">「やってみたい」派の期待</h2>
+            <p class="washi-card-note">情報やSNSの波から離れて1年間も自由に暮らせるなら、最高のご褒美。溜まっていた本をじっくり読んだり、体を動かしたりして人間らしい時間を取り戻したい。</p>
+          </div>
+          <div class="premise-box is-con">
+            <h2 class="premise-box-title">「やらない」派の懸念</h2>
+            <p class="washi-card-note">ネットもスマホもない1年は退屈と日常の不便さが勝ってしまう。何より、1年後に世の中や人間関係から完全に取り残されそうで怖い。</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="washi-stack" aria-label="前提条件の整理">
+        <div class="washi-card is-cinnabar">
+          <p class="washi-card-label">CONDITION 01｜制約</p>
+          <p class="washi-card-value">365日 完全デジタル断ち</p>
+          <p class="washi-card-note">スマホ・PC・ネット接続はすべて不可。遠方との連絡は「手紙」か「直接会う（対面）」のみに限定される。</p>
+        </div>
+        <div class="washi-card is-moss">
+          <p class="washi-card-label">CONDITION 02｜経済的対価</p>
+          <p class="washi-card-value">年間 300万〜500万円相当</p>
+          <p class="washi-card-note">居住地・生活水準にもよるが、家賃・食費・光熱費の全額免除と労働からの解放が同時に与えられる。</p>
+        </div>
+        <div class="washi-card">
+          <p class="washi-card-label">CONDITION 03｜時間と場所</p>
+          <p class="washi-card-value">約2,000時間 × 居住自由</p>
+          <p class="washi-card-note">通常のフルタイム労働に相当する年間約2,000時間の余白と、「好きな場所に住める」権利がセットになる。</p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Panelists Section -->
+    <section id="panelists" class="section-block">
+      <div class="section-header">
+        <span class="section-index">PANELISTS</span>
+        <h2 class="section-title">立場も世代も異なる6名の出席者</h2>
+        <p class="section-sub">カードをクリックすると、記事全体の中からその出席者の発言だけを浮かび上がらせて追うことができます。</p>
+      </div>
+
+      <div class="panelists-toolbar">
+        <p id="spotlight-status" class="spotlight-status">現在：<strong>全6名の発言</strong>を通常の濃さで表示しています。</p>
+        <button type="button" id="reset-spotlight-btn" class="btn btn-secondary" onclick="setSpotlight('all')">全員を表示</button>
+      </div>
+
+      <div class="panelists-grid">
+        <button type="button" class="panelist-card" data-speaker-card="hoshino" onclick="toggleSpotlight('hoshino')">
+          <div class="panelist-card-top">
+            <h3 class="panelist-name">星野 きらり</h3>
+            <span class="stance-tag tag-con">やらない派</span>
+          </div>
+          <p class="panelist-role">SNS世代・トレンド愛好家</p>
+          <p class="panelist-bio">「今この瞬間の楽しさや共感を共有できるか」が価値基準。推し活や友人とのリアルタイムな繋がりを重視する等身大の若者視点。</p>
+        </button>
+
+        <button type="button" class="panelist-card" data-speaker-card="shimada" onclick="toggleSpotlight('shimada')">
+          <div class="panelist-card-top">
+            <h3 class="panelist-name">島田 文治</h3>
+            <span class="stance-tag tag-pro">やる派</span>
+          </div>
+          <p class="panelist-role">ローカル志向・アナログ生活派</p>
+          <p class="panelist-bio">ECサイトの効率よりも地元の商店街や個人店の「顔の見える関係」を愛する。手書きの手紙や町歩きなど、手間の豊かさを重んじる。</p>
+        </button>
+
+        <button type="button" class="panelist-card" data-speaker-card="yuki" onclick="toggleSpotlight('yuki')">
+          <div class="panelist-card-top">
+            <h3 class="panelist-name">ユウキ</h3>
+            <span class="stance-tag tag-caution">迷い・読者視点</span>
+          </div>
+          <p class="panelist-role">大学1年生・文学部（一人暮らし）</p>
+          <p class="panelist-bio">読書やミニシアター巡りが好きで自由な時間に憧れる一方、地図も予約もネットなしで生活が回るのか、1年後に戻れるのか率直に不安を抱く。</p>
+        </button>
+
+        <button type="button" class="panelist-card" data-speaker-card="matsunaga" onclick="toggleSpotlight('matsunaga')">
+          <div class="panelist-card-top">
+            <h3 class="panelist-name">松永 澄江</h3>
+            <span class="stance-tag tag-con">現実慎重派</span>
+          </div>
+          <p class="panelist-role">訪問介護士（現場歴25年）</p>
+          <p class="panelist-bio">在宅介護と看取りの最前線を知る。机上の理想論よりも、病気やケガ、遠くの家族の急変といった「生身の生活の重み」を問いかける。</p>
+        </button>
+
+        <button type="button" class="panelist-card" data-speaker-card="omae" onclick="toggleSpotlight('omae')">
+          <div class="panelist-card-top">
+            <h3 class="panelist-name">大前 智也</h3>
+            <span class="stance-tag tag-analyst">損得・投資分析</span>
+          </div>
+          <p class="panelist-role">金融アナリスト</p>
+          <p class="panelist-bio">感情を排し、収支・機会損失・市場価値の観点から検証。生活費免除と労働解放のリターンと、1年間のスキル陳腐化リスクを天秤にかける。</p>
+        </button>
+
+        <button type="button" class="panelist-card" data-speaker-card="yumi" onclick="toggleSpotlight('yumi')">
+          <div class="panelist-card-top">
+            <h3 class="panelist-name">ユミ・タナカ</h3>
+            <span class="stance-tag tag-analyst">心理構造の解説</span>
+          </div>
+          <p class="panelist-role">社会心理学者（元カウンセラー）</p>
+          <p class="panelist-bio">現代社会の「空気」やSNS時代の集団力学を研究。取り残される恐怖や退屈への耐性など、人々の無意識の揺らぎを言語化する。</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- THEME 1 -->
+    <section id="theme-1" class="section-block reveal-item">
+      <div class="section-header">
+        <span class="section-index">THEME 01</span>
+        <h2 class="section-title">最初の現実感——「最高のご褒美」か、「生活とキャリアの崩壊」か</h2>
+        <p class="section-sub">それぞれの暮らしと仕事に照らし合わせたとき、最初に浮かび上がる期待と不安。</p>
+      </div>
+
+      <div class="prompt-box">
+        <p class="prompt-kicker">編集部からの問いかけ 01</p>
+        <p class="prompt-question">「生活費タダ・労働不要」と引き換えに、スマホとネットを1年間手放す暮らしを提示されたら、あなたなら参加しますか？ 日常の視点から率直な印象をお聞かせください。</p>
+        <p class="prompt-context">まずは、情報や効率から離れる解放感への期待と、生活インフラ・人間関係・経済面における現実的な懸念を出し合いました。</p>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="speaker-entry" data-speaker="hoshino" data-stance="con">
+          <div class="speaker-meta">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">星野 きらり</h3>
+              <span class="speaker-title">SNS世代・トレンド愛好家</span>
+            </div>
+            <span class="stance-tag tag-con">やらない派</span>
+          </div>
+          <div class="speaker-quote">
+            <p>「生活費タダで好きな場所に住める」って聞いた瞬間は、南の島とかオシャレな古民家でチルいの、すごく素敵だなと思ったんですけど、スマホとネット一切禁止は正直無理ですね。だって、せっかく最高のロケーションに住んでも、写真をSNSにアップできないし、誰にも見てもらえないならテンションが上がらなくないですか？</p>
+            <p>朝起きてベッドの中でショート動画を見るのも、友達とチャットで「今日なにしてる？」って盛り上がるのも全部ゼロですよ。しかも1年間も流行から消えたら、戻ってきた頃には新しいトレンドも推し活のノリも変わっていて、会話についていけなくなるのが確実です。<span class="pull-highlight">最初の3日はデジタルデトックスで楽しいかもだけど、1週間後には退屈すぎて泣いている自信があります。</span></p>
+          </div>
+        </article>
+
+        <article class="speaker-entry" data-speaker="shimada" data-stance="pro">
+          <div class="speaker-meta">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">島田 文治</h3>
+              <span class="speaker-title">ローカル志向・アナログ生活派</span>
+            </div>
+            <span class="stance-tag tag-pro">やる派</span>
+          </div>
+          <div class="speaker-quote">
+            <p>きらりさんの気持ちもわからなくはないけど、俺は逆だな。「好きな場所に住めて生活費タダ」で「連絡は手紙か対面のみ」なんて、むしろ最高の贅沢じゃないか。普段、俺たちはクリック一つで何でも届く便利さに慣れすぎて、自分の時間までスマホに吸い取られてるんだよ。</p>
+            <p>たとえば地方の古い商店街がある町に住んでみればいい。朝は近所の八百屋やパン屋と「おはよう」って顔を合わせて話して、昼は気になってた本をゆっくり読む。遠くの友達には、その土地の絵葉書でも選んで手書きで近況を書くんだよ。<span class="pull-highlight">返事が届くまで数日かかる、その待ってる時間さえ豊かだと思うね。</span>画面越しの「いいね」なんかなくても、目の前の人の笑顔や季節の風を感じる暮らしがあれば、1年なんてあっという間だよ。</p>
+          </div>
+        </article>
+
+        <article class="speaker-entry" data-speaker="yuki" data-stance="caution">
+          <div class="speaker-meta">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">ユウキ</h3>
+              <span class="speaker-title">大学1年生・文学部</span>
+            </div>
+            <span class="stance-tag tag-caution">迷い・生活面の疑問</span>
+          </div>
+          <div class="speaker-quote">
+            <p>あの、お二人の話を聞いていてすごく迷ってしまいました。私、春から一人暮らしを始めたばかりで、読書とか映画館巡りが好きなので、島田さんみたいに仕事もしないで本を読んで暮らせる生活には正直すごく憧れるんです……。</p>
+            <p>でも、きらりさんの言う通り、スマホもネットもないと毎日の生活って本当に回るんでしょうか？ たとえば好きな場所に住むって言っても、<span class="pull-highlight">電車の乗り換えを調べたり、病院の予約をしたり、役所の手続きをしたりするとき、全部ネットが使えないんですよね？</span> 知らない土地で道に迷ったら地図アプリも開けないし、バイトや友達との予定合わせも手紙だけってなると、1週間もしないうちに途方に暮れてしまいそうで……。</p>
+          </div>
+        </article>
+
+        <article class="speaker-entry" data-speaker="matsunaga" data-stance="con">
+          <div class="speaker-meta">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">松永 澄江</h3>
+              <span class="speaker-title">訪問介護士（現場歴25年）</span>
+            </div>
+            <span class="stance-tag tag-con">現実慎重派</span>
+          </div>
+          <div class="speaker-quote">
+            <p>ユウキさんの心配、あたしはすごくまともだと思うよ。島田さんは素敵なこと言うけどね、綺麗事はいいけどさ、今の世の中でネットも電話もなしに1年間暮らすって、それなりの覚悟がいるのよ。あたしは訪問介護の現場で何人も見てきたけど、人間いつ体調崩すかわからないし、夜中に急に高熱が出たり、身内に何かあったりしたらどうするのよ。</p>
+            <p>「連絡は手紙か対面のみ」ってことは、<span class="pull-highlight">家族が倒れても数日後に手紙が届くまで知らないってことじゃないの。</span>ケガして動けなくなったらネットスーパーも呼べないし、宅配の再配達すらできやしない。生活費がタダでも、生身の体ひとつで放り出されたときの不安と不便さは、想像以上に重たいものなのよ。</p>
+          </div>
+        </article>
+
+        <article class="speaker-entry" data-speaker="omae" data-stance="analyst">
+          <div class="speaker-meta">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">大前 智也</h3>
+              <span class="speaker-title">金融アナリスト</span>
+            </div>
+            <span class="stance-tag tag-analyst">損得・リスク分析</span>
+          </div>
+          <div class="speaker-quote">
+            <p>感情論を排して経済的合理性の観点から整理しましょう。まず「生活費全額タダ＆仕事不要」という条件は、都心や希望地での家賃・食費・光熱費を含めれば、年間で最低でも300万〜500万円相当の可処分所得に匹敵します。さらに1年間、労働時間を拘束されず自己投資や休養に充てられる点は非常に高いリターンです。</p>
+            <p>しかし、問題はインフラ面の摩擦コストに加え、<span class="pull-highlight">「1年間の完全な情報遮断による人的資本の毀損」</span>です。現代の労働市場では、ITツールやAI、業界トレンドの1年分の空白は大きく、復帰時の再就職コストや機会損失は無視できません。目先のキャッシュフローと自由時間を得る代わりに、市場価値の目減りという長期リスクを負う投資案件だと言えます。</p>
+          </div>
+        </article>
+
+        <article class="speaker-entry" data-speaker="yumi" data-stance="analyst">
+          <div class="speaker-meta">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">ユミ・タナカ</h3>
+              <span class="speaker-title">社会心理学者</span>
+            </div>
+            <span class="stance-tag tag-analyst">心理構造の解説</span>
+          </div>
+          <div class="speaker-quote">
+            <p>皆さんの本音がくっきり分かれてきましたね。ここで興味深いのは、星野さんや大前さんが恐れている「取り残される感覚」の正体です。心理学ではFOMO（取り残されることへの恐怖）と呼びますが、<span class="pull-highlight">私たちが日々スマホを眺めているとき、実は情報そのものよりも「みんなと同じ空気の中にいる安心感」を確認していることが多いんですね。</span></p>
+            <p>だから1年間ネットを断つというのは、単なる娯楽の喪失ではなく、自分の居場所が消えてしまうような不安に直結しやすいのかもしれません。一方で、対面や手紙という別の繋がりを持てる人や安全網を確保できる人にとっては、比較や評価の目線から解放される大きな癒やしにもなります。手放したくないのは「便利な情報」なのか、「誰かと繋がっている感覚」なのかが分かれ目になりそうですね。</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Visual summary of the 3 conflict axes -->
+      <figure class="axes-figure">
+        <figcaption class="axes-figure-title">第1論点から浮かび上がった「3つの対立軸」</figcaption>
+        <div class="axes-grid">
+          <div class="axis-row">
+            <div class="axis-pole left">
+              <strong>手紙・対面の温もりと五感の回復</strong>
+              画面の「いいね」を離れ、商店街の挨拶や返事を待つ時間の豊かさを味わう（島田）
+            </div>
+            <span class="axis-center">VS｜生活と自由の質</span>
+            <div class="axis-pole right">
+              <strong>日常インフラの不便と365日の退屈</strong>
+              地図・予約・宅配の欠如に加え、リアルタイムの共有がゼロになる苦痛（星野・ユウキ・松永）
+            </div>
+          </div>
+
+          <div class="axis-row">
+            <div class="axis-pole left">
+              <strong>300万〜500万円免除＋労働解放</strong>
+              年間約2,000時間の余白を休養や学びへ振り向けられる破格の経済リターン（大前）
+            </div>
+            <span class="axis-center">VS｜経済とキャリア</span>
+            <div class="axis-pole right">
+              <strong>人的資本の陳腐化と復帰コスト</strong>
+              AIや業界トレンドの1年分の空白が、復帰後の市場価値を毀損するリスク（大前・星野）
+            </div>
+          </div>
+
+          <div class="axis-row">
+            <div class="axis-pole left">
+              <strong>評価の目線から降りる解放感</strong>
+              過剰な比較から離れ、自分のペースと静かな安心感を取り戻す（ユミ）
+            </div>
+            <span class="axis-center">VS｜安全網と孤立</span>
+            <div class="axis-pole right">
+              <strong>遠くの家族の急変に気づけない恐怖</strong>
+              「あと数時間早ければ」が起きうる、不可逆で致命的な連絡のタイムラグ（松永）
+            </div>
+          </div>
+        </div>
+      </figure>
+    </section>
+
+    <!-- THEME 2 -->
+    <section id="theme-2" class="section-block reveal-item">
+      <div class="section-header">
+        <span class="section-index">THEME 02</span>
+        <h2 class="section-title">条件の深掘り——「好きな場所に住める」カードは不安を乗り越えられるか</h2>
+        <p class="section-sub">山奥に籠もるのではなく、都市や町を戦略的に選んだとき、どこまで解決し、どこに越えられない壁が残るのか。</p>
+      </div>
+
+      <div class="prompt-box">
+        <p class="prompt-kicker">編集部からの問いかけ 02</p>
+        <p class="prompt-question">「好きな場所に住める」という条件をフル活用すれば、不便さや孤独は克服できるのでしょうか？ それとも、1年間のデジタル断ちがもたらす退屈や「取り残されリスク」は、それでも割に合わないのでしょうか？</p>
+        <p class="prompt-context">「ネットなし＝孤立した一人暮らし」という前提を一度ほどき、環境選びの可能性と、それでも残る決定的なリスクをぶつけ合いました。</p>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="speaker-entry" data-speaker="shimada" data-stance="pro">
+          <div class="speaker-meta">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">島田 文治</h3>
+              <span class="speaker-title">ローカル志向・アナログ生活派</span>
+            </div>
+            <span class="stance-tag tag-pro">立地戦略による反論</span>
+          </div>
+          <div class="speaker-quote">
+            <p>大前さんも松永さんも、「ネットがない＝陸の孤島で一人ぼっち」って決めつけすぎじゃないかい？ 条件をよく見てくれよ、<span class="pull-highlight">「好きな場所に住める」んだぞ。</span></p>
+            <p>たとえば、大きな図書館と昔ながらの商店街、それに町医者が歩いて行ける距離にある下町や、気心の知れた友人の家の隣に部屋を借りたっていいわけだ。そうすりゃ病院の予約も買い物も歩いて済むし、大事な話だって顔を合わせてできる。毎日スマホの通知に追い立てられて、誰かが作った流行を追いかける方がよっぽど思考停止じゃないかな。自分の足で歩いて自分の頭で考える時間を持てるなら、むしろ人間としての地力は上がると思うね。</p>
+          </div>
+        </article>
+
+        <article class="speaker-entry" data-speaker="omae" data-stance="analyst">
+          <div class="speaker-meta">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">大前 智也</h3>
+              <span class="speaker-title">金融アナリスト</span>
+            </div>
+            <span class="stance-tag tag-analyst">スキル陳腐化の指摘</span>
+          </div>
+          <div class="speaker-quote">
+            <p>島田さんの「街を選べば対面で完結する」というご指摘は、生活インフラの摩擦を下げる策としては合理的です。しかし、私が懸念しているのは日常の買い物ではなく、現代社会における「知識とスキルの陳腐化速度」です。</p>
+            <p>たとえばAIツールやデジタル業務が半年単位でアップデートされる現代において、1年間の完全な情報遮断は、浦島太郎状態を生むリスクが極めて高い。復帰後に最新ツールをキャッチアップする学習コストと、その間の昇進・転職機会の損失を試算すれば、タダになる生活費300万〜500万円分を長期的に下回る可能性すらあります。<span class="pull-highlight">復帰後の労働市場は、その1年間の空白を「豊かな思索の時間」とは評価してくれないのが現実です。</span></p>
+          </div>
+        </article>
+
+        <article class="speaker-entry" data-speaker="hoshino" data-stance="con">
+          <div class="speaker-meta">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">星野 きらり</h3>
+              <span class="speaker-title">SNS世代・トレンド愛好家</span>
+            </div>
+            <span class="stance-tag tag-con">退屈と疎外感</span>
+          </div>
+          <div class="speaker-quote">
+            <p>ていうか、もっとシンプルに「365日も本と運動だけで持つわけなくない！？」って思うんですよね。やる派の人は綺麗に言うけど、それって最初の2週間だけじゃないですか？ いざスマホ取り上げられて、雨の日に家でやることなくなったらどうするんですか。推しのライブの先行抽選も申し込めないし、友達の旅行やカフェの話にも入れない。</p>
+            <p>「手紙書けばいいじゃん」って、令和の友達に手紙送っても「え、重っ」って引かれるだけだし、<span class="pull-highlight">1年後にスマホ返してもらったとき、グループチャットの話が全部分からなくて「あ、私いなくても全然回ってたんだ…」ってなるの、普通にホラーすぎて無理です！</span></p>
+          </div>
+        </article>
+
+        <article class="speaker-entry" data-speaker="yuki" data-stance="caution">
+          <div class="speaker-meta">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">ユウキ</h3>
+              <span class="speaker-title">大学1年生・文学部</span>
+            </div>
+            <span class="stance-tag tag-caution">素朴な問いかけ</span>
+          </div>
+          <div class="speaker-quote">
+            <p>あの……きらりさんの「最初の2週間で飽きそう」っていうの、すごくリアルでドキッとしました。私も読書とか映画が好きですけど、本当に1年間それだけで毎日楽しいのかなって思うと自信がなくて。</p>
+            <p>でも、大前さんときらりさんに聞いてみたいんですけど、<span class="pull-highlight">「1年後に世の中に取り残される」って、具体的には何が一番怖いんでしょうか？</span> 流行りの言葉やSNSの話題なら1年後に少しずつ思い出せばいい気もするんですけど、仕事やAIの変化って1年遅れるだけで本当に取り返しがつかなくなるものなんですか？ 貯まった時間やお金で、あとから挽回できる方法はないんでしょうか……？</p>
+          </div>
+        </article>
+
+        <article class="speaker-entry" data-speaker="matsunaga" data-stance="con">
+          <div class="speaker-meta">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">松永 澄江</h3>
+              <span class="speaker-title">訪問介護士（現場歴25年）</span>
+            </div>
+            <span class="stance-tag tag-con">命のタイムラグ</span>
+          </div>
+          <div class="speaker-quote">
+            <p>島田さんが言うみたいに商店街や病院のそばに住んだとしても、あたしが一番引っかかるのは「自分以外の人の急変」なのよ。自分の体調なら近所の町医者に駆け込めば済むかもしれない。だけど、遠くに住む親が急に倒れたとか、大事な家族が事故に遭ったとかいうとき、手紙で連絡が来るまで何日も知らないままでいられる？</p>
+            <p>あたしは介護の現場で、<span class="pull-highlight">「あと数時間早く連絡がついていれば最期に間に合ったのに」って泣く家族を何人も見てきたのよ。</span>1年って短いようで、人の命や暮らしがガラッと変わるには十分すぎる時間なの。誰かの助けや連絡を完全に遮断して「自分のご褒美だ」なんて言えるのは、自分も周りも絶対に無事だって保証があるときだけなのよ。</p>
+          </div>
+        </article>
+
+        <article class="speaker-entry" data-speaker="yumi" data-stance="analyst">
+          <div class="speaker-meta">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">ユミ・タナカ</h3>
+              <span class="speaker-title">社会心理学者</span>
+            </div>
+            <span class="stance-tag tag-analyst">視点の転換</span>
+          </div>
+          <div class="speaker-quote">
+            <p>松永さんの言葉には、命の現場を見てきた重みがありますね。緊急時の連絡網だけは、確かに手紙では代替できない大きな壁です。ただ一方で、ユウキさんが問いかけてくれた「1年後に取り残される恐怖」については、少し視点を変えてみる必要もあるかもしれません。</p>
+            <p>心理学の研究でも、デジタル環境から離れて単調さや退屈を味わう時間が増えると、むしろ脳が休まり、集中力や創造性が回復することが知られています。1年後に流行に乗り遅れる怖さは確かにありますが、<span class="pull-highlight">その「取り残された」と感じる基準そのものが、実はスマホ画面の向こう側の他人のペースに合わせすぎている結果なのかもしれませんよ。</span></p>
+          </div>
+        </article>
+      </div>
+
+      <div class="editorial-bridge">
+        <p class="editorial-bridge-head">ここまでの論点整理｜編集部メモ</p>
+        <p>「好きな場所に住める」という条件がインフラ面を大幅にカバーする一方で、「遠くの家族の急変」という連絡網の壁と、「365日の退屈に耐えられるのか」「1年後のスキル差を挽回できるのか」という問いがくっきり浮かび上がりました。次のテーマでは、その“退屈”と“2,000時間の余白”の正体に踏み込みます。</p>
+      </div>
+    </section>
+
+    <!-- THEME 3 -->
+    <section id="theme-3" class="section-block reveal-item">
+      <div class="section-header">
+        <span class="section-index">THEME 03</span>
+        <h2 class="section-title">恐怖と余白の正体——退屈への耐性と「2つの壁」</h2>
+        <p class="section-sub">スマホなしでは自分の心の空白に向き合えないのか。それとも、そもそも挑める人の条件が限られているのか。</p>
+      </div>
+
+      <div class="prompt-box">
+        <p class="prompt-kicker">編集部からの問いかけ 03</p>
+        <p class="prompt-question">私たちが1年間のデジタル断ちを恐れる本当の理由は、生活の不便さやキャリアの遅れなのでしょうか？ それとも、スマホなしでは「退屈」や「自分の心の空白」に耐えられなくなっていること自体が問題なのでしょうか？</p>
+        <p class="prompt-context">心の構造、年間2,000時間という余白の価値、そして参加資格を左右するライフステージの現実へと議論が深まります。</p>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="speaker-entry" data-speaker="yumi" data-stance="analyst">
+          <div class="speaker-meta">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">ユミ・タナカ</h3>
+              <span class="speaker-title">社会心理学者</span>
+            </div>
+            <span class="stance-tag tag-analyst">退屈への耐性</span>
+          </div>
+          <div class="speaker-quote">
+            <p>星野さんの「最初の2週間で飽きる」「自分がいなくても世界が回っていたと気づくのがホラー」という本音は、現代人の心の構造をよく表しています。私たちは今、ほんの数分の手持ち無沙汰でも無意識にスマホを開いて、外部の刺激や他人の反応で心の隙間を埋める習慣がついています。心理学でいう「退屈への耐性」が下がっている状態なんですね。</p>
+            <p>つまり、1年間のデジタル断ちが怖い本当の理由は、<span class="pull-highlight">「何も起きていない静かな時間の中で、自分自身と二人きりで向き合わなければならなくなること」</span>なのかもしれません。スマホという鏡がなくなったとき、自分の内面に何が残るのか。その不安こそが手放せない一番の正体であり、だからこそ空白を埋め直す良い機会にもなり得るのです。</p>
+          </div>
+        </article>
+
+        <article class="speaker-entry" data-speaker="hoshino" data-stance="con">
+          <div class="speaker-meta">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">星野 きらり</h3>
+              <span class="speaker-title">SNS世代・トレンド愛好家</span>
+            </div>
+            <span class="stance-tag tag-con">等身大の反発</span>
+          </div>
+          <div class="speaker-quote">
+            <p>いやいや、それ「依存」みたいに言われても、今の時代それが普通じゃないですか！ みんなスマホありきで生きているのに、急に「自分と二人きりで向き合え」と言われても修行僧じゃないんだから無理ですよ。</p>
+            <p>映画もサブスクで見られない、音楽の配信サービスもない、新しいカフェを見つけても検索できないんですよ？ 本だって何十冊読めば気が済むんですか。島田さんみたいに「散歩して手紙書いて楽しい」と言えるのは、もともとそういうのが好きな人だけでしょ。普通の感覚だったら、退屈すぎて心折れるに決まってます。1年間もそんな修行生活をして、本当に幸せになれるわけですか？</p>
+          </div>
+        </article>
+
+        <article class="speaker-entry" data-speaker="shimada" data-stance="pro">
+          <div class="speaker-meta">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">島田 文治</h3>
+              <span class="speaker-title">ローカル志向・アナログ生活派</span>
+            </div>
+            <span class="stance-tag tag-pro">禁断症状の先</span>
+          </div>
+          <div class="speaker-quote">
+            <p>ははは、きらりさんに「修行僧」って言われちゃったな。でもな、<span class="pull-highlight">最初の2週間が退屈で苦しいのは当たり前なんだよ。それは今までスマホっていう強い刺激に慣れきってた脳の「禁断症状」が抜けるまでの通過儀礼みたいなもんだ。</span></p>
+            <p>そこを過ぎるとね、人間って不思議なもんで、紙の本の文字が頭に入りやすくなったり、散歩の途中で季節の匂いに気づいたりするんだよ。それに「好きな場所に住める」んだから、山や海の近くで体を動かしたり、街の図書館や映画館に通ったり、地域の祭りや料理に手を出したっていい。毎日自分の手で何かを作ったり学んだりする「手応え」が1年分積み重なる。画面をスクロールして溶けていく時間とは、1年後に残るものの重みがまるで違うと思うよ。</p>
+          </div>
+        </article>
+
+        <article class="speaker-entry" data-speaker="omae" data-stance="analyst">
+          <div class="speaker-meta">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">大前 智也</h3>
+              <span class="speaker-title">金融アナリスト</span>
+            </div>
+            <span class="stance-tag tag-analyst">2,000時間の試算</span>
+          </div>
+          <div class="speaker-quote">
+            <p>先ほどのユウキさんの「1年後に挽回できるのか」という問いに、試算でお答えします。通常のフルタイム勤務は年間約2,000時間です。「仕事もしなくてOK」ということは、生活費300万〜500万円分の免除に加え、この2,000時間が丸ごと自分の手元に残る計算になります。</p>
+            <p><span class="pull-highlight">もしこの時間を語学や専門書の精読、資格の体系的学習、あるいは体力づくりに戦略投資できれば、1年後の市場価値はむしろ大きく向上し、デジタルの遅れなど数ヶ月で挽回可能です。</span>しかし逆に、退屈に流されて何も積み上げなければ、単なるキャリア空白とスキル陳腐化という致命的な損失だけが残ります。自己管理能力の有無によってリターンが天と地ほど分かれるハイリスク・ハイリターン案件なのです。</p>
+          </div>
+        </article>
+
+        <article class="speaker-entry" data-speaker="matsunaga" data-stance="con">
+          <div class="speaker-meta">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">松永 澄江</h3>
+              <span class="speaker-title">訪問介護士（現場歴25年）</span>
+            </div>
+            <span class="stance-tag tag-con">参加資格の現実</span>
+          </div>
+          <div class="speaker-quote">
+            <p>大前さんの言う通り「2,000時間を有効に使える人ならお得」って計算はよくわかったよ。でもね、あたしがさっきから言ってるのは、そういう自己投資ができるかどうか以前に、<span class="pull-highlight">「そもそもその席に座れる人がどれだけいるの？」って話なのよ。</span></p>
+            <p>だって考えてみなさいよ。親の介護を抱えてたり、小さい子どもがいたり、身近に体調が不安定な家族がいる人は、1年間も「連絡は手紙か対面だけ」なんて賭けに出られるわけないじゃないの。どんなに時間とお金がタダになっても、大事な人が苦しんでるときに駆けつけられない不安を抱えたまま、のんびり本なんて読めないわよ。身軽で自分ひとりの責任で生きられる時期か、周りの支えが完璧に揃ってる人にしか許されない贅沢なのよ。</p>
+          </div>
+        </article>
+
+        <article class="speaker-entry" data-speaker="yuki" data-stance="caution">
+          <div class="speaker-meta">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">ユウキ</h3>
+              <span class="speaker-title">大学1年生・文学部</span>
+            </div>
+            <span class="stance-tag tag-caution">2つの壁の発見</span>
+          </div>
+          <div class="speaker-quote">
+            <p>お話を聞いていて、なんだか霧が晴れてきた気がします……！ つまり、この条件が「最高のご褒美」になるか「地獄の1年」になるかは、大きく2つの壁を越えられるかどうかなんですね。</p>
+            <p>ひとつは、松永さんがおっしゃった<span class="pull-highlight">「家族や大切な人の緊急事態にすぐ連絡がつかなくても大丈夫な状況か」というライフステージの壁</span>。もうひとつは、大前さんときらりさんが話していた<span class="pull-highlight">「スマホという刺激がなくても、自分で2,000時間の余白を退屈せずに使い切れるか」という自己管理の壁</span>。私みたいに普通の人間が後悔せずにやり切るための「絶対条件」を一つ挙げるとしたら、何になるんでしょうか……？</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Interactive Studio: Test the 2 Walls & 2,000 Hours -->
+      <div class="interactive-studio" aria-label="あなたの条件チェックと2,000時間バランス試算">
+        <div class="studio-header">
+          <span class="kicker">INTERACTIVE CHECK｜2つの壁と余白設計</span>
+          <h3 class="studio-title">あなたの現在地チェック：この1年間は「ご褒美」になるか？</h3>
+          <p class="washi-card-note">議論で浮かび上がった「ライフステージの壁」「自己管理の壁」、そして1日の時間配分から、あなたの現在地を確かめてみましょう。</p>
+        </div>
+
+        <div class="studio-grid">
+          <div>
+            <div class="control-group">
+              <span class="control-label">1. ライフステージの壁（大切な人への責任と安全網）</span>
+              <div class="radio-stack">
+                <label class="radio-option">
+                  <input type="radio" name="wall-life" value="clear" checked onchange="updateStudio()">
+                  <span>身軽で、家族や身近な人とも「月1回の対面や手紙」で事前合意ができそう</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="wall-life" value="partial" onchange="updateStudio()">
+                  <span>少し心配はあるが、近所に顔つなぎをしたり連絡ルールを整えれば調整できそう</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="wall-life" value="blocked" onchange="updateStudio()">
+                  <span>介護・育児・体調が不安定な家族など、即時連絡を切れない責任がある</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">2. 自己管理の壁（事前計画と最初の2週間への備え）</span>
+              <div class="radio-stack">
+                <label class="radio-option">
+                  <input type="radio" name="wall-self" value="ready" checked onchange="updateStudio()">
+                  <span>1年後の目標と復帰ルートを紙に書き、退屈への代替行動も用意できる</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="wall-self" value="unsure" onchange="updateStudio()">
+                  <span>やりたいことはあるが、スマホなしの365日を続けられるか少し不安がある</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="wall-self" value="unprepared" onchange="updateStudio()">
+                  <span>具体的な目的はなく、「なんとなくタダだから休みたい」という感覚に近い</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">3. 1日の自由時間配分（年間約2,000時間の使い道）</span>
+              <div class="preset-row" aria-label="モデルプランのプリセット">
+                <button type="button" class="btn-preset" onclick="applyHoursPreset(3, 1.5, 2)">大前モデル（標準投資）</button>
+                <button type="button" class="btn-preset" onclick="applyHoursPreset(2, 1, 3.5)">島田モデル（街と交流重視）</button>
+                <button type="button" class="btn-preset" onclick="applyHoursPreset(4.5, 1, 1)">集中学習モデル</button>
+              </div>
+
+              <div class="slider-row" style="margin-top: var(--space-md);">
+                <div class="slider-wrap">
+                  <label for="slider-study">インプット（読書・体系的学習）／日</label>
+                  <input type="range" id="slider-study" min="0" max="8" step="0.5" value="3" oninput="syncStudyFromSlider(this.value)">
+                </div>
+                <div class="num-input-wrap">
+                  <label for="input-study">時間</label>
+                  <input type="number" id="input-study" class="num-input" min="0" max="8" step="0.5" value="3" oninput="syncStudyFromNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-wrap">
+                  <label for="slider-move">運動・健康管理（散歩・体力づくり）／日</label>
+                  <input type="range" id="slider-move" min="0" max="5" step="0.5" value="1.5" oninput="syncMoveFromSlider(this.value)">
+                </div>
+                <div class="num-input-wrap">
+                  <label for="input-move">時間</label>
+                  <input type="number" id="input-move" class="num-input" min="0" max="5" step="0.5" value="1.5" oninput="syncMoveFromNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-wrap">
+                  <label for="slider-social">生活・対面交流（街歩き・手紙・会話）／日</label>
+                  <input type="range" id="slider-social" min="0" max="6" step="0.5" value="2" oninput="syncSocialFromSlider(this.value)">
+                </div>
+                <div class="num-input-wrap">
+                  <label for="input-social">時間</label>
+                  <input type="number" id="input-social" class="num-input" min="0" max="6" step="0.5" value="2" oninput="syncSocialFromNumber(this.value)">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="studio-result" class="studio-result" aria-live="polite">
+            <span id="result-badge" class="result-badge tag-pro">診断結果</span>
+            <h4 id="result-heading" class="result-heading">主体的な「実験」として最高のご褒美になり得ます</h4>
+            <p id="result-copy" class="washi-card-note" style="margin-top: 0;"></p>
+
+            <div class="result-metrics">
+              <div>
+                <div class="metric-mini-label">年間の設計時間（365日換算）</div>
+                <div id="metric-annual-hours" class="metric-mini-val">2,373 時間</div>
+              </div>
+              <div>
+                <div class="metric-mini-label">2,000時間目標との差</div>
+                <div id="metric-target-diff" class="metric-mini-val">+373 時間</div>
+              </div>
+            </div>
+
+            <p id="result-match" class="washi-card-note"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THEME 4 -->
+    <section id="theme-4" class="section-block reveal-item">
+      <div class="section-header">
+        <span class="section-index">THEME 04</span>
+        <h2 class="section-title">合意の形成——「我慢」ではなく、主体的な「実験」に変えるための絶対条件</h2>
+        <p class="section-sub">やる派とやらない派の双方が納得できた、成功の安全網と「やらない選択」の正当性。</p>
+      </div>
+
+      <div class="prompt-box">
+        <p class="prompt-kicker">編集部からの問いかけ 04</p>
+        <p class="prompt-question">この1年間のデジタル断ちを「最高のご褒美」に変えるための絶対条件は何でしょうか？ また、あえて「やらない」を選ぶ人にとっても、この問いから持ち帰れる納得解はどこにあるのでしょうか？</p>
+        <p class="prompt-context">ユウキさんの「やり切るための絶対条件を一つ挙げるなら？」という問いをきっかけに、6人の意見が具体的な条件と合意点へ重なっていきます。</p>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="speaker-entry" data-speaker="omae" data-stance="analyst">
+          <div class="speaker-meta">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">大前 智也</h3>
+              <span class="speaker-title">金融アナリスト</span>
+            </div>
+            <span class="stance-tag tag-analyst">条件① 事前設計</span>
+          </div>
+          <div class="speaker-quote">
+            <p>ユウキさんのご質問に対する私の「絶対条件」は一つです。<span class="pull-highlight">「開始前に、1年間の行動計画と1年後の復帰ルートを紙に書いて固定すること」</span>です。生活費タダ・労働不要という破格の環境は、明確な目標がなければ確実に時間を浪費し、人的資本の毀損だけが残ります。</p>
+            <p>逆に「専門書を100冊読む」「週3回運動して体力を再構築する」「資格試験の勉強を完了させる」といった定量目標と、復帰後に再接続する人脈・業界のリストを事前に設計しておけば、極めて効率的な自己投資期間に変わります。プロジェクトとして設計できるかどうかが分水嶺です。</p>
+          </div>
+        </article>
+
+        <article class="speaker-entry" data-speaker="matsunaga" data-stance="con">
+          <div class="speaker-meta">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">松永 澄江</h3>
+              <span class="speaker-title">訪問介護士（現場歴25年）</span>
+            </div>
+            <span class="stance-tag tag-caution">条件② 事前の約束と線引き</span>
+          </div>
+          <div class="speaker-quote">
+            <p>大前さんの計画の話も大事だけど、あたしが挙げる絶対条件は<span class="pull-highlight">「大切な人や家族との“事前の約束事”をちゃんと決めておくこと」</span>よ。たとえば、月に一度は必ず直接会いに行く日を決めておくとか、近所の人に顔つなぎをしておくとか。そして、どうしても無理な事情がある人は「今回はやらない」って堂々と断る勇気を持つことね。</p>
+            <p>人生には、お金や自由時間と引き換えにしちゃいけない責任がある時期もあるのよ。だからこそ、身軽さがあって周りの人と納得し合えるなら思い切ってやってみればいいし、今そばに誰かの手が必要な人は無理してデジタルを断つ必要なんてないのよ。</p>
+          </div>
+        </article>
+
+        <article class="speaker-entry" data-speaker="shimada" data-stance="pro">
+          <div class="speaker-meta">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">島田 文治</h3>
+              <span class="speaker-title">ローカル志向・アナログ生活派</span>
+            </div>
+            <span class="stance-tag tag-pro">条件③ 人が集まる街選び</span>
+          </div>
+          <div class="speaker-quote">
+            <p>大前さんの計画と松永さんの「人との約束」が揃えば、もう鬼に金棒だね。俺からもう一つ足すとしたら、条件にある「好きな場所」の選び方だよ。最初から人里離れた山奥で一人きりになろうとするから寂しくなるんだ。</p>
+            <p>そうじゃなくて、<span class="pull-highlight">大きな図書館や運動公園、昔ながらの商店街や喫茶店、あるいは趣味の道場みたいな「人が自然に集まる町」に住めばいい。</span>ネットはなくても、毎日「おはよう」と声を掛け合える顔見知りができれば、退屈なんてしている暇はない。一人で耐える修行じゃなくて、生身の人と街に混ざる1年だと思えば、きっと最高のご褒美になるよ。</p>
+          </div>
+        </article>
+
+        <article class="speaker-entry" data-speaker="hoshino" data-stance="con">
+          <div class="speaker-meta">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">星野 きらり</h3>
+              <span class="speaker-title">SNS世代・トレンド愛好家</span>
+            </div>
+            <span class="stance-tag tag-caution">条件④ 楽しむ仕組み</span>
+          </div>
+          <div class="speaker-quote">
+            <p>みんなの条件を聞いたら「確かにそれならちょっとアリかも？」って思えた部分もあります！ 私は基本やっぱりやらない派ですけど、たとえば始める前に仲いい友達に「これから1年間、令和だけど手紙で文通しよう！ 1年後にタイムカプセルみたいに開封会しよう！」って宣言して巻き込めるなら、ちょっと素敵なイベントにはなりそうですよね。</p>
+            <p>でも逆に、そういう楽しみ方を自分で作れないまま「なんとなくスマホ疲れたしタダだからやろう」くらいのノリで始めると、絶対3日で病むと思います。<span class="pull-highlight">「やる派」も「やらない派」も、自分がワクワクできる仕組みがあるかどうかで決めるのが一番ですよね。</span></p>
+          </div>
+        </article>
+
+        <article class="speaker-entry" data-speaker="yumi" data-stance="analyst">
+          <div class="speaker-meta">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">ユミ・タナカ</h3>
+              <span class="speaker-title">社会心理学者</span>
+            </div>
+            <span class="stance-tag tag-analyst">我慢から実験へ</span>
+          </div>
+          <div class="speaker-quote">
+            <p>星野さんの「自分でワクワクできる仕組みを作れるかどうか」という言葉は、心理学の観点からも本当に核心を突いていますね。<span class="pull-highlight">同じ「1年間デジタル断ち」でも、誰かに奪われた感覚の「我慢」と、自分の意思で選ぶ「実験」とでは、脳のストレスも幸福度もまったく別物になるんです。</span></p>
+            <p>事前設計、大切な人との約束、人の温もりがある街選び——これらはすべて、孤独や不安に飲み込まれず自分の主導権を取り戻すための安全網なんですね。そして、もし今「やらない」を選んだとしても、「自分は普段、何に時間を奪われ、何を恐れているのか」に気づけたなら、明日からのスマホとの付き合い方を変えるだけでも十分な収穫だと思いますよ。</p>
+          </div>
+        </article>
+
+        <article class="speaker-entry" data-speaker="yuki" data-stance="caution">
+          <div class="speaker-meta">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">ユウキ</h3>
+              <span class="speaker-title">大学1年生・文学部</span>
+            </div>
+            <span class="stance-tag tag-pro">納得の着地</span>
+          </div>
+          <div class="speaker-quote">
+            <p>皆さん、本当にありがとうございます……！ 最初は「ただただ憧れるけど怖い」という漠然とした気持ちだったんですけど、お話を聞いてすごくはっきり見えました。今の私みたいに、いきなり1年間全部を断つ自信がなくて実家の親のことも気になるなら、無理に飛びつかなくていいんですよね。</p>
+            <p>でも、もし私が「やる」と決めるなら、読む本ややりたいことを紙に書き出して、親と月1回会う約束をして、大きな図書館がある静かな街に住んでみたいです。それに、「やらない」を選んだとしても、<span class="pull-highlight">まずは週末だけスマホを置いて本を読むことから始めてみようと思いました。</span></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- THEME 5 -->
+    <section id="theme-5" class="section-block reveal-item">
+      <div class="section-header">
+        <span class="section-index">THEME 05</span>
+        <h2 class="section-title">実践マニュアル——「1年間の設計図」と「週末ミニ実験」</h2>
+        <p class="section-sub">明日から挑戦する人にも、日常の中で自分の時間を取り戻したい人にも役立つ具体策。</p>
+      </div>
+
+      <div class="prompt-box">
+        <p class="prompt-kicker">編集部からの問いかけ 05</p>
+        <p class="prompt-question">もし明日からこの1年間に挑戦する人、あるいは日常で小さなデジタル断ちを試す人がいるとしたら、失敗しないための「開始前チェックリスト」と「1年後の着地プラン」をどう設計すべきでしょうか？</p>
+        <p class="prompt-context">議論の締めくくりとして、6名それぞれの専門領域と生活実感から具体的なアクションプランを持ち寄ってもらいました。</p>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="speaker-entry" data-speaker="omae" data-stance="analyst">
+          <div class="speaker-meta">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">大前 智也</h3>
+              <span class="speaker-title">金融アナリスト</span>
+            </div>
+            <span class="stance-tag tag-analyst">時間配分と復帰ルート</span>
+          </div>
+          <div class="speaker-quote">
+            <p>自由時間となる約2,000時間の配分は、1日あたり<span class="pull-highlight">「インプット（読書・体系的学習）3時間」「運動・健康管理1.5時間」「生活・対面交流2時間」</span>と紙の手帳にルーティンを固定してください。</p>
+            <p>次に最も重要な「1年後の着地プラン」です。開始前に「復帰1ヶ月目に会うキーパーソン5名の連絡先（住所）」と「復帰後にキャッチアップすべき業界誌・技術書のリスト」を紙で用意しておくこと。さらに、終了1ヶ月前からは図書館の最新経済誌や新聞を精読し、社会のトレンドを頭に再接続します。</p>
+          </div>
+        </article>
+
+        <article class="speaker-entry" data-speaker="shimada" data-stance="pro">
+          <div class="speaker-meta">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">島田 文治</h3>
+              <span class="speaker-title">ローカル志向・アナログ生活派</span>
+            </div>
+            <span class="stance-tag tag-pro">徒歩15分圏の街選び</span>
+          </div>
+          <div class="speaker-quote">
+            <p>街選びのポイントは<span class="pull-highlight">「徒歩15分圏内に生活と刺激が全部揃ってる町」</span>を選ぶことだ。具体的には、蔵書が多い公立図書館、個人経営の八百屋や食堂、公園か運動施設、そして総合病院か町医者がある場所だね。</p>
+            <p>住み始めたら最初の1週間で、よく行く喫茶店や商店を3軒決めて、「1年間スマホなしで越してきました」って顔見知りになっちまうんだよ。そうすりゃ町の人が生きた情報網になってくれるし、寂しさも紛れる。ちょっと良い万年筆と便箋を買っておけば、週に1回誰かに手紙を書くのが立派な楽しみになるよ。</p>
+          </div>
+        </article>
+
+        <article class="speaker-entry" data-speaker="matsunaga" data-stance="con">
+          <div class="speaker-meta">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">松永 澄江</h3>
+              <span class="speaker-title">訪問介護士（現場歴25年）</span>
+            </div>
+            <span class="stance-tag tag-caution">連絡網と生存確認</span>
+          </div>
+          <div class="speaker-quote">
+            <p>最初の1週間で近所に顔つなぎするっての、防犯や急病の備えとしてもすごくいいわね。あたしから「連絡と安全の最低ライン」を足しておくよ。始める前に、<span class="pull-highlight">親や家族、信頼できる友人1〜2人に、住む場所の正確な住所と大家さん・管理会社の連絡先、かかりつけ医の名前を紙に書いて渡しておくこと。</span></p>
+            <p>その上で「月に1回は必ずハガキか手紙を出す」「半年に1回は直接顔を見せに帰る」っていう生存確認のルールを決めておくのよ。逆に、家族に高齢で体調が不安定な人がいるなら、この1年間は「やらない」と決めること。この約束と線引きができている人だけが、安心してデジタルから降りられるのよ。</p>
+          </div>
+        </article>
+
+        <article class="speaker-entry" data-speaker="hoshino" data-stance="con">
+          <div class="speaker-meta">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">星野 きらり</h3>
+              <span class="speaker-title">SNS世代・トレンド愛好家</span>
+            </div>
+            <span class="stance-tag tag-caution">オフラインの記録術</span>
+          </div>
+          <div class="speaker-quote">
+            <p>私からは「1年間を退屈で終わらせないオフラインの楽しみ方」を提案します！ スマホの代わりに<span class="pull-highlight">インスタントカメラや使い捨てカメラを1年分まとめ買いして、毎日撮った写真をスクラップブックに貼って手書きでデコる</span>のが絶対に楽しいと思います。</p>
+            <p>あと、友達には始める前に「毎月15日に手紙送るから、気が向いたら返事ちょーだい！ 住所これね！」って書いたかわいいカードを配っておくんです。そしたらSNSがなくても「今ごろ友達なにしてるかな」ってワクワクしながら待てるし、1年後に集まってスクラップブックを見ながら語るの、最高のイベントになりませんか？</p>
+          </div>
+        </article>
+
+        <article class="speaker-entry" data-speaker="yumi" data-stance="analyst">
+          <div class="speaker-meta">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">ユミ・タナカ</h3>
+              <span class="speaker-title">社会心理学者</span>
+            </div>
+            <span class="stance-tag tag-analyst">最初の2週間のケア</span>
+          </div>
+          <div class="speaker-quote">
+            <p>私からは、開始直後の「最初の2週間」を乗り切るメンタルケアの手順をお伝えしますね。まず、スマホを置いた直後は脳が刺激不足でソワソワし、強い焦燥感や退屈を感じますが、これは異常ではなく「脳が静けさに慣れるまでの自然な反応」だと事前に知っておくことが大切です。</p>
+            <p>次に、手持ち無沙汰になった瞬間の「代わりの行動」を3つ決めておきます。たとえば<span class="pull-highlight">「5分だけ散歩する」「白湯を淹れる」「手帳に今の気持ちを3行書く」</span>などです。この最初の2週間の波さえ越えられれば、脳は自然と深い集中と穏やかなリズムを取り戻してくれますよ。</p>
+          </div>
+        </article>
+
+        <article class="speaker-entry" data-speaker="yuki" data-stance="pro">
+          <div class="speaker-meta">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">ユウキ</h3>
+              <span class="speaker-title">大学1年生・文学部</span>
+            </div>
+            <span class="stance-tag tag-pro">週末ミニ実験の提案</span>
+          </div>
+          <div class="speaker-quote">
+            <p>皆さんの具体的なプランを聞いていたら、なんだか自分にもできる気がしてきました……！ 1年間まるごとはまだハードルが高いとしても、たとえば<span class="pull-highlight">「次の土日だけスマホの電源を切って、図書館で借りた本を1冊読んで、散歩して、実家の親に手紙を書いてみる」</span>くらいなら、今すぐ始められそうです。</p>
+            <p>もしそれで「スマホがなくても意外と大丈夫だし、すごく心が軽いな」って思えたら、その先に1年間のチャレンジも見えてくるのかもしれませんね。まずは今週の週末、小さな実験から始めてみようと思います。</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Interactive Checklists -->
+      <div class="roadmap-grid">
+        <div class="checklist-card">
+          <div class="checklist-header">
+            <h3 class="checklist-title">【A】1年間のデジタル断ち 5ステップ</h3>
+            <span id="progress-year" class="checklist-progress">0 / 5 確認</span>
+          </div>
+          <ul class="check-items">
+            <li>
+              <label class="check-item-label">
+                <input type="checkbox" class="year-check" onchange="updateChecklist('year')">
+                <span>
+                  <span class="check-item-title">1. 事前設計（開始2週間前まで）</span>
+                  <span class="check-item-desc">手帳ルーティン（学習3h・運動1.5h・交流2h）、定量目標、復帰後に会う5名の住所と書籍リストを紙で固定する。</span>
+                </span>
+              </label>
+            </li>
+            <li>
+              <label class="check-item-label">
+                <input type="checkbox" class="year-check" onchange="updateChecklist('year')">
+                <span>
+                  <span class="check-item-title">2. 安全網の構築（開始1週間前まで）</span>
+                  <span class="check-item-desc">家族や信頼できる知人に転居先住所・管理会社・かかりつけ医を紙で渡し、「月1回の手紙・半年に1回の対面」を合意する。</span>
+                </span>
+              </label>
+            </li>
+            <li>
+              <label class="check-item-label">
+                <input type="checkbox" class="year-check" onchange="updateChecklist('year')">
+                <span>
+                  <span class="check-item-title">3. 居住地選定（1週目）</span>
+                  <span class="check-item-desc">徒歩15分圏内に公立図書館・商店街や食堂・公園・医療機関がある街を選び、よく通う店を3軒作って顔つなぎする。</span>
+                </span>
+              </label>
+            </li>
+            <li>
+              <label class="check-item-label">
+                <input type="checkbox" class="year-check" onchange="updateChecklist('year')">
+                <span>
+                  <span class="check-item-title">4. 初期2週間のメンタル管理</span>
+                  <span class="check-item-desc">禁断症状が出た瞬間の代替行動3つ（5分散歩・白湯を淹れる・手帳に3行書く）と、チェキや文通の楽しみを用意する。</span>
+                </span>
+              </label>
+            </li>
+            <li>
+              <label class="check-item-label">
+                <input type="checkbox" class="year-check" onchange="updateChecklist('year')">
+                <span>
+                  <span class="check-item-title">5. 社会復帰の準備（12ヶ月目）</span>
+                  <span class="check-item-desc">終了1ヶ月前から図書館の最新経済誌や新聞を精読し、社会のトレンドへ段階的に頭を再接続する。</span>
+                </span>
+              </label>
+            </li>
+          </ul>
+          <p id="feedback-year" class="checklist-feedback">各ステップを確認しながら、準備の抜け漏れを確かめられます。</p>
+        </div>
+
+        <div class="checklist-card is-weekend">
+          <div class="checklist-header">
+            <h3 class="checklist-title">【B】週末ミニ実験 3ステップ</h3>
+            <span id="progress-weekend" class="checklist-progress">0 / 3 確認</span>
+          </div>
+          <ul class="check-items">
+            <li>
+              <label class="check-item-label">
+                <input type="checkbox" class="weekend-check" onchange="updateChecklist('weekend')">
+                <span>
+                  <span class="check-item-title">1. 半日〜1日だけ電源を切る</span>
+                  <span class="check-item-desc">次の土日のどちらかを選び、スマホの電源を切って引き出しの奥にしまう。</span>
+                </span>
+              </label>
+            </li>
+            <li>
+              <label class="check-item-label">
+                <input type="checkbox" class="weekend-check" onchange="updateChecklist('weekend')">
+                <span>
+                  <span class="check-item-title">2. 紙の本・散歩・手紙だけで過ごす</span>
+                  <span class="check-item-desc">図書館で借りた本、近所の散策、あるいは家族や友人への手紙だけで半日を過ごしてみる。</span>
+                </span>
+              </label>
+            </li>
+            <li>
+              <label class="check-item-label">
+                <input type="checkbox" class="weekend-check" onchange="updateChecklist('weekend')">
+                <span>
+                  <span class="check-item-title">3. 解放感と不安を書き出す</span>
+                  <span class="check-item-desc">終了後、自分が感じた解放感とソワソワのバランスを紙に書き出し、普段のスマホとの距離感を見直す。</span>
+                </span>
+              </label>
+            </li>
+          </ul>
+          <p id="feedback-weekend" class="checklist-feedback">まずは自分の「退屈への耐性」を測る小さな実験から。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONCLUSION & NEXT STEPS -->
+    <section id="conclusion" class="section-block reveal-item">
+      <div class="section-header">
+        <span class="section-index">SYNTHESIS &amp; NEXT STEPS</span>
+        <h2 class="section-title">座談会の総括——4つのインサイトと、読者への問いかけ</h2>
+        <p class="section-sub">万人共通の正解はない。「誰かと繋がる責任」と「2,000時間の余白を設計する力」の掛け算で、答えは正反対に分かれる。</p>
+      </div>
+
+      <p class="prose-measure" style="margin-bottom: var(--space-xl);">5つのテーマにわたる議論の末に見えてきたのは、「やるか、やらないか」という単純な二択ではありませんでした。事前計画・戦略的な街選び・家族との安全網・最初の2週間のメンタルケアを整えて主体的に臨む「実験」であれば、1年間は人生を再構築する最高のご褒美になります。一方で、身近な人のケア責任を抱えている時期や、目的なく退屈を恐れたまま突入する状態であれば、「やらない」という選択こそが最も合理的で誠実な判断です。</p>
+
+      <div class="insights-grid">
+        <div class="insight-card">
+          <p class="insight-num">INSIGHT 01</p>
+          <h3 class="insight-title">「退屈」の正体は脳の禁断症状</h3>
+          <p class="insight-body">最初の2週間に襲う不安やソワソワは、外部刺激に慣れた脳が静けさに適応するまでの通過儀礼。ここを越えて初めて読書や思索の深い集中力が戻る。</p>
+        </div>
+        <div class="insight-card">
+          <p class="insight-num">INSIGHT 02</p>
+          <h3 class="insight-title">「好きな場所に住める」は最大の防御策</h3>
+          <p class="insight-body">山奥に籠もるのではなく、徒歩圏内に図書館・商店・医療・コミュニティが揃う街を選べば、「対面のみ・ネットなし」の不便さは大幅に緩和できる。</p>
+        </div>
+        <div class="insight-card">
+          <p class="insight-num">INSIGHT 03</p>
+          <h3 class="insight-title">2,000時間の余白は諸刃の剣</h3>
+          <p class="insight-body">目的と復帰計画がなければ単なるキャリア空白となるが、事前設計があれば300万〜500万円分の生活費免除と合わせて圧倒的な飛躍の期間になる。</p>
+        </div>
+        <div class="insight-card">
+          <p class="insight-num">INSIGHT 04</p>
+          <h3 class="insight-title">「やらない」もまた成熟した選択</h3>
+          <p class="insight-body">家族のケアや緊急対応が必要な時期にデジタルを断たない判断は、臆病さではなく周囲への責任感の表れ。日常の距離感を見直すだけでも価値がある。</p>
+        </div>
+      </div>
+
+      <h3 style="font-family: var(--font-headline); font-weight: 600; font-size: 1.1875rem; margin: var(--space-xl) 0 var(--space-sm);">今回の議論に残された2つの宿題</h3>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 28%;">未検証の論点</th>
+            <th>今後さらに考えるべき実務的・生活上の課題</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>世帯・家族単位での参加ルール</strong></td>
+            <td>今回の座談会は「単身での参加」を主軸に検討したが、パートナーや子どもと同居している世帯が挑む場合、世帯内の情報格差や学校・職場連絡をどう扱うかは未検証である。</td>
+          </tr>
+          <tr>
+            <td><strong>Web・SMS認証必須インフラの壁</strong></td>
+            <td>銀行手続き・行政手続き・契約更新など、本人の意思とは無関係にWeb登録やSMS認証を必須とする現代インフラを、1年間どう回避・代行するかという実務的ハードルの精査が必要となる。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="font-family: var(--font-headline); font-weight: 600; font-size: 1.1875rem; margin: var(--space-xl) 0 var(--space-sm);">読者へのネクストステップ——さらに考えを深める2つの問い</h3>
+      <div class="next-questions-grid">
+        <div class="next-q-card">
+          <span class="kicker" style="color: var(--tertiary);">QUESTION 01｜社会制度としての視点</span>
+          <p>もし1年間ではなく「毎年1ヶ月間だけ完全デジタル断ち（生活費タダ）」が社会制度として導入されたら、人々の働き方・幸福度・地域コミュニティはどう変わるだろうか？</p>
+        </div>
+        <div class="next-q-card">
+          <span class="kicker" style="color: var(--tertiary);">QUESTION 02｜私たち自身の内面</span>
+          <p>私たちがスマホを手放せないのは、本当に“便利だから”なのか、それとも“何もしない自分の時間”と向き合うのが怖いからなのか？</p>
+        </div>
+      </div>
+
+      <!-- Reader Closing Poll -->
+      <div class="poll-box" aria-label="読者の結論アンケート">
+        <span class="kicker">YOUR CONCLUSION</span>
+        <h3 style="font-family: var(--font-headline); font-weight: 600; font-size: 1.25rem; margin: var(--space-xs) 0 0;">6人の議論を読み終えた今、あなたの答えはどれに近いですか？</h3>
+        <div class="poll-options">
+          <button type="button" class="poll-btn" data-poll="challenge" onclick="selectPoll('challenge', this)">1年間の「実験」に挑戦してみたい</button>
+          <button type="button" class="poll-btn" data-poll="conditional" onclick="selectPoll('conditional', this)">安全網と計画が整うなら検討したい</button>
+          <button type="button" class="poll-btn" data-poll="decline" onclick="selectPoll('decline', this)">今回は「やらない」を選ぶ</button>
+          <button type="button" class="poll-btn" data-poll="weekend" onclick="selectPoll('weekend', this)">まずは「週末ミニ実験」から試す</button>
+        </div>
+        <div id="poll-reply" class="poll-reply" style="display: none;" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <footer class="article-footer">
+      <span>特集座談会構成：1年間スマホ・ネット禁止と生活費免除をめぐる議論記録（2026年12月）より編纂</span>
+      <span>すべての登場人物の発言・論点は一次議論記録に基づいて再構成しています</span>
+    </footer>
+  </main>
+
+  <script>
+    const SPEAKER_NAMES = {
+      all: `全6名の発言`,
+      hoshino: `星野 きらり（SNS世代・トレンド愛好家）`,
+      shimada: `島田 文治（ローカル志向・アナログ生活派）`,
+      yuki: `ユウキ（大学1年生・文学部）`,
+      matsunaga: `松永 澄江（訪問介護士）`,
+      omae: `大前 智也（金融アナリスト）`,
+      yumi: `ユミ・タナカ（社会心理学者）`
+    };
+
+    let currentSpotlight = 'all';
+
+    function toggleSpotlight(speakerId) {
+      if (currentSpotlight === speakerId) {
+        setSpotlight('all');
+      } else {
+        setSpotlight(speakerId);
+      }
+    }
+
+    function setSpotlight(speakerId) {
+      currentSpotlight = speakerId;
+      const cards = document.querySelectorAll('[data-speaker-card]');
+      cards.forEach(function (card) {
+        const id = card.getAttribute('data-speaker-card');
+        if (speakerId !== 'all' && id === speakerId) {
+          card.classList.add('is-selected');
+          card.setAttribute('aria-pressed', 'true');
+        } else {
+          card.classList.remove('is-selected');
+          card.setAttribute('aria-pressed', 'false');
+        }
+      });
+
+      const entries = document.querySelectorAll('.speaker-entry');
+      entries.forEach(function (entry) {
+        const entrySpeaker = entry.getAttribute('data-speaker');
+        if (speakerId === 'all') {
+          entry.classList.remove('is-dimmed');
+          entry.classList.remove('is-highlighted');
+        } else if (entrySpeaker === speakerId) {
+          entry.classList.remove('is-dimmed');
+          entry.classList.add('is-highlighted');
+        } else {
+          entry.classList.add('is-dimmed');
+          entry.classList.remove('is-highlighted');
+        }
+      });
+
+      const statusEl = document.getElementById('spotlight-status');
+      if (statusEl) {
+        if (speakerId === 'all') {
+          statusEl.innerHTML = `現在：<strong>全6名の発言</strong>を通常の濃さで表示しています。`;
+        } else {
+          const nameLabel = SPEAKER_NAMES[speakerId] || speakerId;
+          statusEl.innerHTML = `現在：<strong>${nameLabel}</strong> の発言を強調表示しています（もう一度押すと解除）。`;
+        }
+      }
+
+      const resetBtn = document.getElementById('reset-spotlight-btn');
+      if (resetBtn) {
+        resetBtn.setAttribute('aria-pressed', speakerId === 'all' ? 'true' : 'false');
+      }
+    }
+
+    /* Interactive 2 Walls & 2,000h Studio */
+    function applyHoursPreset(study, move, social) {
+      const sSlider = document.getElementById('slider-study');
+      const sInput = document.getElementById('input-study');
+      const mSlider = document.getElementById('slider-move');
+      const mInput = document.getElementById('input-move');
+      const cSlider = document.getElementById('slider-social');
+      const cInput = document.getElementById('input-social');
+      if (sSlider) sSlider.value = study;
+      if (sInput) sInput.value = study;
+      if (mSlider) mSlider.value = move;
+      if (mInput) mInput.value = move;
+      if (cSlider) cSlider.value = social;
+      if (cInput) cInput.value = social;
+      updateStudio();
+    }
+
+    function syncStudyFromSlider(val) {
+      const input = document.getElementById('input-study');
+      if (input) input.value = val;
+      updateStudio();
+    }
+    function syncStudyFromNumber(val) {
+      const clamped = clampNumber(val, 0, 8);
+      const slider = document.getElementById('slider-study');
+      if (slider) slider.value = clamped;
+      updateStudio();
+    }
+
+    function syncMoveFromSlider(val) {
+      const input = document.getElementById('input-move');
+      if (input) input.value = val;
+      updateStudio();
+    }
+    function syncMoveFromNumber(val) {
+      const clamped = clampNumber(val, 0, 5);
+      const slider = document.getElementById('slider-move');
+      if (slider) slider.value = clamped;
+      updateStudio();
+    }
+
+    function syncSocialFromSlider(val) {
+      const input = document.getElementById('input-social');
+      if (input) input.value = val;
+      updateStudio();
+    }
+    function syncSocialFromNumber(val) {
+      const clamped = clampNumber(val, 0, 6);
+      const slider = document.getElementById('slider-social');
+      if (slider) slider.value = clamped;
+      updateStudio();
+    }
+
+    function clampNumber(val, min, max) {
+      const num = parseFloat(val);
+      if (isNaN(num)) return min;
+      return Math.min(max, Math.max(min, num));
+    }
+
+    function updateStudio() {
+      const lifeChecked = document.querySelector('input[name="wall-life"]:checked');
+      const selfChecked = document.querySelector('input[name="wall-self"]:checked');
+      const lifeVal = lifeChecked ? lifeChecked.value : 'clear';
+      const selfVal = selfChecked ? selfChecked.value : 'ready';
+
+      const studyEl = document.getElementById('input-study');
+      const moveEl = document.getElementById('input-move');
+      const socialEl = document.getElementById('input-social');
+
+      const study = studyEl ? clampNumber(studyEl.value, 0, 8) : 3;
+      const move = moveEl ? clampNumber(moveEl.value, 0, 5) : 1.5;
+      const social = socialEl ? clampNumber(socialEl.value, 0, 6) : 2;
+
+      const dailyHours = study + move + social;
+      const annualHours = Math.round(dailyHours * 365);
+      const diff = annualHours - 2000;
+
+      const annualEl = document.getElementById('metric-annual-hours');
+      const diffEl = document.getElementById('metric-target-diff');
+      if (annualEl) annualEl.textContent = `${annualHours.toLocaleString('ja-JP')} 時間`;
+      if (diffEl) {
+        const sign = diff >= 0 ? `+` : ``;
+        diffEl.textContent = `${sign}${diff.toLocaleString('ja-JP')} 時間`;
+      }
+
+      const badgeEl = document.getElementById('result-badge');
+      const headingEl = document.getElementById('result-heading');
+      const copyEl = document.getElementById('result-copy');
+      const matchEl = document.getElementById('result-match');
+
+      if (!badgeEl || !headingEl || !copyEl || !matchEl) return;
+
+      badgeEl.classList.remove('tag-pro', 'tag-con', 'tag-caution');
+
+      if (lifeVal === 'blocked') {
+        badgeEl.classList.add('tag-con');
+        badgeEl.textContent = `今は「やらない選択」が誠実かつ合理的`;
+        headingEl.textContent = `緊急連絡を切れない責任がある時期は、見送るのが正解です`;
+        copyEl.textContent = `生活費300万〜500万円の免除よりも、大切な人の急変にすぐ気づける状態のほうが価値があります。いま無理に1年間デジタルを断つ必要はありません。`;
+        matchEl.textContent = `近い視点：松永 澄江（訪問介護士）／ ユミ・タナカ（まずは週末の距離感見直しを提案）`;
+      } else if (selfVal === 'unprepared' || annualHours < 3) {
+        badgeEl.classList.add('tag-con');
+        badgeEl.textContent = `退屈とキャリア空白のリスク大`;
+        headingEl.textContent = `目的のないまま突入すると、1年後の後悔が勝る可能性があります`;
+        copyEl.textContent = `1日の活動設計が薄い状態や目的が曖昧な状態では、最初の2週間の禁断症状で心が折れやすく、2,000時間の余白が単なるキャリア空白になりかねません。`;
+        matchEl.textContent = `近い視点：星野 きらり（365日の退屈への警告）／ 大前 智也（計画なき空白の危険性）`;
+      } else if (lifeVal === 'clear' && selfVal === 'ready' && annualHours >= 5) {
+        badgeEl.classList.add('tag-pro');
+        badgeEl.textContent = `実験成立：最高のご褒美になり得る条件`;
+        headingEl.textContent = `「2つの壁」を越える準備が整っています`;
+        copyEl.textContent = `家族との合意と事前計画が揃い、1日${dailyHours.toFixed(1)}時間（年間${annualHours.toLocaleString('ja-JP')}時間）の充実したルーティンが描けています。徒歩15分圏内に図書館や商店が揃う街を選べば、人生を再構築する1年間になります。`;
+        matchEl.textContent = `近い視点：島田 文治（街を味方につける暮らし）／ 大前 智也（戦略的自己投資）`;
+      } else {
+        badgeEl.classList.add('tag-caution');
+        badgeEl.textContent = `条件整備または週末ミニ実験から`;
+        headingEl.textContent = `方向性は魅力的ですが、事前の「安全網」と「楽しみの仕掛け」を固めましょう`;
+        copyEl.textContent = `いきなり1年間に飛び込む前に、家族との連絡ルールや1年後の復帰リストを紙に書き出してみてください。まずは土日の半日だけスマホを切る実験で、自分の退屈耐性を確かめるのが安心です。`;
+        matchEl.textContent = `近い視点：ユウキ（まずは週末から試す）／ 星野 きらり（文通や記録の仕掛けづくり）`;
+      }
+    }
+
+    /* Theme 5 Checklists */
+    function updateChecklist(kind) {
+      const selector = kind === 'year' ? '.year-check' : '.weekend-check';
+      const boxes = document.querySelectorAll(selector);
+      let checkedCount = 0;
+
+      boxes.forEach(function (box) {
+        const label = box.closest('.check-item-label');
+        if (box.checked) {
+          checkedCount += 1;
+          if (label) label.classList.add('is-checked');
+        } else {
+          if (label) label.classList.remove('is-checked');
+        }
+      });
+
+      const total = boxes.length;
+      const progEl = document.getElementById(kind === 'year' ? 'progress-year' : 'progress-weekend');
+      const feedEl = document.getElementById(kind === 'year' ? 'feedback-year' : 'feedback-weekend');
+
+      if (progEl) progEl.textContent = `${checkedCount} / ${total} 確認`;
+      if (feedEl) {
+        if (checkedCount === 0) {
+          feedEl.textContent = kind === 'year'
+            ? `各ステップを確認しながら、準備の抜け漏れを確かめられます。`
+            : `まずは自分の「退屈への耐性」を測る小さな実験から。`;
+        } else if (checkedCount < total) {
+          feedEl.textContent = `あと ${total - checkedCount} ステップを確認すると設計が完了します。`;
+        } else {
+          feedEl.textContent = kind === 'year'
+            ? `5ステップすべてを確認しました。安全網と復帰ルートを紙に固定して臨む準備が整いました。`
+            : `3ステップ完了です。今度の週末、自分の手元に残る静けさをぜひ観察してみてください。`;
+        }
+      }
+    }
+
+    /* Closing Poll */
+    const POLL_MESSAGES = {
+      challenge: `<strong>「1年間の実験に挑戦してみたい」を選んだあなたへ：</strong> 高い自由度を味方につけるために、Theme 05にある「開始前の定量目標・復帰リストの紙固定」と「徒歩15分圏内の街選び」をぜひ最初に設計してみてください。我慢ではなく主体的な実験として臨むことで、約2,000時間の余白が確かな資産に変わります。`,
+      conditional: `<strong>「安全網と計画が整うなら検討したい」を選んだあなたへ：</strong> もっとも現実的でバランスの取れた視点です。大切な人との月1回の対面ルールや住所共有など「ライフステージの壁」を先に確認し、そのうえで最初の2週間の代替行動3つを決めておけば、不安を最小限に抑えられます。`,
+      decline: `<strong>「今回はやらないを選ぶ」を選んだあなたへ：</strong> 身近な人への責任やキャリア・日常の繋がりを大切にする成熟した判断です。6人が確認した通り、1年間デジタルを断たなくても、「自分はいま何に時間を奪われているのか」に気づき、日々のスマホとの距離を少し整えるだけで十分な収穫が得られます。`,
+      weekend: `<strong>「まずは週末ミニ実験から試す」を選んだあなたへ：</strong> ユウキさんと同じく、最もリスクが少なく実践的な一歩です。次の休日に半日だけスマホをしまい、図書館の紙の本や散歩、手紙だけで過ごしたあとに「解放感と不安のバランス」を書き出してみてください。`
+    };
+
+    function selectPoll(choice, btn) {
+      const buttons = document.querySelectorAll('.poll-btn');
+      buttons.forEach(function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      const replyEl = document.getElementById('poll-reply');
+      if (replyEl) {
+        replyEl.style.display = 'block';
+        replyEl.innerHTML = POLL_MESSAGES[choice] || ``;
+      }
+    }
+
+    /* Subtle IntersectionObserver Reveal */
+    (function initReveal() {
+      const items = document.querySelectorAll('.reveal-item');
+      if (!('IntersectionObserver' in window)) return;
+
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            entry.target.classList.remove('will-animate');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.06 });
+
+      items.forEach(function (item) {
+        const rect = item.getBoundingClientRect();
+        if (rect.top > window.innerHeight) {
+          item.classList.add('will-animate');
+          observer.observe(item);
+        }
+      });
+    })();
+
+    /* Initialize dynamic panels on load */
+    setSpotlight('all');
+    updateStudio();
+  </script>
+</body>
+</html>
