@@ -1,0 +1,2241 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>完全週休3日か、手取り1.5倍か——生涯変えられない働き方の二択を6つの視点で徹底解剖する</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Speaker & tag subtle tints */
+      --tint-gold: #f5e6c4;
+      --tint-petrol: #e4eef2;
+      --tint-pine: #e5efe9;
+      --tint-brick: #f6e7e4;
+      --tint-slate: #ecebe6;
+      --tint-ochre: #f2ead9;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Fonts (Japanese + Briefing Editorial pairing) */
+      --font-headline: 'Noto Serif JP', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans JP', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.8vw, 3.25rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.25vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.4vw, 1.3125rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Shape & style effects */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --subtle-border: 1px solid var(--data-context);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+      --card-highlight-shadow: 0 4px 18px rgba(23, 24, 26, 0.08);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Dossier bar (Treatment #1) */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+      line-height: 1.2;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+
+    /* Masthead / Hero (Treatment #2) */
+    .article-header {
+      padding-top: var(--space-sm);
+    }
+    .article-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.24;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: var(--space-md) 0 var(--space-md);
+      max-width: 24ch;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.65;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg);
+      max-width: 65ch;
+    }
+
+    /* Reading navigation TOC */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-top: var(--card-border);
+      border-bottom: var(--card-border);
+      margin-bottom: var(--space-md);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .toc-num {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    /* Premise & Choices comparison */
+    .premise-band {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .premise-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      margin: 0 0 var(--space-xs);
+    }
+    .premise-text {
+      margin: 0 0 var(--space-lg);
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .choice-badge {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      margin-bottom: var(--space-sm);
+    }
+    .choice-badge-a {
+      background: var(--tint-pine);
+      color: var(--positive);
+    }
+    .choice-badge-b {
+      background: var(--tint-petrol);
+      color: var(--secondary);
+    }
+    .choice-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      line-height: 1.35;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .choice-desc {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+
+    /* Panelists Section */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-sub {
+      font-size: 1rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .panelists-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .panelist-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .panelist-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .avatar-monogram {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      flex-shrink: 0;
+    }
+    .role-omae .avatar-monogram { background: var(--tint-petrol); color: var(--data-1); }
+    .role-shiraishi .avatar-monogram { background: var(--tint-pine); color: var(--data-3); }
+    .role-sato .avatar-monogram { background: var(--tint-gold); color: var(--tertiary); }
+    .role-yamada .avatar-monogram { background: var(--tint-brick); color: var(--data-4); }
+    .role-takada .avatar-monogram { background: var(--tint-slate); color: var(--on-surface); }
+    .role-takahashi .avatar-monogram { background: var(--tint-ochre); color: var(--tertiary); }
+
+    .panelist-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .panelist-title {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .panelist-lens {
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Speaker Spotlight Filter */
+    .spotlight-bar {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .spotlight-label {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin: 0;
+    }
+    .spotlight-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .spot-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--subtle-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .spot-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .spot-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Editorial Moderator Prompt (論点提示) */
+    .moderator-prompt {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .moderator-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .moderator-prompt p {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      color: var(--on-surface);
+      max-width: 68ch;
+    }
+
+    /* Dialogue / Quote Cards */
+    .dialogue-stream {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .speech-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 4px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      transition: opacity var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .speech-card.role-omae { border-left-color: var(--data-1); }
+    .speech-card.role-shiraishi { border-left-color: var(--data-3); }
+    .speech-card.role-sato { border-left-color: var(--data-2); }
+    .speech-card.role-yamada { border-left-color: var(--data-4); }
+    .speech-card.role-takada { border-left-color: var(--on-surface); }
+    .speech-card.role-takahashi { border-left-color: var(--tertiary); }
+
+    .speech-card.is-dimmed {
+      opacity: 0.36;
+    }
+    .speech-card.is-highlighted {
+      box-shadow: var(--card-highlight-shadow);
+      border-color: var(--outline);
+    }
+
+    .speech-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+    }
+    .speaker-id {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .speaker-mini-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.9375rem;
+    }
+    .role-omae .speaker-mini-badge { background: var(--tint-petrol); color: var(--data-1); }
+    .role-shiraishi .speaker-mini-badge { background: var(--tint-pine); color: var(--data-3); }
+    .role-sato .speaker-mini-badge { background: var(--tint-gold); color: var(--tertiary); }
+    .role-yamada .speaker-mini-badge { background: var(--tint-brick); color: var(--data-4); }
+    .role-takada .speaker-mini-badge { background: var(--tint-slate); color: var(--on-surface); }
+    .role-takahashi .speaker-mini-badge { background: var(--tint-ochre); color: var(--tertiary); }
+
+    .speaker-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+    .speaker-role {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-left: var(--space-xs);
+    }
+    .stance-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .speech-quote {
+      margin: 0;
+      font-size: var(--body-size);
+      line-height: 1.8;
+      color: var(--on-surface);
+      max-width: 72ch;
+    }
+    .speech-quote strong {
+      color: var(--on-surface);
+      background: linear-gradient(transparent 62%, var(--tint-gold) 62%);
+      font-weight: 700;
+    }
+    .speech-takeaway {
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: 1px dashed var(--outline-variant);
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Interactive Data Visualization Module */
+    .viz-module {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .viz-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-md);
+    }
+    .viz-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .viz-subtitle {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .sim-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-lg);
+      background: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .control-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .control-output {
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    .sim-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .metric-tile {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .metric-tile-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .metric-tile-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.5rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.25;
+    }
+    .metric-tile-note {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 320px;
+      height: 340px;
+    }
+
+    /* Quadrant Diagram SVG */
+    .matrix-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .matrix-svg-wrap {
+      width: 100%;
+      overflow: hidden;
+    }
+    .matrix-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Synthesis / Insights Grid */
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .insight-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+    }
+    .insight-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      line-height: 1.4;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .insight-body {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+
+    /* Interactive Next Step Tool */
+    .action-workbench {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .input-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .input-field.full-span {
+      grid-column: 1 / -1;
+    }
+    .field-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .field-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--subtle-border);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .field-input:focus {
+      background: var(--surface-container-low);
+      border-color: var(--secondary);
+    }
+    .diagnosis-panel {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .diagnosis-kicker {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .diagnosis-headline {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.375rem;
+      line-height: 1.35;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .diagnosis-numbers {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .diag-stat {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .diag-stat-label {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .diag-stat-val {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .diagnosis-advice {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      color: var(--on-surface);
+    }
+
+    /* 50-Day Planner */
+    .planner-section {
+      border-top: var(--card-border);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .planner-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--subtle-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-primary {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg);
+      background: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      color: var(--on-primary);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover {
+      opacity: 0.88;
+    }
+    .planner-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .planner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .save-status {
+      font-size: 0.8125rem;
+      color: var(--positive);
+      font-weight: 500;
+      min-height: 1.2em;
+    }
+
+    /* Future Open Questions */
+    .open-questions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .question-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .question-box h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .question-box p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+
+    /* Footer */
+    .article-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Scroll reveal */
+    .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-ready .reveal-item:not(.is-visible) {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 780px) {
+      .choices-grid,
+      .workbench-grid,
+      .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .speech-card,
+      .figure-card,
+      .viz-module,
+      .action-workbench {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-ready .reveal-item:not(.is-visible) {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- 1. Editorial Masthead & Premise -->
+    <header class="article-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">特集座談会</span>
+          <span class="dossier-meta">WORKSTYLE &amp; LIFE DESIGN DOSSIER</span>
+        </div>
+        <span class="dossier-meta">2026.12 · 6 PERSPECTIVES</span>
+      </div>
+
+      <h1 class="article-title">完全週休3日か、手取り1.5倍か——生涯変えられない働き方の二択を6つの視点で徹底解剖する</h1>
+      <p class="standfirst">
+        同じ仕事内容・同じ職場のまま一生続くとしたら、あなたは「年間約50日の自由時間」と「1.5倍の手取り収入」のどちらを選ぶだろうか。金融・医療・生活・ものづくり現場・ミニマリズム・大学生という立場の異なる6名が、目先の損得を超えて「50代以降も後悔しない境界線」を探った。
+      </p>
+
+      <nav class="toc-strip" aria-label="記事目次">
+        <a class="toc-link" href="#panelists"><span class="toc-num">00</span>参加者紹介</a>
+        <a class="toc-link" href="#theme-1"><span class="toc-num">01</span>複利5,000万と健康資本</a>
+        <a class="toc-link" href="#theme-2"><span class="toc-num">02</span>お金で時間は買えるか</a>
+        <a class="toc-link" href="#theme-3"><span class="toc-num">03</span>後半で詰むのはどっちか</a>
+        <a class="toc-link" href="#theme-4"><span class="toc-num">04</span>選んだ側の弱点を潰す</a>
+        <a class="toc-link" href="#summary"><span class="toc-num">05</span>総括と安心ライン診断</a>
+      </nav>
+
+      <section class="premise-band" aria-label="座談会の前提条件と2つの選択肢">
+        <p class="premise-kicker">THE PREMISE · 座談会の前提条件</p>
+        <p class="premise-text">
+          仕事内容も職場の人間関係もまったく同じ条件で、これからの社会人生活ずっと適用される働き方を1つだけ選べます（副業や転職で条件を後から変えることはできません）。年間約50日増える自由時間と、毎年1.5倍になる手取り収入のどちらを取るかが分かれ道です。
+        </p>
+        <div class="choices-grid">
+          <div class="figure-card">
+            <span class="choice-badge choice-badge-a">OPTION A</span>
+            <h2 class="choice-title">完全週休3日・手取りそのまま</h2>
+            <p class="choice-desc">
+              お金は今の生活が回れば十分。毎週3連休（または水曜休み）があれば、心身の疲れも取れて趣味や家族との時間、自分のペースを取り戻せる。年間約50日の自由時間が増える選択。
+            </p>
+          </div>
+          <div class="figure-card">
+            <span class="choice-badge choice-badge-b">OPTION B</span>
+            <h2 class="choice-title">週休2日・手取り1.5倍</h2>
+            <p class="choice-desc">
+              今の物価高や将来不安を考えると、確実に増えるお金の安心感は大きい。休みが2日でも、お金があれば家事の時短や旅行の質を上げて、結果的に豊かな暮らしができる選択。
+            </p>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <!-- 2. Panelists Introduction -->
+    <section id="panelists" class="section-block reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">PANELISTS</span>
+          <span class="dossier-meta">SIX LENSES ON TIME &amp; MONEY</span>
+        </div>
+        <span class="dossier-meta">座談会メンバー</span>
+      </div>
+      <h2 class="section-heading">異なる立場から議論に臨む6名の参加者</h2>
+      <p class="section-sub">数字と合理性を重んじる金融の専門家から、日々の身体を診る医師、家計と子育てに向き合う生活者、現場を知る職人社長、引き算の暮らしを実践するミニマリスト、そしてこれから社会に出る大学生まで、多様な視点が集まった。</p>
+
+      <div class="panelists-grid">
+        <article class="panelist-card role-omae">
+          <div class="panelist-head">
+            <span class="avatar-monogram" aria-hidden="true">大</span>
+            <div>
+              <h3 class="panelist-name">大前 智也</h3>
+              <p class="panelist-title">金融アナリスト</p>
+            </div>
+          </div>
+          <p class="panelist-lens">複利効果、インフレ耐性、時短投資、早期リタイアの可能性など、データと経済合理性の軸から長期的リスク・リターンを検証する。</p>
+        </article>
+
+        <article class="panelist-card role-shiraishi">
+          <div class="panelist-head">
+            <span class="avatar-monogram" aria-hidden="true">白</span>
+            <div>
+              <h3 class="panelist-name">白石 恵</h3>
+              <p class="panelist-title">内科医</p>
+            </div>
+          </div>
+          <p class="panelist-lens">睡眠負債・自律神経・慢性疲労・健康寿命という「お金では買い戻せない身体資本」への影響を医学的知見と臨床実感から語る。</p>
+        </article>
+
+        <article class="panelist-card role-sato">
+          <div class="panelist-head">
+            <span class="avatar-monogram" aria-hidden="true">佐</span>
+            <div>
+              <h3 class="panelist-name">佐藤 恵美</h3>
+              <p class="panelist-title">スーパーパート・2児の母</p>
+            </div>
+          </div>
+          <p class="panelist-lens">物価高や進学費用という家計の切実な不安と、子どもと過ごせる今しかない時間との板挟みという生活者のリアルを代弁する。</p>
+        </article>
+
+        <article class="panelist-card role-yamada">
+          <div class="panelist-head">
+            <span class="avatar-monogram" aria-hidden="true">山</span>
+            <div>
+              <h3 class="panelist-name">山田 剛</h3>
+              <p class="panelist-title">町工場の二代目社長（58歳）</p>
+            </div>
+          </div>
+          <p class="panelist-lens">机上の計算や綺麗な理想論を一歩引いて見つめ、休日の過ごし方・働く手応え・金と暮らしの両輪という現場の肌感覚を突きつける。</p>
+        </article>
+
+        <article class="panelist-card role-takada">
+          <div class="panelist-head">
+            <span class="avatar-monogram" aria-hidden="true">高</span>
+            <div>
+              <h3 class="panelist-name">高田 誠</h3>
+              <p class="panelist-title">ミニマリストの実践者</p>
+            </div>
+          </div>
+          <p class="panelist-lens">「収入が増えれば豊かになる」という消費社会の前提を問い直し、固定費の底値を見極める引き算の生活設計を提案する。</p>
+        </article>
+
+        <article class="panelist-card role-takahashi">
+          <div class="panelist-head">
+            <span class="avatar-monogram" aria-hidden="true">優</span>
+            <div>
+              <h3 class="panelist-name">高橋 ゆうと</h3>
+              <p class="panelist-title">大学1年生・情報科学部（18歳）</p>
+            </div>
+          </div>
+          <p class="panelist-lens">これから40年以上働く若年層の等身大の感覚から、専門家の試算や実務論に素直に驚きつつ、読者が引っかかる素朴な疑問を投げかける。</p>
+        </article>
+      </div>
+
+      <!-- Interactive Spotlight Filter -->
+      <div class="spotlight-bar" role="region" aria-label="発言者ハイライト切り替え">
+        <p class="spotlight-label">発言者フォーカス：特定メンバーの意見の流れを追うことができます（記事全文はそのまま表示されます）</p>
+        <div class="spotlight-buttons">
+          <button type="button" class="spot-btn" data-speaker="all" aria-pressed="true" onclick="setSpeakerSpotlight('all')">全員を均等に表示</button>
+          <button type="button" class="spot-btn" data-speaker="omae" aria-pressed="false" onclick="setSpeakerSpotlight('omae')">大前 智也（金融）</button>
+          <button type="button" class="spot-btn" data-speaker="shiraishi" aria-pressed="false" onclick="setSpeakerSpotlight('shiraishi')">白石 恵（医療）</button>
+          <button type="button" class="spot-btn" data-speaker="sato" aria-pressed="false" onclick="setSpeakerSpotlight('sato')">佐藤 恵美（生活者）</button>
+          <button type="button" class="spot-btn" data-speaker="yamada" aria-pressed="false" onclick="setSpeakerSpotlight('yamada')">山田 剛（現場）</button>
+          <button type="button" class="spot-btn" data-speaker="takada" aria-pressed="false" onclick="setSpeakerSpotlight('takada')">高田 誠（ミニマリスト）</button>
+          <button type="button" class="spot-btn" data-speaker="takahashi" aria-pressed="false" onclick="setSpeakerSpotlight('takahashi')">高橋 ゆうと（学生）</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Theme 1 -->
+    <section id="theme-1" class="section-block reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">THEME 01</span>
+          <span class="dossier-meta">COMPOUND ASSETS VS. HEALTH CAPITAL</span>
+        </div>
+        <span class="dossier-meta">最初の分岐点</span>
+      </div>
+
+      <h2 class="section-heading">「年50日の休み」と「複利5,000万円」——最初に立ち上がるメリットと、見落とされがちな死角</h2>
+
+      <div class="moderator-prompt">
+        <span class="moderator-tag">編集部からの問いかけ</span>
+        <p>
+          仕事内容も職場も同じまま一生続くという前提のもとで、「年間約50日の自由時間」と「手取り1.5倍」を天秤にかけたとき、まずどこに決定的な差が生じるのでしょうか。経済・健康・暮らしの観点から、最初に浮かび上がる本質的な違いと死角を教えてください。
+        </p>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="speech-card role-omae" data-speaker="omae">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-mini-badge" aria-hidden="true">大</span>
+              <div>
+                <span class="speaker-name">大前 智也</span>
+                <span class="speaker-role">金融アナリスト</span>
+              </div>
+            </div>
+            <span class="stance-tag">試算：年180万円増の複利効果</span>
+          </div>
+          <blockquote class="speech-quote">
+            感情的な判断は危険です。まず客観的な試算からこの二択を分解しましょう。仮に現在の手取りが月30万円だとすれば、手取り1.5倍は月45万円、年間で180万円の純増になります。この差額を年利4%程度で20年間複利運用した場合、<strong>最終的な資産差は5,000万円を超える規模に膨らみます。</strong>さらに重要なのは「副業や転職で後から条件を変えられない」という前提です。現在の継続的な物価上昇や将来の社会保険料負担を考慮すると、手取りが固定されたままの週休3日はインフレ耐性が極めて弱いと言わざるを得ません。一方、手取り1.5倍であれば、増加分の資金で時短家電や家事代行を活用し、実質的な自由時間を購入することが可能です。時間と収入を天秤にかける際、資産の複利効果とリスク防御力の差は決定的な重みを持っています。
+          </blockquote>
+          <p class="speech-takeaway">着眼点：インフレ耐性と時短外注の原資を生む「資産の複利」は、後から条件を変えられない環境で強い防御壁になる。</p>
+        </article>
+
+        <article class="speech-card role-shiraishi" data-speaker="shiraishi">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-mini-badge" aria-hidden="true">白</span>
+              <div>
+                <span class="speaker-name">白石 恵</span>
+                <span class="speaker-role">内科医</span>
+              </div>
+            </div>
+            <span class="stance-tag">医学視点：不可逆な身体資本</span>
+          </div>
+          <blockquote class="speech-quote">
+            大前さんの試算はとても明快ですが、医学的な観点から申し上げると、お金と健康資本には決定的な違いがあります。お金は後から増やすことができますが、<strong>一度損なわれた健康や過ぎ去った時間は、いくら資産が増えても買い戻せないのです。</strong>週5日フルタイムで働き続ける生活では、平日に蓄積した睡眠負債や慢性的なストレスが、土日の2日間だけでは十分に回復しきらないケースが非常に多く見られます。これが10年、20年と積み重なれば、40代以降の高血圧や糖尿病、あるいは燃え尽き症候群といった心身の不調につながります。年間約50日もの自由時間が増える完全週休3日は、単なる娯楽ではなく、心身のメンテナンスと予防医療そのものです。せっかく1.5倍稼いでも、将来その多くを医療費や失われたQOLの代償に費やしてしまっては本末転倒ではないでしょうか。
+          </blockquote>
+          <p class="speech-takeaway">着眼点：週休3日は単なる余暇ではなく、慢性疲労や将来の生活習慣病を防ぐ「予防医療」としての価値を持つ。</p>
+        </article>
+
+        <article class="speech-card role-sato" data-speaker="sato">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-mini-badge" aria-hidden="true">佐</span>
+              <div>
+                <span class="speaker-name">佐藤 恵美</span>
+                <span class="speaker-role">生活者・2児の母</span>
+              </div>
+            </div>
+            <span class="stance-tag">生活実感：家計防衛と子どもの旬</span>
+          </div>
+          <blockquote class="speech-quote">
+            お二人の話を聞いていて、もう胸が張り裂けそうなほど迷ってしまいますね。大前さんのおっしゃる年間180万円の差って、うちみたいな子育て世帯からしたら本当に切実なんですよ。スーパーに行けば毎週のように野菜もお米も値上がりしていますし、子どもたちの進学費用や老後の資金を考えたら、確実に手取りが1.5倍になる安心感は何にも代えがたいです。食洗機や乾燥機、たまの家事代行を頼めば自分の時間も作れるかしら、って計算しちゃいますもの。でもね、白石先生のおっしゃる通り、<strong>子どもが「ママ、公園行こう」って手を引っ張ってくれる時期って、ほんの数年しかないんですよね。</strong>毎週3連休があれば、平日の夕方みたいにイライラして「早く宿題しなさい！」って怒鳴らなくて済むかもしれない。お金で解決できることと、今の家族の笑顔は別物なんだよなあ……。
+          </blockquote>
+          <p class="speech-takeaway">着眼点：教育費や物価高への切実な安心感と、子育て期にしかない家族の穏やかな時間とのリアルな葛藤。</p>
+        </article>
+
+        <article class="speech-card role-yamada" data-speaker="yamada">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-mini-badge" aria-hidden="true">山</span>
+              <div>
+                <span class="speaker-name">山田 剛</span>
+                <span class="speaker-role">町工場の二代目社長</span>
+              </div>
+            </div>
+            <span class="stance-tag">現場論：使いこなす芯の有無</span>
+          </div>
+          <blockquote class="speech-quote">
+            へっ、みんな随分と綺麗な計算してるな！大前さんの5,000万円だの、白石先生の健康資本だの、理屈はわかるよ。だがな、俺は町工場で何十年もいろんな人間を見てきたから言わせてもらうが、週休3日で年間50日も休みが増えたからって、全員が幸せになるわけねえだろ！<strong>目的もねえのにポカンと空いた1日を、昼まで寝てスマホ眺めてダラダラ潰して、逆に自己嫌悪に陥る奴なんて現場じゃ山ほど見てきたんだよ。</strong>休みってのはな、「これで何をするか」って腕と段取りがあって初めて値打ちが出るもんだ。それにだ、佐藤さんみたいに「1.5倍もらって時短家電」って言うが、週5でクタクタになって稼いだ金で便利家電買って、結局何のために働いてるのか見失う奴も多い。どっちを選んだって、使う人間の芯がなきゃ宝の持ち腐れなんだよ！
+          </blockquote>
+          <p class="speech-takeaway">着眼点：休日の増加も収入の増加も、使う側の目的と段取りが伴わなければ幸福には直結しない。</p>
+        </article>
+
+        <article class="speech-card role-takada" data-speaker="takada">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-mini-badge" aria-hidden="true">高</span>
+              <div>
+                <span class="speaker-name">高田 誠</span>
+                <span class="speaker-role">ミニマリストの実践者</span>
+              </div>
+            </div>
+            <span class="stance-tag">構造指摘：生活水準の膨張</span>
+          </div>
+          <blockquote class="speech-quote">
+            皆さんの議論には、一つ大きな見落としがあるように思えます。大前さんは「手取り1.5倍なら安心と資産が増える」と前提を置かれましたが、それは本当にそうでしょうか。現実には、<strong>収入が増えると住居や車、外食、交際費といった生活水準が自然に引き上がる「ライフスタイル・インフレ」が起きます。</strong>結果として固定費が膨らみ、手取りが1.5倍になっても「まだ足りない」という不安から解放されない人は珍しくありません。そもそも「自分は毎月いくらあれば穏やかに生きられるのか」という生活コストの底値を知らないまま、金額の多寡で選ぶこと自体にノイズがあります。もし不要な所有や見栄を手放し、現在の手取りで十分に余剰が生まれる設計にできれば、手取り1.5倍は「他のもので代用できる」のではないでしょうか。持たないことで得られる年間50日の自由という価値を、まず見直すべきです。
+          </blockquote>
+          <p class="speech-takeaway">着眼点：収入増に伴う固定費膨張を抑えられなければ、1.5倍でも自由と安心は得られない。</p>
+        </article>
+
+        <article class="speech-card role-takahashi" data-speaker="takahashi">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-mini-badge" aria-hidden="true">優</span>
+              <div>
+                <span class="speaker-name">高橋 ゆうと</span>
+                <span class="speaker-role">大学1年生</span>
+              </div>
+            </div>
+            <span class="stance-tag">素朴な疑問：年代による変化</span>
+          </div>
+          <blockquote class="speech-quote">
+            マジっすか！？大前さんの「20年で5,000万円差」って聞いて、一瞬で「絶対1.5倍一択じゃん！」って思ったんですけど、山田さんの「空いた50日をダラダラ潰す」って指摘が俺に刺さりすぎてヤバいっす……！正直、俺いま大学生でそこそこ休みあるのに、気づいたら夕方まで動画見て終わってる日とか普通にあるんすよね。でも高田さんの「生活水準が上がったら結局不安は消えない」って話もめっちゃ納得しました。あと気になったんですけど、<strong>今回のルールって「副業も転職もできないし、一生そのまま」じゃないすか。これって俺みたいな18歳が選ぶときと、佐藤さんみたいに子育てしてる時期、それに50代とかになったときで、全然ベストが変わってきませんか？</strong>そこ、めちゃくちゃ気になります！
+          </blockquote>
+          <p class="speech-takeaway">着眼点：「一生そのまま」というルールが、ライフステージごとの必要資源の変化と衝突するのではないかという問い。</p>
+        </article>
+      </div>
+
+      <!-- Interactive Simulator: Wealth vs Free Time -->
+      <div class="viz-module" aria-label="20年間の資産差と自由時間の蓄積シミュレーター">
+        <div class="viz-header">
+          <div>
+            <p class="premise-kicker">INTERACTIVE COMPARISON · 20-YEAR HORIZON</p>
+            <h3 class="viz-title">大前氏の試算を検証する：20年間の「複利資産差」vs「累積自由時間」</h3>
+            <p class="viz-subtitle">現在の手取り月収と、手取り1.5倍の増額分のうち運用に回す割合を動かして、20年後に開く差を確かめてみてください。</p>
+          </div>
+        </div>
+
+        <div class="sim-controls">
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="slider-income">現在の手取り月収（万円）</label>
+              <output class="control-output" id="out-income" for="slider-income">30万円 / 月</output>
+            </div>
+            <input type="range" id="slider-income" min="20" max="55" step="5" value="30" oninput="updateWealthSim()">
+          </div>
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="slider-invest-ratio">1.5倍増額分のうち積立運用に回す割合</label>
+              <output class="control-output" id="out-invest-ratio">100%</output>
+            </div>
+            <input type="range" id="slider-invest-ratio" min="25" max="100" step="25" value="100" oninput="updateWealthSim()">
+          </div>
+        </div>
+
+        <div class="sim-metrics">
+          <div class="metric-tile">
+            <div class="metric-tile-label">手取り1.5倍の年間純増額</div>
+            <div class="metric-tile-value" id="metric-annual-diff">180万円 / 年</div>
+            <div class="metric-tile-note" id="metric-monthly-invest">うち積立投資：月15.0万円（年利4%想定）</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-tile-label">20年後の複利資産差（試算）</div>
+            <div class="metric-tile-value" id="metric-20y-wealth">5,502万円</div>
+            <div class="metric-tile-note">※元本＋運用益の目安（非課税・年利4%複利）</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-tile-label">完全週休3日で増える時間（20年計）</div>
+            <div class="metric-tile-value">約1,000日</div>
+            <div class="metric-tile-note">年間約50日 × 20年 ＝ まる約2.7年分の余白</div>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <canvas id="wealthTimeChart" aria-label="20年間の資産差推移グラフ"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Theme 2 -->
+    <section id="theme-2" class="section-block reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">THEME 02</span>
+          <span class="dossier-meta">OUTSOURCING VS. RECOVERY</span>
+        </div>
+        <span class="dossier-meta">互換性の問い</span>
+      </div>
+
+      <h2 class="section-heading">お金で時間は買えるのか？——「外注の合理性」と「買い戻せない自律神経の回復」</h2>
+
+      <div class="moderator-prompt">
+        <span class="moderator-tag">編集部からの問いかけ</span>
+        <p>
+          議論は核心へと踏み込みます。「手取り1.5倍の資金で家事代行や時短家電を導入すれば自由時間は買い戻せる」という合理的なアプローチに対し、心身の回復や生活コストの側面からは異論も出ます。お金と時間は本当に互換できるのか、そして「生涯固定」のもとで年代によるニーズの変化にどう向き合うべきでしょうか。
+        </p>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="speech-card role-omae" data-speaker="omae">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-mini-badge" aria-hidden="true">大</span>
+              <div>
+                <span class="speaker-name">大前 智也</span>
+                <span class="speaker-role">金融アナリスト</span>
+              </div>
+            </div>
+            <span class="stance-tag">反論：経済的無防備さへの懸念</span>
+          </div>
+          <blockquote class="speech-quote">
+            高田さんの指摘された「ライフスタイル・インフレ」は、あくまで個人の家計管理における規律の問題であり、手取り1.5倍という構造的な優位性を否定する根拠にはなりません。増えた収入を自動で積立投資に回せば済む話です。それよりも深刻なのは、白石さんや高田さんが推す「完全週休3日」の決定的な脆弱性です。<strong>今回の条件は「副業も転職も不可で一生続く」のですよ。仮に今後、急激な物価高や予期せぬ親の介護費用、あるいは自身の大病による高額な治療費が発生したとき、収入を増やす手段を完全に封じられた週休3日派はどう対処するおつもりですか。</strong>手取り1.5倍であれば、家事代行や食洗機、移動の効率化で実質的な自由時間を買い戻せる上、強固な経済的防御壁も築けます。感情ではなくリスク管理の観点から見れば、週休3日はあまりにも無防備です。
+          </blockquote>
+          <p class="speech-takeaway">着眼点：副業・転職が封じられた条件下では、突発的支出への備えを欠くリスク管理の甘さが致命傷になりうる。</p>
+        </article>
+
+        <article class="speech-card role-shiraishi" data-speaker="shiraishi">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-mini-badge" aria-hidden="true">白</span>
+              <div>
+                <span class="speaker-name">白石 恵</span>
+                <span class="speaker-role">内科医</span>
+              </div>
+            </div>
+            <span class="stance-tag">反論：作業時間と回復の違い</span>
+          </div>
+          <blockquote class="speech-quote">
+            大前さん、それは「お金で買える作業時間」と「心身の回復時間」を完全に混同なさっています。確かに家事代行を頼めば平日の1時間は浮くかもしれません。しかし、月曜から金曜まで連続5日間、仕事のプレッシャーで交感神経が張り詰め続けた脳と身体は、土日の2日間だけでは副交感神経へ十分に切り替わりきらないのです。<strong>たとえば今回の選択肢にもある「水曜休み」のように週の真ん中に丸1日の休息があるだけで、睡眠リズムとストレスホルモンの数値、自律神経の回復度合いは劇的に改善します。</strong>どれほど高価な時短家電を買っても、他人に代わりに眠ってもらうことはできません。大前さんは将来の大病の治療費を心配されますが、週5フル稼働を数十年続けること自体が、その大病を引き寄せる最大のリスク要因になっているという事実を見過ごしてはいけないと思います。
+          </blockquote>
+          <p class="speech-takeaway">着眼点：家事の外注で作業時間を減らせても、交感神経の緊張を解く睡眠と中休みの回復は代行できない。</p>
+        </article>
+
+        <article class="speech-card role-yamada" data-speaker="yamada">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-mini-badge" aria-hidden="true">山</span>
+              <div>
+                <span class="speaker-name">山田 剛</span>
+                <span class="speaker-role">町工場の二代目社長</span>
+              </div>
+            </div>
+            <span class="stance-tag">指摘：両者の片輪走行</span>
+          </div>
+          <blockquote class="speech-quote">
+            おいおい、白石先生も大前さんも、どっちも片輪走行じゃねえか！まず白石先生、綺麗事言うなよ。<strong>来月の電気代や子どもの塾代を心配しながら、通帳見てため息ついて週3日休んだところで、自律神経だの心だのが休まるわけねえだろ！貧乏のストレスの方がよっぽど寿命を縮めるんだよ！</strong>だがな、大前さんも甘いな。俺は町工場で何十年も定年後の人間を見てきたが、週5で馬車馬みてえに働いて金ばっか貯め込んでも、仕事以外に自分の手で楽しめるモンが何一つねえ人間は、退職した瞬間に抜け殻になって一気に老け込むんだ。金がなきゃ休みは地獄になるし、暮らしの腕がなきゃ金があっても虚しいだけだ。お前さんたち、自分の専門の片目だけで物を見すぎなんだよ！
+          </blockquote>
+          <p class="speech-takeaway">着眼点：金銭不安を抱えた休日は心が休まらず、逆に楽しむ技術のない蓄財は定年後の虚無を招く。</p>
+        </article>
+
+        <article class="speech-card role-sato" data-speaker="sato">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-mini-badge" aria-hidden="true">佐</span>
+              <div>
+                <span class="speaker-name">佐藤 恵美</span>
+                <span class="speaker-role">生活者・2児の母</span>
+              </div>
+            </div>
+            <span class="stance-tag">懸念：20代と50代のニーズ反転</span>
+          </div>
+          <blockquote class="speech-quote">
+            山田さん、もう本当にその通りなのよ！お金の不安で夜も眠れない週休3日なんてちっとも嬉しくないし、かと言ってお金はあるのに疲れ果てて、子どもの運動会も家族旅行も「休む暇がない」って記憶に残らない週休2日も絶対後悔しますわ。それにね、さっきゆうとくんが言ってくれたみたいに、「一生この条件で固定」っていうのが一番恐ろしいのよ。だって考えてみてくださいよ。<strong>20代・30代の体力があってこれから結婚や子育てのお金がかかる時期は「今はとにかく1.5倍稼ぎたい！」って思うかもしれない。でも、50代になって体力がガクッと落ちて、親の介護や通院が始まったら「お金より週に1日の休みが欲しい！」って真逆のことを願うに決まってるじゃないですか！</strong>人生の途中で欲しいものが180度変わるのに、最初に1つだけ選べなんて酷すぎますわよ！
+          </blockquote>
+          <p class="speech-takeaway">着眼点：人生の前半と後半で求める資源が180度反転するにもかかわらず、最初の選択を一生変えられない重圧。</p>
+        </article>
+
+        <article class="speech-card role-takada" data-speaker="takada">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-mini-badge" aria-hidden="true">高</span>
+              <div>
+                <span class="speaker-name">高田 誠</span>
+                <span class="speaker-role">ミニマリストの実践者</span>
+              </div>
+            </div>
+            <span class="stance-tag">視点転換：時間で支出を下げる</span>
+          </div>
+          <blockquote class="speech-quote">
+            大前さんと佐藤さんがこれほど「手取りそのままでは将来が詰む」と恐れる根本原因は、収入の少なさではありません。「人並みの広い住居、見栄のための車、過剰な習い事やサブスクリプション」を生活の標準装備だと思い込んでいることにあります。大前さんは「1.5倍なら自動で投資すればいい」と言いますが、週5日の疲労によるストレス発散の浪費を完全に抑え込める人間がどれだけいるでしょうか。実際に生活コストの固定費を徹底的に削ぎ落とせば、現在の手取りであっても十分な防衛資金と積立は確保できます。<strong>さらに完全週休3日であれば、自炊や日用品の手入れ、健康管理に時間を充てられるため、むしろ支出そのものが下がるのです。「お金で時間を買う」前に、「時間を味方につけてお金のかからない暮らしを作る」発想へ切り替えられないでしょうか。</strong>
+          </blockquote>
+          <p class="speech-takeaway">着眼点：固定費を最小化した上で週休3日の時間を自炊や手入れに使えば、収入を増やさずとも家計余力は生まれる。</p>
+        </article>
+
+        <article class="speech-card role-takahashi" data-speaker="takahashi">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-mini-badge" aria-hidden="true">優</span>
+              <div>
+                <span class="speaker-name">高橋 ゆうと</span>
+                <span class="speaker-role">大学1年生</span>
+              </div>
+            </div>
+            <span class="stance-tag">核心の問い：生涯通算の損得</span>
+          </div>
+          <blockquote class="speech-quote">
+            うわ、めっちゃバチバチで鳥肌立ってきたっす……！白石先生の「他人に代わりに眠ってもらうことはできない」も超名言だし、高田さんの「週休3日なら自炊とかで逆に支出が減る」ってのも、マジで目からウロコでした！でもやっぱり、佐藤さんが言ってくれた「20代と50代で欲しいものが真逆になる」って話が一番ヤバくないすか！？だって俺、これから40年以上働くわけじゃないすか。20代のうちは元気だから1.5倍でガンガン稼ぎたいけど、50代になったら絶対週休3日が欲しくなるっすよ。一生変えられないルールだからこそ、<strong>「人生の前半と後半を通算したとき、週休3日と手取り1.5倍のどっちが後半で『詰みやすい』のか」をハッキリさせてほしいっす！</strong>
+          </blockquote>
+          <p class="speech-takeaway">着眼点：20代から50代以降までの生涯スパンで見渡したとき、どちらの選択が後半で行き詰まりやすいのか。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Theme 3 -->
+    <section id="theme-3" class="section-block reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">THEME 03</span>
+          <span class="dossier-meta">LIFE COURSE &amp; NON-EQUIVALENT TIME</span>
+        </div>
+        <span class="dossier-meta">生涯設計の解剖</span>
+      </div>
+
+      <h2 class="section-heading">人生後半で「詰む」のはどちらか？——「自由時間のまとめ買い」vs「若い1日の非等価性」</h2>
+
+      <div class="moderator-prompt">
+        <span class="moderator-tag">編集部からの問いかけ</span>
+        <p>
+          高橋さんからの「人生の前半と後半を通算したとき、どちらが50代以降に詰みやすいのか」という問いが、この二択の本丸を突いています。生涯のキャッシュフローと身体・感性の変化を踏まえたとき、勝敗を分ける本当の分岐点は何なのでしょうか。
+        </p>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="speech-card role-sato" data-speaker="sato">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-mini-badge" aria-hidden="true">佐</span>
+              <div>
+                <span class="speaker-name">佐藤 恵美</span>
+                <span class="speaker-role">生活者・2児の母</span>
+              </div>
+            </div>
+            <span class="stance-tag">懸念：時間だけあり金がない老後</span>
+          </div>
+          <blockquote class="speech-quote">
+            ゆうとくんの「人生の前半と後半でどっちが詰みやすいか」っていう問いかけ、すごくハッとさせられましたわ。私、さっきまで50代になったら週休3日が欲しくなるって思ってましたけど、逆の怖さもあるんですよね。もし手取り1.5倍を選んで20代・30代のうちにしっかり貯蓄と運用をしておけば、50代になって体力が落ちたときに、タクシーを使ったり、家事代行を頼んだり、良い病院や介護サービスを選んだりして、お金の力で自分の身体を助けてあげられるかもしれない。でもね、<strong>週休3日を選んで手取りが変わらないまま50代を迎えて、そのタイミングで物価がもっと上がって親の介護費用まで重なったら……「時間だけはあるのに、お金が足りなくて手も足も出ない」っていう一番苦しい詰み方をしちゃいませんかしら？</strong>高田さんや白石先生は、その後半戦の資金リスクをどう乗り越えるおつもりなんでしょう。
+          </blockquote>
+          <p class="speech-takeaway">着眼点：50代以降に介護やインフレが重なったとき、資金余力がない週休3日派は身動きが取れなくなる恐れがある。</p>
+        </article>
+
+        <article class="speech-card role-omae" data-speaker="omae">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-mini-badge" aria-hidden="true">大</span>
+              <div>
+                <span class="speaker-name">大前 智也</span>
+                <span class="speaker-role">金融アナリスト</span>
+              </div>
+            </div>
+            <span class="stance-tag">再定義：後半の自由をまとめ買い</span>
+          </div>
+          <blockquote class="speech-quote">
+            佐藤さんのご指摘は、生涯キャッシュフローの観点から極めて本質的です。さらに一歩踏み込んだ金融的視点を提示しましょう。皆さんは「手取り1.5倍を選ぶと、定年までずっと週5勤務から抜け出せない」と思い込んでいませんか。しかし先ほど試算した通り、手取り1.5倍の増額分を規律正しく複利運用し続ければ、50代前半、早ければ40代後半には、労働収入に依存せず生活できるだけの資産（いわゆる早期リタイア水準）に到達することが十分に可能です。つまり、手取り1.5倍という選択肢は「一生週5で働き続ける契約」ではなく、<strong>「前半に集中して資産を築き、人生後半の自由時間をまとめて買い取る（まとめ買いする）選択」と言い換えられるのです。</strong>一方、手取り固定の週休3日は、資産形成のスピードが遅いため、老後まで働き続けざるを得ないリスクを構造的に抱えています。
+          </blockquote>
+          <p class="speech-takeaway">着眼点：1.5倍の増額分を投資に回せば、40代後半〜50代での早期リタイアにより人生後半の自由時間を丸ごと買い取れる。</p>
+        </article>
+
+        <article class="speech-card role-shiraishi" data-speaker="shiraishi">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-mini-badge" aria-hidden="true">白</span>
+              <div>
+                <span class="speaker-name">白石 恵</span>
+                <span class="speaker-role">内科医</span>
+              </div>
+            </div>
+            <span class="stance-tag">臨床実感：若い1日の非等価性</span>
+          </div>
+          <blockquote class="speech-quote">
+            大前さんの「人生後半の自由時間をまとめ買いする」という視点は、資産形成の理論としては見事だと思います。ですが、内科医として毎日さまざまな年代の患者さんを診ている立場から、どうしても見過ごせない医学的な落とし穴をお伝えしなければなりません。50代まで週5日フル稼働で心身を酷使し続け、いざ「さあ、十分なお金も貯まったし、これから自由な時間を楽しもう」という段階になって、膝や腰を痛めていたり、慢性的な不眠や気力の低下で「もう遠くへ旅をする体力も、新しいことを始める気力も残っていない」と肩を落とされる方を、私は何人も診てきました。大前さん、<strong>25歳や35歳の瑞々しい体力と感性で過ごす1日と、55歳や65歳で過ごす1日は、カレンダー上は同じ「1日」でも、体験の密度も身体の自由度もまったく等価ではないのです。</strong>健康寿命のピークを先送りし続ける賭けは、あまりにも代償が大きいと思います。
+          </blockquote>
+          <p class="speech-takeaway">着眼点：25歳・35歳の1日と55歳・65歳の1日は等価ではなく、自由の先送りには体力・気力枯渇のリスクが伴う。</p>
+        </article>
+
+        <article class="speech-card role-takada" data-speaker="takada">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-mini-badge" aria-hidden="true">高</span>
+              <div>
+                <span class="speaker-name">高田 誠</span>
+                <span class="speaker-role">ミニマリストの実践者</span>
+              </div>
+            </div>
+            <span class="stance-tag">本質抽出：底値と時間の軸</span>
+          </div>
+          <blockquote class="speech-quote">
+            大前さんの「後半の自由時間のまとめ買い」と、白石さんの「若い1日の非等価性」。この二つが平行線をたどる奥には、さらに根本的な問題が横たわっています。それは、「お金と時間のどちらを先に取るか」ではなく、選ぶ人間自身が<strong>「自分の生活コストの底値（いくらあれば穏やかに生きられるか）」と「自由時間を使う自分の軸（何をして生きたいか）」を把握しているか</strong>という点です。自分の底値を知らない人は、手取り1.5倍になっても生活水準が膨張し、結局早期リタイアなどできず一生不安なまま走り続けます。逆に、自分の時間の軸を持たない人は、週休3日で手に入れた年間50日を惰性で消費し、不満だけが残る。つまり、選択の成否を決めているのは条件そのものではなく、選ぶ側の「足るを知る基準」と「時間の設計力」の欠如なのです。
+          </blockquote>
+          <p class="speech-takeaway">着眼点：問われているのは選択肢の優劣ではなく、選ぶ本人が「生活費の底値」と「時間の軸」を持っているかどうか。</p>
+        </article>
+
+        <article class="speech-card role-yamada" data-speaker="yamada">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-mini-badge" aria-hidden="true">山</span>
+              <div>
+                <span class="speaker-name">山田 剛</span>
+                <span class="speaker-role">町工場の二代目社長</span>
+              </div>
+            </div>
+            <span class="stance-tag">現場の真実：暮らしの腕と足腰</span>
+          </div>
+          <blockquote class="speech-quote">
+            へっ、やっと本丸に辿り着いたな！高田の言う通りだよ。俺も若い頃に仕事と金ばっか追っかけてた時期があるからよくわかるんだがな、<strong>休みの日に自分の手で何か作ったり、旨い飯を自分でこさえたり、仲間と腹割って酒を酌み交わしたりする「暮らしの腕」を若い頃から鍛えてねえ奴は、大前さんの言う50代の早期リタイアを掴んだところで、3ヶ月もすりゃやることがなくなってボケちまうんだよ！</strong>金だけあっても、遊び方と休み方を知らなきゃ老後は地獄だ。だが逆に、佐藤さんが心配する通り、生活の足腰（最低限の貯え）を疎かにしたまま休みだけ増やしても、ただの「貧乏暇あり」で心が荒むだけだ。結局な、金で時間を買うにせよ、時間で暮らしを豊かにするにせよ、「自分の足元がどれだけ固まってるか」を見ずに選べばどっちも詰むんだよ！
+          </blockquote>
+          <p class="speech-takeaway">着眼点：リタイア後に腐らない「暮らしの腕」と、休みを支える「生活の足腰」のどちらを欠いても後半戦は行き詰まる。</p>
+        </article>
+
+        <article class="speech-card role-takahashi" data-speaker="takahashi">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-mini-badge" aria-hidden="true">優</span>
+              <div>
+                <span class="speaker-name">高橋 ゆうと</span>
+                <span class="speaker-role">大学1年生</span>
+              </div>
+            </div>
+            <span class="stance-tag">構造の整理：2つの分岐条件</span>
+          </div>
+          <blockquote class="speech-quote">
+            なるほど……！白石先生の「25歳や35歳の1日と、55歳の1日は同じ価値じゃない」って言葉、なんかめっちゃエモいし、ズシンと重く響きました。大前さんの早期リタイア作戦も超カッコいいけど、50代になってから「あ、もうゲーム徹夜する体力ねえわ…」ってなったら悲しすぎますもんね。それに高田さんと山田さんの話を聞いてて、頭の中が一気に繋がったんすよ！これって「週休3日と1.5倍、どっちが絶対正解か」って勝負じゃなくて、<strong>①今の自分の手取りと生活費で余裕があるか（固定費の底値）と、②増えた年間50日（あるいは増えたお金）を何に使うかハッキリしてるか（暮らしの腕）っていう2つの条件で、正解が人によって180度ひっくり返る</strong>ってことじゃないすか！？
+          </blockquote>
+          <p class="speech-takeaway">着眼点：絶対的な勝敗はなく、「生活費の余裕度」と「使い道の軸」という2条件で正解が反転する。</p>
+        </article>
+      </div>
+
+      <!-- Visual Anchor: 4-Quadrant Decision Map SVG -->
+      <div class="matrix-card" aria-label="2つの軸で見る働き方選択の分岐図">
+        <div class="viz-header">
+          <div>
+            <p class="premise-kicker">DECISION MATRIX · 4 QUADRANTS</p>
+            <h3 class="viz-title">座談会から浮かび上がった「正解が反転する2つの軸」</h3>
+            <p class="viz-subtitle">縦軸「生活コストの底値に対する家計の余裕」× 横軸「時間と暮らしを使いこなす軸（暮らしの腕）」</p>
+          </div>
+        </div>
+        <div class="matrix-svg-wrap">
+          <svg class="matrix-svg" viewBox="0 0 760 410" role="img" aria-label="縦軸が家計の余裕、横軸が暮らしの腕の4象限マトリクス図">
+            <!-- Outer frame -->
+            <rect x="40" y="34" width="680" height="330" rx="6" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5" />
+            <!-- Quadrants -->
+            <rect x="48" y="42" width="328" height="153" rx="4" fill="var(--tint-ochre)" stroke="var(--outline-variant)" stroke-width="1" />
+            <rect x="384" y="42" width="328" height="153" rx="4" fill="var(--tint-pine)" stroke="var(--data-3)" stroke-width="1.5" />
+            <rect x="48" y="203" width="328" height="153" rx="4" fill="var(--tint-brick)" stroke="var(--outline-variant)" stroke-width="1" />
+            <rect x="384" y="203" width="328" height="153" rx="4" fill="var(--tint-petrol)" stroke="var(--data-1)" stroke-width="1.5" />
+
+            <!-- Axes lines -->
+            <line x1="380" y1="24" x2="380" y2="376" stroke="var(--outline)" stroke-width="1.5" />
+            <line x1="28" y1="199" x2="732" y2="199" stroke="var(--outline)" stroke-width="1.5" />
+
+            <!-- Axis Labels -->
+            <text x="380" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="var(--secondary)">▲ 安心ラインを超えている（現在の手取りで生活＋積立に余裕あり）</text>
+            <text x="380" y="398" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface-variant)">▼ 安心ラインに余裕がない（物価高・教育費・老後資金への備え不足）</text>
+            <text x="54" y="191" text-anchor="start" font-size="11" font-weight="600" fill="var(--on-surface-variant)">◀ 時間の軸が曖昧</text>
+            <text x="706" y="191" text-anchor="end" font-size="11" font-weight="600" fill="var(--on-surface-variant)">暮らしの腕・軸が明確 ▶</text>
+
+            <!-- Quadrant Texts: Top-Left -->
+            <text x="66" y="72" font-size="13" font-weight="700" fill="var(--tertiary)">要注意：惰性消費リスク型</text>
+            <text x="66" y="96" font-size="12" fill="var(--on-surface)">家計は回るが、増えた年50日を</text>
+            <text x="66" y="116" font-size="12" fill="var(--on-surface)">スマホや睡眠でダラダラ潰しやすい。</text>
+            <text x="66" y="144" font-size="12" font-weight="700" fill="var(--tertiary)">→ まず休日の使い道を3つ決める</text>
+
+            <!-- Quadrant Texts: Top-Right -->
+            <text x="402" y="72" font-size="14" font-weight="700" fill="var(--data-3)">完全週休3日 推奨ゾーン</text>
+            <text x="402" y="96" font-size="12" fill="var(--on-surface)">お金の限界効用より健康資本と</text>
+            <text x="402" y="116" font-size="12" fill="var(--on-surface)">「若い今の1日」の価値が上回る。</text>
+            <text x="402" y="144" font-size="12" font-weight="700" fill="var(--data-3)">→ 半日メンテナンス＋低コストの充実</text>
+
+            <!-- Quadrant Texts: Bottom-Left -->
+            <text x="66" y="233" font-size="13" font-weight="700" fill="var(--data-4)">要注意：固定費膨張リスク型</text>
+            <text x="66" y="257" font-size="12" fill="var(--on-surface)">1.5倍になってもストレス浪費や</text>
+            <text x="66" y="277" font-size="12" fill="var(--on-surface)">見栄消費で固定費が膨らみやすい。</text>
+            <text x="66" y="305" font-size="12" font-weight="700" fill="var(--data-4)">→ まず生活コストの底値を算出する</text>
+
+            <!-- Quadrant Texts: Bottom-Right -->
+            <text x="402" y="233" font-size="14" font-weight="700" fill="var(--data-1)">手取り1.5倍 推奨ゾーン</text>
+            <text x="402" y="257" font-size="12" fill="var(--on-surface)">まずは経済的防衛壁を築きつつ、</text>
+            <text x="402" y="277" font-size="12" fill="var(--on-surface)">規律ある配分で身体と時間を守る。</text>
+            <text x="402" y="305" font-size="12" font-weight="700" fill="var(--data-1)">→ 増額の半分を積立、半分を時短・健康</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Theme 4 -->
+    <section id="theme-4" class="section-block reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">THEME 04</span>
+          <span class="dossier-meta">AGREEMENT &amp; OPERATING RULES</span>
+        </div>
+        <span class="dossier-meta">実践的合意</span>
+      </div>
+
+      <h2 class="section-heading">決断の境界線と実践ルール——選んだ側の「弱点」をどう潰すか</h2>
+
+      <div class="moderator-prompt">
+        <span class="moderator-tag">編集部からの問いかけ</span>
+        <p>
+          ここまで6つの視点がぶつかり合い、単なる好みの二択ではなく「自分自身の現在地と設計力」が問われていることが見えてきました。最後に、読者が迷わず決断するための明確な判断基準と、どちらの道を選んでも後悔しないための具体的な運用ルールをまとめたいと思います。
+        </p>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="speech-card role-takada" data-speaker="takada">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-mini-badge" aria-hidden="true">高</span>
+              <div>
+                <span class="speaker-name">高田 誠</span>
+                <span class="speaker-role">ミニマリストの実践者</span>
+              </div>
+            </div>
+            <span class="stance-tag">基準①：安心ライン超えなら週休3日</span>
+          </div>
+          <blockquote class="speech-quote">
+            ゆうとさんの整理で、私たちが共有できる明確な判断基準が見えてきました。第一の基準は<strong>「現在の手取りで、最低限の生活費と将来への積立がすでに無理なく回っているかどうか」</strong>です。もし固定費をコントロールできており、生活コストの底値を自分の手中に収めているのであれば、それ以上収入が増えても幸福度の伸び（限界効用）は緩やかになります。その段階にある人にとっては、二度と買い戻せない若い身体資本と「今この瞬間」の余白を守る『完全週休3日』こそが、最も合理的で豊かな選択になります。必要な金額の上限を自分で定義できた瞬間、人はお金の不安から解放され、年間50日の自由を純粋な資産として受け取れるのです。
+          </blockquote>
+          <p class="speech-takeaway">合意ルール：生活費の底値と将来積立が現在の手取りで賄えているなら、時間と身体資本を守る週休3日が優位になる。</p>
+        </article>
+
+        <article class="speech-card role-omae" data-speaker="omae">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-mini-badge" aria-hidden="true">大</span>
+              <div>
+                <span class="speaker-name">大前 智也</span>
+                <span class="speaker-role">金融アナリスト</span>
+              </div>
+            </div>
+            <span class="stance-tag">基準②：増額分の50:50強制配分</span>
+          </div>
+          <blockquote class="speech-quote">
+            高田さんの基準に全面的に合意できます。私の立場から第二の基準を明確にしましょう。現在の手取りが生活防衛ラインのギリギリであり、今後のインフレや教育費・介護費といった突発リスクへの耐性が不足している段階であれば、迷わず『手取り1.5倍』を選ぶべきです。ただし、白石さんや高田さんの懸念を払拭するため、1.5倍派には明確な運用規律を必須条件とします。<strong>増えた0.5倍分の収入を決して見栄の消費や固定費増に溶かさず、「半分は将来の自由時間を買うための自動積立投資（資産形成）」に、残りの「半分は今の疲労を削るための時短家電・家事代行・健康投資」に強制配分すること。</strong>この仕組みさえ守れば、手取り1.5倍は心身を削る選択ではなく、人生後半の自由と安全網を確実に買い取る戦略へと昇華します。
+          </blockquote>
+          <p class="speech-takeaway">合意ルール：防衛ラインに余裕がなければ1.5倍を選び、増額分を「資産形成50%：時短・健康投資50%」へ自動配分する。</p>
+        </article>
+
+        <article class="speech-card role-shiraishi" data-speaker="shiraishi">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-mini-badge" aria-hidden="true">白</span>
+              <div>
+                <span class="speaker-name">白石 恵</span>
+                <span class="speaker-role">内科医</span>
+              </div>
+            </div>
+            <span class="stance-tag">週休3日の鉄則：半日メンテナンス</span>
+          </div>
+          <blockquote class="speech-quote">
+            大前さんの「増額分の半分を時短と健康投資に回す」というルールがあれば、手取り1.5倍を選んだ場合でも、週5勤務による慢性疲労や大病のリスクを大幅に抑えられますね。とても心強い合意だと思います。では私からは、逆の『完全週休3日』を選ぶ側の鉄則を添えさせてください。<strong>増えた週1日の休みのうち、少なくとも半日は「十分な睡眠・軽い運動・丁寧な自炊」といった身体のメンテナンスに固定し、残りの半日で「お金をかけずに心を満たす趣味や大切な人との交流」を育てることです。</strong>心身が整えば、ストレス発散のための衝動買いや将来の医療費も自然と減っていきます。つまり、週休3日の時間を正しく使うこと自体が、結果として家計を守る最大の予防策にもつながるのです。
+          </blockquote>
+          <p class="speech-takeaway">合意ルール：週休3日派は増えた休みの半日を身体メンテナンスに固定し、心身の安定によって浪費と医療費を防ぐ。</p>
+        </article>
+
+        <article class="speech-card role-sato" data-speaker="sato">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-mini-badge" aria-hidden="true">佐</span>
+              <div>
+                <span class="speaker-name">佐藤 恵美</span>
+                <span class="speaker-role">生活者・2児の母</span>
+              </div>
+            </div>
+            <span class="stance-tag">生活者の納得：気分ではなく数字で選ぶ</span>
+          </div>
+          <blockquote class="speech-quote">
+            ああ、なんだか胸のつかえがスッと取れた気がしますわ！最初は「お金も欲しいし時間も欲しい、一生変えられないなんて選べない！」って頭を抱えていましたけど、目の前の「今月は疲れたから週休3日」とか「値上げが怖いから1.5倍」って気分だけで選んじゃうから後悔するんですね。そうじゃなくて、<strong>まず自分の家の「これだけあれば安心して暮らせるライン」をちゃんと数字で出して、足りていなければ迷わず『手取り1.5倍』を選んで時短と貯蓄をセットにする、すでに足りているなら『完全週休3日』を選んで健康と家族の時間を大切にする。</strong>そうやって自分の暮らしの軸から選べば、どちらの道を選んでも「これでよかった」って胸を張って生きていけそうです！
+          </blockquote>
+          <p class="speech-takeaway">着眼点：目先の疲労や不安という気分ではなく、家計の「安心ライン」を数字で可視化することが納得感を生む。</p>
+        </article>
+
+        <article class="speech-card role-yamada" data-speaker="yamada">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-mini-badge" aria-hidden="true">山</span>
+              <div>
+                <span class="speaker-name">山田 剛</span>
+                <span class="speaker-role">町工場の二代目社長</span>
+              </div>
+            </div>
+            <span class="stance-tag">結論：条件を使いこなす心意気</span>
+          </div>
+          <blockquote class="speech-quote">
+            よし、決まりだな！大前さんの数字も、白石先生の養生も、高田の引き算も、佐藤さんの家計の勘定も、全部一本の線に繋がったじゃねえか。結局のところ、どっちの道を選ぶにせよ一番肝心なのは、<strong>「選ばなかった方の弱点を、どうやって自分の手で潰すか」ってことなんだよ。</strong>手取り1.5倍を選んだ奴は、稼いだ金をちゃんと使って自分の体と時間を守る工夫をしろ。完全週休3日を選んだ奴は、浮いた時間で自炊や手入れをして無駄遣いを減らし、年を取っても楽しめる「暮らしの腕」を磨け。要はな、与えられた条件に振り回されて使われるんじゃなく、自分がその条件を使いこなす心意気次第なんだよ！
+          </blockquote>
+          <p class="speech-takeaway">着眼点：どちらを選んでも「選ばなかった側の弱点」を運用ルールで潰せば、人生の主導権を手放さずに済む。</p>
+        </article>
+
+        <article class="speech-card role-takahashi" data-speaker="takahashi">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-mini-badge" aria-hidden="true">優</span>
+              <div>
+                <span class="speaker-name">高橋 ゆうと</span>
+                <span class="speaker-role">大学1年生</span>
+              </div>
+            </div>
+            <span class="stance-tag">行動宣言：まず自分の底値を測る</span>
+          </div>
+          <blockquote class="speech-quote">
+            うわー、マジで最高っす！！なんか「週休3日か1.5倍か」ってただの究極の二択だったのに、俺のこれからの就活とか人生設計の軸までバチッと見えちゃいました！<strong>まず俺、今日帰ったら「自分が毎月いくらあれば楽しく安心して暮らせるか」っていう生活コストの底値をちゃんと計算してみます！</strong>その上で、もし手取りに余裕がないスタートなら1.5倍を選んで「半分貯金・半分時短と健康」をルールにするし、余裕があるなら週休3日で「半日メンテナンス・半日ゲーム制作とかの創作」に全振りするっす！山田さんの言う通り、条件に使われるんじゃなく、どっちを選んでも自分で使いこなせる人間になりたいっすね！
+          </blockquote>
+          <p class="speech-takeaway">着眼点：自分の生活コストの底値を知ることから始め、どちらの選択でも自律的に使いこなす姿勢が重要になる。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. Editorial Summary & Next Steps -->
+    <section id="summary" class="section-block reveal-item">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">SYNTHESIS &amp; NEXT STEP</span>
+          <span class="dossier-meta">FOUR KEY INSIGHTS &amp; SELF-CHECK</span>
+        </div>
+        <span class="dossier-meta">座談会の総括</span>
+      </div>
+
+      <h2 class="section-heading">座談会を振り返る：辿り着いた4つの重要インサイト</h2>
+      <p class="section-sub">6名の白熱した議論は、当初の「時間派 vs お金派」という対立を乗り越え、読者自身が現実の生活へそのまま持ち帰れる実践的な合意へと結実した。</p>
+
+      <div class="insights-grid">
+        <article class="insight-card">
+          <span class="index-num">INSIGHT 01</span>
+          <h3 class="insight-title">「安心ライン」を超えているかで優劣は反転する</h3>
+          <p class="insight-body">生活防衛資金や将来積立に余裕がない段階ではお金の安心感が最優先されるが、固定費をコントロールできていれば、お金の限界効用より自由時間と健康の効用が上回る。</p>
+        </article>
+
+        <article class="insight-card">
+          <span class="index-num">INSIGHT 02</span>
+          <h3 class="insight-title">「ライフスタイル・インフレ」を防がねば1.5倍でも自由は増えない</h3>
+          <p class="insight-body">増えた収入を見栄消費や固定費増に溶かすと、結局週5勤務から抜け出せなくなる。増額分を「資産形成」と「時短・健康投資」へ仕組み化して初めて1.5倍の価値が生きる。</p>
+        </article>
+
+        <article class="insight-card">
+          <span class="index-num">INSIGHT 03</span>
+          <h3 class="insight-title">「若い今の1日」と「資産が貯まった55歳の1日」は等価ではない</h3>
+          <p class="insight-body">将来の自由時間をまとめ買いする戦略は強力だが、瑞々しい体力・気力・家族と過ごせる旬の時間は後からどれほどお金を積んでも買い戻せない。</p>
+        </article>
+
+        <article class="insight-card">
+          <span class="index-num">INSIGHT 04</span>
+          <h3 class="insight-title">年50日の休みも「暮らしの腕」がなければ満足度に変わらない</h3>
+          <p class="insight-body">目的なく惰性で消費する休日は自己効力感を削る。身体メンテナンスと創造的な時間（自炊・趣味・人との関わり）を設計する習慣が不可欠である。</p>
+        </article>
+      </div>
+
+      <!-- Interactive Next Step Workbench -->
+      <div class="action-workbench" aria-label="読者のためのネクストステップ・セルフチェック">
+        <div>
+          <p class="premise-kicker">NEXT STEP · YOUR ACTION PLAN</p>
+          <h3 class="section-heading">読者への問いかけ：あなたの「安心ライン」と「50日の使い道」は？</h3>
+          <p class="section-sub">座談会の結論をあなた自身の状況に当てはめてみましょう。数値やメモを入力すると、今のあなたにとって後悔の少ない選択肢と「弱点補強ルール」が整理されます。</p>
+        </div>
+
+        <div class="workbench-grid">
+          <div class="form-grid">
+            <div class="input-field full-span">
+              <label class="field-label" for="input-takehome">現在の手取り月収（万円）</label>
+              <input class="field-input" type="number" id="input-takehome" min="10" max="200" step="1" value="30" oninput="updateBaselineTool()">
+            </div>
+            <div class="input-field">
+              <label class="field-label" for="input-housing">住居費（家賃・ローン／万円）</label>
+              <input class="field-input" type="number" id="input-housing" min="0" max="100" step="0.5" value="8" oninput="updateBaselineTool()">
+            </div>
+            <div class="input-field">
+              <label class="field-label" for="input-food">食費・日用品（万円）</label>
+              <input class="field-input" type="number" id="input-food" min="0" max="100" step="0.5" value="5.5" oninput="updateBaselineTool()">
+            </div>
+            <div class="input-field">
+              <label class="field-label" for="input-utilities">光熱・通信・保険等（万円）</label>
+              <input class="field-input" type="number" id="input-utilities" min="0" max="100" step="0.5" value="4.5" oninput="updateBaselineTool()">
+            </div>
+            <div class="input-field">
+              <label class="field-label" for="input-savings">最低限の将来積立（万円）</label>
+              <input class="field-input" type="number" id="input-savings" min="0" max="100" step="0.5" value="5" oninput="updateBaselineTool()">
+            </div>
+          </div>
+
+          <div class="diagnosis-panel" aria-live="polite">
+            <span class="diagnosis-kicker">ASSESSMENT RESULT · 安心ライン診断</span>
+            <h4 class="diagnosis-headline" id="diag-headline">完全週休3日が優位な「余裕ゾーン」です</h4>
+            <div class="diagnosis-numbers">
+              <div class="diag-stat">
+                <div class="diag-stat-label">生活コストの底値（月額）</div>
+                <div class="diag-stat-val" id="diag-baseline">23.0万円</div>
+              </div>
+              <div class="diag-stat">
+                <div class="diag-stat-label">現在の手取り余剰</div>
+                <div class="diag-stat-val" id="diag-surplus">+7.0万円（余裕率 23%）</div>
+              </div>
+            </div>
+            <p class="diagnosis-advice" id="diag-advice">
+              現在の手取りで最低限の暮らしと将来積立がすでに回っています。高田氏・白石医師の基準に照らせば、買い戻せない身体資本と今の余白を守る「完全週休3日」で高い満足度を得やすい状態です。増えた休日の半日を睡眠・運動・自炊のメンテナンスに固定し、支出を抑えながら暮らしの質を高めましょう。
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 2: 50 Days Planner -->
+        <div class="planner-section">
+          <div>
+            <p class="premise-kicker">STEP 02 · DESIGN YOUR 50 DAYS</p>
+            <h4 class="viz-title">もし明日から「年50日の休み」が増えたら、何に使いますか？</h4>
+            <p class="viz-subtitle">「増えた時間の使い道」を先に3つ具体化しておくことで、惰性の消費を防げます。入力内容はブラウザ内に保存できます。</p>
+          </div>
+
+          <div class="planner-presets">
+            <button type="button" class="btn-secondary" onclick="applyPlannerPreset('health')">例①：心身ケアと自炊中心</button>
+            <button type="button" class="btn-secondary" onclick="applyPlannerPreset('family')">例②：家族の時間と学び</button>
+            <button type="button" class="btn-secondary" onclick="applyPlannerPreset('creative')">例③：創作活動と地域交流</button>
+          </div>
+
+          <div class="planner-inputs">
+            <div class="input-field">
+              <label class="field-label" for="plan-maintenance">① 身体メンテナンス（半日固定）</label>
+              <input class="field-input" type="text" id="plan-maintenance" value="" oninput="scheduleSaveState()">
+            </div>
+            <div class="input-field">
+              <label class="field-label" for="plan-creative">② 暮らしの腕・創造的な時間</label>
+              <input class="field-input" type="text" id="plan-creative" value="" oninput="scheduleSaveState()">
+            </div>
+            <div class="input-field">
+              <label class="field-label" for="plan-relation">③ 人との関わり・季節の体験</label>
+              <input class="field-input" type="text" id="plan-relation" value="" oninput="scheduleSaveState()">
+            </div>
+          </div>
+
+          <div class="planner-actions">
+            <button type="button" class="btn-primary" onclick="saveAllUserWork()">この診断とプランを保存する</button>
+            <button type="button" class="btn-secondary" onclick="resetWorkbench(this)">初期値に戻す</button>
+            <span class="save-status" id="save-status" role="status"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Remaining Questions for the Reader -->
+      <div>
+        <p class="premise-kicker">FURTHER QUESTIONS · 残された2つの探究の問い</p>
+        <div class="open-questions">
+          <article class="question-box">
+            <h3>問い1：世帯単位での「組み合わせ戦略」はどう機能するか？</h3>
+            <p>個人の二択ではなく、共働き世帯で「一方が完全週休3日、もう一方が手取り1.5倍」を選べる場合、家事・育児・キャリア・資産形成の最適解はどのように変わるでしょうか。</p>
+          </article>
+          <article class="question-box">
+            <h3>問い2：社会全体へ週休3日が普及した先の社会像とは？</h3>
+            <p>もし労働市場全体が完全週休3日へ移行した場合、医療・介護・物流・飲食といったエッセンシャルワークの人手不足やサービス価格の上昇と、生活者のゆとりはどう折り合いをつけるべきでしょうか。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="article-footer">
+      <div>編集部注：本記事は「完全週休3日 vs 手取り1.5倍の働き方選択」をテーマに、立場の異なる6名の対話をもとに構成した特集座談会です。試算値は年利4%複利・税引前等を想定した参考モデルであり、個人の状況や市場環境により変動します。</div>
+      <div class="dossier-meta">ROUNDTABLE ARCHIVE · 2026</div>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    let wealthChart = null;
+    let currentSpotlight = `all`;
+    let saveTimer = null;
+
+    function getCssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function setSpeakerSpotlight(speaker) {
+      currentSpotlight = speaker;
+      const buttons = document.querySelectorAll(`.spot-btn`);
+      buttons.forEach(function (btn) {
+        const isTarget = btn.getAttribute(`data-speaker`) === speaker;
+        btn.setAttribute(`aria-pressed`, isTarget ? `true` : `false`);
+      });
+
+      const cards = document.querySelectorAll(`.speech-card`);
+      cards.forEach(function (card) {
+        const cardSpeaker = card.getAttribute(`data-speaker`);
+        if (speaker === `all`) {
+          card.classList.remove(`is-dimmed`, `is-highlighted`);
+        } else if (cardSpeaker === speaker) {
+          card.classList.remove(`is-dimmed`);
+          card.classList.add(`is-highlighted`);
+        } else {
+          card.classList.remove(`is-highlighted`);
+          card.classList.add(`is-dimmed`);
+        }
+      });
+      scheduleSaveState();
+    }
+
+    function calculateCompoundSeries(annualContribution, years, rate) {
+      const series = [];
+      let total = 0;
+      for (let y = 1; y <= years; y++) {
+        total = (total + annualContribution) * (1 + rate);
+        series.push(Math.round(total));
+      }
+      return series;
+    }
+
+    function updateWealthSim() {
+      const incomeEl = document.getElementById(`slider-income`);
+      const ratioEl = document.getElementById(`slider-invest-ratio`);
+      if (!incomeEl || !ratioEl) return;
+
+      const monthlyIncome = Number(incomeEl.value);
+      const investRatio = Number(ratioEl.value);
+      const annualDiff = monthlyIncome * 0.5 * 12;
+      const monthlyInvest = (monthlyIncome * 0.5) * (investRatio / 100);
+      const annualInvest = monthlyInvest * 12;
+
+      const outIncome = document.getElementById(`out-income`);
+      const outRatio = document.getElementById(`out-invest-ratio`);
+      const metricDiff = document.getElementById(`metric-annual-diff`);
+      const metricMonthly = document.getElementById(`metric-monthly-invest`);
+      const metricWealth = document.getElementById(`metric-20y-wealth`);
+
+      if (outIncome) outIncome.textContent = `${monthlyIncome}万円 / 月`;
+      if (outRatio) outRatio.textContent = `${investRatio}%`;
+      if (metricDiff) metricDiff.textContent = `${annualDiff.toLocaleString()}万円 / 年`;
+      if (metricMonthly) metricMonthly.textContent = `うち積立投資：月${monthlyInvest.toFixed(1)}万円（年利4%想定）`;
+
+      const compoundData = calculateCompoundSeries(annualInvest, 20, 0.04);
+      const principalData = [];
+      for (let y = 1; y <= 20; y++) {
+        principalData.push(Math.round(annualInvest * y));
+      }
+
+      const finalWealth = compoundData[compoundData.length - 1] || 0;
+      if (metricWealth) metricWealth.textContent = `${finalWealth.toLocaleString()}万円`;
+
+      renderWealthChart(compoundData, principalData);
+      scheduleSaveState();
+    }
+
+    function renderWealthChart(compoundData, principalData) {
+      const canvas = document.getElementById(`wealthTimeChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const labels = [];
+      for (let y = 1; y <= 20; y++) {
+        labels.push(`${y}年目`);
+      }
+
+      const colorData1 = getCssVar(`--data-1`);
+      const colorData2 = getCssVar(`--data-2`);
+      const colorGrid = getCssVar(`--outline-variant`);
+      const colorText = getCssVar(`--on-surface-variant`);
+
+      if (wealthChart) {
+        wealthChart.data.datasets[0].data = compoundData;
+        wealthChart.data.datasets[1].data = principalData;
+        wealthChart.update();
+        return;
+      }
+
+      wealthChart = new Chart(canvas, {
+        type: `line`,
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `手取り1.5倍・複利運用資産差（年利4%／万円）`,
+              data: compoundData,
+              borderColor: colorData1,
+              backgroundColor: colorData1,
+              borderWidth: 2.5,
+              tension: 0.25,
+              pointRadius: 2
+            },
+            {
+              label: `投資元本累計（万円）`,
+              data: principalData,
+              borderColor: colorData2,
+              backgroundColor: colorData2,
+              borderWidth: 2,
+              borderDash: [5, 4],
+              tension: 0.1,
+              pointRadius: 0
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: {
+            mode: `index`,
+            intersect: false
+          },
+          plugins: {
+            legend: {
+              position: `top`,
+              labels: {
+                color: colorText,
+                boxWidth: 14,
+                font: { size: 12 }
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) {
+                  return `${ctx.dataset.label}: ${Number(ctx.parsed.y).toLocaleString()}万円`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: colorText, maxTicksLimit: 10 }
+            },
+            y: {
+              beginAtZero: true,
+              grid: { color: colorGrid },
+              ticks: {
+                color: colorText,
+                callback: function (val) {
+                  return `${Number(val).toLocaleString()}万`;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function updateBaselineTool() {
+      const elTakehome = document.getElementById(`input-takehome`);
+      const elHousing = document.getElementById(`input-housing`);
+      const elFood = document.getElementById(`input-food`);
+      const elUtilities = document.getElementById(`input-utilities`);
+      const elSavings = document.getElementById(`input-savings`);
+      if (!elTakehome || !elHousing || !elFood || !elUtilities || !elSavings) return;
+
+      const takehome = Math.max(0, Number(elTakehome.value) || 0);
+      const housing = Math.max(0, Number(elHousing.value) || 0);
+      const food = Math.max(0, Number(elFood.value) || 0);
+      const utilities = Math.max(0, Number(elUtilities.value) || 0);
+      const savings = Math.max(0, Number(elSavings.value) || 0);
+
+      const baseline = housing + food + utilities + savings;
+      const surplus = takehome - baseline;
+      const marginRate = takehome > 0 ? Math.round((surplus / takehome) * 100) : 0;
+
+      const elBaseOut = document.getElementById(`diag-baseline`);
+      const elSurplusOut = document.getElementById(`diag-surplus`);
+      const elHeadline = document.getElementById(`diag-headline`);
+      const elAdvice = document.getElementById(`diag-advice`);
+
+      if (elBaseOut) elBaseOut.textContent = `${baseline.toFixed(1)}万円`;
+      if (elSurplusOut) {
+        const sign = surplus >= 0 ? `+` : ``;
+        elSurplusOut.textContent = `${sign}${surplus.toFixed(1)}万円（余裕率 ${marginRate}%）`;
+      }
+
+      if (elHeadline && elAdvice) {
+        if (surplus >= 3 && marginRate >= 10) {
+          elHeadline.textContent = `「完全週休3日」が優位になりやすい余裕ゾーンです`;
+          elAdvice.textContent = `現在の手取りで生活コストの底値と将来積立が無理なく回っています。高田氏・白石医師の基準に照らせば、買い戻せない身体資本と今の余白を守る「完全週休3日」で高い満足度を得やすい状態です。増えた休日の半日を睡眠・運動・自炊に固定し、支出を抑えながら暮らしの腕を磨くのが鉄則です。`;
+        } else if (surplus >= 0) {
+          elHeadline.textContent = `境界線上の「慎重判断ゾーン」——固定費見直しか1.5倍が鍵`;
+          elAdvice.textContent = `収支は黒字ですが、突発的な物価高やライフイベントへの緩衝材（余剰）がやや薄めです。週休3日を望むなら住居費や固定費の底値をもう一段下げる工夫を、今の暮らしを維持したまま安心感を厚くしたいなら「手取り1.5倍＋増額分の50:50投資」を選ぶ戦略が現実的です。`;
+        } else {
+          elHeadline.textContent = `「手取り1.5倍＋規律配分」を優先したい防衛ゾーンです`;
+          elAdvice.textContent = `現在の手取りでは最低限の暮らしと将来積立に対して不足が生じています。大前氏・佐藤氏の視点に立てば、まずは「手取り1.5倍」で家計の安全網を築くのが先決です。ただし増えた収入を見栄消費に溶かさず、半分を自動積立、半分を時短家電や健康投資へ回す仕組みを同時に導入しましょう。`;
+        }
+      }
+      scheduleSaveState();
+    }
+
+    function applyPlannerPreset(type) {
+      const m = document.getElementById(`plan-maintenance`);
+      const c = document.getElementById(`plan-creative`);
+      const r = document.getElementById(`plan-relation`);
+      if (!m || !c || !r) return;
+
+      if (type === `health`) {
+        m.value = `朝8時間の睡眠確保＋水曜午前のジョギングと常備菜づくり`;
+        c.value = `季節の食材を使った丁寧な自炊と部屋の手入れ`;
+        r.value = `平日の空いた時間帯に図書館や公園を散歩し、家族と夕食を囲む`;
+      } else if (type === `family`) {
+        m.value = `睡眠負債の解消と定期健診・ストレッチの習慣化`;
+        c.value = `資格・語学など仕事に縛られない知的な学び直し`;
+        r.value = `子どもの送り迎えや公園遊び、親との定期的な通話・帰省`;
+      } else {
+        m.value = `午前中のウォーキングと体調チェック、目の休息`;
+        c.value = `個人制作（プログラミング・料理・DIY）の時間を週1回確保`;
+        r.value = `地域のコミュニティ活動や友人と腹を割って語り合う時間`;
+      }
+      scheduleSaveState();
+    }
+
+    function gatherAppState() {
+      const getVal = function (id, fallback) {
+        const el = document.getElementById(id);
+        return el ? el.value : fallback;
+      };
+      return {
+        spotlight: currentSpotlight,
+        simIncome: getVal(`slider-income`, `30`),
+        simRatio: getVal(`slider-invest-ratio`, `100`),
+        takehome: getVal(`input-takehome`, `30`),
+        housing: getVal(`input-housing`, `8`),
+        food: getVal(`input-food`, `5.5`),
+        utilities: getVal(`input-utilities`, `4.5`),
+        savings: getVal(`input-savings`, `5`),
+        planMaintenance: getVal(`plan-maintenance`, ``),
+        planCreative: getVal(`plan-creative`, ``),
+        planRelation: getVal(`plan-relation`, ``)
+      };
+    }
+
+    function applyAppState(state) {
+      if (!state || typeof state !== `object`) return;
+      const setVal = function (id, val) {
+        const el = document.getElementById(id);
+        if (el && val !== undefined && val !== null) el.value = val;
+      };
+      setVal(`slider-income`, state.simIncome);
+      setVal(`slider-invest-ratio`, state.simRatio);
+      setVal(`input-takehome`, state.takehome);
+      setVal(`input-housing`, state.housing);
+      setVal(`input-food`, state.food);
+      setVal(`input-utilities`, state.utilities);
+      setVal(`input-savings`, state.savings);
+      setVal(`plan-maintenance`, state.planMaintenance);
+      setVal(`plan-creative`, state.planCreative);
+      setVal(`plan-relation`, state.planRelation);
+
+      if (state.spotlight) {
+        setSpeakerSpotlight(state.spotlight);
+      }
+    }
+
+    function scheduleSaveState() {
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(async function () {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          try {
+            await window.notebookAppApi.setAppState(gatherAppState());
+          } catch (e) {
+            // Silently ignore transient host persistence error
+          }
+        }
+      }, 350);
+    }
+
+    async function saveAllUserWork() {
+      const statusEl = document.getElementById(`save-status`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(gatherAppState());
+          if (statusEl) statusEl.textContent = `診断結果とプランを保存しました`;
+        } catch (e) {
+          if (statusEl) statusEl.textContent = `保存中にエラーが発生しました`;
+        }
+      } else {
+        if (statusEl) statusEl.textContent = `入力内容を反映しました`;
+      }
+    }
+
+    function resetWorkbench(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `もう一度押すと初期化`;
+        setTimeout(function () {
+          if (btn) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `初期値に戻す`;
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `初期値に戻す`;
+      }
+      applyAppState({
+        spotlight: `all`,
+        simIncome: `30`,
+        simRatio: `100`,
+        takehome: `30`,
+        housing: `8`,
+        food: `5.5`,
+        utilities: `4.5`,
+        savings: `5`,
+        planMaintenance: ``,
+        planCreative: ``,
+        planRelation: ``
+      });
+      updateWealthSim();
+      updateBaselineTool();
+      const statusEl = document.getElementById(`save-status`);
+      if (statusEl) statusEl.textContent = `初期値にリセットしました`;
+      scheduleSaveState();
+    }
+
+    function setupScrollReveal() {
+      const items = document.querySelectorAll(`.reveal-item`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach(function (el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      document.documentElement.classList.add(`reveal-ready`);
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      items.forEach(function (el) {
+        observer.observe(el);
+      });
+    }
+
+    async function initArticle() {
+      setupScrollReveal();
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            applyAppState(saved);
+          }
+        } catch (e) {
+          // Proceed with default values
+        }
+      }
+      updateWealthSim();
+      updateBaselineTool();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initArticle);
+  </script>
+</body>
+</html>
