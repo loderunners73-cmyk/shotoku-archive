@@ -1,0 +1,2264 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>「確実な80点の安定」か、「0点かもしれない150点の賭け」か——人生の選択をめぐる特集座談会</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: unbleached linen and river clay */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+      --surface-paper: #faf8f3;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #555148;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data series & speaker inks (AA-safe on linen & washi) */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #75572b;
+      --data-5: #2f4858;
+      --data-6: #663d4a;
+      --data-context: #c7bfb0;
+
+      /* Semantic */
+      --positive: #3d5a3b;
+      --warning: #8a5a14;
+      --focus: #1c1b18;
+
+      /* Fonts */
+      --font-headline: 'Shippori Mincho', 'Noto Sans JP', serif;
+      --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans JP', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 2px solid var(--secondary);
+      --rule-cinnabar-left: 2px solid var(--tertiary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.35vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: var(--secondary);
+      text-underline-offset: 0.25em;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout shell */
+    .article-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+    }
+    .article-shell * {
+      min-width: 0;
+    }
+
+    /* Masthead */
+    .masthead {
+      border-bottom: var(--rule-sumi);
+      padding-bottom: var(--space-xl);
+      margin-bottom: var(--space-xl);
+    }
+    .masthead-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-lg);
+    }
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .kicker-ascii {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+    }
+    .kicker-jp {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.02em;
+    }
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.16em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      flex-shrink: 0;
+      user-select: none;
+    }
+    .article-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.24;
+      letter-spacing: -0.01em;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+      max-width: 24ch;
+    }
+    .article-subtitle {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg);
+      max-width: 48ch;
+    }
+
+    /* Editorial Moderator Intro */
+    .moderator-intro {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      max-width: 65ch;
+    }
+    .moderator-label {
+      display: inline-block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+      letter-spacing: 0.04em;
+    }
+    .moderator-intro p {
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .moderator-intro p + p {
+      margin-top: var(--space-md);
+    }
+
+    /* Premise Strip */
+    .premise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .washi-card--moss {
+      border-left: var(--rule-moss-left);
+    }
+    .washi-card--cinnabar {
+      border-left: var(--rule-cinnabar-left);
+    }
+    .washi-card__tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .washi-card--cinnabar .washi-card__tag {
+      color: var(--tertiary);
+    }
+    .washi-card__title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .washi-card__desc {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+
+    /* Two-column editorial layout for reading + quiet sticky TOC/Speaker index */
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+      gap: var(--space-2xl);
+      align-items: start;
+    }
+    .editorial-rail {
+      position: sticky;
+      top: var(--space-lg);
+      border-top: var(--rule-sumi);
+      padding-top: var(--space-md);
+    }
+    .rail-section + .rail-section {
+      margin-top: var(--space-xl);
+      border-top: var(--rule-linen);
+      padding-top: var(--space-md);
+    }
+    .rail-heading {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-sm);
+      letter-spacing: 0.04em;
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .toc-link {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      text-decoration: none;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      line-height: 1.45;
+      padding: var(--space-xs) var(--space-sm);
+      border-left: 2px solid transparent;
+      transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+      min-height: 44px;
+      align-items: center;
+    }
+    .toc-link:hover {
+      color: var(--on-surface);
+      background-color: var(--surface-container-low);
+    }
+    .toc-link.is-active {
+      color: var(--on-surface);
+      font-weight: 600;
+      border-left-color: var(--tertiary);
+      background-color: var(--surface-container-low);
+    }
+    .toc-num {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    /* Speaker filter pills in rail & mobile bar */
+    .speaker-filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .speaker-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: transparent;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .speaker-btn:hover {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+    .speaker-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .speaker-btn.is-active .speaker-btn__role {
+      color: var(--surface-container);
+    }
+    .speaker-btn__name {
+      font-weight: 600;
+    }
+    .speaker-btn__role {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .speaker-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: var(--rounded);
+      margin-right: var(--space-sm);
+      flex-shrink: 0;
+    }
+
+    /* Cast Directory */
+    .cast-section {
+      margin-bottom: var(--space-2xl);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-linen);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .cast-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .cast-card {
+      background: var(--surface-container-low);
+      border-left: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .cast-card[data-speaker="smith"] { border-left-color: var(--data-5); }
+    .cast-card[data-speaker="omae"] { border-left-color: var(--data-3); }
+    .cast-card[data-speaker="sato"] { border-left-color: var(--data-1); }
+    .cast-card[data-speaker="kurokawa"] { border-left-color: var(--data-2); }
+    .cast-card[data-speaker="kirishima"] { border-left-color: var(--data-6); }
+    .cast-card[data-speaker="yuki"] { border-left-color: var(--data-4); }
+
+    .cast-card__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .cast-card__name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+    .cast-card__tag {
+      font-size: 0.75rem;
+      padding: 2px 6px;
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded);
+      white-space: nowrap;
+    }
+    .cast-card__role {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .cast-card__bio {
+      margin: var(--space-xs) 0 0;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+    }
+
+    /* Mobile speaker filter strip (shown below 960px) */
+    .mobile-filter-bar {
+      display: none;
+      margin-bottom: var(--space-xl);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+    }
+    .mobile-filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .mobile-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .mobile-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Thematic Discussion Chapter */
+    .chapter {
+      padding-top: var(--space-xl);
+      margin-top: var(--space-xl);
+      border-top: var(--rule-sumi);
+    }
+    .chapter:first-of-type {
+      margin-top: 0;
+    }
+    .chapter-header {
+      margin-bottom: var(--space-lg);
+      max-width: 65ch;
+    }
+    .chapter-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--tertiary);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .chapter-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.32;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .chapter-lead {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: 1.0625rem;
+      color: var(--secondary);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* Moderator Question Box (論点提示) */
+    .prompt-box {
+      background: var(--surface-paper);
+      border: 1px solid var(--outline);
+      border-left: 4px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+      max-width: 65ch;
+    }
+    .prompt-box__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-xs);
+      width: 100%;
+    }
+    .prompt-box__badge {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .prompt-box p {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--on-surface);
+    }
+
+    /* Dialogue Flow (Each Participant's Opinion) */
+    .dialogue-stream {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      max-width: 65ch;
+    }
+    .speech-card {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      transition: opacity var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .speech-card[data-speaker="smith"] { border-left-color: var(--data-5); }
+    .speech-card[data-speaker="omae"] { border-left-color: var(--data-3); }
+    .speech-card[data-speaker="sato"] { border-left-color: var(--data-1); }
+    .speech-card[data-speaker="kurokawa"] { border-left-color: var(--data-2); }
+    .speech-card[data-speaker="kirishima"] { border-left-color: var(--data-6); }
+    .speech-card[data-speaker="yuki"] { border-left-color: var(--data-4); }
+
+    .speech-card.is-dimmed {
+      opacity: 0.34;
+    }
+    .speech-card.is-highlighted {
+      background: var(--surface-paper);
+      box-shadow: 0 0 0 1px var(--outline);
+    }
+
+    .speech-card__header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+    }
+    .speech-card__identity {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .speech-card__name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+    }
+    .speech-card__role {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .speech-card__stance {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--secondary);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .speech-card[data-speaker="kurokawa"] .speech-card__stance {
+      color: var(--tertiary);
+    }
+    .speech-card__body {
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.85;
+    }
+    .speech-card__body p {
+      margin: 0;
+    }
+    .speech-card__body p + p {
+      margin-top: var(--space-sm);
+    }
+
+    /* Pull Quote (Editorially highlighted core utterance) */
+    .pull-quote {
+      margin: var(--space-xl) 0;
+      padding: var(--space-lg) var(--space-xl);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      background: var(--background);
+      max-width: 65ch;
+    }
+    .pull-quote__text {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.625rem);
+      line-height: 1.55;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .pull-quote__attr {
+      font-size: 0.875rem;
+      color: var(--tertiary);
+      font-weight: 600;
+      margin: 0;
+    }
+
+    /* Turning Point Callout */
+    .turning-point {
+      margin: var(--space-xl) 0;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container);
+      border-left: var(--rule-cinnabar-left);
+      border-radius: var(--rounded);
+      max-width: 65ch;
+    }
+    .turning-point__label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .turning-point p {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.75;
+      color: var(--on-surface);
+    }
+
+    /* Inline Analytical Figures */
+    .figure-block {
+      margin: var(--space-xl) 0;
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-top: var(--rule-sumi);
+      padding: var(--space-lg);
+      max-width: 72ch;
+    }
+    .figure-block__header {
+      margin-bottom: var(--space-md);
+    }
+    .figure-block__kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-block__title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .figure-block__caption {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+    .figure-svg-wrap {
+      width: 100%;
+      overflow: hidden;
+      margin: var(--space-md) 0;
+    }
+    .figure-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .figure-block__source {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      border-top: var(--rule-linen);
+      padding-top: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    /* Interactive Domain Strategy Workbench (Embedded inside Chapter 3) */
+    .workbench {
+      margin: var(--space-xl) 0;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      max-width: 72ch;
+    }
+    .workbench__header {
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .workbench__tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .domain-tab {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .domain-tab:hover {
+      border-color: var(--outline);
+      background: var(--surface-paper);
+    }
+    .domain-tab.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .workbench__panel {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .wb-metric {
+      background: var(--surface-paper);
+      border-left: 2px solid var(--secondary);
+      padding: var(--space-md);
+    }
+    .wb-metric--alert {
+      border-left-color: var(--tertiary);
+    }
+    .wb-metric__label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .wb-metric__value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .wb-metric__detail {
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .wb-advisor-note {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--background);
+      border-top: var(--rule-linen);
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      color: var(--on-surface);
+    }
+
+    /* Synthesis & 3-Layer Framework */
+    .framework-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin: var(--space-xl) 0;
+    }
+    .framework-card {
+      background: var(--surface-container-low);
+      border-top: 2px solid var(--outline);
+      padding: var(--space-lg);
+    }
+    .framework-card__num {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--tertiary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .framework-card__title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .framework-card__text {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.75;
+      color: var(--on-surface);
+    }
+
+    /* Domain Action Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: var(--space-xl) 0;
+    }
+    .editorial-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    .editorial-table thead th {
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 700;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      white-space: nowrap;
+    }
+    .editorial-table tbody td {
+      border-bottom: var(--rule-linen);
+      padding: var(--space-md);
+      vertical-align: top;
+      line-height: 1.7;
+      color: var(--on-surface);
+    }
+    .editorial-table tbody td strong {
+      font-family: var(--font-headline);
+      font-weight: 600;
+    }
+
+    /* Next Steps & Interactive Reader Reflection Worksheet */
+    .next-steps {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-xl);
+      border-top: 2px solid var(--outline);
+    }
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin: var(--space-lg) 0 var(--space-2xl);
+      max-width: 65ch;
+    }
+    .question-item {
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .question-item__num {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--secondary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .question-item__title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .question-item__desc {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      color: var(--on-surface-variant);
+    }
+
+    /* Worksheet Form */
+    .worksheet {
+      background: var(--surface-paper);
+      border: 1px solid var(--outline);
+      padding: var(--space-xl);
+      max-width: 72ch;
+    }
+    .worksheet__title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.375rem;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .worksheet__sub {
+      margin: 0 0 var(--space-lg);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      line-height: 1.6;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .field-select {
+      padding-right: var(--space-xl);
+      min-height: 44px;
+    }
+    .field-input {
+      min-height: 44px;
+    }
+    .field-textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      border-color: var(--outline);
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .regret-choices {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .regret-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .regret-option input[type="radio"] {
+      margin-top: 4px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+    .regret-option__text {
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+
+    .worksheet-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--rule-linen);
+    }
+    .btn-primary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover {
+      background: var(--on-surface-variant);
+      border-color: var(--on-surface-variant);
+    }
+    .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .worksheet-status {
+      font-size: 0.875rem;
+      color: var(--positive);
+      font-weight: 600;
+      min-height: 1.5em;
+    }
+
+    /* Footer */
+    .article-footer {
+      margin-top: var(--space-3xl);
+      padding-top: var(--space-lg);
+      border-top: var(--rule-linen);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 960px) {
+      .editorial-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+      }
+      .editorial-rail {
+        display: none;
+      }
+      .mobile-filter-bar {
+        display: block;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .article-shell {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      }
+      .masthead-top {
+        flex-direction: column-reverse;
+        gap: var(--space-md);
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        padding: var(--space-xs) var(--space-sm);
+      }
+      .speech-card, .prompt-box, .figure-block, .workbench, .worksheet {
+        padding: var(--space-md);
+      }
+      .pull-quote {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="article-shell">
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="masthead-top">
+        <div>
+          <div class="masthead-meta">
+            <span class="kicker-ascii">ROUNDTABLE ISSUE / 2026.12</span>
+            <span class="kicker-jp">特集座談会・意思決定の構造を問う</span>
+          </div>
+          <h1 class="article-title">「確実な80点」の安定か、「0点かもしれない150点」の賭けか</h1>
+          <p class="article-subtitle">仕事、引っ越し、新しい挑戦——人生の分岐点に立つとき、人は何を守り、どこまで踏み出せるのか。6人の対話から見えた「後悔を引き受けられる選択」の設計図。</p>
+        </div>
+        <div class="seal-stamp" aria-hidden="true">特別対談</div>
+      </div>
+
+      <div class="moderator-intro">
+        <span class="moderator-label">進行・編集より｜問題設定</span>
+        <p>仕事を変えるか、今の職場にとどまるか。思い切って新しい街へ引っ越すか、慣れた環境を守るか。あるいは、週末を使って未経験の領域に飛び込むか。人生の大きな選択を前にしたとき、私たちの頭の中にはしばしば、対照的な二つの選択肢が浮かびます。</p>
+        <p>ひとつは、大失敗を避けて心の平穏を積み上げる「確実な80点」の道。もうひとつは、外れればすべてを失うかもしれないリスクを承知で「もしかしたら大化けするかも」という高揚感に賭ける「150点」の道です。本座談会では、経済学、金融リスク管理、精神医学、クリエイティブの専門家に加え、家族の暮らしを支える生活者、そしてこれから一人暮らしと進路の選択に直面する大学生の6名にお集まりいただき、この二択の本質を4つのテーマに沿って徹底的に語り合っていただきました。</p>
+      </div>
+
+      <div class="premise-grid">
+        <div class="washi-card washi-card--moss">
+          <div class="washi-card__tag">OPTION A / 80PT</div>
+          <h2 class="washi-card__title">確実に80点が取れる安定した道</h2>
+          <p class="washi-card__desc">大失敗さえ避けられれば十分幸せ。リスクを背負ってメンタルを削るより、着実に安心を積み上げたいという堅実な立場。</p>
+        </div>
+        <div class="washi-card washi-card--cinnabar">
+          <div class="washi-card__tag">OPTION B / 150PT OR 0PT</div>
+          <h2 class="washi-card__title">0点になるかもしれない150点の賭け</h2>
+          <p class="washi-card__desc">無難にまとまる人生より、外れてもいいから「もしかしたら大化けするかも」というワクワクに賭けたいという挑戦の立場。</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- MOBILE FILTER BAR -->
+    <div class="mobile-filter-bar" aria-label="参加者の発言をハイライト">
+      <div class="rail-heading">特定の発言者をハイライトして読む</div>
+      <div class="mobile-filter-pills" id="mobile-filter-pills">
+        <button type="button" class="mobile-pill is-active" data-filter="all" onclick="setSpeakerFilter('all')">全員を表示</button>
+        <button type="button" class="mobile-pill" data-filter="smith" onclick="setSpeakerFilter('smith')">スミス</button>
+        <button type="button" class="mobile-pill" data-filter="omae" onclick="setSpeakerFilter('omae')">大前</button>
+        <button type="button" class="mobile-pill" data-filter="sato" onclick="setSpeakerFilter('sato')">佐藤</button>
+        <button type="button" class="mobile-pill" data-filter="kurokawa" onclick="setSpeakerFilter('kurokawa')">黒川</button>
+        <button type="button" class="mobile-pill" data-filter="kirishima" onclick="setSpeakerFilter('kirishima')">霧島</button>
+        <button type="button" class="mobile-pill" data-filter="yuki" onclick="setSpeakerFilter('yuki')">ユウキ</button>
+      </div>
+    </div>
+
+    <!-- MAIN EDITORIAL GRID -->
+    <div class="editorial-grid">
+      <!-- LEFT STICKY RAIL -->
+      <aside class="editorial-rail" aria-label="目次と発言者フィルター">
+        <div class="rail-section">
+          <h2 class="rail-heading">INDEX｜議論の構成</h2>
+          <ul class="toc-list">
+            <li><a href="#cast" class="toc-link"><span class="toc-num">00</span><span>座談会の参加者</span></a></li>
+            <li><a href="#theme-1" class="toc-link"><span class="toc-num">01</span><span>期待値と生活防衛の衝突</span></a></li>
+            <li><a href="#theme-2" class="toc-link"><span class="toc-num">02</span><span>挑戦しない後悔 vs 生活の現実</span></a></li>
+            <li><a href="#theme-3" class="toc-link"><span class="toc-num">03</span><span>分割できない選択の突破法</span></a></li>
+            <li><a href="#theme-4" class="toc-link"><span class="toc-num">04</span><span>安全網とワクワクの合意点</span></a></li>
+            <li><a href="#summary" class="toc-link"><span class="toc-num">05</span><span>総括とネクストステップ</span></a></li>
+          </ul>
+        </div>
+
+        <div class="rail-section">
+          <h2 class="rail-heading">SPEAKER｜発言を追う</h2>
+          <div class="speaker-filter-group" id="desktop-filter-group">
+            <button type="button" class="speaker-btn is-active" data-filter="all" onclick="setSpeakerFilter('all')">
+              <span><span class="speaker-dot" style="background: var(--outline);"></span><span class="speaker-btn__name">全員の対話を読む</span></span>
+              <span class="speaker-btn__role">全6名</span>
+            </button>
+            <button type="button" class="speaker-btn" data-filter="smith" onclick="setSpeakerFilter('smith')">
+              <span><span class="speaker-dot" style="background: var(--data-5);"></span><span class="speaker-btn__name">ジョン・スミス</span></span>
+              <span class="speaker-btn__role">経済学者</span>
+            </button>
+            <button type="button" class="speaker-btn" data-filter="omae" onclick="setSpeakerFilter('omae')">
+              <span><span class="speaker-dot" style="background: var(--data-3);"></span><span class="speaker-btn__name">大前 智也</span></span>
+              <span class="speaker-btn__role">金融アナリスト</span>
+            </button>
+            <button type="button" class="speaker-btn" data-filter="sato" onclick="setSpeakerFilter('sato')">
+              <span><span class="speaker-dot" style="background: var(--data-1);"></span><span class="speaker-btn__name">佐藤 恵美</span></span>
+              <span class="speaker-btn__role">生活者・母</span>
+            </button>
+            <button type="button" class="speaker-btn" data-filter="kurokawa" onclick="setSpeakerFilter('kurokawa')">
+              <span><span class="speaker-dot" style="background: var(--data-2);"></span><span class="speaker-btn__name">黒川 龍也</span></span>
+              <span class="speaker-btn__role">ゲームP</span>
+            </button>
+            <button type="button" class="speaker-btn" data-filter="kirishima" onclick="setSpeakerFilter('kirishima')">
+              <span><span class="speaker-dot" style="background: var(--data-6);"></span><span class="speaker-btn__name">霧島 聡</span></span>
+              <span class="speaker-btn__role">精神科医</span>
+            </button>
+            <button type="button" class="speaker-btn" data-filter="yuki" onclick="setSpeakerFilter('yuki')">
+              <span><span class="speaker-dot" style="background: var(--data-4);"></span><span class="speaker-btn__name">ユウキ</span></span>
+              <span class="speaker-btn__role">大学1年生</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN NARRATIVE COLUMN -->
+      <main>
+        <!-- CAST SECTION -->
+        <section id="cast" class="cast-section">
+          <span class="section-kicker">PARTICIPANTS</span>
+          <h2 class="section-heading">議論を交わす6名のプロフィール</h2>
+          <p style="max-width: 65ch; color: var(--on-surface-variant); margin: 0;">理論、資本管理、臨床心理、事業創造、生活実務、そして若者の等身大の視点。立場の異なる6名が、それぞれの現実と哲学を持ち寄りました。</p>
+
+          <div class="cast-grid">
+            <article class="cast-card" data-speaker="smith">
+              <div class="cast-card__head">
+                <span class="cast-card__name">ジョン・スミス</span>
+                <span class="cast-card__tag">期待値・オプション</span>
+              </div>
+              <span class="cast-card__role">経済学者</span>
+              <p class="cast-card__bio">行動経済学と市場理論の重鎮。データとインセンティブから意思決定の構造を解剖し、「現状維持に潜む機会費用」を鋭く突く。</p>
+            </article>
+
+            <article class="cast-card" data-speaker="omae">
+              <div class="cast-card__head">
+                <span class="cast-card__name">大前 智也</span>
+                <span class="cast-card__tag">破産確率・撤退基準</span>
+              </div>
+              <span class="cast-card__role">金融アナリスト</span>
+              <p class="cast-card__bio">データとリスク管理の専門家。「0点を引いたときの生活防衛ライン」を厳しく査定し、感情に流されない戦略設計を説く。</p>
+            </article>
+
+            <article class="cast-card" data-speaker="sato">
+              <div class="cast-card__head">
+                <span class="cast-card__name">佐藤 恵美</span>
+                <span class="cast-card__tag">生活防衛・暮らし</span>
+              </div>
+              <span class="cast-card__role">生活者（42歳・2児の母／パート勤務）</span>
+              <p class="cast-card__bio">スーパーのパートと子育てを両立する生活者の代弁者。日々の食卓や家賃、子どもの将来というシビアな現実から論じる。</p>
+            </article>
+
+            <article class="cast-card" data-speaker="kurokawa">
+              <div class="cast-card__head">
+                <span class="cast-card__name">黒川 龍也</span>
+                <span class="cast-card__tag">挑戦・プロトタイプ</span>
+              </div>
+              <span class="cast-card__role">ゲームプロデューサー</span>
+              <p class="cast-card__bio">数々のヒット作を手がけてきた事業家。「無難な80点では心は動かない」と語り、小さく試しながら150点を獲りに行く姿勢を示す。</p>
+            </article>
+
+            <article class="cast-card" data-speaker="kirishima">
+              <div class="cast-card__head">
+                <span class="cast-card__name">霧島 聡</span>
+                <span class="cast-card__tag">深層心理・納得感</span>
+              </div>
+              <span class="cast-card__role">精神科医</span>
+              <p class="cast-card__bio">心の機微を読み解く臨床家。「点数は誰が採点しているのか」「どの後悔なら引き受けられるか」と、選択の背後にある心を照らす。</p>
+            </article>
+
+            <article class="cast-card" data-speaker="yuki">
+              <div class="cast-card__head">
+                <span class="cast-card__name">ユウキ</span>
+                <span class="cast-card__tag">当事者の迷い</span>
+              </div>
+              <span class="cast-card__role">大学1年生（19歳・一人暮らし開始）</span>
+              <p class="cast-card__bio">静岡県から上京し、初めて自分で人生を選ぶ岐路に立つ文学部生。失敗への恐れと「何者かになりたい」思いの間で率直に問いを投げる。</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- THEME 1 -->
+        <section id="theme-1" class="chapter">
+          <div class="chapter-header">
+            <span class="chapter-num">THEME 01</span>
+            <h2 class="chapter-title">「80点の安心」は本当に確実で、「0点のリスク」はどこまで許されるのか？</h2>
+            <p class="chapter-lead">期待値・生活防衛・採点基準をめぐる最初の分解</p>
+          </div>
+
+          <div class="prompt-box">
+            <div class="prompt-box__eyebrow">
+              <span>進行役からの問いかけ</span>
+              <span class="prompt-box__badge">論点提示 01</span>
+            </div>
+            <p>まずは議論の前提を整理したいと思います。「確実に80点が取れる安定した道」と「0点になるかもしれないが150点が狙える賭け」。期待値やリスク管理の物差しで見ると、この二つの選択肢はそもそもどう分解できるのでしょうか。また、「仕事」「引っ越し」「趣味の挑戦」といった性質の異なる選択を、すべて同じ基準で語ってよいものなのでしょうか。</p>
+          </div>
+
+          <div class="dialogue-stream">
+            <article class="speech-card" data-speaker="smith">
+              <header class="speech-card__header">
+                <div class="speech-card__identity">
+                  <span class="speech-card__name">ジョン・スミス</span>
+                  <span class="speech-card__role">経済学者</span>
+                </div>
+                <span class="speech-card__stance">プロスペクト理論と「80点の劣化」</span>
+              </header>
+              <div class="speech-card__body">
+                <p>数字は嘘をつきません。この二択を経済学の第一原理で分解すれば、本質は「確率の明示されないギャンブル」と「限界効用逓減」の衝突です。まず、150点と0点の賭けは成功確率が書かれていませんね。仮に勝率50%でも期待値は75点で、確実な80点に負ける。さらにプロスペクト理論が示す通り、人間は80点から150点へ70点増える喜びより、80点から0点へ転落する痛みを2倍以上重く感じます。要するに、インセンティブの問題なのです。</p>
+                <p>ただし、私が指摘したいのは逆の盲点です。「確実に80点が取れる」という前提そのものが怪しい。市場環境が変われば、昨日の80点は明日の30点に目減りします。リスクゼロに見える現状維持こそ、実はインフレに負ける現金預金と同じ「隠れたマイナス金利」なのですよ。</p>
+              </div>
+            </article>
+
+            <article class="speech-card" data-speaker="omae">
+              <header class="speech-card__header">
+                <div class="speech-card__identity">
+                  <span class="speech-card__name">大前 智也</span>
+                  <span class="speech-card__role">金融アナリスト</span>
+                </div>
+                <span class="speech-card__stance">破産確率と領域の分離</span>
+              </header>
+              <div class="speech-card__body">
+                <p>スミス教授の期待値分析に同意しつつ、リスク管理の実務から「0点の定義」を分解すべきだと考えます。投資の世界には「破産確率」という概念があります。1回の失敗で市場から退場する賭けは、どれほど期待値が高くても絶対にとってはいけません。</p>
+                <p>今回のテーマには「仕事、引っ越し、趣味の挑戦」と3つの領域が並んでいますよね。これを一括りにするのは危険です。趣味の挑戦なら、0点になっても失うのは数万円と週末の時間だけで再起可能です。しかし、仕事や引っ越しで0点を引けば、収入途絶や生活基盤の崩壊に直結します。「ワクワクに賭けたい」という感情的な判断は危険です。まずは「0点を引いたとき、何ヶ月無収入で耐えられるか」という生活防衛資金のデータを確定させるのが先決です。</p>
+              </div>
+            </article>
+
+            <article class="speech-card" data-speaker="sato">
+              <header class="speech-card__header">
+                <div class="speech-card__identity">
+                  <span class="speech-card__name">佐藤 恵美</span>
+                  <span class="speech-card__role">生活者（2児の母）</span>
+                </div>
+                <span class="speech-card__stance">80点の生活を守る覚悟</span>
+              </header>
+              <div class="speech-card__body">
+                <p>まあ、大前さんの仰る通り！ 私、まさに「80点派」の気持ちがよく分かります。だって、150点に賭けて0点になったら、その日のスーパーの買い物や家賃、子供たちの学費はどうなるんですか？ 「ワクワクに賭けたい」なんて言えるのは、後ろに誰も背負っていない人か、失敗しても実家が助けてくれる人だけじゃないかしら。</p>
+                <p>私もパート先で「もっと時給が高い不安定な仕事に変えようかな」って一瞬迷うことはありますよ。でもね、万が一シフトが減らされたらって考えると、メンタルが削られる前に胃が痛くなっちゃうの。80点で十分幸せっていうのは、決して逃げじゃないと思うんです。毎日のご飯がちゃんと食べられて、家族が笑っていられる「着実な安心」を守る方が、よっぽど覚悟がいることなんじゃないでしょうか。</p>
+              </div>
+            </article>
+
+            <article class="speech-card" data-speaker="kurokawa">
+              <header class="speech-card__header">
+                <div class="speech-card__identity">
+                  <span class="speech-card__name">黒川 龍也</span>
+                  <span class="speech-card__role">ゲームプロデューサー</span>
+                </div>
+                <span class="speech-card__stance">経験値が残る挑戦の設計</span>
+              </header>
+              <div class="speech-card__body">
+                <p>佐藤さんの「家族を守る覚悟」はリスペクトする。だが、俺はあえて150点派として言わせてもらうぞ。無難な80点狙いじゃ、人生もビジネスも誰の心も動かせないんだよ。ゲーム開発でも同じだ。前作の延長で「確実に80点が取れる続編」を作れば、最初はそこそこ売れるかもしれない。だが、ユーザーはすぐに飽きて離れていく。スミス教授も言った通り、世の中は常に動いているから、80点を維持しようとした瞬間に緩やかな衰退が始まるんだ。</p>
+                <p>それに、150点狙いの人間は「ただの丁半博打」を打ってるわけじゃない。外れても0点にならず、経験値や人脈という「30点の底上げ」が残るように設計して飛び込むんだよ。ワクワクに賭けるってのは、自分の人生の主導権を他人の採点表から奪い返す行為なんだ。</p>
+              </div>
+            </article>
+
+            <article class="speech-card" data-speaker="kirishima">
+              <header class="speech-card__header">
+                <div class="speech-card__identity">
+                  <span class="speech-card__name">霧島 聡</span>
+                  <span class="speech-card__role">精神科医</span>
+                </div>
+                <span class="speech-card__stance">「採点者の正体」を問う</span>
+              </header>
+              <div class="speech-card__body">
+                <p>皆さんの議論を伺っていて、とても興味深い構造が見えてきました。実は、80点派の「メンタルを削りたくない」という願いも、150点派の「ワクワクに賭けたい」という願いも、根底では同じもの――つまり「自分の心を守り、生かしたい」という防衛と自己実現の欲求につながっているように感じます。</p>
+                <p>ただ、少し立ち止まって考えてみたいのですが、皆さんが前提にしている「80点」や「150点」という点数は、一体誰が採点しているのでしょうか？ 収入や世間体といった他者の物差しを基準にすると、80点では「まだ足りない」と焦り、150点を狙えば「落ちたら終わりだ」と恐怖に怯えることになります。あなたがその選択をするとき、心の奥で一番恐れているのは「失敗そのもの」なのか、それとも「失敗して誰かに笑われること」なのか、そこを見つめる必要があるかもしれませんね。</p>
+              </div>
+            </article>
+
+            <article class="speech-card" data-speaker="yuki">
+              <header class="speech-card__header">
+                <div class="speech-card__identity">
+                  <span class="speech-card__name">ユウキ</span>
+                  <span class="speech-card__role">大学1年生・一人暮らし</span>
+                </div>
+                <span class="speech-card__stance">資本の乏しい初心者の迷い</span>
+              </header>
+              <div class="speech-card__body">
+                <p>あの、すみません……皆さんの話を聞いていて、頭の中がすごく整理されてきたんですけど、同時に余計に迷ってしまって……。私、まだ大学1年生で一人暮らしを始めたばかりなので、大きな失敗をして取り返しがつかなくなるのが本当に怖いんです。だから気持ちはすごく80点派に近いんですけど、黒川さんの「無難な80点は衰退する」っていう言葉も胸に刺さって……。</p>
+                <p>あの、黒川さんや大前さんに質問なんですけど、私みたいな経験も貯金もない初心者でも、「0点になっても致命傷にならないような150点の狙い方」って、現実にあるんでしょうか……？ それとも、若いうちは貯金がなくても思い切って賭けるべきなんでしょうか……？</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- FIGURE 1: Prospect Theory & Hidden Cost of Static 80 -->
+          <figure class="figure-block">
+            <figcaption class="figure-block__header">
+              <span class="figure-block__kicker">ANALYTICAL DIAGRAM 01</span>
+              <h3 class="figure-block__title">なぜ「80点」を選びたくなるのか——損失回避の非対称性と、現状維持の目減り</h3>
+              <p class="figure-block__caption">人は+70点の喜びよりも-80点の痛みを2倍以上重く感じる一方（左）、変化する環境下では「動かない80点」自体が時間とともに価値を失っていく（右）。</p>
+            </figcaption>
+            <div class="figure-svg-wrap">
+              <svg viewBox="0 0 720 260" role="img" aria-label="プロスペクト理論の心理的価値の非対称性と、環境変化による80点の相対的目減りを示す図">
+                <!-- Left panel: Prospect asymmetry -->
+                <rect x="8" y="8" width="336" height="244" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+                <text x="24" y="34" font-family="var(--font-headline)" font-size="14" font-weight="600" fill="var(--on-surface)">心理的な重み（基準点＝現在の80点）</text>
+                <line x1="36" y1="138" x2="320" y2="138" stroke="var(--outline)" stroke-width="1"></line>
+                <line x1="176" y1="54" x2="176" y2="232" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"></line>
+                <text x="182" y="130" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">80点（現在地）</text>
+                <!-- Gain bar -->
+                <rect x="206" y="86" width="56" height="52" fill="var(--data-1)"></rect>
+                <text x="234" y="76" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--data-1)">+70点の喜び</text>
+                <text x="234" y="116" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-primary)">150点</text>
+                <!-- Loss bar (2x+ deeper) -->
+                <rect x="92" y="138" width="56" height="94" fill="var(--data-2)"></rect>
+                <text x="120" y="182" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-primary)">0点</text>
+                <text x="120" y="246" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--data-2)">-80点の痛み（2倍超）</text>
+
+                <!-- Right panel: Hidden erosion of static 80 -->
+                <rect x="364" y="8" width="348" height="244" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+                <text x="380" y="34" font-family="var(--font-headline)" font-size="14" font-weight="600" fill="var(--on-surface)">時間経過による「80点」の目減り</text>
+                <line x1="396" y1="210" x2="684" y2="210" stroke="var(--outline)" stroke-width="1"></line>
+                <line x1="396" y1="68" x2="684" y2="68" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"></line>
+                <text x="404" y="62" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">想定していた「確実な80点」</text>
+                <!-- Adaptive 80 / Options path -->
+                <path d="M 396 112 Q 520 106, 674 82" fill="none" stroke="var(--data-1)" stroke-width="2.5"></path>
+                <text x="560" y="78" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--data-1)">選択肢を増やす動き</text>
+                <!-- Static 80 erosion path -->
+                <path d="M 396 112 Q 520 132, 674 176" fill="none" stroke="var(--data-2)" stroke-width="2.5"></path>
+                <text x="530" y="192" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--data-2)">完全な現状維持（機会費用の蓄積）</text>
+                <circle cx="396" cy="112" r="4" fill="var(--on-surface)"></circle>
+                <text x="396" y="228" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">現在</text>
+                <text x="652" y="228" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">3〜10年後</text>
+              </svg>
+            </div>
+            <div class="figure-block__source">座談会第1幕におけるスミス教授・黒川氏・大前氏の論点をもとに編集部作成</div>
+          </figure>
+        </section>
+
+        <!-- THEME 2 -->
+        <section id="theme-2" class="chapter">
+          <div class="chapter-header">
+            <span class="chapter-num">THEME 02</span>
+            <h2 class="chapter-title">「挑戦しない緩慢な後悔」vs「経験値では卵も家賃も買えない現実」</h2>
+            <p class="chapter-lead">生存者バイアスと機会費用が正面衝突する</p>
+          </div>
+
+          <div class="prompt-box">
+            <div class="prompt-box__eyebrow">
+              <span>進行役からの問いかけ</span>
+              <span class="prompt-box__badge">論点提示 02</span>
+            </div>
+            <p>ユウキさんから「経験も貯金もない場合、どう賭ければいいのか」という切実な問いが投げかけられました。黒川さんは先ほど「外れても経験値が残る」と語られましたが、それは結果として立ち直れた人の綺麗事ではないでしょうか。生活や人間関係、メンタルが削られる現実の痛みを引き受けてまで、150点に賭ける正当性はどこにあるのか。お二人の立場を中心に、さらに踏み込んで議論したいと思います。</p>
+          </div>
+
+          <div class="dialogue-stream">
+            <article class="speech-card" data-speaker="kurokawa">
+              <header class="speech-card__header">
+                <div class="speech-card__identity">
+                  <span class="speech-card__name">黒川 龍也</span>
+                  <span class="speech-card__role">ゲームプロデューサー</span>
+                </div>
+                <span class="speech-card__stance">40〜50代で訪れる後悔の崩壊</span>
+              </header>
+              <div class="speech-card__body">
+                <p>ユウキくん、貯金がないならなおさら守るものなんてないじゃないか！ 佐藤さんや大前さんの言う「破産」や「生活防衛」は確かに正論に聞こえる。だがな、俺が現場で一番見てきた残酷な現実は、20代・30代で「確実な80点」を選んだ人間が、40代・50代になって「俺の人生、何一つ自分の意思で賭けたことがない」と気づいた瞬間に訪れる、取り返しのつかないメンタルの崩壊だぞ！</p>
+                <p>その頃には体力も身軽さも失われて、本当に身動きが取れなくなる。「リスクを背負ってメンタルを削る」と言うが、挑戦しないまま緩やかに腐っていく方がよっぽど心を殺すんだよ。経験値っていうのはな、失敗の痛みごと自分の血肉にするからこそ、次の勝負で150点を叩き出す武器になるんだ！</p>
+              </div>
+            </article>
+
+            <article class="speech-card" data-speaker="sato">
+              <header class="speech-card__header">
+                <div class="speech-card__identity">
+                  <span class="speech-card__name">佐藤 恵美</span>
+                  <span class="speech-card__role">生活者（2児の母）</span>
+                </div>
+                <span class="speech-card__stance">生活者が突きつける暮らしの現実</span>
+              </header>
+              <div class="speech-card__body">
+                <p>ちょっと待ってください、黒川さん！ その「経験値が血肉になる」っていうのは、結果的に成功した人の綺麗な武勇伝じゃありませんか？ 経験値じゃスーパーの卵1パックも、今月の家賃も買えないんですよ！</p>
+                <p>私の周りにもね、「ワクワクする仕事に賭ける！」って安定した会社を辞めて引っ越しまでしたのに、結局0点になって心も体も壊しちゃった人がいます。貯金が底をついて、病院に行くお金すら惜しんで、家族ともギクシャクして……。そうなったら「次の勝負」なんて気力すら湧かないの！ 毎日同じルーティンで80点を積み上げることが「緩やかに腐っていく」だなんて、地道に暮らしを支えている人たちに失礼じゃありませんか？ 平凡で退屈に見える日常を壊さずに守ることだって、立派な戦いなんです！</p>
+              </div>
+            </article>
+          </div>
+
+          <blockquote class="pull-quote">
+            <p class="pull-quote__text">「経験値じゃスーパーの卵1パックも、今月の家賃も買えないんですよ！ 平凡で退屈に見える日常を壊さずに守ることだって、立派な戦いなんです」</p>
+            <footer class="pull-quote__attr">—— 佐藤 恵美（生活者・2児の母）</footer>
+          </blockquote>
+
+          <div class="dialogue-stream">
+            <article class="speech-card" data-speaker="omae">
+              <header class="speech-card__header">
+                <div class="speech-card__identity">
+                  <span class="speech-card__name">大前 智也</span>
+                  <span class="speech-card__role">金融アナリスト</span>
+                </div>
+                <span class="speech-card__stance">生存者バイアスと「バーベル戦略」</span>
+              </header>
+              <div class="speech-card__body">
+                <p>佐藤さんの指摘は完全に合理的です。黒川さんの主張には典型的な「生存者バイアス」が含まれています。150点を取った一部の成功者の声だけが大きく報じられ、0点で再起不能になった大多数のデータが見落とされているのです。ユウキさんのような資金も経験もない状態での全額ベットは、投資ではなく単なる「投機（ギャンブル）」です。</p>
+                <p>現実的な解は二択のどちらかではありません。金融工学でいう「バーベル戦略」を採るべきです。資産や時間の80〜90%は「確実な80点の安定基盤（本業や生活防衛資金）」に固め、残りの10〜20%の余剰資源だけで「外れても0円だが当たれば150点になる挑戦（副業や週末の趣味、小規模な実験）」に賭ける。生活基盤を人質に取る必要はどこにもないのです。</p>
+              </div>
+            </article>
+
+            <article class="speech-card" data-speaker="smith">
+              <header class="speech-card__header">
+                <div class="speech-card__identity">
+                  <span class="speech-card__name">ジョン・スミス</span>
+                  <span class="speech-card__role">経済学者</span>
+                </div>
+                <span class="speech-card__stance">機会費用という隠れた請求書</span>
+              </header>
+              <div class="speech-card__body">
+                <p>おやおや、大前さんは実に堅実なポートフォリオ理論を持ち出しましたね。ですが佐藤さん、私も一つ耳の痛い数字のトリックを指摘しなければなりません。人間が「現状維持（80点）」を選ぶとき、頭の中では「失うもの＝ゼロ」と計算します。しかし経済学では、選ばなかった選択肢から得られたはずの利益を「機会費用」として明確にコスト計上します。</p>
+                <p>たとえば「引っ越し」や「転職」を先送りして今の場所に留まり続けることは、実は毎日「新しい環境で得られたはずの150点の可能性」を捨て続けているのと同じです。しかも、変化の激しい現代では、動かないリスクの方が高まっている。メンタルを削りたくないからと80点にしがみついた結果、気づいたときには市場価値がゼロになっていた――これこそが一番高くつくサンクコスト（埋没費用）の罠なのですよ。</p>
+              </div>
+            </article>
+
+            <article class="speech-card" data-speaker="kirishima">
+              <header class="speech-card__header">
+                <div class="speech-card__identity">
+                  <span class="speech-card__name">霧島 聡</span>
+                  <span class="speech-card__role">精神科医</span>
+                </div>
+                <span class="speech-card__stance">心を削る正体は「納得感の欠如」</span>
+              </header>
+              <div class="speech-card__body">
+                <p>黒川さんの仰る「挑戦しなかった後悔」と、佐藤さんの仰る「失敗して生活と心を壊す痛み」、どちらも臨床の現場で非常に深く心に刺さる傷です。ただ、少し視点を変えてみましょうか。実は人が一番メンタルを削られるのは、「0点になったとき」でも「80点に留まったとき」でもありません。自分の本音とは逆の選択を、誰かの言葉や世間の空気に流されて選んでしまったとき――つまり「納得感のない選択」をしたときなのです。</p>
+                <p>80点を選んで「私は大切な家族と安心を守り抜いたんだ」と心から誇れる人は、決して腐ったりしません。逆に150点に賭けて0点になっても、「自分で決めてやり切った」と思える人は立ち直れます。一番危ういのは、80点を選びながら150点の人を羨み、150点に賭けながら「失敗したらどうしよう」と怯え続ける中途半端な状態なんですよ。</p>
+              </div>
+            </article>
+
+            <article class="speech-card" data-speaker="yuki">
+              <header class="speech-card__header">
+                <div class="speech-card__identity">
+                  <span class="speech-card__name">ユウキ</span>
+                  <span class="speech-card__role">大学1年生・一人暮らし</span>
+                </div>
+                <span class="speech-card__stance">「分割できない選択」の壁</span>
+              </header>
+              <div class="speech-card__body">
+                <p>あ……霧島先生の言葉、なんだかすごくハッとしました。私、さっきまで「どっちを選べば正解なんだろう」って、誰かに答えを決めてもらおうとしていました……。でも、佐藤さんの「失敗して病院に行くお金すらなくなる怖さ」もすごくリアルで胸がギュッとなりますし、スミス先生の「動かないことも毎日コストを払っている」っていうお話も、今の自分を見透かされているみたいで怖いです。</p>
+                <p>それで言うと、大前さんの「8割は安定させて、2割で賭ける」っていうやり方なら、私みたいなビギナーでも息が詰まらずに動ける気がしてきました！ あの、でも「引っ越し」とか「就職」みたいに、そもそも「8割と2割に分けられない一回きりの大きな選択」のときは、どうやって踏み切ればいいんでしょうか……？</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="turning-point">
+            <span class="turning-point__label">議論の転機｜分割不能な選択という壁</span>
+            <p>大前が提示した「8割安定・2割挑戦（バーベル戦略）」は、副業や趣味には有効な解でした。しかしユウキの「引っ越しや就職のように、身柄や資金を8対2に分けられない一回きりの選択はどうするのか」という問いによって、議論は一般論から実践的なボトルネックの突破へと一気に深まります。</p>
+          </div>
+        </section>
+
+        <!-- THEME 3 -->
+        <section id="theme-3" class="chapter">
+          <div class="chapter-header">
+            <span class="chapter-num">THEME 03</span>
+            <h2 class="chapter-title">分割できない「一回きりの選択」をどう突破するか？</h2>
+            <p class="chapter-lead">時間軸の撤退基準・2週間プロトタイプ・リアルオプション・引き受けられる後悔</p>
+          </div>
+
+          <div class="prompt-box">
+            <div class="prompt-box__eyebrow">
+              <span>進行役からの問いかけ</span>
+              <span class="prompt-box__badge">論点提示 03</span>
+            </div>
+            <p>ユウキさんから極めて核心的な問いが出ました。就職や引っ越し、キャリアの大きな転換のように、資金や時間を「8割と2割」に同時分割できない一回きりの決断に直面したとき、人はどうすれば「取り返しのつかない0点」を回避しながら、納得して一歩を踏み出せるのでしょうか。戦略面・実務面、そして心の整理の面から、具体的な方法を探っていきましょう。</p>
+          </div>
+
+          <div class="dialogue-stream">
+            <article class="speech-card" data-speaker="omae">
+              <header class="speech-card__header">
+                <div class="speech-card__identity">
+                  <span class="speech-card__name">大前 智也</span>
+                  <span class="speech-card__role">金融アナリスト</span>
+                </div>
+                <span class="speech-card__stance">「時間軸」と「50点の撤退基準」</span>
+              </header>
+              <div class="speech-card__body">
+                <p>ユウキさんの指摘は非常に的確です。就職や引っ越しのように資金・資産を「8割と2割」に同時分割できない選択では、発想を切り替えて「時間軸」と「撤退基準（損切りライン）」で分割するのが鉄則です。プロの世界で最も危険なのは「ダメだったらどうしよう」と曖昧なまま飛び込み、傷口を広げて0点まで転落することです。</p>
+                <p>ですから、動く前に必ず「撤退の数値基準」を紙に書いて固定してください。たとえば「引っ越しなら初期費用と半年分の家賃を確保した上で、1年経って貯蓄率がマイナスなら地元に戻る」「転職なら2年以内に目標スキルが身につかなければ別の業界へ移る」と決めるのです。あらかじめ「50点で撤退する仕組み」を設計しておけば、一回きりの大きな選択であっても、最悪の0点（破産）を物理的に封印できます。</p>
+              </div>
+            </article>
+
+            <article class="speech-card" data-speaker="kurokawa">
+              <header class="speech-card__header">
+                <div class="speech-card__identity">
+                  <span class="speech-card__name">黒川 龍也</span>
+                  <span class="speech-card__role">ゲームプロデューサー</span>
+                </div>
+                <span class="speech-card__stance">2週間のプロトタイプ（試作）</span>
+              </header>
+              <div class="speech-card__body">
+                <p>おいおい大前さん、最初から「撤退ライン」ばかり気にしてたら、アクセル全開で踏めるもんも踏めなくなるぞ！ 退路を断つからこそ火事場の馬鹿力が出て150点に届くって側面もあるんだ。……だがな、ユウキくんの「分割できない」って悩みには、クリエイター流の別の突破口がある。</p>
+                <p>それは「本番の前にプロトタイプ（試作品）を打つ」ことだ。引っ越しで迷ってるなら、いきなり住民票を移して家具を買い揃える前に、ウィークリーマンションや民泊で2週間だけその街から通学・通勤してみろ。仕事だって、いきなり辞表を出す前に週末のイベントや副業でその業界の現場に潜り込めばいい。本番の100分の1のコストで「肌触り」をテストしてから全振りする。これがプロが150点を獲りに行くときの「負けない賭け方」だ！</p>
+              </div>
+            </article>
+
+            <article class="speech-card" data-speaker="smith">
+              <header class="speech-card__header">
+                <div class="speech-card__identity">
+                  <span class="speech-card__name">ジョン・スミス</span>
+                  <span class="speech-card__role">経済学者</span>
+                </div>
+                <span class="speech-card__stance">手持ちのカードが増える「リアル・オプション」</span>
+              </header>
+              <div class="speech-card__body">
+                <p>お二人の議論を経済学の「リアル・オプション理論」で統合しましょう。就職や引っ越しのような一回きりの選択に見えても、実はすべての「80点」が同じ価値ではありません。世の中には「次の選択肢を増やす80点」と、「他の選択肢をすべて潰す80点」があるのです。</p>
+                <p>たとえば、同じ安定した仕事でも、汎用的なスキルや人脈が身につく職場なら、3年後に150点の挑戦へ乗り換える「オプション（権利）」を保持できます。逆に、その会社でしか通用しない特殊な業務に閉じこもる80点は、年を重ねるごとに転職市場での価値が下がり、結果として逃げ場のないリスクを背負うことになる。要するに、選択の基準は「今の点数」ではなく、「その選択をした3年後に、手持ちのカードが増えているか減っているか」で測るべきなのですよ。</p>
+              </div>
+            </article>
+
+            <article class="speech-card" data-speaker="sato">
+              <header class="speech-card__header">
+                <div class="speech-card__identity">
+                  <span class="speech-card__name">佐藤 恵美</span>
+                  <span class="speech-card__role">生活者（2児の母）</span>
+                </div>
+                <span class="speech-card__stance">外部の採点表を降りた「自分の150点」</span>
+              </header>
+              <div class="speech-card__body">
+                <p>まあ、黒川さんの「2週間のお試し移住」とか、スミス先生の「手持ちのカードを増やす」っていうお話、すごく納得しちゃいました！ ただね、私みたいに家族がいて、子供の学校やパートのシフトがある生活者にとっては、やっぱり「80点の日常を壊さないこと」が一番の土台なんです。</p>
+                <p>でも、さっきの霧島先生の「誰が採点しているのか？」っていう言葉をずっと考えていたんですけど……私、気づいたんです。世間から見たら「ただの平凡な80点の暮らし」に見えても、毎日子供たちにご飯を作って、家族が健康で「ただいま」って帰ってくる場所を守り抜くことって、私にとってはもう「150点満点の挑戦」なんじゃないかしらって。80点派か150点派かって、実は外から見える派手さじゃなくて、自分が何を一番大事にしたいかの違いなんですね。</p>
+              </div>
+            </article>
+
+            <article class="speech-card" data-speaker="kirishima">
+              <header class="speech-card__header">
+                <div class="speech-card__identity">
+                  <span class="speech-card__name">霧島 聡</span>
+                  <span class="speech-card__role">精神科医</span>
+                </div>
+                <span class="speech-card__stance">「どちらの後悔なら引き受けられるか」</span>
+              </header>
+              <div class="speech-card__body">
+                <p>佐藤さんのその気づきは、本当に素晴らしいですね。まさに「他者の採点表」から降りて、「自分の価値観の採点表」を手に入れられた瞬間だと思います。そしてユウキさん、もう一つだけ大切な心の仕組みをお伝えしておきますね。</p>
+                <p>大きな選択の前で人が動けなくなる一番の原因は、「100%後悔しない完璧な正解」を探そうとすることです。でも、どちらを選んでも「選ばなかった方の未来」への小さな後悔は必ず残ります。ですから、決断するときは「どちらなら後悔しないか」ではなく、「失敗したとき、どちらの後悔なら自分は引き受けられるか」を基準にしてみてください。「挑戦して転んだ後悔」と「挑戦せずに見送った後悔」、今のあなたが抱えて眠れる方はどちらでしょうか。それが、あなたの心が本当に求めている答えです。</p>
+              </div>
+            </article>
+
+            <article class="speech-card" data-speaker="yuki">
+              <header class="speech-card__header">
+                <div class="speech-card__identity">
+                  <span class="speech-card__name">ユウキ</span>
+                  <span class="speech-card__role">大学1年生・一人暮らし</span>
+                </div>
+                <span class="speech-card__stance">実践と心理の統合への手応え</span>
+              </header>
+              <div class="speech-card__body">
+                <p>……なんだか、霧の向こうに道が見えた気がします！ 最初は「80点（安全）」か「150点（ギャンブル）」かの二択で、どっちを選んでも苦しいと思っていました。でも、大前さんの「撤退ラインを決めること」や、黒川さんの「いきなり本番じゃなく2週間のお試しで肌触りを確かめること」、そしてスミス先生の「手持ちのカードが増える方を選ぶ」っていう考え方を組み合わせれば、私みたいな初心者でも取り返しのつかない0点にならずに一歩踏み出せますね！</p>
+                <p>そして何より、佐藤さんの「自分にとっての150点を自分で決める」っていう言葉と、霧島先生の「どちらの後悔なら引き受けられるか」っていう問いのおかげで、誰かの基準じゃなく自分の気持ちで選んでいいんだって思えて、すごく心が軽くなりました！</p>
+              </div>
+            </article>
+          </div>
+
+          <blockquote class="pull-quote">
+            <p class="pull-quote__text">「決断するときは『どちらなら後悔しないか』ではなく、『失敗したとき、どちらの後悔なら自分は引き受けられるか』を基準にしてみてください」</p>
+            <footer class="pull-quote__attr">—— 霧島 聡（精神科医）</footer>
+          </blockquote>
+
+          <!-- INTERACTIVE DOMAIN WORKBENCH -->
+          <div class="workbench" aria-label="領域別の意思決定シミュレーター">
+            <div class="workbench__header">
+              <span class="figure-block__kicker">INTERACTIVE GUIDE / DOMAIN STRATEGY</span>
+              <h3 class="figure-block__title">選択の領域別「リスク制御と一歩目」実践ガイド</h3>
+              <p class="figure-block__caption">議論で示された「同じ物差しで測らない」という原則を、3つの領域別に切り替えて確認できます。</p>
+            </div>
+            <div class="workbench__tabs" role="tablist" aria-label="領域を選択">
+              <button type="button" class="domain-tab is-active" role="tab" aria-selected="true" data-domain="hobby" onclick="selectDomain('hobby')">① 趣味・学びの挑戦</button>
+              <button type="button" class="domain-tab" role="tab" aria-selected="false" data-domain="moving" onclick="selectDomain('moving')">② 引っ越し・移住</button>
+              <button type="button" class="domain-tab" role="tab" aria-selected="false" data-domain="career" onclick="selectDomain('career')">③ 仕事・キャリアチェンジ</button>
+            </div>
+            <div class="workbench__panel" id="workbench-panel">
+              <!-- Populated via JS -->
+            </div>
+            <div class="wb-advisor-note" id="workbench-note">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- THEME 4 -->
+        <section id="theme-4" class="chapter">
+          <div class="chapter-header">
+            <span class="chapter-num">THEME 04</span>
+            <h2 class="chapter-title">「安全網」と「ワクワク」は敵同士じゃない——後悔しない意思決定の共通ルール</h2>
+            <p class="chapter-lead">6つの視点がひとつの合意へと結びつく</p>
+          </div>
+
+          <div class="prompt-box">
+            <div class="prompt-box__eyebrow">
+              <span>進行役からの問いかけ</span>
+              <span class="prompt-box__badge">論点提示 04</span>
+            </div>
+            <p>対立から始まった議論が、それぞれの立場を否定することなく、立体的な意思決定の枠組みへとつながってきました。最後に、「確実な80点」と「150点の賭け」の二択の前で立ち止まっている方々に向けて、皆さんの知見を統合した「後悔しないための共通ルール」をそれぞれの言葉でまとめていただけますか。</p>
+          </div>
+
+          <div class="dialogue-stream">
+            <article class="speech-card" data-speaker="smith">
+              <header class="speech-card__header">
+                <div class="speech-card__identity">
+                  <span class="speech-card__name">ジョン・スミス</span>
+                  <span class="speech-card__role">経済学者</span>
+                </div>
+                <span class="speech-card__stance">二択の錯覚を超えるオプション価値</span>
+              </header>
+              <div class="speech-card__body">
+                <p>数字は嘘をつきません。議論を経て、経済学的に極めて美しい合意点が見えましたね。要するに、「確実な80点」か「0点か150点の賭け」かという二択そのものが、人間の認知が生み出した錯覚なのです。私たちが導き出した共通ルールは明確です。「選択の基準を『現在の点数』ではなく『将来のオプション価値（手持ちの選択肢が増えるか）』に置くこと」。</p>
+                <p>80点の安定を選ぶなら、変化の波に飲まれて陳腐化しないようスキルや資産を磨き続けること。150点の賭けに出るなら、無謀な一点張りではなく期待値と再起可能性を計算したうえで踏み出すこと。この合理性さえ共有できれば、どちらの道を選んでも期待値はプラスに転じますよ。</p>
+              </div>
+            </article>
+
+            <article class="speech-card" data-speaker="omae">
+              <header class="speech-card__header">
+                <div class="speech-card__identity">
+                  <span class="speech-card__name">大前 智也</span>
+                  <span class="speech-card__role">金融アナリスト</span>
+                </div>
+                <span class="speech-card__stance">生活基盤の80点＋仕組み化された挑戦権</span>
+              </header>
+              <div class="speech-card__body">
+                <p>スミス教授の原則を、実務の3領域――「趣味・引っ越し・仕事」に落とし込んで整理しましょう。まず「趣味の挑戦」は破産確率が極めて低いため、150点狙いのフルベットで構いません。次に「引っ越し」は環境リセットのコストが高いため、事前の短期滞在（お試し）で情報非対称性を減らしてから動くべきです。</p>
+                <p>そして最も影響の大きい「仕事」では、生活防衛資金という80点の土台を確保しつつ、余剰資源で挑戦するバーベル戦略、あるいは「この期限・貯蓄ラインを下回ったら撤退する」という損切り基準を事前に書面化すること。つまり、「生活基盤の80点を守りながら、仕組み化された150点の挑戦権を持つ」――これがリスク管理のプロとしての最終回答です。</p>
+              </div>
+            </article>
+
+            <article class="speech-card" data-speaker="kurokawa">
+              <header class="speech-card__header">
+                <div class="speech-card__identity">
+                  <span class="speech-card__name">黒川 龍也</span>
+                  <span class="speech-card__role">ゲームプロデューサー</span>
+                </div>
+                <span class="speech-card__stance">スタートボタンを押すのは自分</span>
+              </header>
+              <div class="speech-card__body">
+                <p>大前さんの整理、最高にクールだな！ 俺からも一言だけ熱を込めさせてもらうぞ。どんなに完璧な撤退ラインやリスク計算を用意しても、最後にコントローラーを握って「スタートボタン」を押すのは自分自身だ。無難な80点に留まって他人の人生の観客席に座り続けるか、小さくプロトタイプを打ちながら自分の手で150点のステージを作りに行くか。</p>
+                <p>俺たちの議論で見えたのは、「ワクワクと安全網は敵同士じゃない」ってことだ！ 失敗を恐れずに小さく試し、肌触りを確かめたら一気にアクセルを踏む。そうやって自分で設計した賭けなら、たとえ転んでもそれは「0点」なんかじゃない、次の大ヒットにつながる最高の経験値になるんだよ！</p>
+              </div>
+            </article>
+
+            <article class="speech-card" data-speaker="sato">
+              <header class="speech-card__header">
+                <div class="speech-card__identity">
+                  <span class="speech-card__name">佐藤 恵美</span>
+                  <span class="speech-card__role">生活者（2児の母）</span>
+                </div>
+                <span class="speech-card__stance">お隣さんと比べない「自分たちの150点」</span>
+              </header>
+              <div class="speech-card__body">
+                <p>まあ、最初は黒川さんと真っ向からぶつかったのに、今はなんだか同じ方向を向いているみたいで不思議ですね！ 私の立場から言わせてもらうと、80点派も150点派も、結局は「自分の大切な暮らしや心を、誰にも壊されずに守り抜きたい」っていう願いは同じなんだと思います。</p>
+                <p>家族や生活を守るために80点の安心を積み上げるのも立派な愛情ですし、小さな工夫でお試ししながら150点の夢に手を伸ばすのも素晴らしい勇気。大事なのは、お隣さんの芝生や世間の点数表と比べないことですね。「これが今の私と家族にとっての150点！」って胸を張って言えるなら、毎日の食卓も、新しい挑戦も、どっちを選んだって大正解なんだと思います！</p>
+              </div>
+            </article>
+
+            <article class="speech-card" data-speaker="kirishima">
+              <header class="speech-card__header">
+                <div class="speech-card__identity">
+                  <span class="speech-card__name">霧島 聡</span>
+                  <span class="speech-card__role">精神科医</span>
+                </div>
+                <span class="speech-card__stance">自分で決めて意味づけるプロセス</span>
+              </header>
+              <div class="speech-card__body">
+                <p>皆さんの言葉が一つの優しい輪になってつながりましたね。心の専門家として最後に添えたいのは、人生の選択において本当に私たちを苦しめるのは「結果の点数」ではなく、「自分で決めていない感覚（他者基準への依存）」だということです。</p>
+                <p>80点を選ぶときも「怖くて逃げた」と思うのではなく「私はこの安心を主体的に選んだ」と意味づけること。150点に挑むときも「失敗したら終わりだ」と怯えるのではなく「どちらの後悔なら引き受けられるか」を自分で引き受けること。他人の採点表をそっと手放し、自分の心の声に耳を澄ませて下した決断であれば、そのプロセスそのものが、あなたの人生を豊かに彩る確かな糧になりますよ。</p>
+              </div>
+            </article>
+
+            <article class="speech-card" data-speaker="yuki">
+              <header class="speech-card__header">
+                <div class="speech-card__identity">
+                  <span class="speech-card__name">ユウキ</span>
+                  <span class="speech-card__role">大学1年生・一人暮らし</span>
+                </div>
+                <span class="speech-card__stance">怖いテストから「楽しい冒険」へ</span>
+              </header>
+              <div class="speech-card__body">
+                <p>皆さん、本当にありがとうございました……！ 最初の頃の私は、「80点の安全」か「150点のギャンブル」かの二択で、どっちを選んでも失敗しそうで足がすくんでいました。でも今は、もう迷いません！</p>
+                <p>まずは自分の生活という「80点の土台」をしっかり守りながら、他人の点数表じゃなく「自分がワクワクできるか、どちらの後悔なら引き受けられるか」で選んでみます。そして、いきなり全部を賭けるんじゃなくて、2週間のお試しや小さな一歩から試して、手持ちのカードを増やしていきます！ なんだか今、人生の大きな選択が「怖いテスト」じゃなくて、自分でルールを決められる「楽しい冒険」に変わりました！</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- SUMMARY & NEXT STEPS -->
+        <section id="summary" class="next-steps">
+          <span class="section-kicker">SYNTHESIS &amp; NEXT STEPS</span>
+          <h2 class="section-heading">座談会の総括：「後悔しない人生選択」の3層フレームワーク</h2>
+          <p style="max-width: 65ch; color: var(--on-surface); margin: 0;">6名による白熱した対話から浮かび上がったのは、「80点の安定」と「150点の賭け」は決して相反する二者択一ではない、という結論でした。重要なのは、感情や世間の評価に流されず、意思決定を次の3つの層で組み立て直すことです。</p>
+
+          <div class="framework-grid">
+            <div class="framework-card">
+              <span class="framework-card__num">LAYER 01｜心理層</span>
+              <h3 class="framework-card__title">他者基準を降り、引き受ける後悔を選ぶ</h3>
+              <p class="framework-card__text">世間が押し付ける「80点／150点」の採点表を手放し、自分が大切にしたい暮らしや挑戦を「自分の150点」と再定義する。そして「後悔ゼロ」を探すのではなく、「失敗したとき、どちらの後悔なら抱えて眠れるか」を羅針盤にする。</p>
+            </div>
+            <div class="framework-card">
+              <span class="framework-card__num">LAYER 02｜戦略層</span>
+              <h3 class="framework-card__title">試作とオプション価値で勝率を高める</h3>
+              <p class="framework-card__text">現状維持に潜む機会費用と環境変化の目減りを直視した上で、いきなり全財産・全人生を賭けず「2週間のお試し（プロトタイプ）」を挟む。判断軸は今の点数ではなく「3年後に手持ちのカードが増えているか」。</p>
+            </div>
+            <div class="framework-card">
+              <span class="framework-card__num">LAYER 03｜実務層</span>
+              <h3 class="framework-card__title">領域別に分け、50点の撤退ラインを引く</h3>
+              <p class="framework-card__text">「趣味」「引っ越し」「仕事」を一括りにせず、破産確率に応じて戦略を分ける。生活基盤の80点を守りながら、着手前に「〇ヶ月後・貯蓄△万円で撤退」という損切り基準を紙に明文化し、致命的な0点を封印する。</p>
+            </div>
+          </div>
+
+          <h3 class="figure-block__title" style="margin-top: var(--space-xl);">領域別の具体的アクションプラン</h3>
+          <div class="table-wrap">
+            <table class="editorial-table">
+              <thead>
+                <tr>
+                  <th>選択の領域</th>
+                  <th>破産リスク</th>
+                  <th>推奨戦略</th>
+                  <th>最初の具体的な一歩</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>① 趣味・学びの挑戦</strong></td>
+                  <td>極めて低い</td>
+                  <td>150点狙いのフルベット</td>
+                  <td>期待値や効率を計算しすぎず、心が動く方向へ週末の時間や少額予算を迷わず投じる。</td>
+                </tr>
+                <tr>
+                  <td><strong>② 引っ越し・移住</strong></td>
+                  <td>中〜高コスト</td>
+                  <td>2週間プロトタイプ方式</td>
+                  <td>いきなり本契約や転居をせず、ウィークリーマンションや民泊等で数日〜2週間その街から普段の通勤・生活を試し、「肌触り」を確かめてから決める。</td>
+                </tr>
+                <tr>
+                  <td><strong>③ 仕事・キャリア変更</strong></td>
+                  <td>生活基盤に直結</td>
+                  <td>バーベル戦略＋撤退基準の明文化</td>
+                  <td>生活防衛資金（80点の土台）を確保し、20%の余剰時間で副業や現場接触から始める。全面移行するなら「〇ヶ月後・貯蓄△万円を下回ったら撤退」と紙に書いて固定する。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- READER QUESTIONS (NEXT STEPS) -->
+          <div style="margin-top: var(--space-2xl);">
+            <span class="section-kicker">QUESTIONS FOR YOU</span>
+            <h2 class="section-heading">読者へのネクストステップ：次にあなたが考えるための4つの問い</h2>
+            <p style="max-width: 65ch; color: var(--on-surface-variant); margin: 0;">座談会はここで一区切りとなりますが、実際の意思決定はここから始まります。ご自身の状況に引き寄せて、以下の問いを手がかりに思考を深めてみてください。</p>
+
+            <div class="questions-list">
+              <div class="question-item">
+                <span class="question-item__num">QUESTION 01｜採点表の点検</span>
+                <h3 class="question-item__title">その「80点／150点」は、誰の物差しでつけられた点数ですか？</h3>
+                <p class="question-item__desc">世間体、親や周囲の期待、あるいはSNS上の成功モデルを外したとき、あなた自身が「これなら守りたい・挑みたい」と心から思える基準はどこにあるでしょうか。</p>
+              </div>
+              <div class="question-item">
+                <span class="question-item__num">QUESTION 02｜再起可能性と撤退基準</span>
+                <h3 class="question-item__title">最悪の「0点」を引いた場合、再起不能なダメージは生じますか？</h3>
+                <p class="question-item__desc">生活防衛資金は何ヶ月分ありますか。本番の前に「100分の1のコストで試せる2週間のプロトタイプ」は作れないか、また「何点（どのライン）で撤退するか」を事前に決めておけるか考えてみましょう。</p>
+              </div>
+              <div class="question-item">
+                <span class="question-item__num">QUESTION 03｜後悔の引き受け方</span>
+                <h3 class="question-item__title">「やって失敗する後悔」と「やらずに見送る後悔」、どちらなら抱えて眠れますか？</h3>
+                <p class="question-item__desc">100%後悔しない道は存在しません。5年後の自分を思い浮かべたとき、自分自身がより納得して引き受けられるのはどちらの後悔でしょうか。</p>
+              </div>
+              <div class="question-item">
+                <span class="question-item__num">QUESTION 04｜大切な人との対話（今後の探究課題）</span>
+                <h3 class="question-item__title">自分と家族・パートナーで「80点派 vs 150点派」に割れたとき、どう合意を作りますか？</h3>
+                <p class="question-item__desc">人生の選択は一人だけで完結しないことも多くあります。たとえば自分が150点に賭けたくて家族が80点の安心を守りたいとき、相手の不安を否定せずに「お試し期間」や「撤退基準」をどう共有できるでしょうか。また、20代・40代・60代とライフステージが移るにつれ、黄金比率はどう変えるべきでしょうか。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- INTERACTIVE PERSONAL REFLECTION WORKSHEET -->
+          <section class="worksheet" aria-label="意思決定の整理メモ">
+            <h3 class="worksheet__title">あなたの選択を整理する「3層メモ」</h3>
+            <p class="worksheet__sub">いま迷っているテーマを一つ選び、座談会のフレームワークに当てはめて書き出してみてください。入力内容は保存・テキスト書き出しができます。</p>
+
+            <div class="form-grid">
+              <div class="field-group">
+                <label class="field-label" for="ws-domain">1. いま向き合っている選択の領域</label>
+                <select id="ws-domain" class="field-select" onchange="handleWorksheetChange()">
+                  <option value="hobby">趣味・学びの挑戦（低リスク領域）</option>
+                  <option value="moving">引っ越し・移住（環境変化・中〜高コスト）</option>
+                  <option value="career" selected>仕事・キャリアチェンジ（生活基盤直結）</option>
+                  <option value="other">その他の人生の転機</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="ws-score">2. 世間の目を外した「自分にとっての150点」とは何か</label>
+                <p class="field-hint">例：家族との時間を守りつつ月3万円の副業収入を作る／2年後に選べる選択肢を増やす</p>
+                <input type="text" id="ws-score" class="field-input" placeholder="あなたが本当に大切にしたい状態を一言で" oninput="handleWorksheetChange()">
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="ws-prototype">3. 本番前にできる「2週間のお試し」と「50点での撤退ライン」</label>
+                <p class="field-hint">例：週末だけ関連コミュニティに参加する／貯蓄が〇〇万円を切ったら一度撤退する</p>
+                <textarea id="ws-prototype" class="field-textarea" placeholder="小さく試す方法と、あらかじめ決めておく損切り基準を書き出してください" oninput="handleWorksheetChange()"></textarea>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label">4. 5年後の自分が「引き受けられる後悔」はどちらか</span>
+                <div class="regret-choices">
+                  <label class="regret-option">
+                    <input type="radio" name="ws-regret" value="try" onchange="handleWorksheetChange()">
+                    <span class="regret-option__text"><strong>やって失敗する後悔</strong><br>小さく試して転んだとしても、自分で決めて動いた納得感を抱えて進む。</span>
+                  </label>
+                  <label class="regret-option">
+                    <input type="radio" name="ws-regret" value="stay" onchange="handleWorksheetChange()">
+                    <span class="regret-option__text"><strong>守って見送る後悔</strong><br>大切な暮らしや家族の安心を優先し、80点の土台を守り抜いた誇りを選ぶ。</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="worksheet-actions">
+              <button type="button" class="btn-primary" onclick="saveWorksheet()">このメモを保存する</button>
+              <button type="button" class="btn-secondary" onclick="exportWorksheet()">テキストで書き出す</button>
+              <button type="button" class="btn-secondary" id="reset-ws-btn" onclick="resetWorksheet(this)">入力をクリア</button>
+              <span class="worksheet-status" id="worksheet-status" role="status" aria-live="polite"></span>
+            </div>
+          </section>
+        </section>
+
+        <footer class="article-footer">
+          <span>特集座談会アーカイブ｜2026年12月公開議論をもとに構成・編集</span>
+          <span>出典：「確実に80点が取れる安定した道」と「0点になるかもしれないけど150点が狙える賭け」議論記録</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const DOMAIN_DATA = {
+      hobby: {
+        label: `趣味・学びの挑戦`,
+        riskLabel: `破産確率・生活への影響`,
+        riskValue: `極めて低い（再起可能）`,
+        riskDetail: `失敗しても失うのは数万円の費用と週末の時間程度。生活基盤や家族の暮らしが脅かされることはありません。`,
+        strategyLabel: `推奨されるアプローチ`,
+        strategyValue: `150点狙いのフルベット`,
+        strategyDetail: `期待値や効率を計算しすぎず、心がワクワクする方向へ迷わず踏み出せる領域です。`,
+        stepLabel: `最初の一歩と撤退基準`,
+        stepValue: `期限だけ決めて飛び込む`,
+        stepDetail: `「まず3ヶ月やってみる」と区切りを決めつつ、手持ちのカードが増える体験を楽しみましょう。`,
+        note: `<strong>座談会メンバーの助言：</strong>大前氏は「趣味領域は破産確率が低いため、150点狙いで構わない」と明言。黒川氏も「小さな挑戦で自分の手応えを確かめることが、次の大きな決断の武器になる」と背中を押します。`
+      },
+      moving: {
+        label: `引っ越し・移住`,
+        riskLabel: `破産確率・生活への影響`,
+        riskValue: `中〜高コスト（環境一変）`,
+        riskDetail: `初期費用や人間関係のリセットが伴い、一度契約すると簡単には戻しにくい選択です。`,
+        strategyLabel: `推奨されるアプローチ`,
+        strategyValue: `2週間プロトタイプ方式`,
+        strategyDetail: `いきなり住民票を移して家具を揃える前に、100分の1のコストで暮らしの「肌触り」を試します。`,
+        stepLabel: `最初の一歩と撤退基準`,
+        stepValue: `短期滞在＋1年後の見直し`,
+        stepDetail: `ウィークリーマンションや民泊から普段通り通勤・通学し、本契約時は「1年後に貯蓄率がマイナスなら戻る」等の撤退線を引きます。`,
+        note: `<strong>座談会メンバーの助言：</strong>黒川氏が提案した「2週間のお試し滞在」には生活者代表の佐藤氏も納得。大前氏は「半年分の家賃を確保した上で撤退基準を紙に固定する」ことを条件に挙げています。`
+      },
+      career: {
+        label: `仕事・キャリアチェンジ`,
+        riskLabel: `破産確率・生活への影響`,
+        riskValue: `極めて高い（生活基盤に直結）`,
+        riskDetail: `収入の途絶や心身の摩耗は、家賃や食費、家族の生活に直接跳ね返ります。`,
+        strategyLabel: `推奨されるアプローチ`,
+        strategyValue: `バーベル戦略＋50点撤退基準`,
+        strategyDetail: `80〜90%の安定基盤を守り、10〜20%の余剰時間・資金で副業や現場接触から試します。`,
+        stepLabel: `最初の一歩と撤退基準`,
+        stepValue: `カードが増えるか＋損切り明文化`,
+        stepDetail: `「3年後に汎用的なスキルや人脈（オプション）が増えるか」を確認し、全面移行前には「〇ヶ月後に貯蓄△万円を下回ったら撤退」と明文化します。`,
+        note: `<strong>座談会メンバーの助言：</strong>佐藤氏の「経験値では卵も家賃も買えない」という現実論と、スミス教授の「選択肢を増やす80点か、潰す80点か」というリアル・オプション理論が最も交差する領域です。`
+      }
+    };
+
+    let currentSpeakerFilter = `all`;
+    let currentDomain = `career`;
+
+    function setSpeakerFilter(speakerKey) {
+      currentSpeakerFilter = speakerKey;
+
+      const desktopBtns = document.querySelectorAll(`#desktop-filter-group .speaker-btn`);
+      desktopBtns.forEach(function (btn) {
+        if (btn.dataset.filter === speakerKey) {
+          btn.classList.add(`is-active`);
+        } else {
+          btn.classList.remove(`is-active`);
+        }
+      });
+
+      const mobilePills = document.querySelectorAll(`#mobile-filter-pills .mobile-pill`);
+      mobilePills.forEach(function (pill) {
+        if (pill.dataset.filter === speakerKey) {
+          pill.classList.add(`is-active`);
+        } else {
+          pill.classList.remove(`is-active`);
+        }
+      });
+
+      const cards = document.querySelectorAll(`.speech-card`);
+      cards.forEach(function (card) {
+        if (speakerKey === `all`) {
+          card.classList.remove(`is-dimmed`);
+          card.classList.remove(`is-highlighted`);
+        } else if (card.dataset.speaker === speakerKey) {
+          card.classList.remove(`is-dimmed`);
+          card.classList.add(`is-highlighted`);
+        } else {
+          card.classList.add(`is-dimmed`);
+          card.classList.remove(`is-highlighted`);
+        }
+      });
+
+      persistState();
+    }
+
+    function selectDomain(domainKey) {
+      if (!DOMAIN_DATA[domainKey]) return;
+      currentDomain = domainKey;
+
+      const tabs = document.querySelectorAll(`.domain-tab`);
+      tabs.forEach(function (tab) {
+        const active = tab.dataset.domain === domainKey;
+        tab.classList.toggle(`is-active`, active);
+        tab.setAttribute(`aria-selected`, active ? `true` : `false`);
+      });
+
+      const data = DOMAIN_DATA[domainKey];
+      const panel = document.getElementById(`workbench-panel`);
+      const note = document.getElementById(`workbench-note`);
+
+      if (panel) {
+        panel.innerHTML = `
+          <div class="wb-metric wb-metric--alert">
+            <span class="wb-metric__label">${data.riskLabel}</span>
+            <div class="wb-metric__value">${data.riskValue}</div>
+            <p class="wb-metric__detail">${data.riskDetail}</p>
+          </div>
+          <div class="wb-metric">
+            <span class="wb-metric__label">${data.strategyLabel}</span>
+            <div class="wb-metric__value">${data.strategyValue}</div>
+            <p class="wb-metric__detail">${data.strategyDetail}</p>
+          </div>
+          <div class="wb-metric">
+            <span class="wb-metric__label">${data.stepLabel}</span>
+            <div class="wb-metric__value">${data.stepValue}</div>
+            <p class="wb-metric__detail">${data.stepDetail}</p>
+          </div>
+        `;
+      }
+
+      if (note) {
+        note.innerHTML = data.note;
+      }
+
+      persistState();
+    }
+
+    function readWorksheetValues() {
+      const domainEl = document.getElementById(`ws-domain`);
+      const scoreEl = document.getElementById(`ws-score`);
+      const protoEl = document.getElementById(`ws-prototype`);
+      const regretEl = document.querySelector(`input[name="ws-regret"]:checked`);
+
+      return {
+        domain: domainEl ? domainEl.value : `career`,
+        score: scoreEl ? scoreEl.value : ``,
+        prototype: protoEl ? protoEl.value : ``,
+        regret: regretEl ? regretEl.value : ``
+      };
+    }
+
+    function applyWorksheetValues(ws) {
+      if (!ws) return;
+      const domainEl = document.getElementById(`ws-domain`);
+      const scoreEl = document.getElementById(`ws-score`);
+      const protoEl = document.getElementById(`ws-prototype`);
+
+      if (domainEl && ws.domain) domainEl.value = ws.domain;
+      if (scoreEl && typeof ws.score === `string`) scoreEl.value = ws.score;
+      if (protoEl && typeof ws.prototype === `string`) protoEl.value = ws.prototype;
+      if (ws.regret) {
+        const radio = document.querySelector(`input[name="ws-regret"][value="${ws.regret}"]`);
+        if (radio) radio.checked = true;
+      } else {
+        const checked = document.querySelector(`input[name="ws-regret"]:checked`);
+        if (checked) checked.checked = false;
+      }
+    }
+
+    function handleWorksheetChange() {
+      const statusEl = document.getElementById(`worksheet-status`);
+      if (statusEl) statusEl.textContent = ``;
+      persistState();
+    }
+
+    async function saveWorksheet() {
+      await persistState();
+      const statusEl = document.getElementById(`worksheet-status`);
+      if (statusEl) {
+        statusEl.textContent = `メモを保存しました。`;
+      }
+    }
+
+    function exportWorksheet() {
+      const ws = readWorksheetValues();
+      const domainMap = {
+        hobby: `趣味・学びの挑戦`,
+        moving: `引っ越し・移住`,
+        career: `仕事・キャリアチェンジ`,
+        other: `その他の人生の転機`
+      };
+      const regretMap = {
+        try: `やって失敗する後悔（小さく試して動いた納得感）`,
+        stay: `守って見送る後悔（暮らしや家族の安心を守り抜いた誇り）`
+      };
+      const lines = [
+        `【意思決定の整理メモ｜80点の安定か150点の賭けか】`,
+        ``,
+        `1. 選択の領域：${domainMap[ws.domain] || ws.domain}`,
+        `2. 自分にとっての150点：${ws.score || `（未記入）`}`,
+        `3. 2週間のお試し・50点での撤退ライン：`,
+        ws.prototype || `（未記入）`,
+        ``,
+        `4. 引き受けられる後悔：${regretMap[ws.regret] || `（未選択）`}`
+      ];
+      const textContent = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: textContent,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `decision_3layer_memo.txt`
+        });
+      } else {
+        const blob = new Blob([textContent], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `decision_3layer_memo.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      const statusEl = document.getElementById(`worksheet-status`);
+      if (statusEl) {
+        statusEl.textContent = `テキストファイルとして書き出しました。`;
+      }
+    }
+
+    function resetWorksheet(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `もう一度押してクリア`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `入力をクリア`;
+
+      applyWorksheetValues({
+        domain: `career`,
+        score: ``,
+        prototype: ``,
+        regret: ``
+      });
+      persistState();
+
+      const statusEl = document.getElementById(`worksheet-status`);
+      if (statusEl) {
+        statusEl.textContent = `入力内容をクリアしました。`;
+      }
+    }
+
+    async function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          speakerFilter: currentSpeakerFilter,
+          activeDomain: currentDomain,
+          worksheet: readWorksheetValues()
+        });
+      } catch (e) {
+        // Ignore persistence errors silently in non-hosted environments
+      }
+    }
+
+    function setupScrollSpy() {
+      const tocLinks = document.querySelectorAll(`.toc-link`);
+      const sections = [
+        document.getElementById(`cast`),
+        document.getElementById(`theme-1`),
+        document.getElementById(`theme-2`),
+        document.getElementById(`theme-3`),
+        document.getElementById(`theme-4`),
+        document.getElementById(`summary`)
+      ].filter(Boolean);
+
+      if (!sections.length || typeof IntersectionObserver === `undefined`) return;
+
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute(`id`);
+            tocLinks.forEach(function (link) {
+              const href = link.getAttribute(`href`);
+              link.classList.toggle(`is-active`, href === `#` + id);
+            });
+          }
+        });
+      }, { rootMargin: `-15% 0px -70% 0px`, threshold: 0 });
+
+      sections.forEach(function (sec) {
+        observer.observe(sec);
+      });
+    }
+
+    async function initApp() {
+      selectDomain(`career`);
+      setupScrollSpy();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            if (saved.speakerFilter) setSpeakerFilter(saved.speakerFilter);
+            if (saved.activeDomain) selectDomain(saved.activeDomain);
+            if (saved.worksheet) applyWorksheetValues(saved.worksheet);
+          }
+        } catch (e) {
+          // Proceed with defaults
+        }
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

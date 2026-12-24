@@ -3,299 +3,478 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>議論アーカイブ一覧｜知恵と二択のAIラジオ</title>
-  <meta name="description" content="「知恵と二択のAIラジオ」で公開した全テーマの深掘り議論アーカイブ一覧です。">
-  <link rel="icon" href="../images/icon.jpg" type="image/jpeg">
+  <title>すべての議論アーカイブ一覧｜知恵と二択のAIラジオ</title>
+  <meta name="description" content="「知恵と二択のAIラジオ」で公開したすべてのAIディスカッション深掘りサイト・動画アーカイブ一覧です。">
   <style>
     :root {
-      --bg-base: #fbf6ee;
-      --bg-card: #ffffff;
-      --bg-soft: #f4eadb;
-      --text-main: #33271e;
-      --text-sub: #6b5748;
-      --accent-warm: #d97736;
-      --accent-warm-hover: #be6328;
-      --accent-cool: #3b829e;
-      --border: #e6d7c3;
-      --shadow: 0 8px 24px rgba(51, 39, 30, 0.08);
-      --radius: 16px;
-      --radius-sm: 10px;
+      --bg: #fbf6ee;
+      --surface: #fffdf9;
+      --surface-warm: #f3e9da;
+      --border: #e5d7c3;
+      --text: #2e261f;
+      --text-muted: #6b5e51;
+      --accent: #d97736;
+      --accent-dark: #b95f23;
+      --teal: #3b829e;
+      --teal-dark: #2c657c;
+      --shadow: 0 8px 24px rgba(46, 38, 31, 0.08);
+      --radius: 14px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
     body {
-      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "BIZ UDPGothic", Meiryo, sans-serif;
-      background-color: var(--bg-base);
-      color: var(--text-main);
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
       line-height: 1.75;
       -webkit-font-smoothing: antialiased;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
     }
 
-    /* ヘッダー */
+    /* Header */
     .site-header {
-      background: rgba(251, 246, 238, 0.92);
-      backdrop-filter: blur(8px);
+      background: rgba(255, 253, 249, 0.94);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 20;
+      backdrop-filter: blur(8px);
     }
 
-    .header-inner {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 12px 20px;
+    .site-header__inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 1rem;
+      padding: 0.8rem 0;
+      flex-wrap: wrap;
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 0.75rem;
       font-weight: 700;
-      font-size: 1.02rem;
+      font-size: 1.05rem;
+      color: var(--text);
     }
 
-    .brand img {
-      width: 36px;
-      height: 36px;
+    .brand__icon {
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid var(--accent-warm);
+      border: 2px solid var(--accent);
+      background: var(--surface-warm);
     }
 
-    .header-nav {
+    .site-nav {
       display: flex;
       align-items: center;
-      gap: 16px;
-      font-size: 0.9rem;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      font-size: 0.92rem;
       font-weight: 600;
-      color: var(--text-sub);
+      color: var(--text-muted);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
     }
 
-    .header-nav a:hover {
-      color: var(--accent-warm);
+    .nav-link:hover {
+      background: var(--surface-warm);
+      color: var(--text);
     }
 
-    /* メインコンテナ */
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 32px 20px 64px;
+    .nav-link--yt {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .nav-link--yt:hover {
+      background: var(--accent-dark);
+      color: #fff;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 2.2rem 0 2.6rem;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-banner {
+      width: 100%;
+      aspect-ratio: 16 / 4.6;
+      min-height: 150px;
+      max-height: 290px;
+      object-fit: cover;
+      display: block;
+      background: linear-gradient(135deg, #f3e3cc 0%, #e5efe9 100%);
+    }
+
+    .hero-content {
+      padding: 1.8rem 2rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      background: var(--surface-warm);
+      color: var(--accent-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(1.5rem, 2.5vw, 2.15rem);
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .hero-lead {
+      margin: 0;
+      color: var(--text-muted);
+      max-width: 72ch;
+      font-size: 0.98rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 0.35rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.72rem 1.35rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      transition: transform 0.15s, background 0.2s, border-color 0.2s;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn--primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn--primary:hover { background: var(--accent-dark); }
+
+    .btn--secondary {
+      background: var(--surface);
+      color: var(--teal-dark);
+      border: 1.5px solid var(--teal);
+    }
+
+    .btn--secondary:hover {
+      background: var(--teal);
+      color: #fff;
+    }
+
+    /* Section */
+    .section {
+      padding: 1rem 0 3.2rem;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.38rem;
+      color: var(--text);
+    }
+
+    .section-sub {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Topic Grid */
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr));
+      gap: 1.5rem;
+    }
+
+    .topic-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .topic-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(46, 38, 31, 0.12);
+    }
+
+    .topic-card__thumb {
+      display: block;
+      aspect-ratio: 16 / 9;
+      background: var(--surface-warm);
+      overflow: hidden;
+    }
+
+    .topic-card__thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s;
+    }
+
+    .topic-card:hover .topic-card__thumb img {
+      transform: scale(1.03);
+    }
+
+    .topic-card__body {
+      padding: 1.2rem 1.25rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .topic-card__date {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 0.35rem;
+    }
+
+    .topic-card__title {
+      margin: 0 0 0.65rem;
+      font-size: 1.08rem;
+      line-height: 1.48;
+      color: var(--text);
+    }
+
+    .topic-card__title a:hover {
+      color: var(--accent-dark);
+      text-decoration: underline;
+    }
+
+    .topic-card__summary {
+      margin: 0 0 1.15rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.68;
+      flex: 1;
+    }
+
+    .topic-card__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      margin-top: auto;
+    }
+
+    .card-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .card-btn--primary {
+      background: var(--teal);
+      color: #fff;
+    }
+
+    .card-btn--primary:hover {
+      background: var(--teal-dark);
+    }
+
+    .card-btn--yt {
+      background: var(--surface-warm);
+      color: var(--accent-dark);
+      border: 1px solid var(--border);
+    }
+
+    .card-btn--yt:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .more-wrap {
+      margin-top: 2rem;
+      text-align: center;
+    }
+
+    /* Page Banner for topic_index */
+    .page-head {
+      padding: 2rem 0 1.4rem;
     }
 
     .back-link {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.88rem;
+      gap: 0.35rem;
+      font-size: 0.9rem;
       font-weight: 700;
-      color: var(--accent-cool);
-      margin-bottom: 20px;
+      color: var(--teal-dark);
+      margin-bottom: 0.8rem;
     }
 
     .back-link:hover {
-      color: var(--accent-warm);
+      color: var(--accent-dark);
+      text-decoration: underline;
     }
 
-    /* セクション共通 */
-    .section {
-      margin-bottom: 40px;
-    }
-
-    .section-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 1.4rem;
-      font-weight: 800;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 2px solid var(--border);
-    }
-
-    .section-title::before {
-      content: "";
-      display: inline-block;
-      width: 6px;
-      height: 24px;
-      border-radius: 3px;
-      background: var(--accent-warm);
-    }
-
-    .archive-note {
-      font-size: 0.92rem;
-      color: var(--text-sub);
-      margin-bottom: 24px;
-    }
-
-    .topic-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 20px;
-    }
-
-    .topic-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
-    }
-
-    .topic-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow);
-      border-color: var(--accent-warm);
-    }
-
-    .topic-thumb-link {
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #2f231a;
-      overflow: hidden;
-    }
-
-    .topic-thumb-link img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.25s ease;
-    }
-
-    .topic-card:hover .topic-thumb-link img {
-      transform: scale(1.03);
-    }
-
-    .topic-card-body {
-      padding: 18px 20px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex-grow: 1;
-    }
-
-    .topic-date {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--accent-cool);
-    }
-
-    .topic-card-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      line-height: 1.45;
-    }
-
-    .topic-card-title a:hover {
-      color: var(--accent-warm);
-    }
-
-    .topic-card-desc {
-      font-size: 0.88rem;
-      color: var(--text-sub);
-      flex-grow: 1;
-    }
-
-    .topic-card-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 6px;
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-
-    .link-deep {
-      color: var(--accent-warm);
-    }
-
-    .link-yt {
-      color: var(--accent-cool);
-    }
-
-    /* フッター */
+    /* Footer */
     .site-footer {
-      text-align: center;
-      padding: 24px 20px 40px;
-      font-size: 0.84rem;
-      color: var(--text-sub);
+      background: var(--surface-warm);
       border-top: 1px solid var(--border);
+      padding: 1.8rem 0;
+      color: var(--text-muted);
+      font-size: 0.86rem;
     }
 
-    @media (max-width: 600px) {
-      .header-nav {
-        gap: 12px;
-        font-size: 0.82rem;
-      }
+    .site-footer__inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-dark);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .hero-content { padding: 1.35rem 1.25rem 1.5rem; }
+      .site-header__inner { justify-content: space-between; }
     }
   </style>
 </head>
 <body>
-
-  <!-- ヘッダー -->
   <header class="site-header">
-    <div class="header-inner">
-      <a href="../index.html" class="brand">
-        <img src="../images/icon.jpg" alt="知恵と二択のAIラジオ アイコン">
+    <div class="container site-header__inner">
+      <a class="brand" href="../index.html">
+        <img class="brand__icon" src="../images/icon.jpg" alt="ニャービス アイコン">
         <span>知恵と二択のAIラジオ</span>
       </a>
-      <nav class="header-nav" aria-label="ページ内ナビゲーション">
-        <a href="../index.html">トップページ</a>
-        <a href="https://www.youtube.com/channel/UC_ot1upjKjtl4_R40q0nOcA" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a class="nav-link" href="../index.html">← トップページへ戻る</a>
+        <a class="nav-link nav-link--yt" href="https://www.youtube.com/channel/UC_ot1upjKjtl4_R40q0nOcA" target="_blank" rel="noopener noreferrer">YouTubeチャンネル</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <a href="../index.html" class="back-link">← トップページへ戻る</a>
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <a class="back-link" href="../index.html">← トップページへ戻る</a>
+        <div class="section-head">
+          <h1 class="section-title">すべての議論アーカイブ一覧</h1>
+          <p class="section-sub">公開済み：全 2 件（新しい順）</p>
+        </div>
 
-    <!-- 全議論アーカイブ一覧 -->
-    <section class="section">
-      <h1 class="section-title">議論アーカイブ一覧（全件）</h1>
-      <p class="archive-note">
-        これまでに公開したすべての深掘り議論サイトを新しい順にまとめています。サムネイル画像またはリンクから各回の議論ページを開けます。
-      </p>
-
-      <div id="topicGrid" class="topic-grid">
+        <div class="topic-grid">
         <article class="topic-card">
-          <a class="topic-thumb-link" href="./20261224_1.html">
-            <img src="../images/thumbneil.jpg" alt="「失敗ゼロの人生選択ナビ」を、あなたは使うか？｜6人の徹底座談会">
+          <a class="topic-card__thumb" href="./20261224_1.html" aria-label="「確実な80点の安定」か、「0点かもしれない150点の賭け」か の深掘りサイトを見る">
+            <img src="https://img.youtube.com/vi/P9AtsaITkh4/maxresdefault.jpg" alt="「確実な80点の安定」か、「0点かもしれない150点の賭け」か のサムネイル" loading="lazy" onerror="this.onerror=null;this.src='../images/thumbneil.jpg';" onload="if(this.naturalWidth<=120){this.onerror=null;this.src='../images/thumbneil.jpg';}">
           </a>
-          <div class="topic-card-body">
-            <div class="topic-date">2026-12-24</div>
-            <h2 class="topic-card-title">
-              <a href="./20261224_1.html">「失敗ゼロの人生選択ナビ」を、あなたは使うか？｜6人の徹底座談会</a>
-            </h2>
-            <p class="topic-card-desc">「3年後の満足度が92%高い選択肢」だけを教えてくれるAIが日常に普及したら——。迷いと損をなくす効率か、ハズレを引く自由か。立場の異なる6人が「自分の人生」の取り戻し方を語り合います。</p>
-            <div class="topic-card-links">
-              <a class="link-deep" href="./20261224_1.html">深掘りサイトを見る →</a>
+          <div class="topic-card__body">
+            <time class="topic-card__date" datetime="2026-12-24">2026-12-24</time>
+            <h3 class="topic-card__title">
+              <a href="./20261224_1.html">「確実な80点の安定」か、「0点かもしれない150点の賭け」か</a>
+            </h3>
+            <p class="topic-card__summary">仕事、引っ越し、新しい挑戦——人生の分岐点に立つとき、人は何を守り、どこまで踏み出せるのか。経済学・金融・精神医学・クリエイティブ・生活者・大学生の6名が「確実な80点」と「150点の賭け」の本質を語り合い、後悔を引き受けられる選択の設計図を探ります。</p>
+            <div class="topic-card__actions">
+              <a class="card-btn card-btn--primary" href="./20261224_1.html">深掘りサイトを見る →</a>
+              <a class="card-btn card-btn--yt" href="https://youtu.be/P9AtsaITkh4" target="_blank" rel="noopener noreferrer">動画を開く</a>
             </div>
           </div>
         </article>
+        <article class="topic-card">
+          <a class="topic-card__thumb" href="./1年間「スマホ・ネット禁止」で生活費タダ。あなたは、この自由を引き受けますか？｜特集座談会.html" aria-label="1年間「スマホ・ネット禁止」で生活費タダ。あなたは、この自由を引き受けますか？ の深掘りサイトを見る">
+            <img src="https://img.youtube.com/vi/rDfle0gjuc4/maxresdefault.jpg" alt="1年間「スマホ・ネット禁止」で生活費タダ。あなたは、この自由を引き受けますか？ のサムネイル" loading="lazy" onerror="this.onerror=null;this.src='../images/thumbneil.jpg';" onload="if(this.naturalWidth<=120){this.onerror=null;this.src='../images/thumbneil.jpg';}">
+          </a>
+          <div class="topic-card__body">
+            <time class="topic-card__date" datetime="2026-12-24">2026-12-24</time>
+            <h3 class="topic-card__title">
+              <a href="./1年間「スマホ・ネット禁止」で生活費タダ。あなたは、この自由を引き受けますか？｜特集座談会.html">1年間「スマホ・ネット禁止」で生活費タダ。あなたは、この自由を引き受けますか？</a>
+            </h3>
+            <p class="topic-card__summary">1年間スマホもネットも使わない代わりに生活費がすべて無料になる究極の二択。便利さと引き換えに失うもの・得るものを、立場の異なる6人の視点から徹底的に掘り下げる特集座談会アーカイブです。</p>
+            <div class="topic-card__actions">
+              <a class="card-btn card-btn--primary" href="./1年間「スマホ・ネット禁止」で生活費タダ。あなたは、この自由を引き受けますか？｜特集座談会.html">深掘りサイトを見る →</a>
+              <a class="card-btn card-btn--yt" href="https://youtu.be/rDfle0gjuc4" target="_blank" rel="noopener noreferrer">動画を開く</a>
+            </div>
+          </div>
+        </article>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 知恵と二択のAIラジオ / 制作・運営：ニャービス</p>
+    <div class="container site-footer__inner">
+      <div>© 2026 知恵と二択のAIラジオ / 制作・運営：ニャービス</div>
+      <div class="footer-links">
+        <a href="../index.html">トップページ</a>
+        <a href="https://www.youtube.com/channel/UC_ot1upjKjtl4_R40q0nOcA" target="_blank" rel="noopener noreferrer">YouTubeチャンネル</a>
+      </div>
+    </div>
   </footer>
 </body>
 </html>
