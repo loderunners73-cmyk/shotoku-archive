@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>「自分の寿命が正確にわかる時計」を見ますか？── 有限な今日をどう引き受けるかをめぐる誌上座談会</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln palette: unbleached linen, sumi ink, lichen moss, cinnabar */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts (Japanese-first pairing with Kiln typography) */
+      --font-headline: 'Shippori Mincho', 'Noto Sans JP', serif;
+      --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans JP', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 3px solid var(--secondary);
+      --rule-cinnabar-left: 3px solid var(--tertiary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* 2. Shared semantic & focus tokens */
+      --positive: #4a5d46;
+      --warning: #8a6f48;
+      --focus: #9e3b2b;
+
+      /* 3. Narrative type scale (tuned for Japanese Mincho readability) */
+      --display-size: clamp(2rem, 1.35rem + 2.8vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .label-ascii {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+    }
+
+    .label-jp {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--on-surface-variant);
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.25;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0;
+      max-width: 48ch;
+    }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.35;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 0;
+    }
+
+    h3.sub-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    /* Hero / Masthead */
+    .hero-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      letter-spacing: 0.18em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      line-height: 1.4;
+      user-select: none;
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: center;
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-linen);
+    }
+
+    .lede-prose {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .lede-prose p {
+      color: var(--on-surface);
+      line-height: 1.85;
+    }
+
+    .premise-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .washi-card--moss {
+      border-left: var(--rule-moss-left);
+    }
+
+    .washi-card--cinnabar {
+      border-left: var(--rule-cinnabar-left);
+    }
+
+    .premise-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    .premise-desc {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+
+    .hero-illustration {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .hero-illustration figcaption {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Section container */
+    .editorial-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-linen);
+    }
+
+    .editorial-section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Participant Cards Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .persona-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+
+    .persona-card:hover {
+      background: var(--surface-container);
+    }
+
+    .persona-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .persona-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.1875rem;
+      color: var(--on-surface);
+    }
+
+    .persona-role {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .tag-square {
+      display: inline-block;
+      border: var(--rule-linen);
+      background: var(--background);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded);
+      line-height: 1.4;
+    }
+
+    .tag-square--cinnabar {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+
+    .tag-square--sumi {
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+
+    .persona-bio {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+
+    /* Navigation & Speaker Focus Toolbar */
+    .control-bar {
+      background: var(--surface-container-low);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .toc-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-md);
+      align-items: center;
+    }
+
+    .toc-link {
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-headline);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 1px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .toc-link:hover {
+      color: var(--tertiary);
+      border-bottom-color: var(--tertiary);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+    }
+
+    .filter-btn {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .filter-status {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      margin-left: auto;
+    }
+
+    /* Moderator Question Box */
+    .prompt-box {
+      background: var(--surface-container);
+      border-left: 3px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .prompt-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    .prompt-question {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.6;
+      color: var(--on-surface);
+      max-width: 62ch;
+    }
+
+    .prompt-context {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.7;
+      max-width: 65ch;
+      margin-top: var(--space-xs);
+    }
+
+    /* Roundtable Dialogue Cards */
+    .dialogue-stream {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .speech-card {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      transition: opacity var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .speech-card.is-highlighted {
+      background: var(--surface-container-low);
+      border-left: 4px solid var(--tertiary);
+    }
+
+    .speech-card.is-dimmed {
+      opacity: 0.42;
+    }
+
+    .speech-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-xs) var(--space-md);
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--rule-linen);
+    }
+
+    .speech-author-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .speech-author {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+    }
+
+    .speech-role {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .speech-quote {
+      margin: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .speech-quote p {
+      color: var(--on-surface);
+      line-height: 1.85;
+      max-width: 65ch;
+    }
+
+    .speech-lead {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      line-height: 1.7;
+    }
+
+    .speech-highlight {
+      background: var(--surface-container-low);
+      padding: 0.05rem 0.3rem;
+      border-bottom: 1px solid var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Moderator Transition / Bridge */
+    .moderator-bridge {
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .moderator-bridge .bridge-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .moderator-bridge p {
+      font-size: 0.96875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.75;
+    }
+
+    /* Analytical Figure / Diagram Panel */
+    .diagram-panel {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .diagram-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+
+    /* Comparison Table (Kiln spec) */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+
+    .kiln-table thead th {
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      vertical-align: bottom;
+    }
+
+    .kiln-table tbody td {
+      border-bottom: var(--rule-linen);
+      padding: var(--space-md);
+      vertical-align: top;
+      line-height: 1.65;
+    }
+
+    .kiln-table tbody th[scope="row"] {
+      border-bottom: var(--rule-linen);
+      padding: var(--space-md);
+      vertical-align: top;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+
+    /* Synthesis Insights Grid */
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .insight-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+
+    .insight-num {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.75rem;
+      line-height: 1.1;
+      color: var(--tertiary);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .insight-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+
+    .insight-body {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.7;
+    }
+
+    /* Interactive Reflection Studio */
+    .reflection-box {
+      background: var(--surface-container-low);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      padding: var(--space-xl) var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .choice-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .choice-btn {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 44px;
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .choice-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .choice-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .choice-btn[aria-pressed="true"] .choice-sub {
+      color: var(--surface-container-low);
+    }
+
+    .choice-label {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+    }
+
+    .choice-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    .reflection-output {
+      background: var(--background);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .horizon-controls {
+      display: grid;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--rule-linen);
+    }
+
+    .horizon-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .input-stack {
+      display: grid;
+      gap: var(--space-xs);
+      max-width: 60ch;
+    }
+
+    .input-stack label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .kiln-input {
+      flex: 1 1 260px;
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+    }
+
+    .kiln-btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 44px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+
+    .kiln-btn-primary:hover {
+      opacity: 0.88;
+    }
+
+    .kiln-btn-secondary {
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .kiln-btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+
+    .kiln-btn-secondary[aria-pressed="true"] {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .next-inquiry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .article-footer {
+      padding-top: var(--space-xl);
+      border-top: var(--rule-sumi);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Scroll reveal animation (respecting prefers-reduced-motion) */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 780px) {
+      .hero-layout {
+        grid-template-columns: 1fr;
+      }
+      .premise-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .hero-block {
+        grid-template-columns: 1fr;
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+        letter-spacing: 0.12em;
+      }
+      .filter-status {
+        margin-left: 0;
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Title Block -->
+    <header class="hero-block">
+      <div>
+        <div class="hero-meta-row">
+          <span class="label-ascii">ROUNDTABLE MONOGRAPH · 2026.12</span>
+          <span class="tag-square">誌上座談会</span>
+          <span class="tag-square">全5テーマ＋総括</span>
+        </div>
+        <h1 class="display">「自分の寿命が正確にわかる時計」を見ますか？</h1>
+        <p class="subhead-moss">── 逆算の合理性か、知らぬままの自由か。六つの生き方が交差する、有限な「今日」をめぐる対話</p>
+      </div>
+      <div class="seal-stamp" aria-label="特集・誌上座談会">特集座談会</div>
+    </header>
+
+    <!-- Editorial Lede & Premise -->
+    <section class="hero-layout" aria-labelledby="intro-heading">
+      <div class="lede-prose">
+        <h2 id="intro-heading" class="label-ascii">PROLOGUE · 思考実験の前提</h2>
+        <p>
+          もしも目の前に、<strong>「自分の寿命（あと何年何日か）が正確にわかる時計」</strong>が置かれたとしたら、あなたはその文字盤を覗き込むだろうか。時計を見るか見ないかは完全に自分の自由であり、選択の結果も、示された数字も、周囲の誰にも知られることはない。
+        </p>
+        <p>
+          一見すると「好奇心か恐怖心か」という個人の好みの問題に思えるこの問いは、掘り下げていくと「人は有限な時間をどう引き受けて生きるのか」という根源的なジレンマを突きつけてくる。本座談会では、タイムパフォーマンスを重んじる実務家、経済リスクを見つめるアナリスト、25年間在宅の看取りに立ち会ってきた介護士、庶民の人情を語る落語家、無常を説く禅僧、そしてこれから人生を歩み始める19歳の大学生という6名が集い、五つの論点に沿って徹底的に語り合った。
+        </p>
+        <div class="premise-strip">
+          <div class="washi-card washi-card--moss">
+            <div class="premise-title">「見る派」の出発点</div>
+            <p class="premise-desc">残りの時間から逆算することで、やり残したことをすべてやり切れる。優先順位が明確になり、無駄な悩みに時間を使わなくなる。</p>
+          </div>
+          <div class="washi-card washi-card--cinnabar">
+            <div class="premise-title">「見ない派」の出発点</div>
+            <p class="premise-desc">ゴールが確定してしまうと、毎日がカウントダウンになり今を楽しめなくなる。終わりを知らないまま生きる方が、心に自由が残る。</p>
+          </div>
+        </div>
+      </div>
+
+      <figure class="hero-illustration">
+        <svg viewBox="0 0 360 260" width="100%" height="auto" role="img" aria-hidden="true">
+          <rect x="8" y="8" width="344" height="244" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+          <!-- Forking paths -->
+          <path d="M 180 220 C 180 175, 180 165, 180 145" fill="none" stroke="var(--outline)" stroke-width="2"/>
+          <path d="M 180 145 C 165 115, 115 95, 78 52" fill="none" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="4 3"/>
+          <path d="M 180 145 C 195 115, 245 95, 282 52" fill="none" stroke="var(--tertiary)" stroke-width="2"/>
+          <!-- Pocket watch motif at crossroads -->
+          <circle cx="180" cy="145" r="24" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+          <circle cx="180" cy="145" r="18" fill="none" stroke="var(--outline-variant)" stroke-width="1"/>
+          <rect x="175" y="114" width="10" height="7" fill="none" stroke="var(--outline)" stroke-width="1.5"/>
+          <line x1="180" y1="145" x2="180" y2="132" stroke="var(--tertiary)" stroke-width="2" stroke-linecap="round"/>
+          <line x1="180" y1="145" x2="190" y2="151" stroke="var(--outline)" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Left node: Knowing / Reverse calc -->
+          <circle cx="78" cy="52" r="8" fill="var(--secondary)"/>
+          <text x="78" y="34" text-anchor="middle" fill="var(--secondary)" font-size="11" font-family="Shippori Mincho, serif" font-weight="600">見る（逆算と焦点）</text>
+          <!-- Right node: Unknowing / Open horizon -->
+          <circle cx="282" cy="52" r="8" fill="none" stroke="var(--tertiary)" stroke-width="2"/>
+          <text x="282" y="34" text-anchor="middle" fill="var(--tertiary)" font-size="11" font-family="Shippori Mincho, serif" font-weight="600">見ない（余白と自由）</text>
+          <!-- Ground line -->
+          <line x1="40" y1="220" x2="320" y2="220" stroke="var(--outline-variant)" stroke-width="1"/>
+          <text x="180" y="238" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10" font-family="Noto Sans JP, sans-serif">「今ここ」の岐路に置かれた時計</text>
+        </svg>
+        <figcaption>
+          図版イメージ：見ることで「余計なノイズを削ぎ落とす道」と、見ないことで「開かれた未来の余白を抱きしめる道」。二つの道の交点に時計は置かれている。
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- Participants Section -->
+    <section class="editorial-section" id="participants" aria-labelledby="participants-heading">
+      <div class="section-header">
+        <span class="label-ascii">PARTICIPANTS · 登壇者紹介</span>
+        <h2 id="participants-heading" class="section-title">異なる思考で「いのちの時間」を見つめる6名</h2>
+      </div>
+      <div class="card-grid">
+        <article class="persona-card">
+          <div class="persona-head">
+            <div>
+              <div class="persona-name">速水 健一</div>
+              <div class="persona-role">ライフハック・ガジェット愛好家</div>
+            </div>
+            <span class="tag-square tag-square--sumi">見る派</span>
+          </div>
+          <p class="persona-bio">時間対効果（タイムパフォーマンス）の最大化を信条とする実践家。寿命時計を人生最強のプロジェクト管理ツールと捉え、逆算によって世間体や先延ばしを断ち切るべきだと主張する。</p>
+        </article>
+
+        <article class="persona-card">
+          <div class="persona-head">
+            <div>
+              <div class="persona-name">大前 智也</div>
+              <div class="persona-role">金融アナリスト</div>
+            </div>
+            <span class="tag-square tag-square--sumi">データ・リスク検証</span>
+          </div>
+          <p class="persona-bio">長寿リスクや早世リスクの視点から「寿命確定」の合理性を評価しつつ、健康寿命との約10年のギャップや情報の非対称性、人間の認知バイアスまで冷徹に織り込んで分析する。</p>
+        </article>
+
+        <article class="persona-card">
+          <div class="persona-head">
+            <div>
+              <div class="persona-name">松永 澄江</div>
+              <div class="persona-role">ベテラン訪問介護士</div>
+            </div>
+            <span class="tag-square tag-square--cinnabar">見ない派・現場視点</span>
+          </div>
+          <p class="persona-bio">在宅介護と看取りの現場に25年立ち続けてきた。死の直前まで健康でいられるとは限らない身体の衰え、認知症、そして家族の食卓の重みから机上の計算論に異議を唱える。</p>
+        </article>
+
+        <article class="persona-card">
+          <div class="persona-head">
+            <div>
+              <div class="persona-name">扇亭 喜楽</div>
+              <div class="persona-role">真打の落語家</div>
+            </div>
+            <span class="tag-square">人情と風刺の視座</span>
+          </div>
+          <p class="persona-bio">寄席で鍛えた江戸前の目線で、人間の滑稽さと本音を映し出す。「あと30年あると分かれば昼寝する」弱さや、「自分だけが知る秘密」がもたらす夫婦・恋人のすれ違いを語る。</p>
+        </article>
+
+        <article class="persona-card">
+          <div class="persona-head">
+            <div>
+              <div class="persona-name">慧海（えかい）</div>
+              <div class="persona-role">現代の禅僧</div>
+            </div>
+            <span class="tag-square">無常観・手放しの視座</span>
+          </div>
+          <p class="persona-bio">地方の古寺で坐禅会と人生相談を続ける。「見る派」のやり切りたい欲と「見ない派」の知らぬ自由への執着の双方をほどき、「今日という一日」を一つの完結した一生と捉える作法を説く。</p>
+        </article>
+
+        <article class="persona-card">
+          <div class="persona-head">
+            <div>
+              <div class="persona-name">ユウキ</div>
+              <div class="persona-role">大学1年生（19歳）</div>
+            </div>
+            <span class="tag-square tag-square--cinnabar">揺れる等身大の視点</span>
+          </div>
+          <p class="persona-bio">この春から一人暮らしを始めたばかりの文学部生。残りの人生が長い前提で日々を歩む立場から、「もしあと半年と出たら」「見ないままでも誘惑に負けそう」という率直な迷いを投げかける。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Navigation & Speaker Filter Control Bar -->
+    <nav class="control-bar" aria-label="座談会の目次と発言者ハイライト">
+      <div class="toc-row">
+        <span class="label-ascii">INDEX</span>
+        <a class="toc-link" href="#theme-1">01 逆算か、生身の現実か</a>
+        <a class="toc-link" href="#theme-2">02 健康寿命と秘密の孤独</a>
+        <a class="toc-link" href="#theme-3">03 数字の衝撃か、内なる覚悟か</a>
+        <a class="toc-link" href="#theme-4">04 「一日一生」の実践知</a>
+        <a class="toc-link" href="#theme-5">05 時計を前にした朝</a>
+        <a class="toc-link" href="#synthesis">06 総括とネクストステップ</a>
+      </div>
+      <div class="filter-row" role="group" aria-label="発言者をハイライトする">
+        <span class="label-jp">発言者を強調：</span>
+        <button type="button" class="filter-btn" data-speaker="all" aria-pressed="true" onclick="highlightSpeaker('all', this)">全員を表示</button>
+        <button type="button" class="filter-btn" data-speaker="速水" aria-pressed="false" onclick="highlightSpeaker('速水', this)">速水 健一</button>
+        <button type="button" class="filter-btn" data-speaker="大前" aria-pressed="false" onclick="highlightSpeaker('大前', this)">大前 智也</button>
+        <button type="button" class="filter-btn" data-speaker="松永" aria-pressed="false" onclick="highlightSpeaker('松永', this)">松永 澄江</button>
+        <button type="button" class="filter-btn" data-speaker="喜楽" aria-pressed="false" onclick="highlightSpeaker('喜楽', this)">扇亭 喜楽</button>
+        <button type="button" class="filter-btn" data-speaker="慧海" aria-pressed="false" onclick="highlightSpeaker('慧海', this)">慧海</button>
+        <button type="button" class="filter-btn" data-speaker="ユウキ" aria-pressed="false" onclick="highlightSpeaker('ユウキ', this)">ユウキ</button>
+        <span class="filter-status" id="filter-status">全員の発言を通常表示しています</span>
+      </div>
+    </nav>
+
+    <!-- THEME 1 -->
+    <section class="editorial-section" id="theme-1" aria-labelledby="t1-heading">
+      <div class="section-header">
+        <span class="label-ascii">THEME 01 · 第一の論点</span>
+        <h2 id="t1-heading" class="section-title">残り時間の可視化は「人生の最適化」か、それとも「今を奪う拘束」か</h2>
+      </div>
+
+      <div class="prompt-box">
+        <span class="prompt-kicker">聞き手（編集部）からの問いかけ</span>
+        <div class="prompt-question">「自分の寿命が『あと何年何日』と正確にわかる時計が目の前にあるとして、あなたは見ますか、見ませんか？ その選択は、毎日の生き方をどう変えるでしょうか。」</div>
+        <p class="prompt-context">議論の口火を切ったのは、「デッドライン（納期）の有無」をめぐる真っ向からの対立だった。時間を管理可能な資源とみなす立場と、生身の身体や感情と切り離せない流れとみなす立場とが、最初の段階から鮮やかに分かれた。</p>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="speech-card reveal-item" data-speaker="速水">
+          <div class="speech-header">
+            <div class="speech-author-group">
+              <span class="speech-author">速水 健一</span>
+              <span class="speech-role">ライフハック・ガジェット愛好家</span>
+            </div>
+            <span class="tag-square tag-square--sumi">即座に見る</span>
+          </div>
+          <blockquote class="speech-quote">
+            <p class="speech-lead">「その時計を『見ない』という選択肢は、タイムパフォーマンスの観点から完全に非合理的ですね。」</p>
+            <p>プロジェクトマネジメントの基本ですが、デッドラインが不明確なタスクほど、人間は先延ばしにしてリソースを浪費するんです。自分の寿命という絶対的な指標が「あと何年何日」と正確に可視化されるなら、それは<span class="speech-highlight">人生最強の工程表</span>になります。やり残したことの優先順位を即座に並べ替え、見返りの薄い人間関係や無意味な悩みは全部作業工程から切り捨てられる。</p>
+            <p>見ない派は「カウントダウンになって今を楽しめない」と言いますが、ゴールが見えないマラソンをダラダラ走る方がよっぽどストレスでしょう。誰にも知られずに自分だけ最適化できるなら、僕なら迷わず確認して、その日のうちに人生のスケジュールを再設計します。</p>
+          </blockquote>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="大前">
+          <div class="speech-header">
+            <div class="speech-author-group">
+              <span class="speech-author">大前 智也</span>
+              <span class="speech-role">金融アナリスト</span>
+            </div>
+            <span class="tag-square tag-square--sumi">合理性を評価・リスク懸念も</span>
+          </div>
+          <blockquote class="speech-quote">
+            <p class="speech-lead">「資産設計において最大の不確実性は『自分がいつまで生きるか』という長寿リスクと早世リスクです。」</p>
+            <p>正確な満期日が判明すれば、老後資金の取り崩しペースも、不要な生命保険の解約も、キャリアの投資回収期間も、すべて数理的に最適解が出せます。感情に流されず事実ベースで資産配分を組めるメリットは計り知れません。</p>
+            <p>ただし、リスク評価の観点から一点見落とせないのは、人間が<span class="speech-highlight">「確定した残り日数」という情報に心理的に耐えられるか</span>という点です。市場でも悪材料が完全に織り込まれるとパニック売りが起きます。もし残余期間が想定より極端に短かった場合、合理的な逆算どころか、判断機能そのものがフリーズするリスクは無視できません。</p>
+          </blockquote>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="松永">
+          <div class="speech-header">
+            <div class="speech-author-group">
+              <span class="speech-author">松永 澄江</span>
+              <span class="speech-role">ベテラン訪問介護士</span>
+            </div>
+            <span class="tag-square tag-square--cinnabar">見ない</span>
+          </div>
+          <blockquote class="speech-quote">
+            <p class="speech-lead">「ちょっと待ってよ、二人とも随分きれいな計算式で人の一生を片付けるのねえ。」</p>
+            <p>あたしは25年、在宅の看取りの現場にいるけどさ、速水さんの言う「やり残したことを全部やり切る」なんて、あんた、<span class="speech-highlight">死ぬ直前まで体がピンピンしてる前提</span>じゃないの？ 寿命が「あと3年」ってわかったって、その最後の1年は寝たきりかもしれないし、認知症で時計の数字すら忘れるかもしれないのよ。</p>
+            <p>しかも「誰にも知られない」って言ったって、急に会社辞めたり身の回りを整理し始めたら、家族は「この人どうしたんだろう」って勘づくじゃないの。あたしが看てきた人たちだって、「あと半年」って医者に言われた途端、昨日まで美味しそうに食べてたご飯が喉を通らなくなった人を何人も知ってるわよ。数字を知って平気でいられるほど、生身の人間は強くできてないのよ。</p>
+          </blockquote>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="喜楽">
+          <div class="speech-header">
+            <div class="speech-author-group">
+              <span class="speech-author">扇亭 喜楽</span>
+              <span class="speech-role">真打の落語家</span>
+            </div>
+            <span class="tag-square">人間の滑稽さ</span>
+          </div>
+          <blockquote class="speech-quote">
+            <p class="speech-lead">「おやおや、ご立派な理屈と現場の重たい話が並びましたねえ。でもね、人間ってやつはもっと滑稽なもんでさぁ。」</p>
+            <p>古典落語に『死神』って噺があるんですがね、人の寿命のロウソクが見えちまう男が、結局ろくなことにならねえ。あっしが思うに、「見る派」の人は「あと30年あるから大丈夫」とわかった途端に気が緩んで、最初の29年はダラダラ昼寝して、残りの1年で「やべえ、やり残した！」って大慌てするに決まってるんでさぁ。</p>
+            <p>かといって「見ない派」も野暮なもんでね。「見るか見ないかは自由」ってことは、いつでも見られる時計がすぐそばにあるってことでしょう？「絶対に見ねえぞ」って押し入れの奥にしまい込んでも、夜中に目が覚めたら<span class="speech-highlight">「ちょっとだけなら…」って覗き込みたくなるのが人情</span>ってもんじゃありませんか。</p>
+          </blockquote>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="ユウキ">
+          <div class="speech-header">
+            <div class="speech-author-group">
+              <span class="speech-author">ユウキ</span>
+              <span class="speech-role">大学1年生（19歳）</span>
+            </div>
+            <span class="tag-square tag-square--cinnabar">見ても見なくても迷う</span>
+          </div>
+          <blockquote class="speech-quote">
+            <p class="speech-lead">「あの、すみません…皆さんの話を聞いていたら、余計に頭が混乱してきました。」</p>
+            <p>私、まだ19歳でこれから大学生活とか就職とか、長い時間があるつもりで生きてるんですけど…もし速水さんや大前さんの言う通り時計を見て、例えば「あと3年」って出たら、もう大学の勉強とか就活とか、全部意味がないように思えて何もできなくなりそうです。</p>
+            <p>でも、だからといって喜楽師匠の言うみたいに「絶対に見ない」って決めても、テストの点数とかバイトのシフトみたいに「いつでも見られる状態」だったら、何か嫌なことがあるたびに「見て確かめたい」って誘惑に負けちゃいそうで…。結局「見る派」の人が言う「無駄な悩み」って、何歳くらいの人を想定してるんでしょうか？ それとも、年齢に関係なく見た方がいいんでしょうか…？</p>
+          </blockquote>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="慧海">
+          <div class="speech-header">
+            <div class="speech-author-group">
+              <span class="speech-author">慧海</span>
+              <span class="speech-role">現代の禅僧</span>
+            </div>
+            <span class="tag-square">執着の構造</span>
+          </div>
+          <blockquote class="speech-quote">
+            <p class="speech-lead">「ほう、皆さん随分と『時計の針』に心を握りしめられておられるようですな。」</p>
+            <p>面白いのは、見る派も見ない派も、結局は「寿命という確定した未来」に自分を合わせて生きようとしている点では同じだということですな。仏教では無常と申しましてね、もともと人間は「次の呼吸が戻らぬかもしれぬ」という不確かさの中で、今この瞬間を生きているのです。</p>
+            <p>それなのに「やり残したことを全部やり切る」と足し算ばかり急ぐのは、<span class="speech-highlight">時計に追い立てられる新たな執着</span>ではないですかな。それに、時計を見た瞬間に、昨日まで「やり残したこと」だと思っていたものが、急に色褪せてどうでもよくなることも、大いにあり得るのですよ。</p>
+          </blockquote>
+        </article>
+      </div>
+
+      <div class="moderator-bridge">
+        <span class="bridge-label">聞き手より・論点の整理</span>
+        <p>ここで浮かび上がったのは、「自分にはまだ数十年あるはずだ」という無意識の前提、そして「いつでも見られる時計がそばにあるのに見ないでいられるのか」という心理的な揺らぎだった。議論はさらに、シビアな現実条件と「誰にも知られない秘密」がもたらす対人関係へと踏み込んでいく。</p>
+      </div>
+    </section>
+
+    <!-- THEME 2 -->
+    <section class="editorial-section" id="theme-2" aria-labelledby="t2-heading">
+      <div class="section-header">
+        <span class="label-ascii">THEME 02 · 第二の論点</span>
+        <h2 id="t2-heading" class="section-title">想定外の数字と「誰にも知られぬ秘密」を抱えて、日常を生きられるか</h2>
+      </div>
+
+      <div class="prompt-box">
+        <span class="prompt-kicker">聞き手（編集部）からの問いかけ</span>
+        <div class="prompt-question">「もし19歳のユウキさんの時計に『あと半年』という数字が出ても、同じように合理的な逆算と言えるでしょうか。また、『自分だけが終わりを知っていて誰にも言えない』という秘密の条件は、家族や友人との日常をどう変えてしまうのでしょうか。」</div>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="speech-card reveal-item" data-speaker="松永">
+          <div class="speech-header">
+            <div class="speech-author-group">
+              <span class="speech-author">松永 澄江</span>
+              <span class="speech-role">ベテラン訪問介護士</span>
+            </div>
+            <span class="tag-square tag-square--cinnabar">若年層の現実</span>
+          </div>
+          <blockquote class="speech-quote">
+            <p class="speech-lead">「ユウキくん、あんたの不安は至極まっとうよ。速水さんも大前さんも、無意識のうちに『自分にはあと何十年かある』って都合よく期待して喋ってるんじゃないの？」</p>
+            <p>もし19歳のユウキくんが時計を覗いて「あと半年」って出たらどうするのよ。あんたたち、そんな子を目の前にして「さあ、就活をキャンセルして優先順位を最適化しよう」なんて言えるわけ？ あたしが看取りの現場で見てきた若い患者さんやその親御さんはね、残りの日数が突きつけられた瞬間、「やり残したことを全部やる」なんて前向きにはなれないのよ。<span class="speech-highlight">「なんであたしだけ」って怒りと絶望で心が壊れそうになる</span>の。それを「無駄な悩みが消える」だなんて、あまりにも机上の空論がすぎるんじゃないかしら。</p>
+          </blockquote>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="速水">
+          <div class="speech-header">
+            <div class="speech-author-group">
+              <span class="speech-author">速水 健一</span>
+              <span class="speech-role">ライフハック・ガジェット愛好家</span>
+            </div>
+            <span class="tag-square tag-square--sumi">短いからこそ知るべき</span>
+          </div>
+          <blockquote class="speech-quote">
+            <p class="speech-lead">「いや、松永さん、それは逆ですよ！ 仮にユウキくんの残り時間が『あと半年』だったとしたら、なおさら絶対に見るべきなんです！」</p>
+            <p>残りが半年しかないのに、その事実を知らないまま大学の単位や就職活動のエントリーシートに貴重な4ヶ月を費やして、残り2ヶ月で突然倒れて人生が終わる方がよっぽど残酷な悲劇じゃないですか！ 最初にショックを受けるのは当然ですが、情報があればこそ、残された半年を家族や本当にやりたいことだけに100％リソース集中できる。</p>
+            <p>逆に「知らないまま生きる方が自由」なんていう見ない派の理屈は、不確実性から目を逸らして<span class="speech-highlight">「まだ時間は無限にある」と錯覚したいだけの甘え</span>であり、完全な思考停止です。現実のリスクを直視せずに「自由」と呼ぶのは、単なる現実逃避じゃないですか！</p>
+          </blockquote>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="大前">
+          <div class="speech-header">
+            <div class="speech-author-group">
+              <span class="speech-author">大前 智也</span>
+              <span class="speech-role">金融アナリスト</span>
+            </div>
+            <span class="tag-square">数値の不完全性と非対称性</span>
+          </div>
+          <blockquote class="speech-quote">
+            <p class="speech-lead">「速水さんの指摘通り、不確実性の放置が合理的な意思決定を阻害するのは事実です。しかし松永さんの懸念もデータ的に無視できません。」</p>
+            <p>なぜなら、<span class="speech-highlight">「寿命（生物学的死）」と「健康寿命（自立して動ける期間）」には平均して約10年のギャップが存在する</span>からです。時計が示すのが「死ぬ日」だけで、寝たきりや認知症の期間が分からないなら、正確な逆算は不可能です。</p>
+            <p>さらに「誰にも知られない」という前提も、金融・契約の現場では厄介な「情報の非対称性」を生みます。例えば本人があと3年で死ぬと知っていて、家族に黙って多額の借金や住宅ローンを組む、あるいは逆に保険に入り直すといった問題も起こり得る。つまり、見る派も「健康状態と周囲への影響」を計算から外しすぎていますし、見ない派も「無知のコスト」を過小評価しています。</p>
+          </blockquote>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="慧海">
+          <div class="speech-header">
+            <div class="speech-author-group">
+              <span class="speech-author">慧海</span>
+              <span class="speech-role">現代の禅僧</span>
+            </div>
+            <span class="tag-square">逆算の奴隷</span>
+          </div>
+          <blockquote class="speech-quote">
+            <p class="speech-lead">「時計を見て『あと何年何日』と知り、その数字から逆算して分刻みで予定を埋めていく生き方は、果たして本当に『自由』と言えますかな？」</p>
+            <p>「やらねばならぬ」「無駄にしてはならぬ」と時計の数字に追い立てられ、今日という日を「ゴールまでの通過点」として消費する姿は、私には<span class="speech-highlight">時計という主人に仕える奴隷</span>のように見えますぞ。見る派は「不確実性という恐怖」から逃れるために「確定した数字」に飛びつき、見ない派は「確定という恐怖」から逃れるために「無知」に隠れる。どちらも、今目の前にある一瞬をそのまま味わう力を見失っている点では、実は同じ穴の狢かもしれませんな。</p>
+          </blockquote>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="喜楽">
+          <div class="speech-header">
+            <div class="speech-author-group">
+              <span class="speech-author">扇亭 喜楽</span>
+              <span class="speech-role">真打の落語家</span>
+            </div>
+            <span class="tag-square">秘密の孤独</span>
+          </div>
+          <blockquote class="speech-quote">
+            <p class="speech-lead">「あっしが一番引っかかるのは『誰にも知られねえ』ってとこでさぁ。これ、一見ありがたい条件に見えて、実は一番の拷問じゃありませんか？」</p>
+            <p>例えば、自分だけ「あと2年」って知っちゃったとする。そこへ女房や恋人がニコニコして「来年の秋は京都へ紅葉を見に行こうね、再来年は北海道だね」なんて言ってきたら、あんた、どんな顔して「いいねえ」って頷くんでさぁ？ 言えねえんだよ、誰にも知られねえ秘密だから！</p>
+            <p>楽しい約束をするたびに、胸の内で「ああ、その頃にはあっしは墓の下か…」って一人で数える羽目になる。知らないままなら二人で同じ夢を見られたのに、知っちまったばっかりに、<span class="speech-highlight">一番大事な人の隣でひとりぼっちになっちまう</span>んでさぁ。</p>
+          </blockquote>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="ユウキ">
+          <div class="speech-header">
+            <div class="speech-author-group">
+              <span class="speech-author">ユウキ</span>
+              <span class="speech-role">大学1年生（19歳）</span>
+            </div>
+            <span class="tag-square tag-square--cinnabar">存在そのものの恐怖</span>
+          </div>
+          <blockquote class="speech-quote">
+            <p class="speech-lead">「喜楽師匠のその話…すごく胸が痛いです。自分だけ秘密を知ってて友達と『卒業旅行どこ行く？』って話すのは耐えられない気がします…。」</p>
+            <p>でも、速水さんの言う「知らないまま就活で終わるのは悲劇」っていうのもすごく分かるんです。結局のところ、私たちって「いつ終わるか分からないから、今をダラダラ先延ばしにして後悔する恐怖」と、「終わりがハッキリ見えるから、毎日カウントダウンされて孤独になる恐怖」の、どっちかしか選べないんでしょうか？ その時計が存在する時点で、見ても見なくても、もう元の気楽な毎日には戻れないような気がして怖いです…。</p>
+          </blockquote>
+        </article>
+      </div>
+
+      <!-- Analytical Diagram (Theme 2 Visual Anchor) -->
+      <figure class="diagram-panel">
+        <div class="label-ascii">STRUCTURAL BLIND SPOTS · 議論で浮かび上がった2つの死角</div>
+        <h3 class="sub-title">「正確な残り日数」だけでは人生を思い通りに設計できない理由</h3>
+        <svg viewBox="0 0 680 215" width="100%" height="auto" role="img" aria-label="寿命と健康寿命のギャップ、および情報の非対称性を示す概念図">
+          <!-- Top Track: Healthspan vs Lifespan -->
+          <text x="16" y="24" fill="var(--on-surface)" font-size="12" font-family="Noto Sans JP, sans-serif" font-weight="600">死角 01｜「死ぬ日」と「自分の足で動ける期限」は一致しない（大前・松永の指摘）</text>
+          <rect x="16" y="38" width="430" height="30" fill="var(--data-1)" rx="2"/>
+          <text x="231" y="57" text-anchor="middle" fill="var(--on-primary)" font-size="11" font-family="Noto Sans JP, sans-serif" font-weight="500">健康寿命（自立して動ける・味わえる時間）</text>
+          <rect x="446" y="38" width="160" height="30" fill="var(--data-4)" rx="2"/>
+          <text x="526" y="57" text-anchor="middle" fill="var(--on-primary)" font-size="11" font-family="Noto Sans JP, sans-serif" font-weight="500">平均 約10年の乖離</text>
+          <line x1="606" y1="30" x2="606" y2="80" stroke="var(--data-2)" stroke-width="2"/>
+          <text x="614" y="57" fill="var(--data-2)" font-size="11" font-family="Shippori Mincho, serif" font-weight="600">時計の示す日</text>
+
+          <!-- Divider -->
+          <line x1="16" y1="102" x2="664" y2="102" stroke="var(--outline-variant)" stroke-width="1"/>
+
+          <!-- Bottom Track: Asymmetric Time Horizon -->
+          <text x="16" y="128" fill="var(--on-surface)" font-size="12" font-family="Noto Sans JP, sans-serif" font-weight="600">死角 02｜自分だけが残り時間を知ることで生じる「時間の非対称性」（喜楽の指摘）</text>
+          <rect x="16" y="144" width="240" height="36" fill="var(--surface-container)" stroke="var(--data-2)" stroke-width="1.5" rx="2"/>
+          <text x="136" y="166" text-anchor="middle" fill="var(--data-2)" font-size="11" font-family="Noto Sans JP, sans-serif" font-weight="600">時計を見た自分：残り2年の時間軸</text>
+
+          <line x1="256" y1="162" x2="366" y2="162" stroke="var(--outline)" stroke-width="1" stroke-dasharray="4 3"/>
+          <circle cx="311" cy="162" r="14" fill="var(--background)" stroke="var(--data-2)" stroke-width="1.5"/>
+          <text x="311" y="166" text-anchor="middle" fill="var(--data-2)" font-size="10" font-family="Noto Sans JP, sans-serif" font-weight="600">秘密</text>
+
+          <rect x="366" y="144" width="298" height="36" fill="var(--background)" stroke="var(--data-1)" stroke-width="1.5" rx="2"/>
+          <text x="515" y="166" text-anchor="middle" fill="var(--data-1)" font-size="11" font-family="Noto Sans JP, sans-serif" font-weight="600">知らない家族・友人：「来年・再来年」を語り合う時間軸</text>
+        </svg>
+        <figcaption class="diagram-caption">
+          大前が提示した「寿命と健康寿命の約10年のギャップ」と、喜楽が描写した「秘密による孤独」は、見る派が前提としていた「完璧な逆算」に大きな現実的限界があることを浮き彫りにした。
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- THEME 3 -->
+    <section class="editorial-section" id="theme-3" aria-labelledby="t3-heading">
+      <div class="section-header">
+        <span class="label-ascii">THEME 03 · 第三の論点</span>
+        <h2 id="t3-heading" class="section-title">二項対立を超えて──「見る派」と「見ない派」が見ていた同じ頂</h2>
+      </div>
+
+      <div class="prompt-box">
+        <span class="prompt-kicker">聞き手（編集部）からの問いかけ</span>
+        <div class="prompt-question">「見る派も『悩みの消滅』を追い求めるあまり新たな重荷を背負い、見ない派も『知らないままの自由』の裏で先延ばしの危険を抱えています。両者が本当に手に入れたい生き方とは、結局どんなものなのでしょうか。」</div>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="speech-card reveal-item" data-speaker="大前">
+          <div class="speech-header">
+            <div class="speech-author-group">
+              <span class="speech-author">大前 智也</span>
+              <span class="speech-role">金融アナリスト</span>
+            </div>
+            <span class="tag-square">認知バイアスのジレンマ</span>
+          </div>
+          <blockquote class="speech-quote">
+            <p class="speech-lead">「ユウキさんが『見ても見なくても元の毎日に戻れない』とおっしゃったのは、行動経済学的に極めて的確な指摘です。」</p>
+            <p>人間には「知ってしまうと元に戻せない（不可逆性）」を極端に恐れる性質と、逆に「不確実な状態（曖昧さ）」を嫌って白黒つけたがる矛盾したバイアスが同居しています。つまり、見る派が言う「無駄な悩みが消える」というのも、結局は<span class="speech-highlight">『寿命が確定したから、別の新しい悩み（残りの時間をどう埋めるか）に置き換わるだけ』</span>の可能性が高い。一方で、見ない派が言う「知らないままの自由」も、リスクを視界の外に追いやっているだけの錯覚に過ぎません。時計を見るか見ないかという選択自体が、人間の認知バイアスが引き起こすジレンマそのものなのです。</p>
+          </blockquote>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="速水">
+          <div class="speech-header">
+            <div class="speech-author-group">
+              <span class="speech-author">速水 健一</span>
+              <span class="speech-role">ライフハック・ガジェット愛好家</span>
+            </div>
+            <span class="tag-square tag-square--sumi">見る派の本質の再定義</span>
+          </div>
+          <blockquote class="speech-quote">
+            <p class="speech-lead">「僕が言いたい『無駄な悩みが消える』の本質は、スケジュールをパンパンに詰め込むことじゃないんです。」</p>
+            <p>喜楽師匠の「孤独になる」や慧海さんの「時計の奴隷」という批判に対しては、明確に反論させてください。他人の目や世間体、くだらない承認欲求、先延ばしにしていた小さな意地――そういうノイズを、寿命という絶対的な事実で強制的に削除できることなんです。</p>
+            <p>例えば、来年の紅葉に行けないと分かっていれば、「じゃあ今日の夕飯をこの人と笑って食べよう」と、むしろ<span class="speech-highlight">今の1秒の解像度が極限まで上がる</span>はずでしょう？ カウントダウンは孤独の始まりじゃなく、純度100％の「今」を取り戻すトリガーにもなり得るんですよ。</p>
+          </blockquote>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="松永">
+          <div class="speech-header">
+            <div class="speech-author-group">
+              <span class="speech-author">松永 澄江</span>
+              <span class="speech-role">ベテラン訪問介護士</span>
+            </div>
+            <span class="tag-square tag-square--cinnabar">数字ではなく「覚悟」</span>
+          </div>
+          <blockquote class="speech-quote">
+            <p class="speech-lead">「あら、速水さんもずいぶん人間味のあること言うようになったじゃないの。確かにね、あたしも介護の現場でそういう人を見てきたわよ。」</p>
+            <p>お医者さんから「もう長くありません」って言われて、最初は泣き暮らしてた人が、ある日フッと吹っ切れて、嫌いだったお姑さんに「今までありがとうね」って笑って言えたり、毎日のお茶を「美味しいねえ」って味わえるようになる瞬間があるの。</p>
+            <p>……でもね、速水さん。それって「時計の正確な数字を見たから」起きたんじゃないのよ。<span class="speech-highlight">「自分がいつか必ず死ぬ」ってことを、ようやく腹の底で受け入れられた「覚悟」がそうさせた</span>の。時計なんて見なくたって、今日が最後かもしれないって思えるならそれでいいじゃない。数字がなきゃ覚悟できないってんなら、あたしはちょっと寂しい気もするわねえ。</p>
+          </blockquote>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="喜楽">
+          <div class="speech-header">
+            <div class="speech-author-group">
+              <span class="speech-author">扇亭 喜楽</span>
+              <span class="speech-role">真打の落語家</span>
+            </div>
+            <span class="tag-square">同じ頂へのスイッチ</span>
+          </div>
+          <blockquote class="speech-quote">
+            <p class="speech-lead">「おやおや、速水さんと松永さん、さっきまであんなにやり合ってたのに、なんだか言ってることの芯が重なってきやしたねえ！」</p>
+            <p>要するに、お二人とも「余計な見栄やくだらねえ悩みを捨てて、今この瞬間を大事に生きよう」って点じゃ、全く同じことを言ってるんでさぁ。違うのは、そのスイッチを押すのに「正確な時計」って外からの荒療治が要るか、それとも自分の肚ひとつで決められるか、ってだけの話でね。</p>
+            <p>まあ、あっしに言わせりゃ、人間なんて弱いもんですから、自分で「今日が最後だと思って生きよう」なんて立派な覚悟を毎日キープできるやつは一握りですよ。結局、時計を見ようとするのは、自分で覚悟を決められねえ弱虫が、<span class="speech-highlight">数字に背中を蹴っ飛ばしてもらおうって魂胆</span>なんでさぁ。</p>
+          </blockquote>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="慧海">
+          <div class="speech-header">
+            <div class="speech-author-group">
+              <span class="speech-author">慧海</span>
+              <span class="speech-role">現代の禅僧</span>
+            </div>
+            <span class="tag-square">二つの登山口</span>
+          </div>
+          <blockquote class="speech-quote">
+            <p class="speech-lead">「喜楽さん、実に言い得て妙ですな。人間というものはとかく、外側の何か確かな証拠がなければ腹を括れぬ弱い生き物です。」</p>
+            <p>結局のところ、私たちが本当に向き合うべき根本の課題は、「時計を見るか見ないか」ではないのです。<span class="speech-highlight">「有限で、いつ終わるか知れぬこの命を、自分はどう引き受けて今日を生きるか」</span>という一点に尽きる。時計を見る派は「数値の衝撃」を借りてそれを引き受けようとし、見ない派は「数値に頼らず自力で」引き受けようとしている。どちらも、己の死とどう向き合うかという同じ山を、別の登山口から登っておられるだけですな。</p>
+          </blockquote>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="ユウキ">
+          <div class="speech-header">
+            <div class="speech-author-group">
+              <span class="speech-author">ユウキ</span>
+              <span class="speech-role">大学1年生（19歳）</span>
+            </div>
+            <span class="tag-square tag-square--cinnabar">新たな実践への問い</span>
+          </div>
+          <blockquote class="speech-quote">
+            <p class="speech-lead">「なんだか…すごいところに辿り着いた気がします。速水さんの言う『無駄な見栄を捨てて今を味わう』と、松永さんや慧海さんの言う『有限である覚悟を決める』って、目指してる場所がすごく似てるんですね…。」</p>
+            <p>でも、ここで一つ疑問があるんです。喜楽師匠が言うように、私たちって弱いから「今日が最後かも」って毎日意識し続けるのは正直難しいと思うんです。だとしたら、時計を見ないままで、見る派の人みたいに「無駄な悩みを捨てて後悔なく生きる」ことって本当にできるんでしょうか？ 逆に、もし時計を見てしまった人が、カウントダウンに押し潰されずに「見ない派みたいに今を楽しむ」ためのコツみたいなものってあるんでしょうか…？</p>
+          </blockquote>
+        </article>
+      </div>
+
+      <div class="moderator-bridge">
+        <span class="bridge-label">聞き手より・転換点</span>
+        <p>ここで議論の構図が大きく転換した。問題は「時計を見るか見ないか」の優劣ではない。「見る側」も「見ない側」も、それぞれの弱さや重圧に呑まれずに「今ここ」を味わうための具体的な知恵を持ち寄る段階へと入っていく。</p>
+      </div>
+    </section>
+
+    <!-- THEME 4 -->
+    <section class="editorial-section" id="theme-4" aria-labelledby="t4-heading">
+      <div class="section-header">
+        <span class="label-ascii">THEME 04 · 第四の論点</span>
+        <h2 id="t4-heading" class="section-title">「一日一生」の作法── どちらを選んでも今日を生き切るための知恵</h2>
+      </div>
+
+      <div class="prompt-box">
+        <span class="prompt-kicker">聞き手（編集部）からの問いかけ</span>
+        <div class="prompt-question">「ユウキさんの疑問に応えるなら、『時計を見ないまま無駄な先延ばしを断ち切る工夫』と、『時計を見てしまった後にカウントダウンの恐怖に呑まれない工夫』は、それぞれどこに見出せるでしょうか。」</div>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="speech-card reveal-item" data-speaker="慧海">
+          <div class="speech-header">
+            <div class="speech-author-group">
+              <span class="speech-author">慧海</span>
+              <span class="speech-role">現代の禅僧</span>
+            </div>
+            <span class="tag-square">一日一生の区切り</span>
+          </div>
+          <blockquote class="speech-quote">
+            <p class="speech-lead">「ユウキさんの問いに対する答えは、実は驚くほど共通しておりますな。」</p>
+            <p>「見ないまま覚悟を保つ知恵」も「見てしまった後に呑まれない知恵」も、要は「今日という一日を、一つの完結した一生として区切る」という作法に尽きます。禅では<span class="speech-highlight">「一日一生」</span>と申しましてな、朝目覚めて夜眠るまでを一つの人生と捉えるのです。</p>
+            <p>時計を見ない方は、「いつか」という曖昧な先延ばしを捨てて、今日一日を丁寧に生きることで後悔をなくす。逆に時計を見た方も、残りの何年何日という大きな数字ばかり見つめると恐怖に呑まれますが、「今日という一日」に目を戻せば、そこには今味わえるお茶の温かさや風の心地よさしかありません。私たちが実際に生きられるのは、常に「今日」だけなのですよ。</p>
+          </blockquote>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="速水">
+          <div class="speech-header">
+            <div class="speech-author-group">
+              <span class="speech-author">速水 健一</span>
+              <span class="speech-role">ライフハック・ガジェット愛好家</span>
+            </div>
+            <span class="tag-square tag-square--sumi">擬似的デッドラインとカード思考</span>
+          </div>
+          <blockquote class="speech-quote">
+            <p class="speech-lead">「慧海さんの『一日一生』、ロジカルに翻訳してもめちゃくちゃ合理的ですね！」</p>
+            <p>まず「見ない派」を選んだまま無駄な悩みを消したいなら、寿命時計の代わりに自分で<span class="speech-highlight">「擬似的なデッドライン」</span>を設定すること。「もしあと1年しか動けないとしたら、今悩んでいるこの人間関係や仕事は続ける価値があるか？」というフィルタを定期的に通すだけで、時計を見なくても優先順位は劇的にクリアになります。</p>
+            <p>逆に「見る派」を選んだ人がカウントダウンに押し潰されないコツは、数字を「減っていく借金」としてではなく、<span class="speech-highlight">「今日使える手持ちのカード（資本）」</span>として捉え直すことです。ゴールが何日後であろうと、今日できるベストを打つという手順自体は、実は両者とも全く同じになるんですよ。</p>
+          </blockquote>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="松永">
+          <div class="speech-header">
+            <div class="speech-author-group">
+              <span class="speech-author">松永 澄江</span>
+              <span class="speech-role">ベテラン訪問介護士</span>
+            </div>
+            <span class="tag-square tag-square--cinnabar">日頃の感謝と関わり</span>
+          </div>
+          <blockquote class="speech-quote">
+            <p class="speech-lead">「あら、なんだかやっと地に足がついた話になってきたわねえ。あたしから一つだけ生活の知恵を足させてもらうわね。」</p>
+            <p>時計を見たとしても見なかったとしても、最後に後悔が残るかどうかって、結局「誰とどう関わったか」で決まるのよ。あたしが看取ってきた人たちでね、穏やかに旅立てた人に共通してるのは、特別な旅行に行ったことでも偉業を成し遂げたことでもなくて、<span class="speech-highlight">「ありがとう」とか「ごめんね」とか、大切な人に日頃からちゃんと言葉にして伝えてた人たち</span>なの。</p>
+            <p>喜楽さんが言ったみたいに「秘密を抱えてひとりぼっち」になるのが怖いなら、なおさら時計なんて関係なく、今日会う人に「あなたといると楽しいよ」って伝えておきなさいよ。それが孤独も後悔も消す一番の特効薬なのよ。</p>
+          </blockquote>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="大前">
+          <div class="speech-header">
+            <div class="speech-author-group">
+              <span class="speech-author">大前 智也</span>
+              <span class="speech-role">金融アナリスト</span>
+            </div>
+            <span class="tag-square">リスク許容度による選択基準</span>
+          </div>
+          <blockquote class="speech-quote">
+            <p class="speech-lead">「皆さんの議論を意思決定とリスク管理の枠組みで整理すると、非常に明確な共通項が見えてきます。」</p>
+            <p>それは、「コントロール可能な領域（今日の行動・優先順位・身近な人間関係）にリソースを集中し、コントロール不能な領域への過度な執着を手放す」という原則です。その上で「見る／見ない」の選択基準を定義するなら、不確実性による機会損失（先延ばし）の方が苦痛な人は「見る」ことで明確な制約条件を得て動けばよい。反対に、確定した数字による心理的ストレスや他者との時間軸のズレがリスクになる人は「見ない」ことで現在の自由度を守ればよいのです。</p>
+            <p>どちらの選択が優れているかではなく、<span class="speech-highlight">自分がどちらのリスク（無知のコストか、確定の重圧か）をよりうまく扱えるかという自己理解の問題</span>に帰着します。</p>
+          </blockquote>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="喜楽">
+          <div class="speech-header">
+            <div class="speech-author-group">
+              <span class="speech-author">扇亭 喜楽</span>
+              <span class="speech-role">真打の落語家</span>
+            </div>
+            <span class="tag-square">今日を面白がる</span>
+          </div>
+          <blockquote class="speech-quote">
+            <p class="speech-lead">「お見事！ いやあ、小難しい理屈から始まって、最後は実に粋なところへ着地しやしたねえ。」</p>
+            <p>あっしが寄席でいつも思うのはね、高座ってのは持ち時間が「あと何分」って決まってるからこそ、無駄な前置きを削って一番面白いサゲ（落ち）に向かって一所懸命に喋れるんでさぁ。でもね、客席のお客さんが時計ばっかり気にしてたら、せっかくの噺も笑えねえ。</p>
+            <p>つまり、人生ってやつも「終わりがあるから面白くなる」のは確かだけど、<span class="speech-highlight">時計の文字盤を睨み続けるんじゃなく、目の前のやり取りをどれだけ面白がれたかが勝負</span>なんでさぁ。見る派も見ない派も、最後に「ああ、いい一席だった」って笑って幕を引けるなら、どっちを選んだって野暮じゃねえ。要は、今日をどう笑うかでさぁ！</p>
+          </blockquote>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="ユウキ">
+          <div class="speech-header">
+            <div class="speech-author-group">
+              <span class="speech-author">ユウキ</span>
+              <span class="speech-role">大学1年生（19歳）</span>
+            </div>
+            <span class="tag-square tag-square--cinnabar">自分の選び方の言語化</span>
+          </div>
+          <blockquote class="speech-quote">
+            <p class="speech-lead">「ありがとうございます…！ 最初の頃は、見ることも見ないこともどっちも怖くて動けなくなりそうだったんですけど、皆さんの話を聞いてすごく腑に落ちました。」</p>
+            <p>私は、やっぱりカウントダウンの数字を見ると押し潰されそうだから、たぶん「見ない派」を選ぶと思います。でも、それは「いつか死ぬことから目を逸らしてダラダラする」んじゃなくて、速水さんの言ってくれたみたいに「もしあと1年だったら？」って時々自分に問いかけながら、松永さんの言う通り、友達や家族に「ありがとう」を先延ばしにしないで伝えていきたいです。時計を見ても見なくても、結局「今日という一日をどう使うか」が大事なんだって分かったら、なんだか急に怖くなくなりました！</p>
+          </blockquote>
+        </article>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="diagram-panel">
+        <div class="label-ascii">DECISION MATRIX · 二つの選択の整理</div>
+        <h3 class="sub-title">「見る」と「見ない」── それぞれの強み・リスク・実践の知恵</h3>
+        <div class="table-wrap">
+          <table class="kiln-table">
+            <thead>
+              <tr>
+                <th scope="col">選択</th>
+                <th scope="col">向いている人の特性</th>
+                <th scope="col">最大の強み</th>
+                <th scope="col">注意すべき落とし穴</th>
+                <th scope="col">健やかに生きるための作法</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">時計を見る</th>
+                <td>曖昧さや機会損失による先延ばしが強いストレスになるタイプ</td>
+                <td>世間体や見栄などのノイズを削ぎ落とし、「純度100％の今」へ優先順位を集中できる</td>
+                <td>「健康寿命」とのズレ、家族との時間の非対称性による孤独、カウントダウンの重圧</td>
+                <td>残日数を「減る借金」ではなく「今日使える手持ちのカード」と捉え、今日一日に目を戻す</td>
+              </tr>
+              <tr>
+                <th scope="row">時計を見ない</th>
+                <td>確定した期限のプレッシャーや秘密の孤独に心が削られやすいタイプ</td>
+                <td>大切な人と「来年・再来年」の同じ夢を共有し、余白のある自由な日常を守れる</td>
+                <td>「時間はまだ無限にある」という錯覚に陥り、面倒な選択や感謝を先延ばしにしてしまう</td>
+                <td>「もしあと1年なら」という擬似的デッドラインで棚卸しをし、感謝と本音を前倒しする</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- THEME 5 -->
+    <section class="editorial-section" id="theme-5" aria-labelledby="t5-heading">
+      <div class="section-header">
+        <span class="label-ascii">THEME 05 · 結びの情景</span>
+        <h2 id="t5-heading" class="section-title">もし机の上にその時計が置かれたら── それぞれの朝と歩き出し</h2>
+      </div>
+
+      <div class="prompt-box">
+        <span class="prompt-kicker">聞き手（編集部）からの最後の問いかけ</span>
+        <div class="prompt-question">「議論の締めくくりとして伺います。もし今、目の前の机にその時計が静かに置かれているとしたら、人は何を見て、何を見ずに、明日からの一日をどう歩き始めるのでしょうか。」</div>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="speech-card reveal-item" data-speaker="大前">
+          <div class="speech-header">
+            <div class="speech-author-group">
+              <span class="speech-author">大前 智也</span>
+              <span class="speech-role">金融アナリスト</span>
+            </div>
+            <span class="tag-square">鏡としての時計</span>
+          </div>
+          <blockquote class="speech-quote">
+            <p>私たちの人生は、常に膨大な不確実性という霧の中にあります。明日何が起きるか、自分が何歳まで生きるのか――その最も重要な変数がわからないまま、私たちは資産を積み立て、キャリアを選び、誰かと約束を交わしています。だからこそ正確な残り日数を示す時計が現れたとき、ある者はその霧を晴らして最適解を導き出そうとし、ある者は霧の向こう側にある自由を守ろうと目を背ける。</p>
+            <p>しかし、この議論を通じて明らかになったのは、どちらの選択も本質的には「有限な資本である時間を、いかに悔いなく配分するか」という同じ問いに対する、人間なりの誠実なアプローチだということです。時計は私たちの寿命を1秒も延ばしてはくれませんが、私たちが<span class="speech-highlight">「自分は何を恐れていて、何を守りたいのか」を冷徹かつ正確に映し出す鏡</span>として、静かにそこに置かれているのです。</p>
+          </blockquote>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="速水">
+          <div class="speech-header">
+            <div class="speech-author-group">
+              <span class="speech-author">速水 健一</span>
+              <span class="speech-role">ライフハック・ガジェット愛好家</span>
+            </div>
+            <span class="tag-square tag-square--sumi">荷物を下ろして走る朝</span>
+          </div>
+          <blockquote class="speech-quote">
+            <p>そして、その鏡を真っ直ぐに覗き込む決断をした人間の物語は、きっとこんなふうに始まります。最初は「あと何年何日」という冷たい数字に足がすくむかもしれない。でも、ひとたびその数字を「減っていく罰ゲーム」ではなく「自分に与えられた手持ちのカード」として受け入れた瞬間、不思議と肩の荷がスッと下りるんです。</p>
+            <p>今まで気にしていた誰かの評価も、先延ばしにしていたくだらない意地も、「あ、これ僕の人生には要らないや」と笑って手放せるようになる。スケジュール帳の余白が急に美しく見えてきて、今日会う人の顔が昨日までよりずっと鮮やかに映る。寿命を知ることは、終わりを恐れることじゃない。<span class="speech-highlight">自分の人生の主導権を、もう一度自分の手に取り戻して軽やかに走り出すためのスタートライン</span>になるはずです。</p>
+          </blockquote>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="松永">
+          <div class="speech-header">
+            <div class="speech-author-group">
+              <span class="speech-author">松永 澄江</span>
+              <span class="speech-role">ベテラン訪問介護士</span>
+            </div>
+            <span class="tag-square tag-square--cinnabar">食卓の湯気を抱きしめる朝</span>
+          </div>
+          <blockquote class="speech-quote">
+            <p>一方でね、その時計をそっと伏せて「見ない」を選んだ人の朝も、同じくらい愛おしいものなのよ。時計を押し入れにしまった後、台所に立って熱いお茶を淹れる。昨日と変わらないはずの湯気の向こうで、「ああ、あたしは今日が最後かもしれない時間を、こうして生きてるんだな」って、ふと気づく瞬間が来るの。</p>
+            <p>数字は知らない。来年も再来年も、本当にあるかどうかなんて分からない。だからこそ、食卓を囲む家族の寝癖に笑ったり、「お味噌汁が美味しいね」って口に出して言ってみたりできるのよ。<span class="speech-highlight">知らないままで大切な人と同じ明日を夢見て、今日という一日を精一杯、温かい手で抱きしめて生きる</span>。それもまた、不器用で強かな、人間らしい見事な生き方じゃないかしら。</p>
+          </blockquote>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="慧海">
+          <div class="speech-header">
+            <div class="speech-author-group">
+              <span class="speech-author">慧海</span>
+              <span class="speech-role">現代の禅僧</span>
+            </div>
+            <span class="tag-square">今ここに在る命</span>
+          </div>
+          <blockquote class="speech-quote">
+            <p>見る者も、見ない者も――こうして並べてみれば、なんと美しい対比ですな。時計を見た者は、数字の向こうに「余計なものを削ぎ落とした今日」を見つけ、時計を見なかった者は、知らぬままの余白の中に「二度とない今日」を見つける。</p>
+            <p>つまり、あの時計が本当に人間に教えてくれるのは、「いつ死ぬか」という未来の日付ではないのです。「自分は有限の命を生きている」という、たったそれだけの、しかし私たちが普段どうしても忘れてしまう当たり前の事実なのですな。時計の針をじっと見つめても、見ずに遠くへ置いても、結局のところ私たちが辿り着くのは<span class="speech-highlight">「今、ここに在る自分の命」</span>そのもの。そのことに気づけたなら、もう時計を握りしめる必要も、恐れて隠す必要もないのでしょうな。</p>
+          </blockquote>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="ユウキ">
+          <div class="speech-header">
+            <div class="speech-author-group">
+              <span class="speech-author">ユウキ</span>
+              <span class="speech-role">大学1年生（19歳）</span>
+            </div>
+            <span class="tag-square tag-square--cinnabar">机に貼る小さなメモ</span>
+          </div>
+          <blockquote class="speech-quote">
+            <p>なんだか、一本の映画を見終わったみたいな気持ちです…。もし今、私の部屋の机の上にその時計がポンと置かれていたら、やっぱり最初はすごく迷って、何度も手を伸ばしては引っ込めると思います。でも、深呼吸をしてから「私は見ない」って決めて、時計の代わりに、自分なりの小さなメモを机に貼るかもしれません。</p>
+            <p>「いつか、じゃなくて今日伝えよう」「もしあと1年なら、何を選ぶ？」って。見た人みたいに一直線には走れないかもしれないし、失敗もすると思うけど、それでも、自分の足で今日を歩いていける気がします。見るか見ないか、どっちを選んでも大丈夫なんだと思えたら、目の前の毎日が少しだけ愛おしくなってきました。</p>
+          </blockquote>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="喜楽">
+          <div class="speech-header">
+            <div class="speech-author-group">
+              <span class="speech-author">扇亭 喜楽</span>
+              <span class="speech-role">真打の落語家</span>
+            </div>
+            <span class="tag-square">粋な一席のサゲ</span>
+          </div>
+          <blockquote class="speech-quote">
+            <p>おやまあ、若いのに随分といい顔になりやしたねえ！ じゃあ、最後にこの高座の幕を引くといたしましょう。昔っから言いますよ、「人間、明日をも知れぬ身だからこそ、今日の一杯が旨いんだ」ってね。時計を覗いて「よし、残りの持ち時間で最高の舞台を打つぞ！」って腕まくりするのも粋なもんだし、時計なんざ見向きもせず「先のことは知らねえが、今日の笑いを取りにいくか！」って出囃子に乗るのも、これまた粋なもんでさぁ。</p>
+            <p>結局ね、一番野暮なのは、時計を見ても見なくても、昨日を悔やんで明日を怖がって、目の前の「今」を味わい損ねることなんでさぁ。……さあ、お時間となりました。人生って一席、あんたは時計を見てサゲまで走るかい？ それとも、見ないまま客席と笑い合うかい？ <span class="speech-highlight">どちらを選んだって、いい一席になりますように</span>。おあとがよろしいようで！</p>
+          </blockquote>
+        </article>
+      </div>
+    </section>
+
+    <!-- Synthesis & Next Step -->
+    <section class="editorial-section" id="synthesis" aria-labelledby="synthesis-heading">
+      <div class="section-header">
+        <span class="label-ascii">SYNTHESIS · 議論の総括と実践知</span>
+        <h2 id="synthesis-heading" class="section-title">私たちが辿り着いた4つの結論と、時計のない現実を生きる3つのヒント</h2>
+      </div>
+
+      <p>
+        六つの異なる視点が交差した本座談会は、当初の「見る派 vs 見ない派」という二項対立を乗り越え、<strong>「有限な時間をどう引き受けて生きるか」</strong>という一点へと結晶化した。最後に、議論から導き出された4つの重要な気づきと、寿命時計が存在しない現実の日々で私たちが取り入れられる実践的アクションを整理する。
+      </p>
+
+      <div class="insight-grid">
+        <article class="insight-card">
+          <div class="insight-num">01</div>
+          <h3 class="insight-title">「残り日数」だけでは人生は設計できない</h3>
+          <p class="insight-body">寿命と健康寿命の間には平均約10年の乖離があり、自分だけが秘密を知ることで大切な人との時間感覚にもズレが生じる。数字を知っても思い通りの完璧な逆算には限界がある。</p>
+        </article>
+
+        <article class="insight-card">
+          <div class="insight-num">02</div>
+          <h3 class="insight-title">「見る派」と「見ない派」のゴールは同じ</h3>
+          <p class="insight-body">どちらも究極的には「世間体や先延ばしという無駄を削ぎ落とし、今この瞬間を後悔なく主体的に生きること」を望んでいる。違いは、有限性を自覚する契機に数字を借りるか否かだけである。</p>
+        </article>
+
+        <article class="insight-card">
+          <div class="insight-num">03</div>
+          <h3 class="insight-title">「見ない自由」にも意識的な覚悟が要る</h3>
+          <p class="insight-body">知らないまま生きることを選ぶなら、ただ死から目を背けるのではなく、自らの中に有限性の意識を保たなければ、不要な悩みや先延ばしに時間を溶かし続けてしまう。</p>
+        </article>
+
+        <article class="insight-card">
+          <div class="insight-num">04</div>
+          <h3 class="insight-title">ストレス耐性によって最適解は分かれる</h3>
+          <p class="insight-body">不確実性による機会損失が苦痛な人は「見る」方が機能しやすく、確定したタイムリミットや孤独の重圧に弱い人は「見ない」方が精神的自由を保てる。優劣ではなく自己理解の問題である。</p>
+        </article>
+      </div>
+
+      <div class="washi-card washi-card--moss" style="display: grid; gap: var(--space-md);">
+        <div class="label-ascii">ACTION ROADMAP · 時計のない現実を生きる3つの実践</div>
+        <div style="display: grid; gap: var(--space-md);">
+          <div>
+            <div class="premise-title">1. 「擬似的デッドライン」による定期的な棚卸し</div>
+            <p class="premise-desc">半年に一度、抱えている悩みや義務に対し「もし自分の寿命があと1年だったら、それでもこれに時間を使うか？」と問いかけ、不要な見栄や惰性の予定を意識的に手放す。</p>
+          </div>
+          <div>
+            <div class="premise-title">2. 「一日一生」の区切りと「手持ちカード」思考</div>
+            <p class="premise-desc">「残りの人生」という大きすぎて漠然とした単位で思い悩むのをやめ、「今日一日に使える時間と体力という手持ちのカードで何をするか」だけに意識を戻す。</p>
+          </div>
+          <div>
+            <div class="premise-title">3. 「ありがとう」と本音の前倒し</div>
+            <p class="premise-desc">大切な人への感謝や謝罪、「いつかゆっくり話そう」と思っていることは先延ばしにせず、今日会ったその場で言葉にする。それがいつ終わりが来ても後悔や孤独を残さない最大の予防策になる。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Reader Reflection Studio -->
+      <div class="reflection-box" aria-labelledby="reflect-heading">
+        <div>
+          <span class="label-ascii">READER REFLECTION · あなた自身の思考実験</span>
+          <h3 id="reflect-heading" class="sub-title" style="margin-top: var(--space-xs);">机の上に時計が置かれたとしたら、あなたはどちらを選びますか？</h3>
+          <p class="premise-desc" style="margin-top: var(--space-xs);">今のあなたの直感に近い選択肢を押してみてください。座談会の議論をもとに、その選択がもたらす強みと気をつけたい落とし穴を整理して返します。</p>
+        </div>
+
+        <div class="choice-group" role="group" aria-label="あなたの選択">
+          <button type="button" class="choice-btn" id="choice-see" aria-pressed="false" onclick="selectStance('see')">
+            <span class="choice-label">時計を見る</span>
+            <span class="choice-sub">逆算で優先順位を明確にし、余計な悩みを捨てたい</span>
+          </button>
+          <button type="button" class="choice-btn" id="choice-unsee" aria-pressed="false" onclick="selectStance('unsee')">
+            <span class="choice-label">時計を見ない</span>
+            <span class="choice-sub">カウントダウンに追われず、大切な人と同じ未来を夢見たい</span>
+          </button>
+          <button type="button" class="choice-btn" id="choice-unsure" aria-pressed="true" onclick="selectStance('unsure')">
+            <span class="choice-label">まだ迷っている</span>
+            <span class="choice-sub">どちらの恐怖もわかるからこそ、決めきれない</span>
+          </button>
+        </div>
+
+        <div class="reflection-output" id="stance-feedback" aria-live="polite">
+          <div class="premise-title">迷いの中にいるあなたへ（ユウキ・慧海の視点より）</div>
+          <p class="premise-desc">「見ても見なくても、元の気楽な毎日に戻れない気がする」という迷いは、いのちの有限性に気づいた証でもあります。無理に白黒つけず、まずは今日一日を一つの完結した一生（一日一生）と見立てて、目の前のお茶や会話の温度を確かめるところから始めてみるのも確かな一歩です。</p>
+        </div>
+
+        <div class="horizon-controls">
+          <div>
+            <div class="premise-title">実践ワーク：「もしあと1年だったら？」で今日の迷いを映してみる</div>
+            <p class="premise-desc">時計を見なくても使える、速水・慧海・松永の知恵を合わせた小さな思考フィルタです。今気になっている事柄を選ぶか、一言入力してみてください。</p>
+          </div>
+          <div class="horizon-buttons" role="group" aria-label="よくある悩みのプリセット">
+            <button type="button" class="kiln-btn-secondary" aria-pressed="false" onclick="applyPreset('sns', this)">他人の評価やSNSの目</button>
+            <button type="button" class="kiln-btn-secondary" aria-pressed="false" onclick="applyPreset('thanks', this)">伝えそびれている感謝</button>
+            <button type="button" class="kiln-btn-secondary" aria-pressed="false" onclick="applyPreset('habit', this)">惰性で続けている予定</button>
+          </div>
+          <div class="input-stack">
+            <label for="worry-input">いま手放すか迷っていること・先延ばしにしていること（自由入力）</label>
+            <div class="input-row">
+              <input id="worry-input" class="kiln-input" type="text" placeholder="例：実家の親に電話すること、やりたくない付き合い">
+              <button type="button" class="kiln-btn-primary" onclick="evaluateWorry()">「あと1年」の鏡に映す</button>
+            </div>
+          </div>
+          <div class="reflection-output" id="worry-feedback" aria-live="polite">
+            <p class="premise-desc">上のボタンを選ぶか、気になっていることを入力して「『あと1年』の鏡に映す」を押すと、座談会の視点から問いかけを返します。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Next Step Inquiries -->
+      <div style="display: grid; gap: var(--space-md); padding-top: var(--space-md);">
+        <div class="section-header">
+          <span class="label-ascii">NEXT STEPS · 読者への次なる問い</span>
+          <h3 class="sub-title">この思考実験を、さらに先へ広げるための2つの問いかけ</h3>
+        </div>
+        <div class="next-inquiry-grid">
+          <article class="washi-card">
+            <span class="label-ascii">NEXT QUESTION 01 · 社会と尊厳</span>
+            <h4 class="premise-title" style="margin-top: var(--space-xs);">もし「誰にも知られない」という条件が外れたら？</h4>
+            <p class="premise-desc">保険会社、雇用主、あるいは結婚相手が寿命時計の提示を求めてくる社会になったとしたら、人間の尊厳や社会保障、人と人との信頼はどう変容するだろうか。</p>
+          </article>
+          <article class="washi-card washi-card--cinnabar">
+            <span class="label-ascii">NEXT QUESTION 02 · 愛と倫理</span>
+            <h4 class="premise-title" style="margin-top: var(--space-xs);">もし見えるのが「大切な人の寿命」だったとしたら？</h4>
+            <p class="premise-desc">自分ではなく、親やパートナー、友人の残り日数がわかる時計が目の前に置かれたら、あなたは蓋を開けるか。そして知ってしまった後、相手に伝えるだろうか、隠し通すだろうか。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="article-footer">
+      <span>誌上座談会特集：「自分の寿命が正確にわかる時計」を見ますか？</span>
+      <span>出典：提供討論記録（2026年12月収録）をもとに編集・構成</span>
+    </footer>
+  </main>
+
+  <script>
+    const stanceMessages = {
+      see: {
+        title: `「時計を見る」を選んだあなたへ（速水・大前・慧海の視点より）`,
+        body: `あなたは曖昧なまま時間を浪費するよりも、確かな事実を引き受けて優先順位を研ぎ澄ます力を持っています。ただし気をつけたいのは、「死ぬ日」と「健康に動ける日」には平均約10年の差があること、そして秘密を一人で抱え込む孤独です。残りの数字を「減っていく借金」としてではなく「今日使える手持ちのカード」と捉え直し、身近な人への感謝を今日のうちに手渡していってください。`
+      },
+      unsee: {
+        title: `「時計を見ない」を選んだあなたへ（松永・喜楽・ユウキの視点より）`,
+        body: `あなたは未来の余白と、大切な人と同じ明日を夢見る温かさを守る選択をしました。数値の重圧に心を奪われないのは大きな強みです。一方で、「時間はまだ無限にある」という錯覚に流されて大切なことを先延ばしにしないよう、半年に一度だけ「もしあと1年だったら？」と自分に問いかけたり、「ありがとう」を今日口に出す小さな工夫を手元に置いてみてください。`
+      },
+      unsure: {
+        title: `迷いの中にいるあなたへ（ユウキ・慧海の視点より）`,
+        body: `「見ても見なくても、元の気楽な毎日に戻れない気がする」という迷いは、いのちの有限性に気づいた証でもあります。無理に白黒つけず、まずは今日一日を一つの完結した一生（一日一生）と見立てて、目の前のお茶や会話の温度を確かめるところから始めてみるのも確かな一歩です。`
+      }
+    };
+
+    const presetTopics = {
+      sns: {
+        label: `他人の評価やSNSの目`,
+        response: `【「他人の評価やSNSの目」を鏡に映すと】速水なら「人生の工程表から今すぐ削除できる最優先のノイズ」と即断し、慧海なら「外側の物差しを握りしめる執着」と微笑むでしょう。もしあと1年しかなくても本当に気にする相手でしょうか。今日一日、少しだけスマホを伏せて、目の前の空気を味わってみてもよいかもしれません。`
+      },
+      thanks: {
+        label: `伝えそびれている感謝`,
+        response: `【「伝えそびれている感謝」を鏡に映すと】松永が最も強く背中を押すテーマです。「いつか」と思っているうちに身体が動かなくなったり、言葉が届かなくなったりする現場を彼女は何度も見てきました。改まった手紙でなくても構いません。「このあいだはありがとう」「元気でいてね」と今日のうちに短く届けてみませんか。`
+      },
+      habit: {
+        label: `惰性で続けている予定`,
+        response: `【「惰性で続けている予定」を鏡に映すと】喜楽なら「あと30年あると思うから昼寝しちまう」と笑い、大前なら「回収見込みのない時間資本の固定化」と分析するはずです。すべてを切る必要はありませんが、「本当は今日、何に一番手持ちのカードを使いたいか」を一度だけ並べ替えてみる価値はありそうです。`
+      }
+    };
+
+    function highlightSpeaker(speaker, btn) {
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(function (item) {
+        item.setAttribute('aria-pressed', item === btn ? 'true' : 'false');
+      });
+
+      const cards = document.querySelectorAll('.speech-card');
+      let matchCount = 0;
+      let firstMatch = null;
+
+      cards.forEach(function (card) {
+        const cardSpeaker = card.getAttribute('data-speaker');
+        if (speaker === 'all') {
+          card.classList.remove('is-highlighted', 'is-dimmed');
+        } else if (cardSpeaker === speaker) {
+          card.classList.add('is-highlighted');
+          card.classList.remove('is-dimmed');
+          matchCount += 1;
+          if (!firstMatch) firstMatch = card;
+        } else {
+          card.classList.remove('is-highlighted');
+          card.classList.add('is-dimmed');
+        }
+      });
+
+      const statusEl = document.getElementById('filter-status');
+      if (statusEl) {
+        if (speaker === 'all') {
+          statusEl.textContent = `全員の発言を通常表示しています`;
+        } else {
+          statusEl.textContent = `${speaker}さんの発言（全${matchCount}箇所）を強調表示しています`;
+        }
+      }
+
+      if (speaker !== 'all' && firstMatch) {
+        firstMatch.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function selectStance(stanceKey) {
+      const map = {
+        see: document.getElementById('choice-see'),
+        unsee: document.getElementById('choice-unsee'),
+        unsure: document.getElementById('choice-unsure')
+      };
+
+      Object.keys(map).forEach(function (key) {
+        const el = map[key];
+        if (el) {
+          el.setAttribute('aria-pressed', key === stanceKey ? 'true' : 'false');
+        }
+      });
+
+      const output = document.getElementById('stance-feedback');
+      const data = stanceMessages[stanceKey];
+      if (output && data) {
+        output.innerHTML = '';
+        const titleEl = document.createElement('div');
+        titleEl.className = 'premise-title';
+        titleEl.textContent = data.title;
+        const bodyEl = document.createElement('p');
+        bodyEl.className = 'premise-desc';
+        bodyEl.textContent = data.body;
+        output.appendChild(titleEl);
+        output.appendChild(bodyEl);
+      }
+    }
+
+    function applyPreset(presetKey, btn) {
+      const buttons = document.querySelectorAll('.horizon-buttons .kiln-btn-secondary');
+      buttons.forEach(function (item) {
+        item.setAttribute('aria-pressed', item === btn ? 'true' : 'false');
+      });
+
+      const item = presetTopics[presetKey];
+      const inputEl = document.getElementById('worry-input');
+      if (inputEl && item) {
+        inputEl.value = item.label;
+      }
+
+      const output = document.getElementById('worry-feedback');
+      if (output && item) {
+        output.innerHTML = '';
+        const p = document.createElement('p');
+        p.className = 'premise-desc';
+        p.textContent = item.response;
+        output.appendChild(p);
+      }
+    }
+
+    function evaluateWorry() {
+      const inputEl = document.getElementById('worry-input');
+      const output = document.getElementById('worry-feedback');
+      if (!inputEl || !output) return;
+
+      const raw = inputEl.value.trim();
+      output.innerHTML = '';
+
+      if (!raw) {
+        const msg = document.createElement('p');
+        msg.className = 'premise-desc';
+        msg.style.color = 'var(--error)';
+        msg.textContent = `気になっている事柄を一言だけ入力するか、上の選択肢から選んでみてください。`;
+        output.appendChild(msg);
+        return;
+      }
+
+      const buttons = document.querySelectorAll('.horizon-buttons .kiln-btn-secondary');
+      buttons.forEach(function (item) {
+        item.setAttribute('aria-pressed', 'false');
+      });
+
+      const titleEl = document.createElement('div');
+      titleEl.className = 'premise-title';
+      titleEl.textContent = `「${raw}」をあと1年の鏡に映してみると`;
+
+      const p1 = document.createElement('p');
+      p1.className = 'premise-desc';
+      p1.textContent = `1）もし残り時間が1年だとしても、それは「手持ちのカード」を切るだけの価値がある対象でしょうか。そうでないなら、見栄や惰性としてそっと手放す候補になります（速水・慧海の視点）。`;
+
+      const p2 = document.createElement('p');
+      p2.className = 'premise-desc';
+      p2.textContent = `2）逆に、それが誰かとの関係や「いつか言おうと思っている一言」に関わることなら、時計の針を待たずに今日のうちに小さなアクションを前倒ししてみませんか（松永・喜楽の視点）。`;
+
+      output.appendChild(titleEl);
+      output.appendChild(p1);
+      output.appendChild(p2);
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const revealEls = document.querySelectorAll('.reveal-item');
+      if (!('IntersectionObserver' in window)) {
+        revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+
+      const observer = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      revealEls.forEach(function (el) {
+        observer.observe(el);
+      });
+    });
+  </script>
+</body>
+</html>
