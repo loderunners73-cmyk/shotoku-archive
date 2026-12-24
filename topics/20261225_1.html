@@ -1,0 +1,2323 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>特別座談会：食料品の消費税「2年間1%」は家計を救うのか</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series & Speaker role accents (WCAG AA compliant on #ffffff) */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-5: #4f467a;
+      --data-6: #785008;
+      --data-context: #c4bfb2;
+
+      /* Tag wash */
+      --tag-wash: #f5e6c4;
+      --secondary-wash: #e8f0f2;
+      --positive-wash: #e7f2ec;
+      --error-wash: #fbeae8;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif JP', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans JP', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.3rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    a {
+      color: var(--secondary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    a:hover {
+      color: var(--on-surface);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Header & Bars */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      line-height: 1.2;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.02em;
+    }
+
+    .masthead {
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--section-rule);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.18;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      line-height: 1.6;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xl);
+      max-width: 68ch;
+    }
+
+    /* Key Figures Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+      line-height: 1.25;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card .kpi-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    /* Editorial Intro & Callout */
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .prose-measure {
+      max-width: 64ch;
+    }
+    .prose-measure p {
+      margin: 0 0 var(--space-md);
+    }
+    .prose-measure p:last-child {
+      margin-bottom: 0;
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-title {
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .fact-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+    }
+    .fact-list li {
+      margin-bottom: var(--space-sm);
+    }
+    .fact-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Participants Section */
+    .section-block {
+      padding-top: var(--space-md);
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: var(--heading-tracking);
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .section-lead {
+      font-size: 1rem;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg);
+    }
+
+    .participants-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .participant-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .participant-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .avatar-monogram {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-primary);
+      flex-shrink: 0;
+    }
+    .speaker-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.3;
+    }
+    .speaker-role {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+      margin: 0;
+    }
+    .speaker-bio {
+      font-size: 0.9125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+      margin: var(--space-xs) 0 0;
+    }
+
+    /* Speaker Colors */
+    .bg-smith { background-color: var(--data-1); }
+    .bg-omae { background-color: var(--data-5); }
+    .bg-shibata { background-color: var(--data-4); }
+    .bg-hasumi { background-color: var(--data-6); }
+    .bg-sakashita { background-color: var(--data-3); }
+    .bg-sato { background-color: var(--secondary); }
+
+    /* Navigation & Speaker Spotlight Toolbar */
+    .navigator-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .nav-group-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-sm);
+      display: block;
+    }
+    .toc-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .toc-link {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      font-weight: 500;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .filter-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .filter-btn:hover {
+      background: var(--surface-container);
+    }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .filter-status {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 600;
+      margin: var(--space-xs) 0 0;
+    }
+
+    /* Chapter / Theme Section */
+    .theme-section {
+      padding-top: var(--space-xl);
+      border-top: var(--card-border);
+    }
+    .moderator-prompt {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-lg);
+      margin: var(--space-md) 0 var(--space-xl);
+    }
+    .prompt-tag {
+      display: inline-block;
+      background: var(--tag-wash);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-sm);
+    }
+    .moderator-question {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .moderator-context {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 68ch;
+      line-height: 1.65;
+    }
+
+    /* Dialogue Cards (Participants' Responses) */
+    .dialogue-stream {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .speech-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 4px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      transition: opacity var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .speech-card[data-speaker="smith"] { border-left-color: var(--data-1); }
+    .speech-card[data-speaker="omae"] { border-left-color: var(--data-5); }
+    .speech-card[data-speaker="shibata"] { border-left-color: var(--data-4); }
+    .speech-card[data-speaker="hasumi"] { border-left-color: var(--data-6); }
+    .speech-card[data-speaker="sakashita"] { border-left-color: var(--data-3); }
+    .speech-card[data-speaker="sato"] { border-left-color: var(--secondary); }
+
+    .speech-card.is-dimmed {
+      opacity: 0.34;
+    }
+    .speech-card.is-highlighted {
+      box-shadow: 0 0 0 2px var(--primary-container);
+    }
+
+    .speech-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs) var(--space-md);
+      margin-bottom: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--surface-container);
+    }
+    .speech-author {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .author-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .speech-author-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+    .speech-author-title {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+    .speech-focus-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--secondary-wash);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      font-weight: 600;
+    }
+    .speech-quote {
+      margin: 0;
+      font-size: var(--body-size);
+      line-height: 1.78;
+      color: var(--on-surface);
+      max-width: 68ch;
+    }
+    .speech-quote strong {
+      color: var(--on-surface);
+      background: var(--tag-wash);
+      padding: 0 3px;
+      font-weight: 600;
+    }
+
+    /* Interactive Anchors & Visual Modules */
+    .visual-module {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .module-title {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .module-subtitle {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .sim-controls {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      display: block;
+    }
+    .control-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .range-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 115px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    input[type="number"] {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .sim-results {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .result-pair {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .metric-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .metric-box.accent-box {
+      background: var(--secondary-wash);
+      border-color: var(--secondary);
+    }
+    .metric-box.warn-box {
+      background: var(--error-wash);
+      border-color: var(--error);
+    }
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .metric-num {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+    .metric-sub {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      background: var(--surface-container-low);
+    }
+    .briefing-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--section-rule);
+      border-bottom: var(--section-rule);
+      color: var(--on-surface);
+      background: var(--surface-container);
+    }
+    .briefing-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      color: var(--on-surface);
+      vertical-align: top;
+    }
+    .briefing-table td.num, .briefing-table th.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .delta-bad {
+      color: var(--error);
+      font-weight: 600;
+    }
+    .delta-good {
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    /* Chart Container */
+    .chart-container {
+      position: relative;
+      width: 100%;
+      min-height: 320px;
+      height: 340px;
+    }
+    .chart-caption {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-sm) 0 0;
+    }
+
+    /* Structural Diagram Cards (Theme 03) */
+    .mechanism-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .mechanism-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .mechanism-card h4 {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0 0 var(--space-xs);
+      color: var(--secondary);
+    }
+    .mechanism-card p {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Strategy Cards (Theme 04) */
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .strategy-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .strategy-card .target-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      background: var(--tag-wash);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      display: inline-block;
+      margin-bottom: var(--space-sm);
+      font-weight: 600;
+    }
+    .strategy-card h4 {
+      font-family: var(--font-headline);
+      font-size: 1.03125rem;
+      font-weight: 700;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .strategy-card p {
+      font-size: 0.9rem;
+      margin: 0;
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+
+    /* Timeline Strip (Theme 05) */
+    .timeline-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .timeline-node {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .timeline-node.cliff-node {
+      background: var(--error-wash);
+      border-color: var(--error);
+    }
+    .timeline-date {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .timeline-node.cliff-node .timeline-date {
+      color: var(--error);
+    }
+    .timeline-title {
+      font-family: var(--font-headline);
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .timeline-desc {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Synthesis & Watchlist */
+    .two-col-split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+    .insight-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .insight-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .insight-badge {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.95rem;
+      background: var(--surface-container);
+      color: var(--secondary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .insight-item h4 {
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      margin: 0 0 var(--space-xs);
+    }
+    .insight-item p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+
+    /* Reader Next Steps Interactive Reflection */
+    .next-steps-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--primary);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-xl);
+    }
+    .reflection-questions {
+      display: grid;
+      gap: var(--space-md);
+      margin: var(--space-lg) 0;
+    }
+    .question-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .question-card h4 {
+      font-family: var(--font-headline);
+      font-size: 1.03125rem;
+      font-weight: 700;
+      margin: 0 0 var(--space-xs);
+      color: var(--secondary);
+    }
+    .question-card p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      line-height: 1.65;
+    }
+
+    .checklist-grid {
+      display: grid;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0 var(--space-lg);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-item span {
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+
+    .stance-group {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .stance-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .action-btn-secondary {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .action-btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .progress-bar-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--positive);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .status-banner {
+      font-size: 0.875rem;
+      color: var(--positive);
+      font-weight: 600;
+      min-height: 1.4em;
+      margin-top: var(--space-xs);
+    }
+
+    /* Footer Sources */
+    .article-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 780px) {
+      .editorial-grid,
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .speech-card,
+      .visual-module,
+      .next-steps-box {
+        padding: var(--space-md);
+      }
+      .range-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- Masthead & Overview -->
+    <header class="masthead">
+      <div class="dossier-bar">
+        <span class="dossier-pill">SPECIAL ROUNDTABLE</span>
+        <span class="dossier-meta">2026年12月25日公開 ｜ 政策・家計・外食産業 特別座談会レポート ｜ 全5テーマ</span>
+      </div>
+
+      <h1 class="title">食料品の消費税「2年間1%」は家計を救うのか——期待される減税の恩恵と、3年後に待つ『2029年4月の崖』</h1>
+      <p class="standfirst">2026年12月14日に成立した日本初の消費税引き下げ関連法。2027年4月から2年間、スーパーの食料品と持ち帰りは8%から1%へ下がる一方、店内飲食と酒類は10%に据え置かれる。経済・金融・政治思想・外食経営・価格検証・小売現場の6名が、目先の負担軽減と「3年後の副作用」を徹底的に語り合った。</p>
+
+      <div class="kpi-grid" aria-label="制度の主要指標">
+        <div class="figure-card">
+          <div class="kpi-label">実施期間（2年間限定）</div>
+          <div class="kpi-value">2027.4 – 2029.3</div>
+          <p class="kpi-note">1989年の消費税導入以来初の税率引き下げ。国税0.78%＋地方0.22%の計1%を適用。</p>
+        </div>
+        <div class="figure-card">
+          <div class="kpi-label">家計の減税試算（4人世帯）</div>
+          <div class="kpi-value">年約 7.8 万円減</div>
+          <p class="kpi-note">税抜価格が据え置かれ、減税分がすべて反映された場合（税込約6.5%安）。</p>
+        </div>
+        <div class="figure-card">
+          <div class="kpi-label">国の減収規模と支援金枠</div>
+          <div class="kpi-value">年約 5.2 兆円</div>
+          <p class="kpi-note">2年間で約10兆円規模。中低所得の就業者向けに年約6,000億円範囲で支援金を先行導入。</p>
+        </div>
+        <div class="figure-card">
+          <div class="kpi-label">店内飲食と持ち帰りの税率差</div>
+          <div class="kpi-value">9 ポイント差</div>
+          <p class="kpi-note">店内10% vs 持ち帰り1%。税抜1,000円の料理で価格差は20円から90円（4.5倍）へ拡大。</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Editorial Preface & Legislative Fact Sheet -->
+    <section class="editorial-grid" aria-label="座談会の背景と制度概要">
+      <div class="prose-measure">
+        <h2 class="section-heading">議論の前提——「今すぐの家計支援」と「2年後の復元」のあいだで</h2>
+        <p>物価高が家計を直撃し、2025年時点で食料価格が2020年比で約26%上昇するなか、2026年12月14日に参議院本会議で飲食料品の消費税率を引き下げる関連法が可決・成立した。2027年4月1日から2029年3月31日までの2年間、軽減税率8%の対象だった飲食料品（テイクアウト・デリバリーを含む）を1%へ引き下げ、2029年4月の8%復元と同時に「所得連動給付」へ本格移行する設計となっている。</p>
+        <p>しかし施行まで残り約4か月となったいま、専門家や現場の間では評価が大きく割れている。2026年12月24日に公表された日本総研のレポートは、欧州での付加価値税引き下げ時に見られた価格反映のばらつきや、減税前後の価格変動・制度接続の課題を指摘。さらに店内飲食10%との9ポイント差や仕入税額控除の減少など、外食産業への影響もクローズアップされている。</p>
+        <p>本座談会では、立場の異なる6名の専門家・生活当事者に集まってもらい、編集部が提示する5つの問いに沿って、制度の死角から現場の生存戦略、そして3年後の未来図までを率直に議論してもらった。</p>
+      </div>
+
+      <aside class="aside-box" aria-label="確認されている主な制度データ">
+        <h3 class="aside-title">編集部が整理した主な事実（2026年12月時点）</h3>
+        <ul class="fact-list">
+          <li><strong>対象税率：</strong>現行8%の飲食料品・持ち帰りは1%へ。店内飲食・酒類・日用品は10%据え置き。</li>
+          <li><strong>就業者負担軽減支援金：</strong>2027・2028年度に先行導入（初回給付は2027年秋以降予定）。夫婦＋子2人世帯で最大計6万円の見通し。</li>
+          <li><strong>飲食店への政府支援策：</strong>2026年12月18日時点で1店舗あたり31万5,000円のクーポン支援（1食105円割引×3,000食分）を提示。</li>
+          <li><strong>レジ改修支援：</strong>スマートレジ補助金は小規模事業者の試算で飲食業約43万円中約28万円、小売業約24万円中約15万円を補助（審査・自己負担あり）。</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- Participants -->
+    <section class="section-block" aria-label="座談会参加者">
+      <div class="dossier-bar">
+        <span class="dossier-pill">PARTICIPANTS</span>
+        <span class="dossier-meta">本座談会の出席者（6名・敬称略）</span>
+      </div>
+      <h2 class="section-heading">経済・金融・政治・職人・消費者・小売現場の6視点</h2>
+      <p class="section-lead">それぞれの専門知と現場感覚から、食料品1%の「光」と「影」を徹底的に検証する。</p>
+
+      <div class="participants-grid">
+        <article class="participant-card">
+          <div class="participant-header">
+            <div class="avatar-monogram bg-smith" aria-hidden="true">ジ</div>
+            <div>
+              <h3 class="speaker-name">ジョン・スミス</h3>
+              <p class="speaker-role">経済学者（マクロ経済・行動経済学）</p>
+            </div>
+          </div>
+          <p class="speaker-bio">市場原理と行動経済学の双方から税制を分析。時限減税が企業・消費者のインセンティブと長期的な資源配分に与える影響を検証する。</p>
+        </article>
+
+        <article class="participant-card">
+          <div class="participant-header">
+            <div class="avatar-monogram bg-omae" aria-hidden="true">大</div>
+            <div>
+              <h3 class="speaker-name">大前 智也</h3>
+              <p class="speaker-role">金融アナリスト（財政・市場リスク分析）</p>
+            </div>
+          </div>
+          <p class="speaker-bio">年5.2兆円の財源構造、企業の価格転嫁行動、国債利回りや住宅ローン金利への波及リスクを客観的データで冷静に評価する。</p>
+        </article>
+
+        <article class="participant-card">
+          <div class="participant-header">
+            <div class="avatar-monogram bg-shibata" aria-hidden="true">柴</div>
+            <div>
+              <h3 class="speaker-name">柴田 宗一</h3>
+              <p class="speaker-role">割烹料理人・店主（カウンター8席）</p>
+            </div>
+          </div>
+          <p class="speaker-bio">仕入れ原価と仕込みの手間のなかで店を一人で切り盛りする外食現場の当事者。机上の政策論に原価と実務のリアルを突きつける。</p>
+        </article>
+
+        <article class="participant-card">
+          <div class="participant-header">
+            <div class="avatar-monogram bg-hasumi" aria-hidden="true">蓮</div>
+            <div>
+              <h3 class="speaker-name">蓮見 壮一郎</h3>
+              <p class="speaker-role">大学教授（政治思想史）</p>
+            </div>
+          </div>
+          <p class="speaker-bio">制度の背後にある歴史的文脈や政治的力学を読み解き、2029年4月の出口戦略が直面する統治上の課題を整理する。</p>
+        </article>
+
+        <article class="participant-card">
+          <div class="participant-header">
+            <div class="avatar-monogram bg-sakashita" aria-hidden="true">坂</div>
+            <div>
+              <h3 class="speaker-name">坂下 雄二</h3>
+              <p class="speaker-role">生活コスパ検証者（小売価格ウォッチャー）</p>
+            </div>
+          </div>
+          <p class="speaker-bio">スーパーの日配品・PB商品・内容量変化をシビアに比較。スーパー間の価格競争と便乗値上げの境界線を現場目線で見極める。</p>
+        </article>
+
+        <article class="participant-card">
+          <div class="participant-header">
+            <div class="avatar-monogram bg-sato" aria-hidden="true">佐</div>
+            <div>
+              <h3 class="speaker-name">佐藤 恵美</h3>
+              <p class="speaker-role">スーパー勤務・2児の母（42歳）</p>
+            </div>
+          </div>
+          <p class="speaker-bio">小売店舗のパート従業員と子育て世帯の母親という二つの立場から、値札貼り替えの労力と毎月のレシートの切実な本音を代弁する。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive TOC & Speaker Spotlight -->
+    <nav class="navigator-panel" aria-label="座談会の目次と発言者フィルター">
+      <div>
+        <span class="nav-group-label">議論のテーマ別インデックス（各セクションへ移動）</span>
+        <ul class="toc-list">
+          <li><a class="toc-link" href="#theme-1"><span class="index-num">01</span><span>潜在リスクと現場の痛み</span></a></li>
+          <li><a class="toc-link" href="#theme-2"><span class="index-num">02</span><span>即効性か、制度の非効率か</span></a></li>
+          <li><a class="toc-link" href="#theme-3"><span class="index-num">03</span><span>なぜ「0%」でなく「1%」か</span></a></li>
+          <li><a class="toc-link" href="#theme-4"><span class="index-num">04</span><span>施行後を生き抜く現場の工夫</span></a></li>
+          <li><a class="toc-link" href="#theme-5"><span class="index-num">05</span><span>3年後・2029年以降の風景</span></a></li>
+          <li><a class="toc-link" href="#synthesis"><span class="index-num">06</span><span>総括と読者への問いかけ</span></a></li>
+        </ul>
+      </div>
+
+      <div>
+        <span class="nav-group-label">発言者ハイライト（特定の参加者の主張を全テーマ横断で追う）</span>
+        <div class="filter-row" role="group" aria-label="発言者フィルター">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" onclick="filterSpeaker('all')">全員を表示</button>
+          <button type="button" class="filter-btn" data-filter="smith" aria-pressed="false" onclick="filterSpeaker('smith')">ジョン・スミス</button>
+          <button type="button" class="filter-btn" data-filter="omae" aria-pressed="false" onclick="filterSpeaker('omae')">大前 智也</button>
+          <button type="button" class="filter-btn" data-filter="shibata" aria-pressed="false" onclick="filterSpeaker('shibata')">柴田 宗一</button>
+          <button type="button" class="filter-btn" data-filter="hasumi" aria-pressed="false" onclick="filterSpeaker('hasumi')">蓮見 壮一郎</button>
+          <button type="button" class="filter-btn" data-filter="sakashita" aria-pressed="false" onclick="filterSpeaker('sakashita')">坂下 雄二</button>
+          <button type="button" class="filter-btn" data-filter="sato" aria-pressed="false" onclick="filterSpeaker('sato')">佐藤 恵美</button>
+        </div>
+        <p id="filter-status" class="filter-status">現在：全6名の発言を標準表示しています。</p>
+      </div>
+    </nav>
+
+    <!-- THEME 01 -->
+    <section id="theme-1" class="theme-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">THEME 01</span>
+        <span class="dossier-meta">潜在リスクの検証 ｜ 家計の期待と現場の逆転現象</span>
+      </div>
+      <h2 class="section-heading">「年7.8万円の負担減」の裏側に潜む、4つの見落とされた副作用</h2>
+
+      <div class="moderator-prompt">
+        <span class="prompt-tag">編集部からの問いかけ 01</span>
+        <p class="moderator-question">2027年4月の施行まで残り約4か月となりました。「4人世帯で年約7.8万円軽くなる」という期待が語られる一方、外食産業や小売現場、財政の観点からは懸念の声も上がっています。現時点で最も警戒すべき潜在リスクは何でしょうか。</p>
+        <p class="moderator-context">論点：価格転嫁の不透明感／店内10%と持ち帰り1%の9ポイント差／本則課税飲食店の仕入税額控除減少／レジ・値札改修の二度手間。</p>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="speech-card" data-speaker="omae">
+          <div class="speech-meta">
+            <div class="speech-author">
+              <span class="author-dot bg-omae" aria-hidden="true"></span>
+              <span class="speech-author-name">大前 智也</span>
+              <span class="speech-author-title">金融アナリスト</span>
+            </div>
+            <span class="speech-focus-tag">財政規模・欧州事例の教訓</span>
+          </div>
+          <p class="speech-quote">まずは数字から冷静に確認しましょう。2027年4月から2年間、飲食料品の消費税を8%から1%へ下げる今回の法改正で、<strong>税収減は年間約5.2兆円、2年間で10兆円規模に達します</strong>。さらに中低所得の就業者向けに消費税1%相当、年約6,000億円の範囲で支援金も先行導入されます。4人世帯で年間約7.8万円の負担減という試算ばかりが独り歩きしていますが、その資金調達は具体的にどうなっていますか？しかも2026年12月24日の日本総研レポートが指摘している通り、過去の欧州の付加価値税引き下げでも、小売価格がそのまま下がらないケースが少なくありません。短期的には家計の味方に見えますが、減税前の先行値上げで恩恵が吸い取られ、国には10兆円規模の穴だけが残るリスクを無視することはできません。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="shibata">
+          <div class="speech-meta">
+            <div class="speech-author">
+              <span class="author-dot bg-shibata" aria-hidden="true"></span>
+              <span class="speech-author-name">柴田 宗一</span>
+              <span class="speech-author-title">割烹料理人・店主</span>
+            </div>
+            <span class="speech-focus-tag">9ポイント差・仕入税額控除の逆転</span>
+          </div>
+          <p class="speech-quote">おいおい、国の借金の前に俺ら飲食店の首が絞まるんだよ。スーパーと持ち帰りが1%で、店内飲食が10%据え置きだろ？税抜き1,000円の定食で今まで20円差だったのが、一気に90円差になるんだぜ。しかもな、素人は「食材仕入れが1%になって飲食店も得する」なんて勘違いしてるが、大間違いだ。うちみたいな本則課税の店は、税込1,100円で売って税抜き300円の食材を仕入れても、<strong>仕入れの消費税が24円から3円に減る分、仕入税額控除が減って逆に国へ納める消費税が増えるんだよ！</strong> レジ改修だって小規模補助を使っても約43万円のうち15万円は自腹、しかも2年後にまた8%に戻す二度手間だ。政府の1店舗31万5,000円クーポンだって1食105円で3,000食、1日100人来たら30営業日で終わりだぜ。2年間どう生きろってんだ。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="sato">
+          <div class="speech-meta">
+            <div class="speech-author">
+              <span class="author-dot bg-sato" aria-hidden="true"></span>
+              <span class="speech-author-name">佐藤 恵美</span>
+              <span class="speech-author-title">スーパー勤務・2児の母</span>
+            </div>
+            <span class="speech-focus-tag">値札貼り替え労力・家計の本音</span>
+          </div>
+          <p class="speech-quote">柴田さんのお話を聞いて背筋が寒くなりましたけど、実はうちのスーパーの現場も似たような悲鳴が上がっているんです。4月1日に向けて何千点もの値札の張り替えとレジ設定の切り替えが待っていますし、しかも2年後の2029年4月にはまた8%に戻すんですよね？正直、パートの人手も足りないのにその作業コスト、絶対どこかの商品価格に上乗せされるんじゃないかって心配で……。それに母親の本音を言うと、4人世帯で年7.8万円、月に6,500円くらい浮くなら本当は飛びつきたいくらい助かりますよ。でも、大前さんのおっしゃる通り、3月までにジワジワ本体価格が上がって「あれ、レシートの合計、去年の秋と変わらないじゃない」ってオチにならないか、それが一番怖いんです。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="sakashita">
+          <div class="speech-meta">
+            <div class="speech-author">
+              <span class="author-dot bg-sakashita" aria-hidden="true"></span>
+              <span class="speech-author-name">坂下 雄二</span>
+              <span class="speech-author-title">生活コスパ検証者</span>
+            </div>
+            <span class="speech-focus-tag">税込据え置き・2029年3月の駆け込み</span>
+          </div>
+          <p class="speech-quote">佐藤さんのその直感、かなり当たってるよ。税込価格据え置きで本体価格をこっそり上げる「便乗値上げ」が一番のトラップだ。たとえば今まで税込216円だった牛乳や総菜を、1%になっても税込210円や216円のまま売れば、差額の10円以上がそのままメーカーや小売の粗利に消える。実際、2025年時点で食料価格は2020年比で約26%も上がってるから、企業側には「値上げしても文句を言われない絶好のタイミング」に映るはずだよ。で、もう一つ見落とされがちなのが2029年3月末の駆け込み買いだ。2年間1%に慣れたあと、4月1日にいきなり7ポイント上がったら、3月に米や缶詰や油を買いだめして4月以降パッと売れなくなる。価格の波が荒れるほど、結局損をするのは底値を知らない消費者だよ。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="smith">
+          <div class="speech-meta">
+            <div class="speech-author">
+              <span class="author-dot bg-smith" aria-hidden="true"></span>
+              <span class="speech-author-name">ジョン・スミス</span>
+              <span class="speech-author-title">経済学者</span>
+            </div>
+            <span class="speech-focus-tag">代替効果・福祉給付の目減り</span>
+          </div>
+          <p class="speech-quote">数字は嘘をつきません。柴田さん、坂下さん、まさにインセンティブの問題なのです。標準的なライフサイクル理論で考えれば、2年間だけの時限減税による生涯所得の増加は極めて小さく、長期的な消費押し上げ効果は限定的です。むしろ起きるのは「異時点間の代替」つまり買い控えと駆け込みの増幅、そして「品目間の代替」つまり10%の店内飲食から1%の中食・テイクアウトへの強烈なシフトです。コロナ禍で一度離れた外食習慣を戻すのにどれだけ時間がかかったか。<strong>税率差9ポイントという人工的な価格シグナルを2年間も市場に流し続ければ、本来なら生産性の高い飲食店まで税制の歪みだけで淘汰されかねません</strong>。さらに物価指数が一時的に下がることで、物価連動の福祉給付が後から目減りする副作用まで指摘されています。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="hasumi">
+          <div class="speech-meta">
+            <div class="speech-author">
+              <span class="author-dot bg-hasumi" aria-hidden="true"></span>
+              <span class="speech-author-name">蓮見 壮一郎</span>
+              <span class="speech-author-title">大学教授（政治思想史）</span>
+            </div>
+            <span class="speech-focus-tag">2029年4月の出口リスク</span>
+          </div>
+          <p class="speech-quote">皆さんの指摘で、経済・現場・生活の三層にわたる潜在リスクが鮮明になりましたね。政治思想史の観点から付け加えるなら、最も厄介なリスクは「2029年4月に本当に8%へ戻せるのか」という統治上の出口問題です。1989年の消費税導入以来、日本は一度も税率を引き下げたことがありません。一度下げた生活必需品の税率を2年後に7ポイント引き上げる行為は、有権者の目には「復元」ではなく実質的な「大幅増税」として映ります。政府は「2029年度の所得連動給付本格導入までのつなぎ」と説明していますが、減税の恩恵は全員のレシートに毎日現れるのに対し、給付は要件を満たす中低所得の就業者に限定される。つなぎの出口で政治的摩擦が爆発し、時限措置がなし崩し的に延長されるリスクこそ、最大の見落とされた課題でしょう。</p>
+        </article>
+      </div>
+
+      <!-- Embedded Interactive Simulator for Theme 01 -->
+      <div class="visual-module" aria-label="税率1%時代の家計・飲食店インパクト試算ツール">
+        <div class="module-header">
+          <h3 class="module-title">インタラクティブ検証：家計の節約額と飲食店の「逆転納付」を試算する</h3>
+          <p class="module-subtitle">議論で出た数字を手元で確認する</p>
+        </div>
+
+        <div class="sim-grid">
+          <div class="sim-controls">
+            <div class="control-group">
+              <label class="control-label" for="input-food-spend">月の食料品支出（税抜ベース・円）</label>
+              <p class="control-hint">外食・酒類を除く（標準的な4人世帯の試算基準は約10万円/月）</p>
+              <div class="range-row">
+                <input type="range" id="slider-food-spend" min="40000" max="160000" step="5000" value="100000" oninput="syncSpendFromSlider(this.value)">
+                <input type="number" id="input-food-spend" min="40000" max="160000" step="5000" value="100000" oninput="syncSpendFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="slider-passthrough">店頭への減税反映率（価格転嫁率 %）</label>
+              <p class="control-hint">先行値上げや税込据え置きが起きると、実質的な家計の節約額は目減りします</p>
+              <div class="range-row">
+                <input type="range" id="slider-passthrough" min="30" max="100" step="5" value="100" oninput="syncPassFromSlider(this.value)">
+                <input type="number" id="input-passthrough" min="30" max="100" step="5" value="100" oninput="syncPassFromNumber(this.value)">
+              </div>
+              <div class="preset-row">
+                <button type="button" class="action-btn-secondary" onclick="applySimPreset(100000, 100)">4人世帯・完全転嫁 (100%)</button>
+                <button type="button" class="action-btn-secondary" onclick="applySimPreset(100000, 65)">先行値上げあり (65%)</button>
+                <button type="button" class="action-btn-secondary" onclick="applySimPreset(60000, 80)">2人世帯・標準 (80%)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-results">
+            <div class="result-pair">
+              <div class="metric-box accent-box">
+                <div class="metric-label">年間実質負担減（推計）</div>
+                <div id="sim-annual-save" class="metric-num">¥78,000</div>
+                <p id="sim-monthly-save" class="metric-sub">月あたり 約6,500円（2年間で 約156,000円）</p>
+              </div>
+              <div class="metric-box warn-box">
+                <div class="metric-label">本則課税飲食店の納付増（1食あたり）</div>
+                <div class="metric-num">+21 円 / 食</div>
+                <p class="metric-sub">税抜1,000円販売・食材仕入300円の例：納税額 76円 → 97円へ増加</p>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="briefing-table" aria-label="外食・持ち帰りと本則課税の比較">
+                <thead>
+                  <tr>
+                    <th>比較項目（税抜1,000円の料理 / 仕入300円）</th>
+                    <th class="num">現行（8% vs 10%）</th>
+                    <th class="num">2027年4月〜（1% vs 10%）</th>
+                    <th class="num">変化</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>持ち帰り税込価格</td>
+                    <td class="num">1,080円</td>
+                    <td class="num">1,010円</td>
+                    <td class="num delta-good">−70円</td>
+                  </tr>
+                  <tr>
+                    <td>店内飲食税込価格</td>
+                    <td class="num">1,100円</td>
+                    <td class="num">1,100円</td>
+                    <td class="num">±0円</td>
+                  </tr>
+                  <tr>
+                    <td>店内と持ち帰りの価格差</td>
+                    <td class="num">20円</td>
+                    <td class="num">90円</td>
+                    <td class="num delta-bad">4.5倍に拡大</td>
+                  </tr>
+                  <tr>
+                    <td>飲食店の食材仕入消費税（控除額）</td>
+                    <td class="num">24円</td>
+                    <td class="num">3円</td>
+                    <td class="num delta-bad">−21円（控除減）</td>
+                  </tr>
+                  <tr>
+                    <td>本則課税店の消費税納付額（100円 − 控除）</td>
+                    <td class="num">76円</td>
+                    <td class="num">97円</td>
+                    <td class="num delta-bad">+21円（納付増）</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THEME 02 -->
+    <section id="theme-2" class="theme-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">THEME 02</span>
+        <span class="dossier-meta">価値観の衝突 ｜ 即効性のある家計防衛 vs 財政・産業防衛</span>
+      </div>
+      <h2 class="section-heading">「今日レジで助かる重み」か、「高所得層も潤う5.2兆円の非効率」か</h2>
+
+      <div class="moderator-prompt">
+        <span class="prompt-tag">編集部からの問いかけ 02</span>
+        <p class="moderator-question">リスクがある一方で、食料価格が高止まりするなか「申請不要で今すぐ効く減税」を求める声も切実です。生活者の即効性と、財源効率や外食産業への打撃——どちらを優先して評価すべきでしょうか。</p>
+        <p class="moderator-context">論点：物価26%上昇下の家計防衛／日配品の価格競争原理／富裕層にも及ぶ一律減税の効率／長期金利や住宅ローンへの波及。</p>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="speech-card" data-speaker="sato">
+          <div class="speech-meta">
+            <div class="speech-author">
+              <span class="author-dot bg-sato" aria-hidden="true"></span>
+              <span class="speech-author-name">佐藤 恵美</span>
+              <span class="speech-author-title">スーパー勤務・2児の母</span>
+            </div>
+            <span class="speech-focus-tag">明日のレジで引かれる7%の重み</span>
+          </div>
+          <p class="speech-quote">ちょっと待ってください！さっきは現場の不安も言いましたけど、皆さんの話を聞いていて、正直「それって生活に余裕のある人の正論じゃないの？」ってモヤモヤしてきちゃいました。大前さんやジョン先生は「一時的で効果が薄い」「財源が大変」っておっしゃいますけど、スーパーで卵やキャベツやお米の値段を見てくださいよ。<strong>2020年より食料品が26%も上がって、うちの4人家族の食費だって毎月ギリギリなんです</strong>。給付金だって「2027年秋以降に初回給付」でしょう？しかも要件を満たす就業者だけって、申請も面倒だし、今すぐスーパーのレジで毎月6,500円、支援金も合わせれば年間十数万円近く家計が息を継げるなら、手続きゼロで明日から助かる食料品1%を「意味がない」なんて切り捨てないでほしいんです！</p>
+        </article>
+
+        <article class="speech-card" data-speaker="sakashita">
+          <div class="speech-meta">
+            <div class="speech-author">
+              <span class="author-dot bg-sakashita" aria-hidden="true"></span>
+              <span class="speech-author-name">坂下 雄二</span>
+              <span class="speech-author-title">生活コスパ検証者</span>
+            </div>
+            <span class="speech-focus-tag">1円単位で競う日配品は確実に下がる</span>
+          </div>
+          <p class="speech-quote">佐藤さんに半分乗るよ。大前さんは欧州の事例を持ち出して「どうせ企業が懐に入れて下がらない」みたいに言うけど、日本のスーパーの現場を甘く見すぎだろ。牛乳、卵、もやし、食パン、特売の鶏むね肉みたいな日配品は、近所の競合店と1円単位で張り合ってるんだよ。あそこで税込価格を据え置いたら、客は一瞬で隣のドラッグストアやディスカウントスーパーに流れる。だから「全部が便乗値上げに消える」って悲観論は言い過ぎだ。俺が問題にしてるのは、減税そのものじゃなくて、価格比較されにくい総菜や外食の歪みなんだよ。手元に残る現金が増える実利までゼロ扱いするのは、さすがにデータじゃなくて机上の偏見だろ。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="shibata">
+          <div class="speech-meta">
+            <div class="speech-author">
+              <span class="author-dot bg-shibata" aria-hidden="true"></span>
+              <span class="speech-author-name">柴田 宗一</span>
+              <span class="speech-author-title">割烹料理人・店主</span>
+            </div>
+            <span class="speech-focus-tag">月1回の外食減が店の4分の1を吹き飛ばす</span>
+          </div>
+          <p class="speech-quote">坂下、お前スーパーの棚ばっか見てるけどな、その1%のスーパー惣菜に客を根こそぎ持っていかれるのは、俺らみたいな個人飲食店なんだよ！佐藤さんの「毎月の食費がキツい」って気持ちは痛いほどわかる。俺だって食材を毎日市場で仕入れてんだから、物価高は身にしみてる。だがな、家計を助けるために、なんで店内飲食だけ10%のまま据え置いて、スーパーと9ポイントも差をつけなきゃなんねえんだ？<strong>月に4回外食してた家族が3回に減らすだけでも、個人店の売上の4分の1が吹き飛ぶんだぞ</strong>。しかも仕入税額控除が減って納税は増える。「スーパーで月6,500円浮きました、代わりに近所の定食屋と割烹が3軒潰れました」って、それで本当に街の暮らしが良くなるのかよ！</p>
+        </article>
+
+        <article class="speech-card" data-speaker="omae">
+          <div class="speech-meta">
+            <div class="speech-author">
+              <span class="author-dot bg-omae" aria-hidden="true"></span>
+              <span class="speech-author-name">大前 智也</span>
+              <span class="speech-author-title">金融アナリスト</span>
+            </div>
+            <span class="speech-focus-tag">逆進的メリットと金利上昇リスク</span>
+          </div>
+          <p class="speech-quote">佐藤さんのお気持ちは理解しますが、感情的な判断は危険です。まずは関連するデータを見てみましょう。家計の試算を見ると、食料品消費税1%で最も減税額が大きくなるのは、食費の絶対額が大きい「高所得世帯」です。つまり、本当に苦しい低所得層をピンポイントで救うために、本来なら支援不要な富裕層の高級食材まで含めて年5.2兆円もの税収を丸ごと手放しているわけです。しかもその穴埋めで国債が増発され、長期金利や住宅ローン金利が0.5%上がれば、月6,500円の食費減税など一瞬で吹き飛びます。給付付き税額控除や所得連動給付のシステムを先に整えて直接配る方が、外食産業を傷めず、財源も半分以下で済んだはずです。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="smith">
+          <div class="speech-meta">
+            <div class="speech-author">
+              <span class="author-dot bg-smith" aria-hidden="true"></span>
+              <span class="speech-author-name">ジョン・スミス</span>
+              <span class="speech-author-title">経済学者</span>
+            </div>
+            <span class="speech-focus-tag">事務コストの死荷重と強制的な線引き</span>
+          </div>
+          <p class="speech-quote">大前さんの指摘は経済学の鉄則です。佐藤さん、私は「家計を助けるな」と言っているのではありません。「最もコストが高く、副作用の大きい道具を選んでいる」と言っているのです。年5.2兆円あれば、低中所得世帯に直接もっと厚い給付を配り、なおかつスーパーの値札張り替えや飲食店のレジ改修という社会全体の死荷重——誰の利益にもならない事務コスト——をゼロにできたはずです。さらに坂下さんの「日配品は下がる」という反論も半分は正しいですが、まさにそれが問題なのです。価格競争の激しい小売はマージンを削って値下げし、一方で価格転嫁力の弱い中小飲食店は9ポイントの税率差と客離れをモロに食らう。同じ「食」なのに、線引き一つで勝者と敗者を政府が強制的に作ってしまうのです。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="hasumi">
+          <div class="speech-meta">
+            <div class="speech-author">
+              <span class="author-dot bg-hasumi" aria-hidden="true"></span>
+              <span class="speech-author-name">蓮見 壮一郎</span>
+              <span class="speech-author-title">大学教授（政治思想史）</span>
+            </div>
+            <span class="speech-focus-tag">三つ巴の対立が示す次の問い</span>
+          </div>
+          <p class="speech-quote">ここで対立の構図が極めてクリアになりましたね。佐藤さんが代弁する「申請不要・全員一律・今すぐ実感できる救済」という普遍主義的な即効性の要求と、大前さん・スミス教授が説く「対象を絞った効率的再分配・市場歪曲の最小化」という経済合理性、そして柴田さんが背負う「線引きの境界線で割を食う中間層の現場」の三つ巴です。ただ、ここで一つ問いを立てたい。経済学者がこれほど「一律減税より給付の方が効率的だ」と何年も前から指摘しているにもかかわらず、なぜ日本の政治はあえて「2年間限定・8%→1%」という極めて複雑で現場負荷の重い制度を可決したのでしょうか？ ここには単なる政策ミスではない、強い構造的インセンティブが働いているはずです。</p>
+        </article>
+      </div>
+
+      <!-- Chart.js Visual Anchor for Theme 02 -->
+      <div class="visual-module" aria-label="家計メリット・支援策と店舗負担の比較チャート">
+        <div class="module-header">
+          <h3 class="module-title">データで見る「支援の規模」と「現場コストの非対称性」</h3>
+          <p class="module-subtitle">単位：万円（政府試算・2026年12月時点公表値ベース）</p>
+        </div>
+        <div class="chart-container">
+          <canvas id="impactChart" aria-label="家計メリットと店舗支援・自己負担額の比較棒グラフ"></canvas>
+        </div>
+        <p class="chart-caption">注：家計減税額（年約7.8万円）は4人世帯・税抜価格据え置き試算。就業者支援金（最大計6万円）は夫婦＋子2人世帯の国会答弁見通し。スマートレジ補助金（小規模事業者試算）は飲食業約43万円中約28万円補助（自己負担約15万円）、小売業約24万円中約15万円補助（自己負担約9万円）。外食クーポン（31.5万円）は1食105円×3,000食分。</p>
+      </div>
+    </section>
+
+    <!-- THEME 03 -->
+    <section id="theme-3" class="theme-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">THEME 03</span>
+        <span class="dossier-meta">構造と倫理の解剖 ｜ 「0%」回避の背景と制度移行期の格差</span>
+      </div>
+      <h2 class="section-heading">なぜ「0%」ではなく「2年間1%」だったのか——制度設計の力学と取り残される層</h2>
+
+      <div class="moderator-prompt">
+        <span class="prompt-tag">編集部からの問いかけ 03</span>
+        <p class="moderator-question">多くの議論で「給付の方が効率的」「なぜ0%（非課税）ではなく1%なのか」という疑問が浮かびます。この制度設計の背景にはどのような構造的な理由や制約があるのでしょうか。また、格差や倫理の面で見落とされている点はありませんか。</p>
+        <p class="moderator-context">論点：国税0.78%・地方0.22%の枠組み維持／還付事務パンク回避と制度の継ぎ接ぎ／大手と個人店の二極化／非就業者・年金世帯の移行期リスク。</p>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="speech-card" data-speaker="hasumi">
+          <div class="speech-meta">
+            <div class="speech-author">
+              <span class="author-dot bg-hasumi" aria-hidden="true"></span>
+              <span class="speech-author-name">蓮見 壮一郎</span>
+              <span class="speech-author-title">大学教授（政治思想史）</span>
+            </div>
+            <span class="speech-focus-tag">地方財源維持と2029年復元のハードル設計</span>
+          </div>
+          <p class="speech-quote">公式には「2029年度の所得連動給付本格導入までのつなぎ」と説明されていますが、政治構造のインセンティブから読むと、別の力学が見えてきます。誰かの悪意ではなく、それぞれの立場における合理的選択の結果です。まず政権与党にとっては、物価高への不満を抱える有権者に対し、選挙公約の目玉として「レジで一目でわかる減税」を打ち出す強い動機がある。一方で、もし食料品を完全「0%（非課税・免税）」にすれば、税収減がさらに膨らむうえ、2年後に戻す際に「ゼロから新税を課す」形となり政治的に不可能に近い。そこで<strong>国税0.78%・地方消費税0.22%の「1%」を残しておけば、地方財源の枠組みを壊さず、2029年にも「1%から8%への復元」という建前を保てる</strong>——構造上、そういう妥協点に収斂したという仮説が成り立ちます。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="omae">
+          <div class="speech-meta">
+            <div class="speech-author">
+              <span class="author-dot bg-omae" aria-hidden="true"></span>
+              <span class="speech-author-name">大前 智也</span>
+              <span class="speech-author-title">金融アナリスト</span>
+            </div>
+            <span class="speech-focus-tag">債券市場への配慮とコストの押し出し</span>
+          </div>
+          <p class="speech-quote">蓮見先生の仮説に、金融・財政のインセンティブを重ねるとさらに腑に落ちます。公式説明では「2年限定のつなぎ」ですが、財政当局と債券市場の視点から見れば、恒久減税を打ち出せば年5兆円超の恒久財源不足が意識され、国債利回りの急騰や格付けへの懸念が一気に高まります。だからこそ「2年間限定・2029年4月に8%復元」と法律に明記することで、市場の警戒感を抑え込む構造的インセンティブが働くわけです。加えて、小売・食品大手にとっては減税の話題性で消費マインドが上向き、レジ補助金の追い風も受けられる。逆に声のまとまりにくい中小・個人飲食店や、支援金の対象から外れやすい非就業者層にコストが押し出される構図になっている可能性は否定できません。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="sakashita">
+          <div class="speech-meta">
+            <div class="speech-author">
+              <span class="author-dot bg-sakashita" aria-hidden="true"></span>
+              <span class="speech-author-name">坂下 雄二</span>
+              <span class="speech-author-title">生活コスパ検証者</span>
+            </div>
+            <span class="speech-focus-tag">還付パンク回避と「急ごしらえの継ぎ接ぎ」</span>
+          </div>
+          <p class="speech-quote">ちょっと待ってよ、蓮見さんも大前さんも、ちょっと頭が良すぎて穿ちすぎじゃないの？全部が全部「巧妙な政治計算と市場対策」で組まれたわけじゃなくて、単にマイナンバーと所得を紐づけてリアルタイムで給付する仕組みが2027年4月に間に合わないから、あり合わせの現行税制を継ぎ接ぎしただけって面も大きいでしょ。0%にするとスーパーや食品メーカーが仕入れた段ボールや電気代の消費税を全部国から還付してもらう事務処理がパンクするって実務的な理由も大きいんだよ。政治の裏読みばかりしてると、もっと単純な現場のバグ——「2027年4月まであと4か月しかないのに、誰も中小店のレジ設定が本当に間に合うか検証してない」って現実を見落とすよ。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="shibata">
+          <div class="speech-meta">
+            <div class="speech-author">
+              <span class="author-dot bg-shibata" aria-hidden="true"></span>
+              <span class="speech-author-name">柴田 宗一</span>
+              <span class="speech-author-title">割烹料理人・店主</span>
+            </div>
+            <span class="speech-focus-tag">外食業界内部の「二重の二極化」</span>
+          </div>
+          <p class="speech-quote">坂下の言う通りだな。「深謀遠慮」なんてもんじゃねえ、俺ら現場から見りゃ、ただの「急ごしらえのツケ回し」だよ。ただ、大前さんが言った「声の届きにくいところにシワ寄せが行く」って話だけはガチで現実だぜ。大手チェーンはセントラルキッチンも大量調達も、テイクアウト専用アプリも自前で持ってる。今回の1%でむしろ中食シェアを伸ばして笑う大手だってあるだろうよ。だが俺みたいなカウンター8席の個人店は、31万5,000円のクーポン申請する事務時間すら仕込みを削って捻り出さなきゃならねえ。同じ飲食業界の中でも「資本力のある大手」と「町の個人店」の二極化を、国の税制がさらに加速させるのが一番納得いかねえんだよ。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="sato">
+          <div class="speech-meta">
+            <div class="speech-author">
+              <span class="author-dot bg-sato" aria-hidden="true"></span>
+              <span class="speech-author-name">佐藤 恵美</span>
+              <span class="speech-author-title">スーパー勤務・2児の母</span>
+            </div>
+            <span class="speech-focus-tag">年金世帯・非就業者との不公平感</span>
+          </div>
+          <p class="speech-quote">お話を聞いていて、私がもう一つすごくモヤモヤする格差があるんです。今回の支援金って名前が「就業者負担軽減支援金」ですよね？うちの近所には年金だけでギリギリ暮らしている一人暮らしのおばあちゃんもいますし、病気や介護で働けなくなったご家庭もあるんです。そういう方たち、2027年からの2年間はスーパーの1%減税で少し助かっても、<strong>2029年4月に8%へ戻ったあと、「就業者」じゃないから支援金からも漏れて、しかも物価指数が下がった影響で年金や福祉給付まで目減りしたら、一番弱い立場の人たちが2年後に崖から突き落とされませんか？</strong> 政治の駆け引きより、2年後に取り残される人のセーフティネットがちゃんと繋がっているのか、そこを一番はっきりさせてほしいんです。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="smith">
+          <div class="speech-meta">
+            <div class="speech-author">
+              <span class="author-dot bg-smith" aria-hidden="true"></span>
+              <span class="speech-author-name">ジョン・スミス</span>
+              <span class="speech-author-title">経済学者</span>
+            </div>
+            <span class="speech-focus-tag">制度移行期の断絶と世代間倫理</span>
+          </div>
+          <p class="speech-quote">佐藤さんが最も重要な倫理的・構造的欠陥を突きました。経済学ではこれを「制度移行期の断絶リスク」と呼びます。2026年12月24日の日本総研レポートでも、税率復元前後の制度間の接続に課題があると明記されています。つまり、2027〜2028年度は「食料品1%」という全員参加の傘の下に高齢者も低所得者も入っていられるのに、2029年4月に傘を畳んで「就業者向け給付」へ切り替える瞬間、傘の外に放り出される層が生じるのです。そしてもう一つ、年5.2兆円の減収を誰が払うのか。将来世代への先送りか、防衛費・社会保障費の圧縮か。現在の有権者の拍手と引き換えに、選挙権のない次世代と声の小さい個人飲食店・非就業者にコストが転嫁されるなら、これは単なる経済政策ではなく世代間倫理の問題なのです。</p>
+        </article>
+      </div>
+
+      <!-- Structural Synthesis Card for Theme 03 -->
+      <div class="visual-module" aria-label="1%という設計の両面構造">
+        <div class="module-header">
+          <h3 class="module-title">議論から浮かび上がった「2年間・1%」という設計の二面性</h3>
+          <p class="module-subtitle">政治的・市場的合理性と、現場的継ぎ接ぎの両面</p>
+        </div>
+        <div class="mechanism-grid">
+          <div class="mechanism-card">
+            <h4>見立て A：枠組みと出口の調整</h4>
+            <p>国税0.78%・地方0.22%を残すことで地方財源の枠組みと還付処理を保ち、「2年間限定」の法文で国債市場の警戒を抑えつつ、2029年に「ゼロからの増税」ではなく「復元」と呼べる余地を残した妥協点。</p>
+          </div>
+          <div class="mechanism-card">
+            <h4>見立て B：給付インフラ未整備の継ぎ接ぎ</h4>
+            <p>所得連動給付のシステムが2027年4月に間に合わないため、既存の軽減税率の仕組みを急ごしらえで転用した結果、0%時の還付パンク回避と引き換えにレジ改修や外食格差の負荷が現場へ押し出された側面。</p>
+          </div>
+          <div class="mechanism-card">
+            <h4>倫理的課題：2029年の「傘の畳み方」</h4>
+            <p>減税期間中は全員が恩恵を受ける一方、2029年4月の復元と同時に「就業者向け支援」へ切り替わる際、年金生活者や介護・療養などで働けない層がセーフティネットからこぼれ落ちる断絶リスクが残る。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THEME 04 -->
+    <section id="theme-4" class="theme-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">THEME 04</span>
+        <span class="dossier-meta">制約突破と代替案 ｜ 決まったルールの中でどう生き抜くか</span>
+      </div>
+      <h2 class="section-heading">「嘆くだけの2年間」にしない——飲食店・生活者・制度設計の突破策</h2>
+
+      <div class="moderator-prompt">
+        <span class="prompt-tag">編集部からの問いかけ 04</span>
+        <p class="moderator-question">関連法はすでに成立し、2027年4月の施行は現実のものとなります。残された期間と2年間のなかで、中小飲食店・スーパーの現場・生活者はどう防衛し、制度側はどのような軌道修正や補完策をとるべきでしょうか。</p>
+        <p class="moderator-context">論点：外食の「1%入口商品×10%店内体験」／POS基準価格の見える化／家計の2029年復元バッファ／みなし仕入率特例と段階復元。</p>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="speech-card" data-speaker="shibata">
+          <div class="speech-meta">
+            <div class="speech-author">
+              <span class="author-dot bg-shibata" aria-hidden="true"></span>
+              <span class="speech-author-name">柴田 宗一</span>
+              <span class="speech-author-title">割烹料理人・店主</span>
+            </div>
+            <span class="speech-focus-tag">1%の試食室と10%の本丸を分ける</span>
+          </div>
+          <p class="speech-quote">愚痴ばっか垂れてても4月1日は来るんだよ。決まったルールの中でどう生き残るか、俺なりに腹を括った策がある。まず個人飲食店は、105円クーポンだの薄利の弁当参入だので大手やスーパーと正面から殴り合っちゃダメだ。負けるに決まってる。代わりに<strong>「1%の入口商品」と「10%の体験本丸」を完全に分けるんだよ</strong>。うちなら余った魚のあらや昆布で引く「濃縮一番出汁」や「自家製ちりめん山椒」を瓶詰めにして店頭で1%で売る。原価は端材活用で抑えられるし、スーパーの総菜とは土俵が違う。それを家で食べた客が「やっぱり大将のカウンターで揚げたて・炊きたてを食いたい」と月1回でも10%を払って座ってくれりゃ勝ちだ。税率差を嘆くより、1%を「店の試食室」に変えてやるんだよ。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="sakashita">
+          <div class="speech-meta">
+            <div class="speech-author">
+              <span class="author-dot bg-sakashita" aria-hidden="true"></span>
+              <span class="speech-author-name">坂下 雄二</span>
+              <span class="speech-author-title">生活コスパ検証者</span>
+            </div>
+            <span class="speech-focus-tag">1〜3月基準価格の公開と「正直POP」</span>
+          </div>
+          <p class="speech-quote">柴田さんのその二層戦略、商売としてめちゃくちゃ筋がいいよ。じゃあ消費者側と小売側の「便乗値上げ」を潰す仕組みも提案する。政府がやるべきなのは形だけの監視じゃなくて、<strong>「2027年1月〜3月の主要食品300品目の税込平均価格」をPOSデータで公開して、4月以降の店頭価格と並べて見られるオープン価格トラッカーを作ることだ</strong>。ついでにスーパー側も「減税前：税込216円 → 1%後：税込202円（しっかり7%引き下げ済み）」って正直にPOPを出す店が勝つルールにしちまえばいい。生活者も2027年1月から3月のレシートをスマホで写真に撮っておくだけで、「あ、このメーカー3月にこっそり内容量減らしたな」って一発で見抜ける。隠せばバレる空気を作れば、欧州みたいな値下げ渋りはかなり抑えられるよ。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="sato">
+          <div class="speech-meta">
+            <div class="speech-author">
+              <span class="author-dot bg-sato" aria-hidden="true"></span>
+              <span class="speech-author-name">佐藤 恵美</span>
+              <span class="speech-author-title">スーパー勤務・2児の母</span>
+            </div>
+            <span class="speech-focus-tag">色分け値札と「復元ショック用封筒」</span>
+          </div>
+          <p class="speech-quote">坂下さんの「正直POP」と「3月レシート保存」、すぐできそうでいいですね！スーパーのパート現場からも一つ工夫を言わせてください。一番パニックになるのは「1%になるもの（食品）」と「10%のままのもの（お酒・日用品・イートイン）」がレジで混ざってクレームになることと、2029年3月の買いだめなんです。だから店側は売り場の値札の色を1%と10%でパッと見てわかるように色分けして、国税庁の特例も使って段階的に張り替えられるようにしてほしいです。あと家庭側では、毎月浮いた数千円を生活費に溶かしてしまわずに、<strong>「2029年4月の復元ショック用の封筒（口座）」に半分でもよけておくこと</strong>。2年間ずっと1%のつもりで生活水準を上げてしまうと、戻った瞬間に家計が破綻しちゃいますから。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="omae">
+          <div class="speech-meta">
+            <div class="speech-author">
+              <span class="author-dot bg-omae" aria-hidden="true"></span>
+              <span class="speech-author-name">大前 智也</span>
+              <span class="speech-author-title">金融アナリスト</span>
+            </div>
+            <span class="speech-focus-tag">段階的復元と簡易課税みなし仕入率特例</span>
+          </div>
+          <p class="speech-quote">佐藤さんの「家計側のバッファ積立」は、実はマクロ経済の安定化にもそのまま応用できる発想です。制度側の代替案として最も現実的なのは、2029年4月に1%から8%へ一夜で7ポイント戻すのではなく、半年〜1年ごとに段階的に戻す（例：1% → 4% → 8%）か、あるいは2028年秋から給付金の上乗せを前倒しで重ねる「重複ソフトランディング設計」へ修正することです。さらに外食支援についても、1日100人で30営業日で尽きる一律31.5万円のクーポンではなく、柴田さんのような小規模事業者が「仕入税額控除の減少による納付増」を相殺できる<strong>簡易課税のみなし仕入率の一時特例（2年間限定での引き上げ）</strong>に変えた方が、よほど事務負担が少なく、2年間ずっと個人店の体力を支えられます。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="smith">
+          <div class="speech-meta">
+            <div class="speech-author">
+              <span class="author-dot bg-smith" aria-hidden="true"></span>
+              <span class="speech-author-name">ジョン・スミス</span>
+              <span class="speech-author-title">経済学者</span>
+            </div>
+            <span class="speech-focus-tag">2029年移行KPIの事前法制化</span>
+          </div>
+          <p class="speech-quote">大前さんの「簡易課税のみなし仕入率特例」は実にエレガントな提案です。インセンティブの歪みをクーポンという行政コストの高い手法で歪め直すのではなく、税制のパラメータ調整だけで本則・簡易の痛みを直接和らげられます。私からはもう一点、<strong>「2029年移行トリガーの事前法制化」</strong>を提案します。2029年4月に8%へ戻す条件として、「非就業者・年金世帯を含む真の低所得層への所得連動給付（給付付き税額控除）のシステム稼働とテスト給付完了」を客観的なKPIに組み込むのです。逆に言えば、2028年夏の時点でその受け皿が完成していなければ、場当たり的な選挙対策ではなく透明なルールのもとで移行スケジュールを点検できる。市場が一番嫌うのは減税そのものより「政治が気まぐれにルールを変える不透明感」なのです。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="hasumi">
+          <div class="speech-meta">
+            <div class="speech-author">
+              <span class="author-dot bg-hasumi" aria-hidden="true"></span>
+              <span class="speech-author-name">蓮見 壮一郎</span>
+              <span class="speech-author-title">大学教授（政治思想史）</span>
+            </div>
+            <span class="speech-focus-tag">平時の合理案に割り込む「選挙と為替」</span>
+          </div>
+          <p class="speech-quote">現場の創意工夫から税制パラメータの微調整まで、見事な代替案が揃いましたね。ただ、政治思想史の立場から最後に一つ、冷徹な視点も添えておきましょう。今出た「価格トラッカー」「みなし仕入率の特例」「給付接続のKPI化」は、いずれも平時の合理的な合意形成を前提としています。しかし実際の政治では、2027年4月から2029年3月までの2年間に、物価動向・為替・そして国政選挙が必ず割り込んできます。どれほど優れた軟着陸案があっても、それを実装するには「2年後に8%へ戻す痛みを正直に語り、なおかつ2年間のうちに給付インフラを完成させる」という極めて高い政治的胆力が要る。果たして3年後の日本は、この軟着陸に成功しているのか、それとも副作用が連鎖する別の未来へ進んでいるのか——いよいよその風景を直視すべき時ですね。</p>
+        </article>
+      </div>
+
+      <!-- Practical Strategies Summary for Theme 04 -->
+      <div class="visual-module" aria-label="議論から生まれた4つの防衛・突破策">
+        <div class="module-header">
+          <h3 class="module-title">議論から導かれた「2年間を生き抜く4つの実践アイデア」</h3>
+          <p class="module-subtitle">現場・生活者・政策への具体的提案（現行法に追加検討すべき補完策を含む）</p>
+        </div>
+        <div class="strategy-grid">
+          <div class="strategy-card">
+            <span class="target-badge">個人飲食店</span>
+            <h4>1%入口商品 × 10%体験の分離</h4>
+            <p>薄利の弁当競争を避け、端材を活かした出汁や惣菜の瓶詰めを1%の「試食室」として販売し、出来立てを味わう10%の店内来店へ繋ぐ。</p>
+          </div>
+          <div class="strategy-card">
+            <span class="target-badge">生活者・流通</span>
+            <h4>2027年1〜3月価格の記録と可視化</h4>
+            <p>施行前3か月のレシート撮影やPOS基準価格データの公開、正直な比較POPによって、先行値上げや内容量削減を抑止する。</p>
+          </div>
+          <div class="strategy-card">
+            <span class="target-badge">小売・家計管理</span>
+            <h4>色分け表示と「復元ショック積立」</h4>
+            <p>売り場の1%/10%色分けでレジ混乱を防ぎ、家庭では毎月の減税分の半分を2029年4月の8%復元用に別枠で確保しておく。</p>
+          </div>
+          <div class="strategy-card">
+            <span class="target-badge">税制・出口設計</span>
+            <h4>みなし仕入率特例と段階・KPI移行</h4>
+            <p>一時的クーポンより簡易課税の特例で飲食店を支え、非就業者を含む給付システムの稼働確認を条件にソフトランディングする。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THEME 05 -->
+    <section id="theme-5" class="theme-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">THEME 05</span>
+        <span class="dossier-meta">3年後のシナリオ ｜ 2029年春〜2030年の日本の風景</span>
+      </div>
+      <h2 class="section-heading">税率が一桁動いたあと、2029年春のスーパー・商店街・家計に何が残るか</h2>
+
+      <div class="moderator-prompt">
+        <span class="prompt-tag">編集部からの問いかけ 05</span>
+        <p class="moderator-question">最後の問いです。もしこのまま2年間の時限減税が進み、2029年4月に税率が8%へ戻る（あるいは延長議論が起きる）としたら、3〜4年後の日本の食卓・街角・金融市場には、どのような光景が広がっているでしょうか。</p>
+        <p class="moderator-context">論点：駆け込みと静まり返った4月1日の売り場／二極化した夜の商店街／価格のラチェット効果／金利と選挙の分岐点。</p>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="speech-card" data-speaker="sato">
+          <div class="speech-meta">
+            <div class="speech-author">
+              <span class="author-dot bg-sato" aria-hidden="true"></span>
+              <span class="speech-author-name">佐藤 恵美</span>
+              <span class="speech-author-title">スーパー勤務・2児の母</span>
+            </div>
+            <span class="speech-focus-tag">2029年3月31日のレジ行列と翌朝の静寂</span>
+          </div>
+          <p class="speech-quote">2029年3月31日の夜、私の働くスーパーのレジには、お米と食用油とパスタをカゴいっぱいに積んだお客さんが閉店間際まで並んでいます。「明日からはまた8%だもんね」と笑い合いながら。でも翌4月1日の朝、値札を全部貼り替え終わった売り場は、嘘みたいに静まり返っているんです。そして1か月後、家のキッチンでレシートを並べたとき、ふと気づくんですよね。2年間の1%に慣れきってしまったせいで、8%に戻った瞬間の「高っ！」という感覚が2026年の頃よりずっと痛い。それに、給付金の案内が届いたうちはまだ良かったけれど、お隣の年金暮らしのおばあちゃんが「私は働いてないから対象外なんだって」と小さく笑った顔が、どうしても忘れられない未来が見えてしまいます。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="shibata">
+          <div class="speech-meta">
+            <div class="speech-author">
+              <span class="author-dot bg-shibata" aria-hidden="true"></span>
+              <span class="speech-author-name">柴田 宗一</span>
+              <span class="speech-author-title">割烹料理人・店主</span>
+            </div>
+            <span class="speech-focus-tag">「真ん中の普通の店」が消えた夜の商店街</span>
+          </div>
+          <p class="speech-quote">2030年の春、夜の商店街を歩いてみろよ。明かりの数が減ってるはずだ。潰れたのは、不味い店じゃねえ。「そこそこ旨くて、そこそこ手頃で、仕事帰りにふらっと入れた普通の定食屋や居酒屋」だよ。<strong>2年間の9ポイント差で「平日の夜はスーパーの1%総菜と缶ビールでいいや」って習慣が日本人の骨の髄まで染み込んだ結果、外食は「超効率の大手チェーン」か「わざわざ予約して10%払う俺みたいなこだわりの店」の二極しか残らなかった。</strong>うちは出汁の瓶詰めでなんとか食いつないで生き残ったが、昔の飲み仲間がやってた角の洋食屋は更地になってコインパーキングだ。安くなったはずの2年間が、街から「気楽に誰かと飯を食う居場所」を静かに消しちまった——そんな景色にならなきゃいいがな。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="sakashita">
+          <div class="speech-meta">
+            <div class="speech-author">
+              <span class="author-dot bg-sakashita" aria-hidden="true"></span>
+              <span class="speech-author-name">坂下 雄二</span>
+              <span class="speech-author-title">生活コスパ検証者</span>
+            </div>
+            <span class="speech-focus-tag">戻るたびに一段高くなる「価格のラチェット効果」</span>
+          </div>
+          <p class="speech-quote">2029年5月、俺がスマホに残しておいた2026年末のレシート写真と、8%に戻ったばかりのスーパーの棚を見比べる場面を想像してみなよ。牛乳や卵みたいなガチ競争品は確かに2年間安かった。でも加工食品やスナックや冷凍食品の棚は、2027年春の減税前にジワッと値上げされ、2028年に「原材料高」で内容量が10%減り、そして2029年4月に税率が8%へ戻った瞬間、実質単価は2026年より一段高い場所に着地してるんだよ。消費者の記憶に残るのは「2年間ちょっと得した気分」だけど、レシートの記録が突きつけるのは「税率が上下するたびに価格の階段が1段ずつ上がって、二度と元に戻らなかった」っていう冷徹な現実だ。ラチェット効果ってやつだよ、ギアは上がる方にしか回らない。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="omae">
+          <div class="speech-meta">
+            <div class="speech-author">
+              <span class="author-dot bg-omae" aria-hidden="true"></span>
+              <span class="speech-author-name">大前 智也</span>
+              <span class="speech-author-title">金融アナリスト</span>
+            </div>
+            <span class="speech-focus-tag">長期金利と変動ローンに返ってくる請求書</span>
+          </div>
+          <p class="speech-quote">2029年秋、金融市場のモニターに映る景色はもっとシビアです。2年間で約10兆円規模の減収を乗り切った直後、今度は本格導入された所得連動給付の財源と、膨らみ続ける社会保障・防衛費が同時並行で財政を圧迫しています。もし2029年4月の8%復元がスムーズにいかなかった場合、あるいは「景気腰折れ防止」の名目で1%延長が議論された瞬間、債券市場は「日本の消費税は政治的に引き上げ不能になった」と値付けを始めます。結果として長期金利がじわりと切り上がり、子育て世帯の変動住宅ローンや企業の借入コストに跳ね返る。スーパーのレジで年間7.8万円を守ったはずの家計が、気づけば住宅ローンと社会保険料と円安インフレの形で、3年後にそれ以上の請求書を受け取っている——これが金融の目から見た最もリアルな意図せざる未来です。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="hasumi">
+          <div class="speech-meta">
+            <div class="speech-author">
+              <span class="author-dot bg-hasumi" aria-hidden="true"></span>
+              <span class="speech-author-name">蓮見 壮一郎</span>
+              <span class="speech-author-title">大学教授（政治思想史）</span>
+            </div>
+            <span class="speech-focus-tag">「終わらない応急処置」か「苦い軟着陸」か</span>
+          </div>
+          <p class="speech-quote">2029年3月、国会の周辺には二つの異なる未来の分岐点が見えます。一つは、「8%へ戻せば政権が吹っ飛ぶ」という選挙の恐怖から、与野党ともに「あと1年だけ延長」を叫び、時限措置だったはずの食料品1%が事実上の恒久制度と化し、財源議論も外食格差も先送りされ続ける「終わらない応急処置の時代」です。もう一つは、2027〜2028年の2年間を「痛み止めが効いている間の手術時間」と割り切り、非就業者まで包摂する給付インフラを死に物狂いで完成させ、2029年春に反発を覚悟で8%へ戻した「苦いソフトランディング」です。歴史が教えるのは、減税という甘い薬は処方する瞬間が最も拍手を浴び、薬を切る瞬間にこそ政治の本当の器量が試される、という冷厳な事実なのです。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="smith">
+          <div class="speech-meta">
+            <div class="speech-author">
+              <span class="author-dot bg-smith" aria-hidden="true"></span>
+              <span class="speech-author-name">ジョン・スミス</span>
+              <span class="speech-author-title">経済学者</span>
+            </div>
+            <span class="speech-focus-tag">税率の一桁が書き換える社会の生態系</span>
+          </div>
+          <p class="speech-quote">2030年、ある家族の食卓を思い浮かべてください。テーブルにはスーパーで買った1%時代の習慣そのままの総菜と、少しだけ小さくなった菓子袋、そして週末だけ大切に予約した柴田さんの店の手作り出汁が並んでいます。経済学者はよく「税制は中立であるべきだ」と言いますが、それは机上の綺麗事ではありません。税率というたった一桁の数字を2年間いじるだけで、人々の買い物の時間、商店街の明かり、企業の値付け、そして次の世代の金利まで、社会の生態系は二度と元に戻らない形で書き換わってしまうからです。<strong>2027年4月から始まる2年間を、単なる「お買い得な2年間」として消費して終わるのか、それとも私たち生活者も店舗も政治も「2029年4月の朝」から逆算して備える2年間にするのか</strong>。未来のレシートの数字は、まさに今の私たちの見極めにかかっているのです。</p>
+        </article>
+      </div>
+
+      <!-- Timeline Visual for Theme 05 -->
+      <div class="visual-module" aria-label="2026年〜2030年の主要マイルストーン">
+        <div class="module-header">
+          <h3 class="module-title">今後のタイムラインと「2029年4月の崖」への道のり</h3>
+          <p class="module-subtitle">法律上のスケジュールと警戒すべき経済・政治の節目</p>
+        </div>
+        <div class="timeline-strip">
+          <div class="timeline-node">
+            <div class="timeline-date">2026年12月</div>
+            <h4 class="timeline-title">関連法が可決・成立</h4>
+            <p class="timeline-desc">12月14日成立。レジ改修や外食支援策の具体化と、施行前の値上げ動向が焦点に。</p>
+          </div>
+          <div class="timeline-node">
+            <div class="timeline-date">2027年1〜3月</div>
+            <h4 class="timeline-title">移行準備と価格の攻防</h4>
+            <p class="timeline-desc">小売・飲食のPOS設定と値札変更。減税前の先行値上げが起きないか注目される時期。</p>
+          </div>
+          <div class="timeline-node">
+            <div class="timeline-date">2027年4月〜秋</div>
+            <h4 class="timeline-title">食料品1%スタート</h4>
+            <p class="timeline-desc">持ち帰り1%・店内10%の9ポイント差が開始。秋以降に就業者支援金の初回給付。</p>
+          </div>
+          <div class="timeline-node cliff-node">
+            <div class="timeline-date">2029年3〜4月</div>
+            <h4 class="timeline-title">2年後の崖（8%復元）</h4>
+            <p class="timeline-desc">3月末の駆け込み買いと4月の反動減。8%復元と同時に所得連動給付へ本格移行予定。</p>
+          </div>
+          <div class="timeline-node">
+            <div class="timeline-date">2030年春以降</div>
+            <h4 class="timeline-title">街と財政への定着</h4>
+            <p class="timeline-desc">定着した中食習慣・個人飲食店の淘汰・10兆円規模の減収後の金利や財政影響が顕在化。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Synthesis & Next Steps -->
+    <section id="synthesis" class="theme-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">SYNTHESIS &amp; NEXT STEPS</span>
+        <span class="dossier-meta">座談会の総括 ｜ 到達した4つのインサイトと読者への問いかけ</span>
+      </div>
+      <h2 class="section-heading">議論を振り返る——「見えた構造」と「これから私たちが考えるべきこと」</h2>
+
+      <div class="two-col-split">
+        <div class="aside-box">
+          <h3 class="aside-title">確認された事実と構造的論点の整理</h3>
+          <ul class="fact-list">
+            <li><strong>確定している制度枠組み：</strong>2027年4月〜2029年3月の2年間、食料品・持ち帰りは1%（国税0.78%＋地方0.22%）、店内飲食・酒類は10%据え置き。減収は年約5.2兆円規模。</li>
+            <li><strong>外食産業の構造的痛み：</strong>税抜1,000円で店内と持ち帰りの差額が20円から90円に拡大するほか、本則課税店は仕入税額控除減少により納付額が増加する。</li>
+            <li><strong>議論から見えた見立て：</strong>「0%でなく1%」「2年限定」の背景には、地方財源や還付事務処理の実務制約と、2029年復元への政治的・市場的配慮の両面が絡み合っている。</li>
+          </ul>
+        </div>
+
+        <div class="aside-box">
+          <h3 class="aside-title">今後ニュースを追うための「4つの注目指標」</h3>
+          <ul class="fact-list">
+            <li><strong>2027年1〜3月の値上げ発表：</strong>減税直前の先行値上げがどれほど重なり、年7.8万円の試算が実質どれだけ残るか。</li>
+            <li><strong>2027年4〜6月の外食動向：</strong>ランチ帯の客数変化と、31.5万円クーポン消化後の中小飲食店の体力。</li>
+            <li><strong>2027年秋以降の支援金運用：</strong>申請率や事務コストに加え、年金世帯など対象外層の不満がどう表れるか。</li>
+            <li><strong>2028年後半の政治と金利：</strong>復元半年前、予定通り8%へ戻すのか、延長論で長期金利が反応するのか。</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="section-heading" style="font-size: var(--subhead-size); margin-bottom: var(--space-md);">座談会が到達した4つの重要インサイト</h3>
+      <div class="insight-list" style="margin-bottom: var(--space-xl);">
+        <div class="insight-item">
+          <span class="insight-badge">01</span>
+          <div>
+            <h4>税率が7%下がっても、値札が7%下がるとは限らない</h4>
+            <p>価格競争の激しい生鮮・日配品（牛乳・卵・パン・米など）は値下げが表れやすい一方、加工食品・総菜は減税前の先行値上げや内容量調整によって実質値下げ幅が縮むリスクが高い。</p>
+          </div>
+        </div>
+        <div class="insight-item">
+          <span class="insight-badge">02</span>
+          <div>
+            <h4>外食の打撃は「90円の差額」以上に「生活習慣の固定化」と「控除の目減り」にある</h4>
+            <p>2年間は「家で中食」の習慣が定着するのに十分な長さであり、1店舗31万5,000円（3,000食分）の一時クーポンでは、2年間の客足変化と仕入税額控除減少の負担を埋めきれない。</p>
+          </div>
+        </div>
+        <div class="insight-item">
+          <span class="insight-badge">03</span>
+          <div>
+            <h4>2029年4月の8%復元は、経済問題である前に巨大な政治的・心理的断崖になる</h4>
+            <p>1%のレシートに慣れたあとに一夜で7ポイント上がる瞬間、駆け込みと反動減が起きるだけでなく、「延長して財政を痛めるか、戻して逆風を受けるか」という難題が噴出する。</p>
+          </div>
+        </div>
+        <div class="insight-item">
+          <span class="insight-badge">04</span>
+          <div>
+            <h4>現場と生活者の鍵は「減税前の価格記録」と「1%商品・10%体験の分離」</h4>
+            <p>生活者は2027年1〜3月の底値を記録して便乗値上げを見抜き、個人飲食店は価格競争を降りて持ち帰り1%の看板商品と店内でしか味わえない体験を明確に分ける戦略が有効となる。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reader Next Steps Interactive Section -->
+      <div class="next-steps-box" aria-label="読者への問いかけとネクストステップ">
+        <div class="dossier-bar">
+          <span class="dossier-pill">NEXT STEPS</span>
+          <span class="dossier-meta">読者が考えるための問いかけとアクション</span>
+        </div>
+        <h3 class="section-heading" style="font-size: var(--headline-size);">あなた自身の「2027年4月〜2029年4月」をどう設計するか</h3>
+        <p class="prose-measure" style="color: var(--on-surface-variant);">座談会の6名はそれぞれ異なる結論や危機感を持っていましたが、全員に共通していたのは「ただ制度の恩恵を受け身で待つのではなく、2年後の出口から逆算して行動すべきだ」という点でした。最後に、読者のみなさんへの3つの問いと実践チェックリストを置きます。</p>
+
+        <div class="reflection-questions">
+          <div class="question-card">
+            <h4>問い 1｜家計の「浮いた分」をどう扱うか</h4>
+            <p>2027年4月から食費が少し軽くなったとき、その分を日常の消費に回して生活水準を上げますか。それとも2029年4月に税率が8%へ戻る（あるいは金利が上がる）ショックに備えて、半分でも別枠で残しておきますか。</p>
+          </div>
+          <div class="question-card">
+            <h4>問い 2｜地域の飲食店と「9ポイントの差」にどう向き合うか</h4>
+            <p>店内飲食10%・持ち帰り1%の差額が広がる2年間、行きつけの定食屋や個人店が街に残り続けるために、テイクアウトや看板商品の購入と、店内での外食をどのように使い分けたいと考えますか。</p>
+          </div>
+          <div class="question-card">
+            <h4>問い 3｜2029年4月の「出口」に何を求めるか</h4>
+            <p>もし2029年春の時点で所得連動給付の仕組みが不十分だったり、物価高が続いていたりした場合、「痛みを伴っても約束通り8%へ戻して給付へ移行すべき」と考えますか、それとも「1%の延長」を支持しますか。</p>
+          </div>
+        </div>
+
+        <div>
+          <span class="nav-group-label">読者向け・実践ネクストステップ（チェックして手元に記録）</span>
+          <div class="checklist-grid">
+            <label class="check-item">
+              <input type="checkbox" id="chk-receipt" onchange="onChecklistChange()">
+              <span><strong>2027年1〜3月の定番食品レシートを撮影・保存する：</strong>卵・牛乳・米・よく買う加工食品の「減税前の税込価格と内容量」を手元に残し、4月以降の価格転嫁を見極める基準にする。</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="chk-buffer" onchange="onChecklistChange()">
+              <span><strong>減税分の半分を「2029年復元用バッファ」に分ける：</strong>2年間の1%に家計を慣らしきらず、毎月の節約分の半分を積み立てて2029年4月の反動に備える。</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="chk-local" onchange="onChecklistChange()">
+              <span><strong>応援したい個人飲食店の「1%商品」や店内利用を意識的に選ぶ：</strong>9ポイント差で厳しくなる街の個人店を、持ち帰り名物や月1回の外食で支える。</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="chk-watch" onchange="onChecklistChange()">
+              <span><strong>2027年秋〜2028年の支援金・給付移行ニュースを点検する：</strong>年金世帯や非就業者を取り残さない受け皿が2029年4月までに整うか注視する。</span>
+            </label>
+          </div>
+
+          <div class="progress-bar-track" aria-hidden="true">
+            <div id="checklist-progress-fill" class="progress-bar-fill"></div>
+          </div>
+          <p id="checklist-status" class="status-banner">実践ステップ：0 / 4 件選択中</p>
+        </div>
+
+        <div class="stance-group">
+          <span class="nav-group-label">あなたの現時点のスタンス（思考のメモとして選択できます）</span>
+          <div class="stance-options" role="group" aria-label="読者のスタンス選択">
+            <button type="button" class="filter-btn stance-btn" data-stance="relief" aria-pressed="false" onclick="selectStance('relief')">今は家計の即効性を評価したい</button>
+            <button type="button" class="filter-btn stance-btn" data-stance="caution" aria-pressed="false" onclick="selectStance('caution')">外食格差と2029年の崖が不安</button>
+            <button type="button" class="filter-btn stance-btn" data-stance="prepare" aria-pressed="false" onclick="selectStance('prepare')">賛否より2年後の出口に備える</button>
+            <button type="button" id="reset-state-btn" class="action-btn-secondary" onclick="resetReaderState(this)">記録をリセット</button>
+          </div>
+          <p id="stance-feedback" class="filter-status"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sources & Editorial Note -->
+    <footer class="article-footer">
+      <p><strong>主な参照資料・事実関係：</strong>2026年12月14日成立「飲食料品の消費税率引き下げ関連法（2027年4月1日〜2029年3月31日・8%→1%・就業者負担軽減支援金）」／総務省家計調査に基づく4人世帯年間約7.8万円軽減試算／政府外食支援策（2026年12月18日時点・1店舗31万5,000円クーポン）およびスマートレジ補助金試算／国税庁による価格表示の経過措置・特例／日本総合研究所レポート（2026年12月24日公表・欧州付加価値税引き下げ事例および税率復元前後の課題）。本記事はこれらの公的資料・報道事実をもとに、6名の異なる立場からの視点を編集・構成した座談会形式の解説コンテンツです。</p>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const state = {
+      activeSpeaker: 'all',
+      foodSpend: 100000,
+      passthrough: 100,
+      checklist: {
+        'chk-receipt': false,
+        'chk-buffer': false,
+        'chk-local': false,
+        'chk-watch': false
+      },
+      stance: ''
+    };
+
+    let impactChartInstance = null;
+
+    function getCssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function filterSpeaker(speakerId) {
+      state.activeSpeaker = speakerId;
+      const cards = document.querySelectorAll('.speech-card');
+      cards.forEach(function (card) {
+        const cardSpeaker = card.getAttribute('data-speaker');
+        card.classList.remove('is-dimmed', 'is-highlighted');
+        if (speakerId !== 'all') {
+          if (cardSpeaker === speakerId) {
+            card.classList.add('is-highlighted');
+          } else {
+            card.classList.add('is-dimmed');
+          }
+        }
+      });
+
+      const buttons = document.querySelectorAll('.filter-btn[data-filter]');
+      const labelMap = {
+        all: `全6名の発言を標準表示しています。`,
+        smith: `ジョン・スミス（経済学者）の発言をハイライト表示しています。`,
+        omae: `大前 智也（金融アナリスト）の発言をハイライト表示しています。`,
+        shibata: `柴田 宗一（割烹料理人・店主）の発言をハイライト表示しています。`,
+        hasumi: `蓮見 壮一郎（政治思想史・大学教授）の発言をハイライト表示しています。`,
+        sakashita: `坂下 雄二（生活コスパ検証者）の発言をハイライト表示しています。`,
+        sato: `佐藤 恵美（スーパー勤務・2児の母）の発言をハイライト表示しています。`
+      };
+
+      buttons.forEach(function (btn) {
+        const match = btn.getAttribute('data-filter') === speakerId;
+        btn.setAttribute('aria-pressed', match ? 'true' : 'false');
+      });
+
+      const statusEl = document.getElementById('filter-status');
+      if (statusEl) {
+        statusEl.textContent = `現在：${labelMap[speakerId] || labelMap.all}`;
+      }
+      persistState();
+    }
+
+    function updateSimulator() {
+      const spend = Math.max(40000, Math.min(160000, Number(state.foodSpend) || 100000));
+      const pass = Math.max(30, Math.min(100, Number(state.passthrough) || 100));
+
+      // Benchmark alignment: at 100,000/month excl tax (~92,857 * 12? Wait: 100,000 * 12 * 0.065 = 78,000 yen/year)
+      // Since 1.08 -> 1.01 is a 7/108 = 6.481% drop in tax-inclusive price (~6.5%)
+      const annualFull = Math.round(spend * 12 * 0.065);
+      const annualActual = Math.round(annualFull * (pass / 100));
+      const monthlyActual = Math.round(annualActual / 12);
+      const twoYearActual = annualActual * 2;
+
+      const annualEl = document.getElementById('sim-annual-save');
+      const monthlyEl = document.getElementById('sim-monthly-save');
+
+      if (annualEl) {
+        annualEl.textContent = `¥${annualActual.toLocaleString('ja-JP')}`;
+      }
+      if (monthlyEl) {
+        monthlyEl.textContent = `月あたり 約${monthlyActual.toLocaleString('ja-JP')}円（2年間で 約${twoYearActual.toLocaleString('ja-JP')}円）`;
+      }
+    }
+
+    function syncSpendFromSlider(val) {
+      state.foodSpend = Number(val);
+      const inputEl = document.getElementById('input-food-spend');
+      if (inputEl) inputEl.value = val;
+      updateSimulator();
+      persistState();
+    }
+
+    function syncSpendFromNumber(val) {
+      state.foodSpend = Number(val);
+      const sliderEl = document.getElementById('slider-food-spend');
+      if (sliderEl) sliderEl.value = val;
+      updateSimulator();
+      persistState();
+    }
+
+    function syncPassFromSlider(val) {
+      state.passthrough = Number(val);
+      const inputEl = document.getElementById('input-passthrough');
+      if (inputEl) inputEl.value = val;
+      updateSimulator();
+      persistState();
+    }
+
+    function syncPassFromNumber(val) {
+      state.passthrough = Number(val);
+      const sliderEl = document.getElementById('slider-passthrough');
+      if (sliderEl) sliderEl.value = val;
+      updateSimulator();
+      persistState();
+    }
+
+    function applySimPreset(spend, pass) {
+      state.foodSpend = spend;
+      state.passthrough = pass;
+      const sSpend = document.getElementById('slider-food-spend');
+      const iSpend = document.getElementById('input-food-spend');
+      const sPass = document.getElementById('slider-passthrough');
+      const iPass = document.getElementById('input-passthrough');
+      if (sSpend) sSpend.value = spend;
+      if (iSpend) iSpend.value = spend;
+      if (sPass) sPass.value = pass;
+      if (iPass) iPass.value = pass;
+      updateSimulator();
+      persistState();
+    }
+
+    function renderImpactChart() {
+      const canvas = document.getElementById('impactChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      if (impactChartInstance) {
+        impactChartInstance.destroy();
+      }
+
+      const data1 = getCssVar('--data-1') || '#1f4e5f';
+      const data2 = getCssVar('--data-2') || '#d99000';
+      const data3 = getCssVar('--data-3') || '#2b6e52';
+      const data4 = getCssVar('--data-4') || '#b84a39';
+      const outlineVariant = getCssVar('--outline-variant') || '#dedad0';
+      const onSurfaceVariant = getCssVar('--on-surface-variant') || '#56585c';
+      const onSurface = getCssVar('--on-surface') || '#17181a';
+
+      impactChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: [
+            `4人世帯 年間減税試算`,
+            `就業者支援金（夫婦+子2人上限）`,
+            `外食クーポン（1店舗上限・30日分）`,
+            `飲食POS改修 補助金（43万円中）`,
+            `飲食POS改修 自己負担（43万円中）`,
+            `小売POS改修 自己負担（24万円中）`
+          ],
+          datasets: [{
+            label: `金額（万円）`,
+            data: [7.8, 6.0, 31.5, 28.0, 15.0, 9.0],
+            backgroundColor: [data3, data1, data2, data1, data4, data4],
+            borderWidth: 0,
+            borderRadius: 2
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function (context) {
+                  return `約 ${context.parsed.x} 万円`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              grid: { color: outlineVariant },
+              ticks: {
+                color: onSurfaceVariant,
+                callback: function (value) { return `${value}万円`; }
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: {
+                color: onSurface,
+                font: { size: 12, weight: '600' }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function updateChecklistUI() {
+      const ids = ['chk-receipt', 'chk-buffer', 'chk-local', 'chk-watch'];
+      let checkedCount = 0;
+      ids.forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.checked = Boolean(state.checklist[id]);
+          if (el.checked) checkedCount += 1;
+        }
+      });
+
+      const pct = Math.round((checkedCount / ids.length) * 100);
+      const fill = document.getElementById('checklist-progress-fill');
+      const status = document.getElementById('checklist-status');
+      if (fill) fill.style.width = `${pct}%`;
+      if (status) {
+        status.textContent = checkedCount === ids.length
+          ? `実践ステップ：4 / 4 件すべてチェック済み（準備完了）`
+          : `実践ステップ：${checkedCount} / 4 件選択中`;
+      }
+    }
+
+    function onChecklistChange() {
+      const ids = ['chk-receipt', 'chk-buffer', 'chk-local', 'chk-watch'];
+      ids.forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) state.checklist[id] = el.checked;
+      });
+      updateChecklistUI();
+      persistState();
+    }
+
+    function selectStance(stanceKey) {
+      state.stance = stanceKey;
+      updateStanceUI();
+      persistState();
+    }
+
+    function updateStanceUI() {
+      const buttons = document.querySelectorAll('.stance-btn');
+      buttons.forEach(function (btn) {
+        const active = btn.getAttribute('data-stance') === state.stance;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      const feedback = document.getElementById('stance-feedback');
+      if (!feedback) return;
+      const messages = {
+        relief: `メモ：「まずは物価高のなかで毎月のレジで助かる実感を評価したい」を選択しました。2027年1〜3月の価格推移にもぜひご注目ください。`,
+        caution: `メモ：「外食産業への9ポイント格差と2029年4月の復元ショックが不安」を選択しました。飲食店支援の運用と制度出口を注視したい視点です。`,
+        prepare: `メモ：「賛否を超えて2029年4月の出口から逆算して備えたい」を選択しました。家計のバッファ確保とレシート記録が力を発揮します。`
+      };
+      feedback.textContent = messages[state.stance] || ``;
+    }
+
+    function resetReaderState(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `もう一度押すとリセット`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `記録をリセット`;
+      }
+      state.activeSpeaker = 'all';
+      state.foodSpend = 100000;
+      state.passthrough = 100;
+      state.checklist = {
+        'chk-receipt': false,
+        'chk-buffer': false,
+        'chk-local': false,
+        'chk-watch': false
+      };
+      state.stance = '';
+
+      filterSpeaker('all');
+      applySimPreset(100000, 100);
+      updateChecklistUI();
+      updateStanceUI();
+      persistState();
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            activeSpeaker: state.activeSpeaker,
+            foodSpend: state.foodSpend,
+            passthrough: state.passthrough,
+            checklist: state.checklist,
+            stance: state.stance
+          });
+        } catch (err) {
+          // Ignore persistence errors silently in standalone view
+        }
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.activeSpeaker) state.activeSpeaker = saved.activeSpeaker;
+            if (typeof saved.foodSpend === 'number') state.foodSpend = saved.foodSpend;
+            if (typeof saved.passthrough === 'number') state.passthrough = saved.passthrough;
+            if (saved.checklist && typeof saved.checklist === 'object') {
+              state.checklist = Object.assign({}, state.checklist, saved.checklist);
+            }
+            if (typeof saved.stance === 'string') state.stance = saved.stance;
+          }
+        } catch (err) {
+          // Proceed with defaults
+        }
+      }
+
+      // Apply UI state
+      const sSpend = document.getElementById('slider-food-spend');
+      const iSpend = document.getElementById('input-food-spend');
+      const sPass = document.getElementById('slider-passthrough');
+      const iPass = document.getElementById('input-passthrough');
+      if (sSpend) sSpend.value = state.foodSpend;
+      if (iSpend) iSpend.value = state.foodSpend;
+      if (sPass) sPass.value = state.passthrough;
+      if (iPass) iPass.value = state.passthrough;
+
+      updateSimulator();
+      updateChecklistUI();
+      updateStanceUI();
+      if (state.activeSpeaker !== 'all') {
+        filterSpeaker(state.activeSpeaker);
+      }
+      renderImpactChart();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      initApp();
+    });
+  </script>
+</body>
+</html>
