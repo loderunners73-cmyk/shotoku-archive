@@ -1,0 +1,2163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>「失敗ゼロの人生選択ナビ」を、あなたは使うか？｜6人の徹底座談会</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #a33b2b;
+      --data-context: #c4bfb2;
+
+      /* Shared semantic tokens */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Participant signature inks (all >= 4.5:1 on white/stone) */
+      --p-hayami: #1f4e5f;
+      --p-hayami-tint: #eef4f6;
+      --p-ebihara: #334155;
+      --p-ebihara-tint: #f1f4f8;
+      --p-sato: #2b6e52;
+      --p-sato-tint: #eef5f1;
+      --p-kiraku: #8f3a29;
+      --p-kiraku-tint: #f8efed;
+      --p-yumi: #5b4675;
+      --p-yumi-tint: #f3f0f7;
+      --p-yuki: #785008;
+      --p-yuki-tint: #f8f2e4;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif JP', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans JP', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Narrative type scale */
+      --display-size: clamp(2rem, 1.35rem + 2.6vw, 3.35rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.1vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.4vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout container */
+    .article-shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+    }
+    .article-shell * { min-width: 0; }
+
+    /* Briefing treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      line-height: 1.3;
+    }
+    .dossier-pill-jp {
+      letter-spacing: 0.04em;
+      text-transform: none;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.04em;
+    }
+
+    /* Hero Masthead */
+    .hero-section {
+      margin-bottom: var(--space-2xl);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: var(--heading-tracking);
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .hero-standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 62ch;
+    }
+    .hero-byline-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-xl);
+      padding: var(--space-sm) 0;
+      border-top: var(--card-border);
+      border-bottom: var(--card-border);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .hero-byline-strip strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    /* Editorial Anchor Navigation (In-page scroll jump) */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    .toc-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--secondary);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+
+    /* Premise & Initial Poll Block */
+    .premise-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      margin-bottom: var(--space-2xl);
+      align-items: start;
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .box-kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+    .box-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .premise-text p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    .premise-text p:last-child { margin-bottom: 0; }
+    .premise-fact-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-md) 0 0 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .premise-fact-list li {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--secondary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.94rem;
+    }
+    .premise-fact-list strong {
+      color: var(--secondary);
+    }
+
+    /* Interactive Poll Buttons */
+    .poll-options {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .poll-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .poll-btn:hover {
+      background: var(--surface-container);
+    }
+    .poll-btn.is-selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: inset 0 0 0 1.5px var(--outline);
+    }
+    .poll-code {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+      margin-top: var(--space-xs);
+    }
+    .poll-btn.is-selected .poll-code {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .poll-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Participants Directory */
+    .section-block {
+      margin-bottom: var(--space-3xl);
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.28;
+      letter-spacing: var(--heading-tracking);
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .section-lead {
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 65ch;
+    }
+
+    .speakers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .speaker-profile-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      border-top: 3px solid var(--outline-variant);
+    }
+    .speaker-profile-card[data-speaker="hayami"] { border-top-color: var(--p-hayami); }
+    .speaker-profile-card[data-speaker="ebihara"] { border-top-color: var(--p-ebihara); }
+    .speaker-profile-card[data-speaker="sato"] { border-top-color: var(--p-sato); }
+    .speaker-profile-card[data-speaker="kiraku"] { border-top-color: var(--p-kiraku); }
+    .speaker-profile-card[data-speaker="yumi"] { border-top-color: var(--p-yumi); }
+    .speaker-profile-card[data-speaker="yuki"] { border-top-color: var(--p-yuki); }
+
+    .speaker-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .speaker-monogram {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--rounded);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+    .speaker-monogram.hayami { background: var(--p-hayami-tint); color: var(--p-hayami); }
+    .speaker-monogram.ebihara { background: var(--p-ebihara-tint); color: var(--p-ebihara); }
+    .speaker-monogram.sato { background: var(--p-sato-tint); color: var(--p-sato); }
+    .speaker-monogram.kiraku { background: var(--p-kiraku-tint); color: var(--p-kiraku); }
+    .speaker-monogram.yumi { background: var(--p-yumi-tint); color: var(--p-yumi); }
+    .speaker-monogram.yuki { background: var(--p-yuki-tint); color: var(--p-yuki); }
+
+    .speaker-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.08rem;
+      margin: 0;
+      line-height: 1.25;
+    }
+    .speaker-role {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .speaker-bio {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .speaker-stance-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      margin-top: auto;
+    }
+
+    /* Speaker Focus Filter Bar */
+    .filter-toolbar {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-2xl);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .filter-toolbar-title {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      margin-right: var(--space-sm);
+    }
+    .filter-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .filter-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .filter-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Chapter / Theme Discussion Structure */
+    .chapter-section {
+      margin-bottom: var(--space-3xl);
+      scroll-margin-top: var(--space-lg);
+    }
+    .moderator-prompt {
+      background: var(--surface-container);
+      border-left: 4px solid var(--primary-container);
+      border-top: var(--card-border);
+      border-right: var(--card-border);
+      border-bottom: var(--card-border);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+    .moderator-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .moderator-question {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .moderator-context {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Dialogue Cards (Responses) */
+    .dialogue-stream {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .speech-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      position: relative;
+      transition: opacity var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+      container-type: inline-size;
+    }
+    .speech-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      border-radius: var(--rounded-lg) 0 0 var(--rounded-lg);
+      background: var(--outline-variant);
+    }
+    .speech-card[data-speaker="hayami"]::before { background: var(--p-hayami); }
+    .speech-card[data-speaker="ebihara"]::before { background: var(--p-ebihara); }
+    .speech-card[data-speaker="sato"]::before { background: var(--p-sato); }
+    .speech-card[data-speaker="kiraku"]::before { background: var(--p-kiraku); }
+    .speech-card[data-speaker="yumi"]::before { background: var(--p-yumi); }
+    .speech-card[data-speaker="yuki"]::before { background: var(--p-yuki); }
+
+    .speech-card.is-dimmed {
+      opacity: 0.36;
+    }
+    .speech-card.is-highlighted {
+      box-shadow: 0 0 0 2px var(--secondary);
+    }
+
+    .speech-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+    }
+    .speech-speaker-info {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .speech-speaker-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--on-surface);
+    }
+    .speech-speaker-role {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .speech-angle-badge {
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    .speech-pullquote {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.12rem;
+      line-height: 1.5;
+      color: var(--secondary);
+      margin: 0 0 var(--space-md) 0;
+      padding-left: var(--space-md);
+      border-left: 2px solid var(--outline-variant);
+    }
+    .speech-card[data-speaker="hayami"] .speech-pullquote { color: var(--p-hayami); border-left-color: var(--p-hayami); }
+    .speech-card[data-speaker="ebihara"] .speech-pullquote { color: var(--p-ebihara); border-left-color: var(--p-ebihara); }
+    .speech-card[data-speaker="sato"] .speech-pullquote { color: var(--p-sato); border-left-color: var(--p-sato); }
+    .speech-card[data-speaker="kiraku"] .speech-pullquote { color: var(--p-kiraku); border-left-color: var(--p-kiraku); }
+    .speech-card[data-speaker="yumi"] .speech-pullquote { color: var(--p-yumi); border-left-color: var(--p-yumi); }
+    .speech-card[data-speaker="yuki"] .speech-pullquote { color: var(--p-yuki); border-left-color: var(--p-yuki); }
+
+    .speech-body {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+    .speech-body p {
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .speech-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Editorial Visual Figures & Simulators */
+    .visual-figure {
+      margin: var(--space-xl) 0;
+    }
+    .figure-caption-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .figure-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin: 0;
+    }
+    .figure-subtitle {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .figure-note {
+      margin: var(--space-sm) 0 0 0;
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+    }
+
+    .svg-diagram-wrap {
+      width: 100%;
+      overflow: hidden;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 220px;
+    }
+    .svg-diagram-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Simulator Controls */
+    .sim-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+    }
+    .sim-control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .sim-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .sim-val {
+      font-family: var(--font-label);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .sim-range {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    .sim-metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .sim-metric-tile {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .sim-metric-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .sim-metric-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.35rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Turning Points Summary Strip */
+    .turning-points-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+    .tp-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .tp-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      line-height: 1.4;
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .tp-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Action Framework & Decision Triage Table */
+    .insights-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+    .insight-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .insight-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.08rem;
+      line-height: 1.4;
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .insight-card p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--on-surface-variant);
+    }
+
+    .triage-table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      margin-bottom: var(--space-xl);
+    }
+    .triage-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.94rem;
+    }
+    .triage-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+    }
+    .triage-table td {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    .triage-table tr:last-child td { border-bottom: 0; }
+
+    /* Interactive Triage Test Pills */
+    .triage-quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .triage-case-btn {
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .triage-case-btn:hover { background: var(--surface-container); }
+    .triage-case-btn.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .triage-result-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+
+    /* Next Steps / Open Questions & Reader Reflection */
+    .next-questions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+    .reflection-card {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-xl);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .reflection-compare {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .reflection-status-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .action-choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .action-chip-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .action-chip-btn:hover { background: var(--surface-container-high); }
+    .action-chip-btn.is-picked {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Editorial Footer */
+    .article-footer {
+      margin-top: var(--space-3xl);
+      padding-top: var(--space-lg);
+      border-top: var(--section-rule);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 760px) {
+      .premise-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .article-shell {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+      }
+      .speech-card, .figure-card, .aside-box, .moderator-prompt, .reflection-card {
+        padding: var(--space-md);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="article-shell">
+    <!-- Dossier Header Bar -->
+    <header class="hero-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">SPECIAL FEATURE</span>
+          <span class="dossier-meta">ROUNDTABLE DISCUSSION · 2026.12</span>
+        </div>
+        <span class="dossier-meta">6 PARTICIPANTS · 4 THEMES · 読了目安 12分</span>
+      </div>
+
+      <h1 class="hero-title">「失敗ゼロの人生選択ナビ」を、<br>あなたは使うか？</h1>
+      <p class="hero-standfirst">
+        「3年後の満足度が92%高い選択肢」だけを教えてくれるAIが日常に普及したら——。<br>
+        迷いと損をなくす「効率の恩恵」か、それとも「ハズレを引く自由」の喪失か。<br>
+        立場の異なる6人が語り尽くした、正解の先にある「自分の人生」の取り戻し方。
+      </p>
+
+      <div class="hero-byline-strip">
+        <span><strong>企画・構成：</strong>特集編集部（進行・聞き手）</span>
+        <span><strong>テーマ：</strong>日常の意思決定とAI最適化の境界線</span>
+        <span><strong>結論のキーワード：</strong>「代行者」ではなく「自分の本音を映す鏡」</span>
+      </div>
+
+      <nav class="toc-strip" aria-label="記事内の目次">
+        <span class="toc-label">INDEX</span>
+        <a class="toc-link" href="#speakers">6人の登壇者</a>
+        <a class="toc-link" href="#theme-1">01. 効率か、遠回りか</a>
+        <a class="toc-link" href="#theme-2">02. 92%の死角と使い分け</a>
+        <a class="toc-link" href="#theme-3">03. 中庸の檻と依存の坂道</a>
+        <a class="toc-link" href="#theme-4">04. 本音を映す鏡へ</a>
+        <a class="toc-link" href="#summary">総括と次の問い</a>
+      </nav>
+    </header>
+
+    <!-- Premise & Initial Stance Poll -->
+    <section class="premise-grid" aria-label="議論の前提とあなたの直感">
+      <article class="aside-box">
+        <span class="box-kicker">PREMISE · 議論の出発点</span>
+        <h2 class="box-title">もし、こんな無料ナビアプリが登場したら？</h2>
+        <div class="premise-text">
+          <p>
+            今回の座談会にあたり、編集部ではひとつの思考実験を用意しました。今日のお昼ごはんのお店選びから、引っ越し先、転職や進路、休日の過ごし方まで、あらゆる場面で使える無料の日常ナビアプリが登場したとします。
+          </p>
+          <p>
+            アプリはあなたの性格と膨大な行動データを解析し、<strong>「AよりBを選んだ方が、3年後の満足度が92%高い」</strong>とベストな選択肢だけを提示してくれます。
+          </p>
+        </div>
+        <ul class="premise-fact-list">
+          <li><strong>得られるもの：</strong>大きな失敗やお金・時間の無駄はゼロになり、日々の「決断疲れ」から解放される。</li>
+          <li><strong>失われるもの：</strong>自分で迷ったり、ハズレの店を引いて笑い話にしたりする「偶然の出会い」はなくなる。</li>
+        </ul>
+      </article>
+
+      <aside class="figure-card" aria-label="読前スタンスチェック">
+        <span class="box-kicker">BEFORE READING · 最初の直感</span>
+        <h2 class="box-title">読む前のあなたの答えは？</h2>
+        <p style="margin: 0; font-size: 0.92rem; color: var(--on-surface-variant);">
+          記事を読み進める前に、直感でひとつ選んでみてください。最後に6人の結論と照らし合わせることができます。
+        </p>
+        <div class="poll-options" id="before-poll">
+          <button type="button" class="poll-btn" data-choice="A" onclick="selectBeforeChoice('A', this)">
+            <span class="poll-code">A</span>
+            <span><strong>使う派：</strong>迷う時間や失敗ストレスを減らせるなら、迷わず使って賢く生きたい。</span>
+          </button>
+          <button type="button" class="poll-btn" data-choice="B" onclick="selectBeforeChoice('B', this)">
+            <span class="poll-code">B</span>
+            <span><strong>使わない派：</strong>遠回りや失敗の思い出こそ自分らしさになるから、自分で選んで間違えたい。</span>
+          </button>
+          <button type="button" class="poll-btn" data-choice="C" onclick="selectBeforeChoice('C', this)">
+            <span class="poll-code">C</span>
+            <span><strong>使い分け派：</strong>お店選びなど日常の小さな選択だけ使い、人生の大きな決断は自分で迷いたい。</span>
+          </button>
+        </div>
+        <div class="poll-feedback" id="before-poll-feedback">
+          まだ選択されていません。どれかひとつを選ぶと、記事の最後に自分の考えの変化を振り返れます。
+        </div>
+      </aside>
+    </section>
+
+    <!-- Speakers Introduction -->
+    <section id="speakers" class="section-block">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill dossier-pill-jp">登壇者紹介</span>
+          <span class="dossier-meta">PARTICIPANTS · 異なる6つの視点</span>
+        </div>
+      </div>
+      <h2 class="section-heading">生活、技術、心、そして人情——6人のテーブル</h2>
+      <p class="section-lead">
+        効率を愛するビジネスパーソンからAIシステムの監査人、毎日の家計を預かる母、寄席の真打、社会心理学者、そして上京したての大学生まで。正解のない問いを、それぞれの現場の言葉で語り合いました。
+      </p>
+
+      <div class="speakers-grid">
+        <article class="speaker-profile-card" data-speaker="hayami">
+          <div class="speaker-header">
+            <div class="speaker-monogram hayami" aria-hidden="true">速</div>
+            <div>
+              <h3 class="speaker-name">速水 健一</h3>
+              <p class="speaker-role">ライフハック・ガジェット愛好家</p>
+            </div>
+          </div>
+          <p class="speaker-bio">時間対効果（タイパ）の最大化を信条とし、日常の定型判断を最新ツールで自動化することに喜びを見出す合理派。</p>
+          <span class="speaker-stance-tag">初期立場：使う派（決断疲れの解消）</span>
+        </article>
+
+        <article class="speaker-profile-card" data-speaker="ebihara">
+          <div class="speaker-header">
+            <div class="speaker-monogram ebihara" aria-hidden="true">海</div>
+            <div>
+              <h3 class="speaker-name">海老原 拓海</h3>
+              <p class="speaker-role">AIシステム監査・品質検証エンジニア</p>
+            </div>
+          </div>
+          <p class="speaker-bio">AIの「完璧な予測」に潜む学習バイアス、バグ、検証不能な前提を論理的に炙り出すシステムの専門家。</p>
+          <span class="speaker-stance-tag">初期立場：懐疑派（仕様の欠陥を検証）</span>
+        </article>
+
+        <article class="speaker-profile-card" data-speaker="sato">
+          <div class="speaker-header">
+            <div class="speaker-monogram sato" aria-hidden="true">佐</div>
+            <div>
+              <h3 class="speaker-name">佐藤 恵美</h3>
+              <p class="speaker-role">スーパー勤務・2児の母（42歳）</p>
+            </div>
+          </div>
+          <p class="speaker-bio">毎日の献立や買い物から子どもの進路まで、家計の損得と家族の安心を現実的な生活者の目線で背負う。</p>
+          <span class="speaker-stance-tag">初期立場：条件付き期待と生活不安</span>
+        </article>
+
+        <article class="speaker-profile-card" data-speaker="kiraku">
+          <div class="speaker-header">
+            <div class="speaker-monogram kiraku" aria-hidden="true">扇</div>
+            <div>
+              <h3 class="speaker-name">扇亭 喜楽</h3>
+              <p class="speaker-role">真打の落語家</p>
+            </div>
+          </div>
+          <p class="speaker-bio">堅苦しい正論を江戸前の粋と庶民の笑いでひっくり返す。失敗や遠回りこそが「人間の味」を生むと説く。</p>
+          <span class="speaker-stance-tag">初期立場：使わない派（遠回りの味わい）</span>
+        </article>
+
+        <article class="speaker-profile-card" data-speaker="yumi">
+          <div class="speaker-header">
+            <div class="speaker-monogram yumi" aria-hidden="true">ユ</div>
+            <div>
+              <h3 class="speaker-name">ユミ・タナカ</h3>
+              <p class="speaker-role">社会心理学者（元カウンセラー）</p>
+            </div>
+          </div>
+          <p class="speaker-bio">「メンパ（メンタル・パフォーマンス）」志向の背景や、選択の委譲が自己決定感や責任感に与える影響を分析。</p>
+          <span class="speaker-stance-tag">初期立場：心理的代償を懸念</span>
+        </article>
+
+        <article class="speaker-profile-card" data-speaker="yuki">
+          <div class="speaker-header">
+            <div class="speaker-monogram yuki" aria-hidden="true">ゆ</div>
+            <div>
+              <h3 class="speaker-name">ユウキ</h3>
+              <p class="speaker-role">大学1年生・文学部（19歳）</p>
+            </div>
+          </div>
+          <p class="speaker-bio">この春から一人暮らしを開始。失敗を恐れて口コミ比較に何時間も費やす一方、AI任せへの漠然とした怖さも抱く。</p>
+          <span class="speaker-stance-tag">初期立場：揺れる初心者（使い分け模索）</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Focus Filter Bar -->
+    <div class="filter-toolbar" role="region" aria-label="登壇者の発言ハイライト">
+      <span class="filter-toolbar-title">発言を追う（ハイライト切替）：</span>
+      <button type="button" class="filter-btn is-active" data-filter="all" onclick="highlightSpeaker('all', this)">全員を標準表示</button>
+      <button type="button" class="filter-btn" data-filter="hayami" onclick="highlightSpeaker('hayami', this)">速水 健一</button>
+      <button type="button" class="filter-btn" data-filter="ebihara" onclick="highlightSpeaker('ebihara', this)">海老原 拓海</button>
+      <button type="button" class="filter-btn" data-filter="sato" onclick="highlightSpeaker('sato', this)">佐藤 恵美</button>
+      <button type="button" class="filter-btn" data-filter="kiraku" onclick="highlightSpeaker('kiraku', this)">扇亭 喜楽</button>
+      <button type="button" class="filter-btn" data-filter="yumi" onclick="highlightSpeaker('yumi', this)">ユミ・タナカ</button>
+      <button type="button" class="filter-btn" data-filter="yuki" onclick="highlightSpeaker('yuki', this)">ユウキ</button>
+    </div>
+
+    <!-- =========================================================
+         THEME 1
+    ========================================================== -->
+    <section id="theme-1" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill dossier-pill-jp">第1の問い</span>
+          <span class="dossier-meta">THEME 01 · 効率の解放か、体験の喪失か</span>
+        </div>
+      </div>
+
+      <div class="moderator-prompt">
+        <span class="moderator-label">聞き手（編集部）からの問いかけ</span>
+        <h2 class="moderator-question">「失敗ゼロの選択ナビ」は、私たちに自由をもたらす便利な道具か、それとも人間らしい体験を奪う装置か？</h2>
+        <p class="moderator-context">
+          日常の些細な選択から人生の転機まで「3年後の満足度が92%高い答え」を教えてくれるナビ。迷う時間を削れる魅力と、遠回りがなくなる寂しさ。まずは6人の率直な第一声から伺いました。
+        </p>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="speech-card reveal-item" data-speaker="hayami">
+          <div class="speech-top">
+            <div class="speech-speaker-info">
+              <div class="speaker-monogram hayami" aria-hidden="true">速</div>
+              <div>
+                <div class="speech-speaker-name">速水 健一</div>
+                <div class="speech-speaker-role">ライフハック・ガジェット愛好家</div>
+              </div>
+            </div>
+            <span class="speech-angle-badge">使う派｜決断疲れの解消とROI</span>
+          </div>
+          <blockquote class="speech-pullquote">「迷う時間というムダをゼロに圧縮する。使わないのは、電卓があるのに暗算にこだわるようなものです」</blockquote>
+          <div class="speech-body">
+            <p>現代人が1日に下す決断の回数は数万回に上ると言われていて、いわゆる「決断疲れ」で脳のリソースが激しく消耗しているんですよ。僕から見れば、この選択ナビは導入一択ですね。</p>
+            <p>レストラン選びから引っ越し、転職まで「AよりBの方が3年後の満足度が92%高い」と膨大なデータから最適解を出してくれるなら、迷う時間というムダなコストをゼロに圧縮できます。時間対効果（タイパ）も精神的負担の軽減（メンパ）も最大化されるわけですから、使わないのは電卓があるのに暗算にこだわるようなものですよ。日常の意思決定のワークフローを自動化して、浮いたエネルギーをクリエイティブな作業に回す方が圧倒的にROI（投資対効果）が高い。僕のライフスタイルには完全にフィットしますね。</p>
+          </div>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="sato">
+          <div class="speech-top">
+            <div class="speech-speaker-info">
+              <div class="speaker-monogram sato" aria-hidden="true">佐</div>
+              <div>
+                <div class="speech-speaker-name">佐藤 恵美</div>
+                <div class="speech-speaker-role">スーパー勤務・2児の母</div>
+              </div>
+            </div>
+            <span class="speech-angle-badge">生活者視点｜家計の助かりと進路への不安</span>
+          </div>
+          <blockquote class="speech-pullquote">「夕飯や外食でハズレを引かないのは本当に助かる。でも、子どもの進路まで『92%』と決められるのは怖くありませんか？」</blockquote>
+          <div class="speech-body">
+            <p>まあ、速水さんのおっしゃる通り、毎日の夕飯の献立やちょっとしたお店選びで失敗しなくなるなら、本当に助かりますよね！ 私なんかスーパーで特売品を見比べているだけで日が暮れちゃいますし、せっかく家族で外食に行ってハズレのお店を引いたときのガッカリ感といったら、お金ももったいないし大変ですから。</p>
+            <p>でもね、ちょっと立ち止まって考えてみると、引っ越し先や転職、進路まで「満足度が92%高い」ってアプリに決められちゃうのは、少し怖くありませんか？ それに「3年後の満足度」って、誰の基準で測っているんでしょう。もしうちの子たちが進路を決めるときに「ママ、アプリがこっちの大学の方が92%幸せになれるって」なんて言い出したら、親としては「ちょっと待って、自分で悩んで決めたことじゃないのに大丈夫なの？」って心配になっちゃいますわ。</p>
+          </div>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="ebihara">
+          <div class="speech-top">
+            <div class="speech-speaker-info">
+              <div class="speaker-monogram ebihara" aria-hidden="true">海</div>
+              <div>
+                <div class="speech-speaker-name">海老原 拓海</div>
+                <div class="speech-speaker-role">AIシステム監査エンジニア</div>
+              </div>
+            </div>
+            <span class="speech-angle-badge">システム監査｜同質化バグと単一指標化</span>
+          </div>
+          <blockquote class="speech-pullquote">「全員に同じ最適解を提示すれば、昨日までベストだった店に大行列ができ、システム自身が予測を破壊します」</blockquote>
+          <div class="speech-body">
+            <p>速水さんは「電卓」に例えられましたが、その前提には重大な見落としがあります。電卓は純粋な数学的真理を計算しますが、推薦AIのスコアは「過去の行動データの統計的処理」に過ぎません。さらに深刻なバグが二つあります。</p>
+            <p>第一に、「3年後の満足度92%」と最適解を全ユーザーに提示すれば、当然ながら同じレストラン、同じ街、同じ職種に人が殺到する「フィードバック・ループ」が発生します。結果として、昨日まで最適解だった店は大行列とサービスの劣化を招き、システム自身が予測を破壊する自己矛盾に陥るのです。第二に、佐藤さんが疑問視された通り、アプリが「満足度」という指標を定義した時点で、人間の多様な価値観は単一のパラメータに圧縮されます。「100%後悔しない」という謳い文句自体、仕様上の誇張か、例外ケースを隠蔽した設計ミスと見るべきでしょう。</p>
+          </div>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="kiraku">
+          <div class="speech-top">
+            <div class="speech-speaker-info">
+              <div class="speaker-monogram kiraku" aria-hidden="true">扇</div>
+              <div>
+                <div class="speech-speaker-name">扇亭 喜楽</div>
+                <div class="speech-speaker-role">真打の落語家</div>
+              </div>
+            </div>
+            <span class="speech-angle-badge">使わない派｜オチと土産話の人間味</span>
+          </div>
+          <blockquote class="speech-pullquote">「失敗も遠回りもゼロだなんて、最初からオチがわかってて聞く落語みてえなもんで、ちっとも面白かあねえ」</blockquote>
+          <div class="speech-body">
+            <p>おやおや、速水さんに海老原さん、ご立派な理屈が並びましたねえ！ でもね、長屋の八っつぁんにわかる言葉で言わせてもらやぁ、そんなナビを使ったら人生の「オチ」がなくなっちまいますでさぁ。</p>
+            <p>あっしら人間ってのはね、ナビに「あっちの店が92%旨いですよ」なんて言われて行くより、雨の日に適当に飛び込んだ路地裏の居酒屋で「なんだこのスジだらけの煮込みは！」って笑いながら一杯やるから、後から極上の土産話になるんでしょ？ そりゃあ無駄な損はしたくねえって気持ちもわかるけどさ、ハズレを引く隙もねえ人生ってのは、何だか窮屈で野暮じゃありませんかい？</p>
+          </div>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="yumi">
+          <div class="speech-top">
+            <div class="speech-speaker-info">
+              <div class="speaker-monogram yumi" aria-hidden="true">ユ</div>
+              <div>
+                <div class="speech-speaker-name">ユミ・タナカ</div>
+                <div class="speech-speaker-role">社会心理学者</div>
+              </div>
+            </div>
+            <span class="speech-angle-badge">社会心理学｜自己決定感の喪失</span>
+          </div>
+          <blockquote class="speech-pullquote">「傷つくことは減りますが、同時に『自分の人生を自分で選んでいる』という手触りまで薄れてしまうのでは」</blockquote>
+          <div class="speech-body">
+            <p>喜楽さんの「ハズレを引く隙」というお話、心の健康という観点からもとても大切な視点ですね。最近、特に若い世代を中心に失敗や面倒を避けて心の平穏を守ろうとする「メンパ」志向が強まっていますから、このナビが魅力的に映るのは自然なことかもしれません。</p>
+            <p>ただ、社会心理学でよく知られている「自己効力感」や「自己決定感」という概念から見ると、少し気になることがあるんです。人は「自分で悩んで、自分の責任で選んだ」というプロセスを経るからこそ、結果がどうであれ納得しやすくなります。もし最初からAIにベストな答えを教えてもらって失敗がゼロになったとき、確かに傷つくことは減りますが、同時に「自分の人生を自分で選んでいる」という手触りまで薄れてしまうのではないでしょうか。</p>
+          </div>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="yuki">
+          <div class="speech-top">
+            <div class="speech-speaker-info">
+              <div class="speaker-monogram yuki" aria-hidden="true">ゆ</div>
+              <div>
+                <div class="speech-speaker-name">ユウキ</div>
+                <div class="speech-speaker-role">大学1年生・一人暮らし</div>
+              </div>
+            </div>
+            <span class="speech-angle-badge">ビギナー視点｜便利さへの渇望と空洞化への恐れ</span>
+          </div>
+          <blockquote class="speech-pullquote">「失敗しないまま大人になったら、いざナビが使えない場面で何にも決められない、空っぽの人間になっちゃいませんか…？」</blockquote>
+          <div class="speech-body">
+            <p>あの、すみません…皆さんの話を聞いていて、正直すごく揺れています…。僕、春から一人暮らしを始めたばかりで、お店選びも買い物もいつも「失敗したらお金がもったいない」ってビクビクして、何時間もスマホで口コミを見比べちゃうんです。だから速水さんみたいに、迷う時間をゼロにしてくれるナビがあるなら「今すぐ使いたい！」って思っちゃうのが本音で…。</p>
+            <p>でも、喜楽さんの「オチのない落語」とか、ユミさんの「自分で選んでいる手触りが薄れる」っていうのを聞くと、なんだかハッとしました。もし失敗しないまま大人になったら、いざナビが使えない場面で何にも決められない、中身が空っぽの人間になっちゃわないでしょうか…？ やっぱり「小さな選択だけ使う」っていう使い分けくらいがちょうどいいんですかね…？</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         THEME 2
+    ========================================================== -->
+    <section id="theme-2" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill dossier-pill-jp">第2の問い</span>
+          <span class="dossier-meta">THEME 02 · 「92%」の証明可能性と、折衷案の死角</span>
+        </div>
+      </div>
+
+      <div class="moderator-prompt">
+        <span class="moderator-label">聞き手（編集部）からの問いかけ</span>
+        <h2 class="moderator-question">「満足度92%」という予測は本当に検証できるのか？ そして「小さな選択だけ使う」という折衷案は成立するか？</h2>
+        <p class="moderator-context">
+          ユウキさんから「お店選びなどの小さな選択だけ使い、進路など大きな決断は自分で迷う」という折衷案が出ました。しかし、そもそもAIが掲げる「92%」という数値の根拠や、小さな選択を委ねることの心理的・日常的な影響をめぐり、議論は一気に白熱していきます。
+        </p>
+      </div>
+
+      <!-- Visual Schematic: Unobservable Counterfactual & Feedback Loop -->
+      <figure class="figure-card visual-figure">
+        <div class="figure-caption-head">
+          <h3 class="figure-title">図解：推奨AIが抱える2つの構造的死角</h3>
+          <span class="figure-subtitle">COUNTERFACTUAL BLIND SPOT &amp; FEEDBACK LOOP</span>
+        </div>
+        <div class="svg-diagram-wrap">
+          <svg viewBox="0 0 760 250" role="img" aria-label="反事実の観測不能性とフィードバック・ループを示す図解">
+            <!-- Left Panel: Counterfactual -->
+            <rect x="10" y="10" width="355" height="230" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+            <text x="26" y="36" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">01 / 反事実（選ばない道）の観測不能性</text>
+            <text x="26" y="56" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">「Bの方が92%高い」は個人では証明不能</text>
+
+            <!-- Decision node -->
+            <circle cx="65" cy="140" r="20" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="65" y="144" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-primary-container)">今</text>
+
+            <!-- Path B (Chosen) -->
+            <path d="M 85 132 C 130 105, 165 98, 210 98" fill="none" stroke="var(--data-1)" stroke-width="2.5"/>
+            <rect x="214" y="76" width="134" height="44" rx="4" fill="var(--p-hayami-tint)" stroke="var(--data-1)" stroke-width="1.5"/>
+            <text x="224" y="95" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--data-1)">Bを選択（AI推奨）</text>
+            <text x="224" y="112" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">3年後の結果＝観測可能</text>
+
+            <!-- Path A (Not chosen) -->
+            <path d="M 85 148 C 130 175, 165 182, 210 182" fill="none" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="5 4"/>
+            <rect x="214" y="160" width="134" height="44" rx="4" fill="var(--surface-container)" stroke="var(--data-4)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="224" y="179" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--data-4)">選ばなかったA</text>
+            <text x="224" y="196" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">？ 未来は永遠に観測不能</text>
+
+            <!-- Right Panel: Feedback Loop -->
+            <rect x="395" y="10" width="355" height="230" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+            <text x="411" y="36" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--data-4)">02 / フィードバック・ループによる均質化</text>
+            <text x="411" y="56" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">全員が「最適解」に殺到すると価値が壊れる</text>
+
+            <!-- Step 1 -->
+            <rect x="415" y="80" width="142" height="44" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+            <text x="486" y="99" text-anchor="middle" font-family="var(--font-body)" font-size="11.5" font-weight="700" fill="var(--on-surface)">全ユーザーに同じ</text>
+            <text x="486" y="115" text-anchor="middle" font-family="var(--font-body)" font-size="11.5" font-weight="700" fill="var(--secondary)">「最高評価の店」推奨</text>
+
+            <!-- Arrow 1->2 -->
+            <path d="M 557 102 L 583 102" stroke="var(--outline)" stroke-width="1.5"/>
+            <polygon points="583,98 591,102 583,106" fill="var(--outline)"/>
+
+            <!-- Step 2 -->
+            <rect x="592" y="80" width="140" height="44" rx="4" fill="var(--p-kiraku-tint)" stroke="var(--data-4)"/>
+            <text x="662" y="99" text-anchor="middle" font-family="var(--font-body)" font-size="11.5" font-weight="700" fill="var(--data-4)">大行列・混雑・均質化</text>
+            <text x="662" y="115" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">体験とサービスの劣化</text>
+
+            <!-- Arrow 2->3 -->
+            <path d="M 662 124 L 662 148" stroke="var(--outline)" stroke-width="1.5"/>
+            <polygon points="658,148 662,156 666,148" fill="var(--outline)"/>
+
+            <!-- Step 3 -->
+            <rect x="415" y="158" width="317" height="54" rx="4" fill="var(--surface-container)" stroke="var(--outline)"/>
+            <text x="573" y="180" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">昨日の「92%の正解」が、今日の「ハズレ」に反転</text>
+            <text x="573" y="199" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">さらに、単一指標への圧縮により個性ある隠れ家が消えていく</text>
+          </svg>
+        </div>
+        <figcaption class="figure-note">海老原氏の技術的指摘とユミ氏の心理分析に基づく構造整理。AとBを同時に生きることはできないため、AIの「92%」は厳密な証明ではなく、他人の過去データの代用に過ぎない。</figcaption>
+      </figure>
+
+      <div class="dialogue-stream">
+        <article class="speech-card reveal-item" data-speaker="hayami">
+          <div class="speech-top">
+            <div class="speech-speaker-info">
+              <div class="speaker-monogram hayami" aria-hidden="true">速</div>
+              <div>
+                <div class="speech-speaker-name">速水 健一</div>
+                <div class="speech-speaker-role">ライフハック・ガジェット愛好家</div>
+              </div>
+            </div>
+            <span class="speech-angle-badge">反論｜余剰リソースの再投資</span>
+          </div>
+          <blockquote class="speech-pullquote">「失敗して笑っていられるのは、時間とお金に余裕がある強者のロマンです」</blockquote>
+          <div class="speech-body">
+            <p>喜楽さんの「ハズレの居酒屋も思い出になる」っていうお話、情緒としてはわかりますよ。でもね、はっきり言わせてもらうと、失敗して笑っていられるのは時間とお金に余裕がある強者のロマンです。</p>
+            <p>手取りが限られていて、週の自由時間もわずかしかない現代のビジネスパーソンや子育て世帯にとって、時間とお金をドブに捨てるハズレは純粋な損失なんです。僕はね、迷う時間や失敗のリカバリーに脳のメモリを食われるくらいなら、ナビでサクッと最適解を出して、そこで浮いた時間と資金を自分の本当にやりたいクリエイティブな挑戦に投資したいんですよ。失敗ゼロのナビは人間を窮屈にするどころか、日常の雑音から解放して「本当に大事なこと」に集中する自由を与えてくれるツールなんです。</p>
+          </div>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="kiraku">
+          <div class="speech-top">
+            <div class="speech-speaker-info">
+              <div class="speaker-monogram kiraku" aria-hidden="true">扇</div>
+              <div>
+                <div class="speech-speaker-name">扇亭 喜楽</div>
+                <div class="speech-speaker-role">真打の落語家</div>
+              </div>
+            </div>
+            <span class="speech-angle-badge">切り返し｜迷いは自己理解の稽古</span>
+          </div>
+          <blockquote class="speech-pullquote">「ウダウダ迷ってる時間そのものが、『あっしは今、こういう気分なんだな』と自分の正体を知る稽古なんでさぁ」</blockquote>
+          <div class="speech-body">
+            <p>へっ、そいつは違えや、速水さん！ あんたね、「浮いた時間で本当にやりたいことに挑戦する」って言いなすったけど、じゃあその「本当にやりたいこと」を見つけるときに、またそのナビに「僕が一番向いてる挑戦は何ですか？」って聞くんじゃありませんかい？</p>
+            <p>冗談じゃねえや。人間ってのはね、「今日はカレーにしようか、蕎麦にしようか」「あっちの路地を曲がってみようか」ってウダウダ迷ってる時間そのものが、「あっしは今、こういう気分なんだな」って自分の正体を知る稽古なんでさぁ。それを全部「はい、データ上は蕎麦が92%お得です」って先回りされてたら、いざ人生の大勝負ってときに「自分が何を好きか」さえわからねえ人間になっちまいますよ！</p>
+          </div>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="ebihara">
+          <div class="speech-top">
+            <div class="speech-speaker-info">
+              <div class="speaker-monogram ebihara" aria-hidden="true">海</div>
+              <div>
+                <div class="speech-speaker-name">海老原 拓海</div>
+                <div class="speech-speaker-role">AIシステム監査エンジニア</div>
+              </div>
+            </div>
+            <span class="speech-angle-badge">仕様の急所｜プラセボとしての92%</span>
+          </div>
+          <blockquote class="speech-pullquote">「『100%後悔しない保証』ではなく、『これが正解だ』と信じ込ませる高度なプラセボ誘導です」</blockquote>
+          <div class="speech-body">
+            <p>速水さんと喜楽さんの議論の前に、システム設計上の致命的な欠陥を指摘しておきます。そもそもこのナビが謳う「AよりBを選んだ方が3年後の満足度が92%高い」という数値は、原理的に証明不能なブラックボックスです。なぜなら、あなたがBを選んだ以上、選ばなかったAの3年後の未来は観測できないからです。</p>
+            <p>別の誰かの過去データで代用するとしても、あなたのその瞬間の文脈とは一致しません。つまり、このAIがやっているのは「100%後悔しない未来の保証」ではなく、「92%の確率で正解だとユーザーに信じ込ませる高度なプラセボ（思い込み誘導）」である可能性が極めて高い。検証不能な数字に人生のハンドルを預けるのは、システム監査の観点から見て非常に危険なバグと言わざるを得ません。</p>
+          </div>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="yumi">
+          <div class="speech-top">
+            <div class="speech-speaker-info">
+              <div class="speaker-monogram yumi" aria-hidden="true">ユ</div>
+              <div>
+                <div class="speech-speaker-name">ユミ・タナカ</div>
+                <div class="speech-speaker-role">社会心理学者</div>
+              </div>
+            </div>
+            <span class="speech-angle-badge">心理構造｜認知的不協和と責任転嫁</span>
+          </div>
+          <blockquote class="speech-pullquote">「違和感があっても本音を抑え込み、うまくいかなければ『アプリのせいだ』と責任を外へ転嫁できてしまう」</blockquote>
+          <div class="speech-body">
+            <p>海老原さんのおっしゃる「思い込み誘導」は、心理学で言う「認知的不協和の解消」と結びつくと、さらに深刻な問題を引き起こします。人間は「信頼しているAIが92%の満足度を保証した」と信じて行動すると、たとえ現場で少し違和感や退屈を感じても、「データ上はこれがベストなはずだから、自分の感じ方がおかしいのかも」と無意識に自分の本音を抑え込んでしまいやすいんですね。</p>
+            <p>そしてもう一つ怖いのは、もし結果がうまくいかなかったときに、「自分で決めたから仕方ない」と引き受けるのではなく、「アプリのせいだ！」と責任を外に転嫁できてしまうことです。失敗の痛みを引き受けなくて済む代わりに、自分の人生に対する当事者意識まで手放してしまう危うさがあります。</p>
+          </div>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="sato">
+          <div class="speech-top">
+            <div class="speech-speaker-info">
+              <div class="speaker-monogram sato" aria-hidden="true">佐</div>
+              <div>
+                <div class="speech-speaker-name">佐藤 恵美</div>
+                <div class="speech-speaker-role">スーパー勤務・2児の母</div>
+              </div>
+            </div>
+            <span class="speech-angle-badge">折衷案の検証｜大小の線引きは不可能</span>
+          </div>
+          <blockquote class="speech-pullquote">「どこまでが小さい選択でどこからが大きい選択かなんて、後から振り返ってみないと誰にも分かりません」</blockquote>
+          <div class="speech-body">
+            <p>ちょっと待って、ユミさんのそれ、すごく腑に落ちますわ！ もしナビの言う通りにして嫌な思いをしたら、私だって絶対「なによ、このポンコツアプリ！」って機械のせいにしちゃうし、逆にすごく良いことがあっても「アプリのおかげ」って思って自分の手柄には思えない気がします。</p>
+            <p>それにね、さっきユウキくんがおっしゃっていた「お店選びや買い物みたいな小さい選択だけ使って、大きい決断は自分で迷う」っていう折衷案も、よく考えたら変じゃありませんか？ だって、毎日の食事や買い物だって積み重なれば家族の健康や家計っていう「大きなこと」になるし、どこまでが小さい選択でどこからが大きい選択かなんて、後から振り返ってみないと誰にも分からないと思うんですよ。</p>
+          </div>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="yuki">
+          <div class="speech-top">
+            <div class="speech-speaker-info">
+              <div class="speaker-monogram yuki" aria-hidden="true">ゆ</div>
+              <div>
+                <div class="speech-speaker-name">ユウキ</div>
+                <div class="speech-speaker-role">大学1年生・一人暮らし</div>
+              </div>
+            </div>
+            <span class="speech-angle-badge">気づき｜小さな寄り道が偶然の入り口</span>
+          </div>
+          <blockquote class="speech-pullquote">「タイパのいいカフェを選んだせいで、偶然ふらっと入った本屋で人生を変える本に出会うチャンスを潰しちゃうかも…」</blockquote>
+          <div class="speech-body">
+            <p>うわぁ…佐藤さんの言う通りかもしれません…！ 僕、さっき「使い分けなら安心かも」って逃げようとしてたんですけど、「小さい選択と大きい選択の線引きができない」って言われてハッとしました。</p>
+            <p>だって、たとえば僕が「今日はナビが勧める一番タイパのいいカフェに行こう」って決めたせいで、偶然ふらっと入った小さな本屋さんで人生を変える本に出会ったり、そこで気の合う友達ができたりするチャンスを自分で潰しちゃうかもしれないんですよね…？ しかも「失敗したらアプリのせい」って思っちゃうなら、結局僕は何も成長しないままじゃないですか。じゃあ、僕たちみたいに自信がなくて失敗が怖い人間は、このナビとどう向き合えばいいんでしょうか…？</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         THEME 3
+    ========================================================== -->
+    <section id="theme-3" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill dossier-pill-jp">第3の問い</span>
+          <span class="dossier-meta">THEME 03 · 「中庸の檻」と「依存の坂道」の正体</span>
+        </div>
+      </div>
+
+      <div class="moderator-prompt">
+        <span class="moderator-label">聞き手（編集部）からの問いかけ</span>
+        <h2 class="moderator-question">私たちが本当に避けたいものは何なのか？ そして「失敗ゼロ」を保証するAIはどんな世界を生み出すのか？</h2>
+        <p class="moderator-context">
+          全面依存だけでなく「小さな選択だけの使い分け」にも限界があることが浮き彫りになりました。議論は「使うか使わないか」の二択を超え、人間心理の深層とアルゴリズムの本質的な性質を掘り下げていきます。
+        </p>
+      </div>
+
+      <!-- Interactive Simulator: Middle Ground Cage -->
+      <figure class="figure-card visual-figure" aria-label="中庸の檻シミュレーター">
+        <div class="figure-caption-head">
+          <h3 class="figure-title">体験シミュレーター：失敗回避が生む「中庸の檻」と外れ値の消失</h3>
+          <span class="figure-subtitle">INTERACTIVE MODEL · 海老原氏・速水氏の議論に基づく概念モデル</span>
+        </div>
+
+        <div class="sim-controls-grid">
+          <div class="sim-control-group">
+            <label for="sim-conservatism" class="sim-label-row">
+              <span>AIの「失敗ゼロ」保守性</span>
+              <span class="sim-val" id="val-conservatism">75%</span>
+            </label>
+            <input type="range" id="sim-conservatism" class="sim-range" min="10" max="95" value="75" oninput="updateCageSim()">
+          </div>
+          <div class="sim-control-group">
+            <label for="sim-fatigue" class="sim-label-row">
+              <span>日常の「決断疲れ・おまかせ率」</span>
+              <span class="sim-val" id="val-fatigue">65%</span>
+            </label>
+            <input type="range" id="sim-fatigue" class="sim-range" min="10" max="95" value="65" oninput="updateCageSim()">
+          </div>
+        </div>
+
+        <div class="svg-diagram-wrap" style="min-height: 250px;">
+          <svg id="cage-svg" viewBox="0 0 680 245" role="img" aria-label="失敗回避率に応じた選択分布の変化グラフ">
+            <!-- Gridlines -->
+            <line x1="40" y1="50" x2="640" y2="50" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="40" y1="100" x2="640" y2="100" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="40" y1="150" x2="640" y2="150" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"/>
+            <!-- Baseline -->
+            <line x1="40" y1="195" x2="640" y2="195" stroke="var(--outline)" stroke-width="1.5"/>
+
+            <!-- Shaded Zone: Middle Ground Cage -->
+            <rect id="cage-zone" x="260" y="34" width="160" height="161" fill="var(--primary-container)" fill-opacity="0.18" stroke="var(--tertiary)" stroke-width="1" stroke-dasharray="4 3"/>
+            <text id="cage-zone-label" x="340" y="26" text-anchor="middle" font-family="var(--font-body)" font-size="11.5" font-weight="700" fill="var(--tertiary)">中庸の檻（無難な安全パイ領域）</text>
+
+            <!-- Natural Human Distribution (Background Context) -->
+            <path d="M 50 195 C 120 193, 180 155, 250 120 C 300 95, 380 95, 430 120 C 500 155, 560 193, 630 195" fill="none" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="5 4"/>
+            <text x="145" y="136" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface-variant)">自力選択の揺らぎ</text>
+
+            <!-- AI Compressed Curve (Dynamic) -->
+            <path id="ai-curve-fill" d="M 180 195 C 250 195, 290 46, 340 46 C 390 46, 430 195, 500 195 Z" fill="var(--data-1)" fill-opacity="0.16"/>
+            <path id="ai-curve-stroke" d="M 180 195 C 250 195, 290 46, 340 46 C 390 46, 430 195, 500 195" fill="none" stroke="var(--data-1)" stroke-width="2.5"/>
+
+            <!-- Outlier markers -->
+            <circle cx="95" cy="184" r="5" fill="var(--data-4)"/>
+            <text x="95" y="172" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--data-4)">痛い失敗・損</text>
+
+            <circle id="serendipity-dot" cx="585" cy="184" r="6" fill="var(--data-3)"/>
+            <text id="serendipity-label" x="578" y="168" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="700" fill="var(--data-3)">想定外の飛躍（外れ値）</text>
+
+            <!-- X-axis Labels -->
+            <text x="55" y="218" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">← 失敗・遠回り</text>
+            <text x="340" y="218" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="700" fill="var(--on-surface)">統計上の平均・クレーム最小</text>
+            <text x="625" y="218" text-anchor="end" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">人生を変える偶然 →</text>
+          </svg>
+        </div>
+
+        <div class="sim-metrics-row">
+          <div class="sim-metric-tile">
+            <span class="sim-metric-label">予測される失敗コスト</span>
+            <span class="sim-metric-value" id="metric-fail">極小（12%）</span>
+          </div>
+          <div class="sim-metric-tile">
+            <span class="sim-metric-label">想定外の出会い（外れ値）余地</span>
+            <span class="sim-metric-value" id="metric-serendipity">20%</span>
+          </div>
+          <div class="sim-metric-tile">
+            <span class="sim-metric-label">自分で選ぶ筋力・主体性</span>
+            <span class="sim-metric-value" id="metric-agency">30%</span>
+          </div>
+        </div>
+        <p class="figure-note" id="sim-interpretation">
+          保守性が高いほど失敗は消えますが、選択肢は「クレームの少ない平均点」へ急激に収束し、人生を変える偶然の飛躍（右側の外れ値）も同時に削ぎ落とされます。
+        </p>
+      </figure>
+
+      <div class="dialogue-stream">
+        <article class="speech-card reveal-item" data-speaker="yumi">
+          <div class="speech-top">
+            <div class="speech-speaker-info">
+              <div class="speaker-monogram yumi" aria-hidden="true">ユ</div>
+              <div>
+                <div class="speech-speaker-name">ユミ・タナカ</div>
+                <div class="speech-speaker-role">社会心理学者</div>
+              </div>
+            </div>
+            <span class="speech-angle-badge">心理の本質｜避けたいのは「決断の責任」</span>
+          </div>
+          <blockquote class="speech-pullquote">「私たちが本当に避けたいのは失敗そのものではなく、自分で選んだ結果に対する責任と後悔を引き受ける痛みではないでしょうか」</blockquote>
+          <div class="speech-body">
+            <p>皆さんのここまでの対立を丁寧に見つめてみると、一つの根本的な課題が浮かび上がってきます。それは、<strong>「私たちが本当に避けたいのは“失敗すること”そのものではなく、“自分で選んだ結果に対する責任と後悔を引き受ける痛み”なのではないか」</strong>という点です。</p>
+            <p>自分で決める自由とは、間違えたときの痛みを背負う重荷と必ずセットになっています。情報があふれ、SNSで他人の成功と自分の選択を比べやすい今の時代ほど、その重荷から一瞬でも降りたくなる気持ちはよく分かります。でも、痛みを避け続けることは、同時に「自分がこの人生の主人公である」という実感を手放すことと隣り合わせなんですね。</p>
+          </div>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="ebihara">
+          <div class="speech-top">
+            <div class="speech-speaker-info">
+              <div class="speaker-monogram ebihara" aria-hidden="true">海</div>
+              <div>
+                <div class="speech-speaker-name">海老原 拓海</div>
+                <div class="speech-speaker-role">AIシステム監査エンジニア</div>
+              </div>
+            </div>
+            <span class="speech-angle-badge">アルゴリズムの本質｜「中庸の檻」</span>
+          </div>
+          <blockquote class="speech-pullquote">「大失敗もさせない代わりに、人生を変えるような大発見や想定外の飛躍も排除する『中庸の檻』です」</blockquote>
+          <div class="speech-body">
+            <p>心理面の構造に加えて、AIシステム側の根本的なボトルネックも明文化しておくべきです。このナビが「100%後悔しない」「失敗ゼロ」を保証しようとすればするほど、アルゴリズムは設計上、極端に保守的にならざるを得ません。</p>
+            <p>なぜなら、過去のデータにおいてクレームや低評価が少ない、無難で平均点の高い「安全パイ」を出し続けるのが、最も炎上や離脱リスクを下げる最適解だからです。つまりこのナビの本質は、ユーザーを最高に幸せにする装置ではなく、<strong>「大失敗もさせない代わりに、人生を変えるような大発見や想定外の飛躍（外れ値）も構造的に排除する『中庸の檻』」</strong>なのです。システムに従うほど、あなたの人生は統計上の平均値へと収束していきます。</p>
+          </div>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="hayami">
+          <div class="speech-top">
+            <div class="speech-speaker-info">
+              <div class="speaker-monogram hayami" aria-hidden="true">速</div>
+              <div>
+                <div class="speech-speaker-name">速水 健一</div>
+                <div class="speech-speaker-role">ライフハック・ガジェット愛好家</div>
+              </div>
+            </div>
+            <span class="speech-angle-badge">推進派の転換｜定型と探索の境界設計</span>
+          </div>
+          <blockquote class="speech-pullquote">「定型業務のコスト削減は自動化しても、新しい可能性の探索まで自動化してはいけない」</blockquote>
+          <div class="speech-body">
+            <p>……なるほど。海老原さんの言う「保守的アルゴリズムによる外れ値の排除」と「中庸の檻」という指摘は、エンジニアリングの観点からも非常に痛いところを突いていますね。確かに、僕のワークフローでも自動化すべきなのは「定型業務のコスト削減」であって、「新しい可能性の探索」まで自動化してしまったらイノベーションは絶対に起きません。</p>
+            <p>全員が平均点の高い無難な選択に最適化されたら、人生そのものがコモディティ化してしまいますからね。だとすれば、僕たちが本当に問うべきは「ナビを使うか使わないか」という雑な二択ではなく、<strong>「どの領域の判断をデータに委ね、どの領域に意図的にノイズ（偶然性）を残すか」</strong>という境界設計のはずです。</p>
+          </div>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="sato">
+          <div class="speech-top">
+            <div class="speech-speaker-info">
+              <div class="speaker-monogram sato" aria-hidden="true">佐</div>
+              <div>
+                <div class="speech-speaker-name">佐藤 恵美</div>
+                <div class="speech-speaker-role">スーパー勤務・2児の母</div>
+              </div>
+            </div>
+            <span class="speech-angle-badge">日常の壁｜「依存の坂道」をどう止めるか</span>
+          </div>
+          <blockquote class="speech-pullquote">「ヘトヘトで帰ってきた夜に『92%の正解ボタン』があったら、つい毎日押しちゃいませんか？」</blockquote>
+          <div class="speech-body">
+            <p>でもね、速水さん。頭では「ここはデータ、ここは自分の直感」って境界線を引いた方がいいと分かっても、現実の生活ってそんなに器用にはいかないと思うんです。パートからヘトヘトで帰ってきて、夕飯の支度や子どもの学校の連絡に追われてるときに、スマホを開いたら「これが92%の正解です」って親切に教えてくれるボタンがあったら、つい毎日押しちゃいませんか？</p>
+            <p>最初は夕飯の献立だけだったのが、気づいたら休日の過ごし方も、お出かけ先も、そのうち大きな進路まで全部「おまかせ」にしてしまう……。その<strong>「依存の坂道」</strong>をどうやって止めたらいいのかしら。生活者の実感としては、そこが一番心配なんですよね。</p>
+          </div>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="kiraku">
+          <div class="speech-top">
+            <div class="speech-speaker-info">
+              <div class="speaker-monogram kiraku" aria-hidden="true">扇</div>
+              <div>
+                <div class="speech-speaker-name">扇亭 喜楽</div>
+                <div class="speech-speaker-role">真打の落語家</div>
+              </div>
+            </div>
+            <span class="speech-angle-badge">人間の聖域｜損得の定規を外す「江戸の粋」</span>
+          </div>
+          <blockquote class="speech-pullquote">「自分のご機嫌を取ることや、あえてナビの逆を行くへそ曲がりな遊び心。機械に譲っちゃいけねえ聖域でさぁ」</blockquote>
+          <div class="speech-body">
+            <p>佐藤さんのおっしゃる通りでさぁ。人間ってのは楽な方、楽な方へと流れる生き物ですからね。「今日だけおまかせ」が「明日もおまかせ」になって、気づいたら自分の頭で考える筋力がスッカラカンになっちまう。</p>
+            <p>だからね、もしこんな賢い道具と付き合うなら、最初から「機械にだけは絶対に譲らねえ人間の聖域」を腹に決めとくしかねえんでさぁ。たとえば、自分のご機嫌を取ることや、誰かを好きになること、あるいは「今日はわざとナビの逆を行ってやろう」ってへそ曲がりな遊び心ですよ。江戸の粋ってのはね、損得勘定の定規をわざとちょっと外してみせる余裕のことなんでさぁ。機械に全部預けちまったら、その粋が死んじまいますよ。</p>
+          </div>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="yuki">
+          <div class="speech-top">
+            <div class="speech-speaker-info">
+              <div class="speaker-monogram yuki" aria-hidden="true">ゆ</div>
+              <div>
+                <div class="speech-speaker-name">ユウキ</div>
+                <div class="speech-speaker-role">大学1年生・一人暮らし</div>
+              </div>
+            </div>
+            <span class="speech-angle-badge">核心の問い｜答えを1つだけ出さない使い方</span>
+          </div>
+          <blockquote class="speech-pullquote">「僕がほしかったのは、誰かに『これで合ってるよ』って1つだけ言い切ってくれる安心だったのかもしれません…」</blockquote>
+          <div class="speech-body">
+            <p>「中庸の檻」とか「依存の坂道」とか……なんだか、自分がモヤモヤしていた正体がすごくハッキリ見えた気がします！ 僕が最初にこのナビに惹かれたのって、「失敗が怖い」というより、「自分で決める自信がないから、誰かに『これで合ってるよ』って答えを1つだけ言い切ってほしかった」だけなのかもしれません……。</p>
+            <p>でも、答えを1つだけ出されるから依存しちゃうんですよね？ だとしたら、ナビが「これが正解です」って決めるんじゃなくて、僕たちが自分で決められるようになるための、別の使い方ってないんでしょうか…？</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         THEME 4
+    ========================================================== -->
+    <section id="theme-4" class="chapter-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill dossier-pill-jp">第4の問い</span>
+          <span class="dossier-meta">THEME 04 · 代行者から「本音を映す鏡」へ</span>
+        </div>
+      </div>
+
+      <div class="moderator-prompt">
+        <span class="moderator-label">聞き手（編集部）からの問いかけ</span>
+        <h2 class="moderator-question">「1つの答え」を押し付けられずに、自分の人生の手触りと偶然の喜びを守るには、どう付き合い方を再設計すべきか？</h2>
+        <p class="moderator-context">
+          「答えを1つだけ言い切ってほしかったのかもしれない」というユウキさんの率直な気づきをきっかけに、6人の意見はひとつの実践的な設計論へと結びついていきます。
+        </p>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="speech-card reveal-item" data-speaker="hayami">
+          <div class="speech-top">
+            <div class="speech-speaker-info">
+              <div class="speaker-monogram hayami" aria-hidden="true">速</div>
+              <div>
+                <div class="speech-speaker-name">速水 健一</div>
+                <div class="speech-speaker-role">ライフハック・ガジェット愛好家</div>
+              </div>
+            </div>
+            <span class="speech-angle-badge">仕様の再定義｜決定代行からリスク可視化へ</span>
+          </div>
+          <blockquote class="speech-pullquote">「『Aを選べ』という決定の代行ではなく、『Aの落とし穴とBのリスク』を可視化し、最後のハンドルは人間に残す」</blockquote>
+          <div class="speech-body">
+            <p>ユウキくんの「答えを1つだけ出されるから依存する」という指摘は、プロダクト設計の核心を突いていますね。推進派の立場から、僕なりの修正案を提案します。</p>
+            <p>ナビの役割を「Aを選べという決定の代行」から、<strong>「選択肢ごとの失敗コストとリスクの可視化（Aの落とし穴はこれ、Bのリスクはこれ、最終決定はあなた）」</strong>へと再定義するんです。これなら、膨大な情報収集や比較検討という単純作業は自動化してタイパを上げつつ、最後のハンドルは確実に人間の手元に残せます。効率化の恩恵を受けながら、自分の人生の主権も手放さない、最も現実的な着地点ではないでしょうか。</p>
+          </div>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="ebihara">
+          <div class="speech-top">
+            <div class="speech-speaker-info">
+              <div class="speaker-monogram ebihara" aria-hidden="true">海</div>
+              <div>
+                <div class="speech-speaker-name">海老原 拓海</div>
+                <div class="speech-speaker-role">AIシステム監査エンジニア</div>
+              </div>
+            </div>
+            <span class="speech-angle-badge">監査条件｜誇張ラベル撤廃と偶然枠の導入</span>
+          </div>
+          <blockquote class="speech-pullquote">「『100%後悔しない』を撤廃し、予測不能だが未知の体験につながる『セレンディピティ枠』を組み込む」</blockquote>
+          <div class="speech-body">
+            <p>速水さんの仕様変更案であれば、システム監査の観点からも一定の合理性を認められます。まず「100%後悔しない」「満足度92%」といった検証不能な誇張ラベルを完全に撤廃すること。</p>
+            <p>その上で、アルゴリズムが「中庸の檻」に陥るのを防ぐために、提案リストの中に<strong>「あなたの過去データからは予測不能だが、未知の体験につながるセレンディピティ（偶然の揺らぎ）枠」</strong>を意図的に組み込む設計が有効です。AIはあくまでリスクの死角を照らす計算機に徹し、不確実な未来へ踏み出すかどうかの最終判断は人間が引き受ける。この権限分離が守られるなら、ツールとして共存する余地は十分にあります。</p>
+          </div>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="sato">
+          <div class="speech-top">
+            <div class="speech-speaker-info">
+              <div class="speaker-monogram sato" aria-hidden="true">佐</div>
+              <div>
+                <div class="speech-speaker-name">佐藤 恵美</div>
+                <div class="speech-speaker-role">スーパー勤務・2児の母</div>
+              </div>
+            </div>
+            <span class="speech-angle-badge">生活の基準｜「取り返しのつく／つかない」仕分け</span>
+          </div>
+          <blockquote class="speech-pullquote">「取り返しのつかない失敗は落とし穴チェックに助けられ、やり直しが効く日常は直感で選んで笑い話にする」</blockquote>
+          <div class="speech-body">
+            <p>まあ、リスクや落とし穴だけを分かりやすく教えてくれて、最後は自分で決められるなら、すごく安心感がありますね！ それに私、皆さんの話を聞きながら気づいたんですけど、失敗にも<strong>「取り返しのつく失敗」と「取り返しのつかない失敗」</strong>があるんですよね。</p>
+            <p>たとえば引っ越し先の治安や大きな契約、家族の安全みたいに後からやり直しが効きにくい場面では、アプリの「落とし穴チェック」にしっかり助けてもらう。反対に、今日のお昼ごはんとか休日の散歩コースみたいにやり直しが効く日常は、スマホをポケットにしまって自分の直感で選んで、ハズレを引いても家族で笑い話にする。この線引きなら、忙しい毎日でも依存の坂道に転がり落ちずに済みそうですわ！</p>
+          </div>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="yumi">
+          <div class="speech-top">
+            <div class="speech-speaker-info">
+              <div class="speaker-monogram yumi" aria-hidden="true">ユ</div>
+              <div>
+                <div class="speech-speaker-name">ユミ・タナカ</div>
+                <div class="speech-speaker-role">社会心理学者</div>
+              </div>
+            </div>
+            <span class="speech-angle-badge">統合定義｜自分の本音を映す「鏡」</span>
+          </div>
+          <blockquote class="speech-pullquote">「『データ上はAだが、なぜかBが気になる』——その小さな違和感こそが、数値では測れない『あなたらしさ』の正体です」</blockquote>
+          <div class="speech-body">
+            <p>佐藤さんの「取り返しのつく失敗とつかない失敗の仕分け」、そして速水さんと海老原さんの「決定権を人間に残す設計」は、心理学的に見ても理想的な合意点ですね。つまり、ナビを「判断の丸投げ先」にするのではなく、<strong>「自分の価値観を映し出す『鏡』（自己理解の補助線）」</strong>として使うということです。</p>
+            <p>たとえば、画面が「データ上はAが最適です」と示したとき、「でも、私はなぜかBの方が気になるな」と感じたとしたら、その小さなモヤモヤや違和感こそが、数値では測れない「あなたらしさ」の正体なんですよね。AIの提案をきっかけに自分の本音に気づけるなら、むしろ自己決定感は深まっていきます。</p>
+          </div>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="kiraku">
+          <div class="speech-top">
+            <div class="speech-speaker-info">
+              <div class="speaker-monogram kiraku" aria-hidden="true">扇</div>
+              <div>
+                <div class="speech-speaker-name">扇亭 喜楽</div>
+                <div class="speech-speaker-role">真打の落語家</div>
+              </div>
+            </div>
+            <span class="speech-angle-badge">粋なサゲ｜お品書きを見てあえて逆を行く</span>
+          </div>
+          <blockquote class="speech-pullquote">「あいつが差し出したお品書きを眺めて、『だけどよ、あっしは向こうの遠回りが気に入ったんだ！』って踏み出すんでさぁ」</blockquote>
+          <div class="speech-body">
+            <p>へっ、そいつは実に粋なオチがつきやしたねえ！ 機械に「こっちが正解ですよ」って決められるんじゃなくて、あいつが差し出したお品書きを眺めて、「ふうん、データとやらはこっちを勧めるのか。だけどよ、あっしはあえて向こうの遠回りが気に入ったんだ！」って笑いながら自分の足で踏み出すんでさぁ。</p>
+            <p>そうすりゃあ、もしハズレの煮込みを引いたって「自分で選んだんだから仕方ねえや」って腹も据わるし、極上の土産話にもなる。自分の機嫌と覚悟を決めるための「壁打ち相手」として使うってんなら、そんな賢い道具も悪くねえじゃありませんかい！</p>
+          </div>
+        </article>
+
+        <article class="speech-card reveal-item" data-speaker="yuki">
+          <div class="speech-top">
+            <div class="speech-speaker-info">
+              <div class="speaker-monogram yuki" aria-hidden="true">ゆ</div>
+              <div>
+                <div class="speech-speaker-name">ユウキ</div>
+                <div class="speech-speaker-role">大学1年生・一人暮らし</div>
+              </div>
+            </div>
+            <span class="speech-angle-badge">行動宣言｜迷ったら「本音に気づく鏡」に</span>
+          </div>
+          <blockquote class="speech-pullquote">「ほしかったのは『正解』じゃなくて、『自分で選んでも大丈夫だと思える材料』だったんですね」</blockquote>
+          <div class="speech-body">
+            <p>皆さん、本当にありがとうございます…！ 最初は「失敗するのが怖いから、全部ナビに決めてほしい」って思っていたんですけど、今は全然違う気持ちです。僕がほしかったのは「正解の答え」じゃなくて、「自分で選んでも大丈夫だと思える材料」だったんですね。</p>
+            <p>これからはまず、日常の小さな買い物や散歩みたいに「失敗しても笑い話になること」は、あえてアプリに頼らず自分で選んでみます。そして引っ越しや進路みたいに迷ったときは、AIや情報を「答えを丸投げする相手」じゃなくて、「自分の本音に気づくための鏡」として使ってみたいです！</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SUMMARY & NEXT STEPS
+    ========================================================== -->
+    <section id="summary" class="section-block">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill dossier-pill-jp">座談会 総括</span>
+          <span class="dossier-meta">SYNTHESIS · 議論の到達点と実践ステップ</span>
+        </div>
+      </div>
+
+      <h2 class="section-heading">「使うか、使わないか」を超えて見えた、4つの核心</h2>
+      <p class="section-lead">
+        「タイパの最大化」と「遠回りの価値」という単純な二項対立から始まった座談会は、3つの大きな転換点を経て、AI時代における新しい意思決定の作法へとたどり着きました。
+      </p>
+
+      <!-- 3 Turning Points -->
+      <div class="turning-points-grid">
+        <article class="tp-card">
+          <span class="index-num">TURNING POINT 01</span>
+          <h3>「92%の満足度」の死角と責任転嫁</h3>
+          <p>選ばなかった道の未来は観測不能であり、「失敗すればアプリのせい」にする責任の放棄が起きると指摘されたことで、無条件の信頼が揺らいだ。</p>
+        </article>
+        <article class="tp-card">
+          <span class="index-num">TURNING POINT 02</span>
+          <h3>「中庸の檻」と探索の境界設計</h3>
+          <p>失敗ゼロを目指すAIは構造的に安全パイしか出せないと暴かれ、推進派も「定型は自動化しても探索は自動化しない」境界設計へ舵を切った。</p>
+        </article>
+        <article class="tp-card">
+          <span class="index-num">TURNING POINT 03</span>
+          <h3>「代行者」から「本音を映す鏡」へ</h3>
+          <p>決定の代行ではなくリスクを可視化し、提案への小さな違和感を「自分らしさ」の手がかりにする使い方で、全6名の視点が統合された。</p>
+        </article>
+      </div>
+
+      <!-- 4 Key Insights -->
+      <div class="insights-list">
+        <article class="insight-card">
+          <span class="index-num">INSIGHT 01</span>
+          <h3>「失敗ゼロ」は「未知の飛躍ゼロ」と表裏一体</h3>
+          <p>過去データから後悔を最小化する最適化AIは、大失敗を防ぐ代わりに「想定外の出会い」や「人生を変える外れ値」も同時に削ぎ落としてしまう。</p>
+        </article>
+        <article class="insight-card">
+          <span class="index-num">INSIGHT 02</span>
+          <h3>本当に避けたいのは「決断の責任」</h3>
+          <p>選択を委ねると一時的なストレスは減るが、成功の実感も失敗からの学びも薄れ、自分の人生を生きている手触り（自己効力感）が損なわれる。</p>
+        </article>
+        <article class="insight-card">
+          <span class="index-num">INSIGHT 03</span>
+          <h3>「小さな選択」と「大きな選択」は事前に分けられない</h3>
+          <p>何気ない店選びや休日の寄り道が人生の転機につながるため、「日常だけ任せて大事なことだけ自分で決める」という単純な線引きには限界がある。</p>
+        </article>
+        <article class="insight-card">
+          <span class="index-num">INSIGHT 04</span>
+          <h3>AIの最適解は「自分の本音をあぶり出す試験紙」</h3>
+          <p>客観的な推奨案を目の前に置かれたときに湧き上がる「でも、こっちが気になる」という違和感こそが、データには測れない自分だけの価値観である。</p>
+        </article>
+      </div>
+
+      <!-- Action Plan & Interactive Triage -->
+      <div class="figure-card" style="margin-bottom: var(--space-xl);">
+        <span class="box-kicker">ACTION PLAN · 今日から使える3つのルール</span>
+        <h3 class="box-title">主導権を手放さずに情報・AIと付き合う実践ステップ</h3>
+
+        <div class="triage-table-wrap">
+          <table class="triage-table">
+            <thead>
+              <tr>
+                <th style="width: 22%;">実践ステップ</th>
+                <th style="width: 38%;">具体的なやり方</th>
+                <th>座談会から得られた狙い</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>01. 失敗の性質を仕分ける</strong></td>
+                <td>契約・住居・高額購入など不可逆な選択はAIや比較ツールで「落とし穴チェック」を行い、食事・散歩・趣味はツールを閉じて直感で選ぶ。</td>
+                <td>やり直しが効かない大きなリスクは抑えつつ、日常で「ハズレを面白がる筋力」と偶然性を守る。</td>
+              </tr>
+              <tr>
+                <td><strong>02. 1つの正解を聞かない</strong></td>
+                <td>AIやレビューサイトを使うとき、「ベストを1つ教えて」ではなく「AとBそれぞれの失敗パターンとデメリットを並べて」と問いかける。</td>
+                <td>単一の推奨への依存と認知的不協和を防ぎ、比較材料を得た上で自分の違和感（本音）に気づくため。</td>
+              </tr>
+              <tr>
+                <td><strong>03. 週1回の「ノーナビ散歩」</strong></td>
+                <td>評価スコアやおすすめルートを一切見ず、知らない路地や直感で惹かれた店に入る時間を意識的に「聖域」として確保する。</td>
+                <td>アルゴリズムの「中庸の檻」から意図的に抜け出し、データには予測できないセレンディピティを残す。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div aria-label="仕分けテスト">
+          <strong style="font-size: 0.95rem; color: var(--secondary);">ミニ実践テスト：あなたの目の前にある選択は、どう扱う？</strong>
+          <p style="margin: var(--space-xs) 0 0 0; font-size: 0.88rem; color: var(--on-surface-variant);">
+            具体的な場面を選ぶと、今回の合意ルールに沿った向き合い方が確認できます。
+          </p>
+          <div class="triage-quiz-grid" id="triage-cases">
+            <button type="button" class="triage-case-btn is-active" onclick="showTriageCase('lunch', this)">雨の日の知らない街でのランチ</button>
+            <button type="button" class="triage-case-btn" onclick="showTriageCase('house', this)">家族で引っ越す賃貸物件の契約</button>
+            <button type="button" class="triage-case-btn" onclick="showTriageCase('career', this)">転職・進学の最終決断</button>
+            <button type="button" class="triage-case-btn" onclick="showTriageCase('weekend', this)">休日の午後の過ごし方</button>
+          </div>
+          <div class="triage-result-box" id="triage-result">
+            <strong>【取り返しのつく日常】ツールを閉じて直感で選ぶのがおすすめ</strong>
+            <p style="margin: var(--space-xs) 0 0 0; font-size: 0.92rem;">たとえ少しハズレを引いても、お金や時間のダメージはやり直しが効く範囲です。評価スコアを見ずに暖簾をくぐることで、思いがけないお気に入りや「土産話」に出会える余地が残ります。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Next Steps: Unresolved Questions & Reader Reflection -->
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">NEXT STEP</span>
+          <span class="dossier-meta">読者への問いかけ · 座談会の先を考える</span>
+        </div>
+      </div>
+
+      <h3 class="section-heading" style="font-size: var(--headline-size);">残された2つの問いと、あなたへのバトン</h3>
+      <p class="section-lead">
+        6人の議論は実践的な合意に至りましたが、テクノロジーが社会全体に広がったときに生まれる新たな課題も残されています。最後に、読者のあなた自身に考えていただきたい問いを置いてこの記事を閉じます。
+      </p>
+
+      <div class="next-questions-grid">
+        <article class="aside-box">
+          <span class="index-num">OPEN QUESTION 01</span>
+          <h4 class="box-title">「使わない人」への同調圧力は生まれないか？</h4>
+          <p style="margin: 0; font-size: 0.94rem;">
+            もし社会の大半が「失敗ゼロのナビ」を使うようになったとき、あえてナビを使わずに失敗した人に対して「なぜ最適解に従わなかったのか（自己責任だ）」という冷たい視線や、保険・評価制度上のペナルティが生まれないでしょうか。失敗する自由を守る社会のルールとは何でしょうか。
+          </p>
+        </article>
+        <article class="aside-box">
+          <span class="index-num">OPEN QUESTION 02</span>
+          <h4 class="box-title">「小さな失敗」を知らない世代はどう決断するのか？</h4>
+          <p style="margin: 0; font-size: 0.94rem;">
+            生まれてから一度も自分で選んで小さく失敗する経験を積まずに、AIの最適解ばかり選んで育った世代は、ナビが使えない未知の危機や前例のない局面に直面したとき、どうやって自分の意思で決断を下す力を養えるのでしょうか。
+          </p>
+        </article>
+      </div>
+
+      <!-- Reader Post-Reading Reflection -->
+      <section class="reflection-card" aria-label="読後の振り返り">
+        <span class="box-kicker">AFTER READING · あなたのネクストステップ</span>
+        <h3 class="box-title">6人の議論を終えて、あなたの考えはどう動きましたか？</h3>
+        <div class="reflection-compare">
+          <div class="reflection-status-box">
+            <span class="sim-metric-label">読む前のあなたの直感</span>
+            <p id="after-before-summary" style="margin: var(--space-xs) 0 0 0; font-weight: 600;">
+              （ページ冒頭でまだ選択されていません）
+            </p>
+          </div>
+          <div class="reflection-status-box">
+            <span class="sim-metric-label">今週ひとつだけ試してみたい「小さな実験」は？</span>
+            <div class="action-choice-row" id="next-action-row">
+              <button type="button" class="action-chip-btn" onclick="pickNextAction('ノーナビで昼食や店を1回選ぶ', this)">ノーナビで店を1回選ぶ</button>
+              <button type="button" class="action-chip-btn" onclick="pickNextAction('AIに「AとBの欠点」を併記させる', this)">AIに「AとBの欠点」を聞く</button>
+              <button type="button" class="action-chip-btn" onclick="pickNextAction('自分の違和感に耳を澄ませてみる', this)">小さな違和感に注目する</button>
+            </div>
+            <p id="next-action-feedback" style="margin: var(--space-sm) 0 0 0; font-size: 0.88rem; color: var(--secondary); font-weight: 600;"></p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <footer class="article-footer">
+      <span>特集座談会：『「失敗ゼロの人生選択ナビ」を、あなたは使うか？』</span>
+      <span>出典：2026年12月 討論記録「失敗ゼロの人生選択ナビを使うか使わないか」をもとに構成・編集</span>
+    </footer>
+  </main>
+
+  <script>
+    const beforeLabels = {
+      A: `A（使う派）：タイパとメンパを優先して賢く使いたい`,
+      B: `B（使わない派）：遠回りや失敗も含めて自分で選びたい`,
+      C: `C（使い分け派）：日常の小さな選択だけ使いたい`
+    };
+
+    function selectBeforeChoice(code, btnEl) {
+      const container = document.getElementById('before-poll');
+      if (container) {
+        const buttons = container.querySelectorAll('.poll-btn');
+        buttons.forEach(function (b) {
+          b.classList.remove('is-selected');
+        });
+      }
+      if (btnEl) {
+        btnEl.classList.add('is-selected');
+      }
+
+      const feedback = document.getElementById('before-poll-feedback');
+      if (feedback) {
+        feedback.textContent = `記録しました：「${beforeLabels[code]}」。この視点が座談会を通じてどう揺さぶられるか、読み進めてみてください。`;
+      }
+
+      const afterSummary = document.getElementById('after-before-summary');
+      if (afterSummary) {
+        afterSummary.textContent = beforeLabels[code];
+      }
+    }
+
+    function highlightSpeaker(speakerKey, btnEl) {
+      const toolbar = btnEl ? btnEl.closest('.filter-toolbar') : null;
+      if (toolbar) {
+        const btns = toolbar.querySelectorAll('.filter-btn');
+        btns.forEach(function (b) {
+          b.classList.remove('is-active');
+        });
+      }
+      if (btnEl) {
+        btnEl.classList.add('is-active');
+      }
+
+      const cards = document.querySelectorAll('.speech-card');
+      cards.forEach(function (card) {
+        if (speakerKey === 'all') {
+          card.classList.remove('is-dimmed', 'is-highlighted');
+        } else if (card.dataset.speaker === speakerKey) {
+          card.classList.remove('is-dimmed');
+          card.classList.add('is-highlighted');
+        } else {
+          card.classList.add('is-dimmed');
+          card.classList.remove('is-highlighted');
+        }
+      });
+    }
+
+    function updateCageSim() {
+      const consEl = document.getElementById('sim-conservatism');
+      const fatEl = document.getElementById('sim-fatigue');
+      if (!consEl || !fatEl) return;
+
+      const cons = Number(consEl.value);
+      const fat = Number(fatEl.value);
+
+      const valConsEl = document.getElementById('val-conservatism');
+      const valFatEl = document.getElementById('val-fatigue');
+      if (valConsEl) valConsEl.textContent = `${cons}%`;
+      if (valFatEl) valFatEl.textContent = `${fat}%`;
+
+      // Compression calculation: higher conservatism narrows the curve into the center
+      const halfSpread = Math.max(38, 255 - cons * 2.15);
+      const leftX = 340 - halfSpread;
+      const rightX = 340 + halfSpread;
+      const peakY = Math.max(36, 128 - cons * 0.92);
+      const ctrlOffset = halfSpread * 0.42;
+
+      const pathD = `M ${leftX} 195 C ${leftX + ctrlOffset} 195, ${340 - ctrlOffset} ${peakY}, 340 ${peakY} C ${340 + ctrlOffset} ${peakY}, ${rightX - ctrlOffset} 195, ${rightX} 195`;
+      const fillD = `${pathD} Z`;
+
+      const strokeEl = document.getElementById('ai-curve-stroke');
+      const fillEl = document.getElementById('ai-curve-fill');
+      if (strokeEl) strokeEl.setAttribute('d', pathD);
+      if (fillEl) fillEl.setAttribute('d', fillD);
+
+      const cageZone = document.getElementById('cage-zone');
+      if (cageZone) {
+        const zoneWidth = Math.max(96, halfSpread * 1.15);
+        cageZone.setAttribute('x', String(340 - zoneWidth / 2));
+        cageZone.setAttribute('width', String(zoneWidth));
+      }
+
+      const serendipityPct = Math.max(3, Math.round(100 - cons * 0.95));
+      const failRiskPct = Math.max(2, Math.round(100 - cons * 0.96));
+      const agencyPct = Math.max(5, Math.round(100 - fat * 0.72 - cons * 0.25));
+
+      const dotEl = document.getElementById('serendipity-dot');
+      const labelEl = document.getElementById('serendipity-label');
+      if (dotEl && labelEl) {
+        const opacityVal = Math.max(0.22, serendipityPct / 80);
+        dotEl.setAttribute('fill-opacity', String(opacityVal));
+        labelEl.setAttribute('fill-opacity', String(opacityVal));
+      }
+
+      const mFail = document.getElementById('metric-fail');
+      const mSeren = document.getElementById('metric-serendipity');
+      const mAgency = document.getElementById('metric-agency');
+      if (mFail) mFail.textContent = failRiskPct <= 15 ? `極小（${failRiskPct}%）` : `${failRiskPct}%`;
+      if (mSeren) mSeren.textContent = `${serendipityPct}%`;
+      if (mAgency) mAgency.textContent = `${agencyPct}%`;
+
+      const interp = document.getElementById('sim-interpretation');
+      if (interp) {
+        if (cons >= 70 && fat >= 60) {
+          interp.textContent = `失敗リスクは極小化されていますが、選択肢は狭い「中庸の檻」に閉じ込められ、想定外の飛躍もほぼ消滅しています。疲れから頼り続ける「依存の坂道」に注意が必要な状態です。`;
+        } else if (cons <= 35) {
+          interp.textContent = `失敗や遠回りのリスクも残る一方で、人生を変える偶然の出会い（外れ値）と「自分で決める手触り」が広く開かれた状態です。`;
+        } else {
+          interp.textContent = `大きな失敗の落とし穴は回避しつつ、一定の偶然性と自分の直感が入り込む余地（セレンディピティ枠）が保たれています。`;
+        }
+      }
+    }
+
+    const triageData = {
+      lunch: {
+        title: `【取り返しのつく日常】ツールを閉じて直感で選ぶのがおすすめ`,
+        desc: `たとえ少しハズレを引いても、お金や時間のダメージはやり直しが効く範囲です。評価スコアを見ずに暖簾をくぐることで、思いがけないお気に入りや「土産話」に出会える余地が残ります。`
+      },
+      house: {
+        title: `【取り返しのつかない選択】「落とし穴チェック」としてデータ活用を`,
+        desc: `治安、災害ハザード、契約条件など後からやり直しが効きにくい項目は、AIやデータを「リスクの可視化」としてフル活用すべき領域です。その上で、最終的な住み心地の判断は自分の目で確かめましょう。`
+      },
+      career: {
+        title: `【複合的な決断】メリット・デメリットを並べ、「本音を映す鏡」に`,
+        desc: `「どちらが92%幸せか」という1つの答えを聞くのではなく、両方のリスクとキャリアの選択肢を並べて提示させます。推奨案を見て「でも別の道が気になる」と感じたなら、その違和感こそが自分の本音です。`
+      },
+      weekend: {
+        title: `【聖域としての余白】あえて「非効率・ノーナビ」を楽しむ時間`,
+        desc: `平日に仕事や家事のワークフローを効率化した分、休日の午後は「自分のご機嫌を取る聖域」に。ナビの逆を歩いてみるくらいの遊び心が、決断する筋力を保ってくれます。`
+      }
+    };
+
+    function showTriageCase(key, btnEl) {
+      const group = document.getElementById('triage-cases');
+      if (group) {
+        group.querySelectorAll('.triage-case-btn').forEach(function (b) {
+          b.classList.remove('is-active');
+        });
+      }
+      if (btnEl) btnEl.classList.add('is-active');
+
+      const box = document.getElementById('triage-result');
+      const item = triageData[key];
+      if (box && item) {
+        box.innerHTML = `<strong>${item.title}</strong><p style="margin: var(--space-xs) 0 0 0; font-size: 0.92rem;">${item.desc}</p>`;
+      }
+    }
+
+    function pickNextAction(label, btnEl) {
+      const row = document.getElementById('next-action-row');
+      if (row) {
+        row.querySelectorAll('.action-chip-btn').forEach(function (b) {
+          b.classList.remove('is-picked');
+        });
+      }
+      if (btnEl) btnEl.classList.add('is-picked');
+
+      const fb = document.getElementById('next-action-feedback');
+      if (fb) {
+        fb.textContent = `選んだ実験：「${label}」——まずは今週1回、自分の選択の手触りを確かめてみてください。`;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      updateCageSim();
+
+      const items = document.querySelectorAll('.reveal-item');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+
+        items.forEach(function (item) {
+          observer.observe(item);
+        });
+      } else {
+        items.forEach(function (item) {
+          item.classList.add('is-visible');
+        });
+      }
+    });
+  </script>
+</body>
+</html>
