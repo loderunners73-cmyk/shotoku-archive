@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>「過去の後悔をやり直す」か「10年後を覗き見」するか――6つの視点が映し出す『自己認識の鏡』</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: unbleached linen and river clay (Kiln) */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts */
+      --font-headline: 'Shippori Mincho', serif;
+      --font-body: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans JP', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi-moss: 2px solid var(--secondary);
+      --rule-sumi-cinnabar: 2px solid var(--tertiary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* Shared semantic & focus tokens */
+      --positive: #4a5d46;
+      --warning: #8a6f48;
+      --focus: #1c1b18;
+
+      /* Type scale (Narrative, tuned for Japanese editorial legibility) */
+      --display-size: clamp(1.95rem, 1.35rem + 2.4vw, 3.1rem);
+      --headline-size: clamp(1.5rem, 1.22rem + 1.15vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.04rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1040px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Editorial Masthead & Title Block */
+    .masthead {
+      border-top: var(--rule-sumi);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-sm);
+    }
+
+    .mono-code {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+    }
+
+    .jp-label {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      text-transform: none;
+      color: var(--on-surface-variant);
+    }
+
+    .hero-header-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.24;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.48;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0;
+    }
+
+    /* Defining Treatment 1: Vertical cinnabar hanko seal stamp */
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      letter-spacing: 0.16em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      line-height: 1.3;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .lede-prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Premise Comparison & Visual Hero */
+    .premise-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .premise-cards {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
+    /* Defining Treatment 2: Washi-stone panels with 2px sumi left spine */
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      transition: background-color var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+
+    .washi-card.is-cinnabar {
+      border-left: var(--rule-sumi-cinnabar);
+    }
+
+    .washi-card.is-moss {
+      border-left: var(--rule-sumi-moss);
+    }
+
+    .washi-card-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 var(--space-sm);
+      line-height: 1.35;
+    }
+
+    .washi-card p {
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .motif-frame {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .motif-caption {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+      border-top: var(--rule-linen);
+      padding-top: var(--space-sm);
+    }
+
+    /* Summary Metrics Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .kpi-note {
+      color: var(--secondary);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    /* Section Structure */
+    .chapter-section {
+      border-top: var(--rule-sumi);
+      padding-top: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .chapter-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      max-width: 68ch;
+    }
+
+    .chapter-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .chapter-subhead {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: 1.0625rem;
+      color: var(--secondary);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Editorial Moderator Prompt (bare linen + crisp top/bottom hairlines) */
+    .editor-prompt {
+      padding: var(--space-md) 0;
+      border-top: var(--rule-linen);
+      border-bottom: var(--rule-linen);
+      max-width: 65ch;
+    }
+
+    .editor-prompt-role {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    .editor-prompt p {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      color: var(--on-surface);
+    }
+
+    /* Participant Roster & Thread Filter */
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .speaker-profile {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .speaker-profile-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .speaker-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .speaker-role-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      border: var(--rule-linen);
+      background: var(--background);
+      padding: 0.125rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+
+    .speaker-bio {
+      font-size: 0.9125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* Filter Bar */
+    .filter-toolbar {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .btn-kiln {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: var(--rule-sumi);
+      background: var(--background);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .btn-kiln:hover {
+      background: var(--surface-container);
+    }
+
+    .btn-kiln[aria-pressed="true"],
+    .btn-kiln.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-kiln-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: var(--rule-sumi);
+    }
+
+    .btn-kiln-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .filter-status-note {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      min-height: 1.4em;
+    }
+
+    /* Dialogue Cards (Full-fidelity Roundtable Responses) */
+    .dialogue-stream {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .speech-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 210px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+      transition: opacity var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .speech-card.is-dimmed {
+      opacity: 0.34;
+    }
+
+    .speech-card.is-highlighted {
+      background: var(--surface-container);
+      border-left-color: var(--tertiary);
+    }
+
+    .speech-meta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border-right: var(--rule-linen);
+      padding-right: var(--space-md);
+    }
+
+    .speech-speaker {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .speech-affiliation {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+
+    .speech-angle {
+      display: inline-block;
+      align-self: flex-start;
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--background);
+      border: var(--rule-linen);
+      padding: 0.125rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+
+    .speech-verdict-badge {
+      display: inline-block;
+      align-self: flex-start;
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: 0.1875rem 0.5rem;
+      border-radius: var(--rounded);
+      border: var(--rule-linen);
+    }
+
+    .verdict-future {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .verdict-past {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+
+    .verdict-synthesis {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .speech-body {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .speech-body blockquote {
+      margin: 0;
+      padding: 0;
+      font-size: var(--body-size);
+      line-height: 1.78;
+      color: var(--on-surface);
+    }
+
+    /* Inline Analytical Diagrams & Tables */
+    .analysis-panel {
+      background: var(--surface-container);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .analysis-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-sm);
+    }
+
+    .analysis-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.1875rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .kiln-table-wrap {
+      overflow-x: auto;
+    }
+
+    .kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+
+    .kiln-table th {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      background: var(--surface-container-low);
+    }
+
+    .kiln-table td {
+      padding: var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+      line-height: 1.6;
+    }
+
+    /* Paradox Interactive Explorer */
+    .paradox-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .paradox-stage {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .paradox-steps {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .paradox-step {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+    }
+
+    .paradox-step.is-risk {
+      border-left: var(--rule-sumi-cinnabar);
+    }
+
+    .paradox-step strong {
+      display: block;
+      font-family: var(--font-headline);
+      font-size: 0.96rem;
+      margin-bottom: var(--space-xs);
+    }
+
+    .paradox-step span {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+      display: block;
+    }
+
+    /* Turning Point Callout */
+    .turning-quote {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-moss);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      max-width: 65ch;
+    }
+
+    .turning-quote p {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      line-height: 1.7;
+    }
+
+    .turning-quote footer {
+      margin-top: var(--space-sm);
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Final Verdict Distribution Bar */
+    .verdict-chart {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .verdict-bar-track {
+      display: grid;
+      grid-template-columns: 5fr 1fr;
+      height: 40px;
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .verdict-bar-future {
+      background: var(--data-1);
+      color: var(--on-primary);
+      display: flex;
+      align-items: center;
+      padding: 0 var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .verdict-bar-past {
+      background: var(--data-2);
+      color: var(--on-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 500;
+    }
+
+    .verdict-axis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Summary & Insights Grid */
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .insight-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+    }
+
+    /* Interactive Next Step Mirror Tool */
+    .mirror-tool {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-top: var(--rule-linen);
+      border-right: var(--rule-linen);
+      border-bottom: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .mirror-question-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-md);
+    }
+
+    .mirror-question-label {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+
+    .mirror-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .mirror-option-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9125rem;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .mirror-option-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .mirror-option-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .mirror-result-box {
+      background: var(--background);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .mirror-result-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .action-plan-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .action-plan-item {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-moss);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .action-plan-item h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.02rem;
+      margin: var(--space-xs) 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .action-plan-item p {
+      margin: 0;
+      font-size: 0.9125rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+    }
+
+    /* Next Inquiry Questions */
+    .inquiry-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .inquiry-item {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-cinnabar);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      font-family: var(--font-headline);
+      font-size: 1.03125rem;
+      line-height: 1.6;
+    }
+
+    /* Footer / Colophon */
+    .colophon {
+      border-top: var(--rule-sumi);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Scroll reveal */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 780px) {
+      .premise-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .paradox-stage {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .speech-card {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+      .speech-meta {
+        border-right: none;
+        border-bottom: var(--rule-linen);
+        padding-right: 0;
+        padding-bottom: var(--space-sm);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .hero-header-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        align-self: flex-start;
+        padding: var(--space-xs) var(--space-sm);
+      }
+      .mirror-tool {
+        padding: var(--space-md);
+      }
+      .verdict-bar-track {
+        grid-template-columns: 4fr 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- MASTHEAD & PROLOGUE -->
+    <header class="masthead">
+      <div class="masthead-meta">
+        <span class="mono-code">ROUNDTABLE RECORD // 01</span>
+        <span class="jp-label">特別座談会：時間と選択をめぐる6つの視点</span>
+      </div>
+
+      <div class="hero-header-row">
+        <div>
+          <h1 class="display-title">「過去の後悔を1つだけやり直せる」vs<br>「10年後の自分を5分間だけ覗き見できる」</h1>
+          <p class="subhead-moss">もし1回だけ使えるチケットが目の前に置かれたら、あなたは何を手放し、何を確かめたいか</p>
+        </div>
+        <div class="seal-stamp" aria-label="特別座談会記録">特別座談会</div>
+      </div>
+
+      <p class="lede-prose">
+        「あの時こうしていれば」という胸の引っかかりを消して軽くなりたいのか。それとも、これからの歩みが正しいのか、未来の自分の表情をそっと確かめたいのか。本座談会では、脳科学・禅思想・未来学・歴史学・ゲームデザイン・そして等身大の生活者という異なる6つの立場から、この究極の二択を徹底的に語り合った。議論の末に浮かび上がったのは、優劣の答えではなく、使い手自身の「今」を映し出す一枚の鏡だった。
+      </p>
+
+      <div class="premise-grid">
+        <div class="premise-cards">
+          <article class="washi-card is-cinnabar">
+            <span class="mono-code">OPTION A // PAST REWRITE</span>
+            <h2 class="washi-card-title">過去をやり直す（1回限りの修正権）</h2>
+            <p>「あの時こうしていれば」という過去の引っかかりを1つだけ消して、スッキリしたい。確定済みの出来事に直接介入できる実弾のカード。</p>
+          </article>
+          <article class="washi-card is-moss">
+            <span class="mono-code">OPTION B // FUTURE PEEK</span>
+            <h2 class="washi-card-title">10年後を覗く（5分間の観測権）</h2>
+            <p>10年後の自分が笑っているのか、どんな環境にいるのかを5分間だけ見て、今の方向性が合っているか確かめたい（ただし、見たら変えたくなるかもしれない）。</p>
+          </article>
+        </div>
+
+        <figure class="motif-frame" style="margin: 0;">
+          <svg viewBox="0 0 360 220" width="100%" height="190" role="img" aria-label="過去の手紙と未来の窓辺を表す概念図">
+            <rect x="1" y="1" width="358" height="218" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+            <!-- Left: Past Letter & Erasure/Edit -->
+            <rect x="28" y="34" width="128" height="148" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="46" y1="62" x2="136" y2="62" stroke="var(--outline)" stroke-width="1.2"/>
+            <line x1="46" y1="84" x2="130" y2="84" stroke="var(--outline-variant)" stroke-width="1.2"/>
+            <line x1="46" y1="106" x2="122" y2="106" stroke="var(--tertiary)" stroke-width="2"/>
+            <line x1="46" y1="128" x2="136" y2="128" stroke="var(--outline-variant)" stroke-width="1.2"/>
+            <circle cx="128" cy="154" r="12" fill="none" stroke="var(--tertiary)" stroke-width="1.5"/>
+            <text x="92" y="24" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--tertiary)">PAST // 手紙</text>
+            <!-- Center axis: Now / Ticket -->
+            <line x1="180" y1="24" x2="180" y2="196" stroke="var(--outline)" stroke-width="1" stroke-dasharray="3 3"/>
+            <rect x="165" y="96" width="30" height="24" fill="var(--primary)"/>
+            <text x="180" y="112" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--on-primary)">NOW</text>
+            <!-- Right: Future Window -->
+            <rect x="204" y="34" width="128" height="148" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="268" y1="34" x2="268" y2="182" stroke="var(--outline-variant)" stroke-width="1"/>
+            <line x1="204" y1="108" x2="332" y2="108" stroke="var(--outline-variant)" stroke-width="1"/>
+            <circle cx="268" cy="108" r="34" fill="none" stroke="var(--secondary)" stroke-width="1.5"/>
+            <circle cx="268" cy="108" r="6" fill="var(--secondary)"/>
+            <text x="268" y="24" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--secondary)">FUTURE // 窓辺</text>
+          </svg>
+          <figcaption class="motif-caption">
+            確定済みの手紙を書き換えるか、すりガラスの窓辺から5分間だけ先の景色を覗くか。境界線に立つ「今」の選択が問われる。
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="washi-card">
+          <span class="mono-code">PARTICIPANTS</span>
+          <div class="kpi-value">6名</div>
+          <div class="kpi-note">生活者・未来学・ゲーム・脳科学・歴史学・禅思想</div>
+        </div>
+        <div class="washi-card">
+          <span class="mono-code">THEMES EXPLORED</span>
+          <div class="kpi-value">4つの論点</div>
+          <div class="kpi-note">仕様分解 → 副作用の対立 → 適用条件 → 本音の決断</div>
+        </div>
+        <div class="washi-card">
+          <span class="mono-code">FINAL VERDICT</span>
+          <div class="kpi-value">5 : 1</div>
+          <div class="kpi-note">未来覗き見 5名 ／ 過去やり直し 1名（本音の選択）</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- PARTICIPANTS & THREAD HIGHLIGHTER -->
+    <section class="chapter-section" aria-labelledby="roster-heading">
+      <div class="chapter-header">
+        <span class="mono-code">PARTICIPANT ROSTER</span>
+        <h2 id="roster-heading" class="chapter-title">テーブルを囲む6人の語り手</h2>
+        <p class="chapter-subhead">専門知と生活実感、それぞれの立ち位置から問いに向き合う</p>
+      </div>
+
+      <div class="roster-grid">
+        <article class="speaker-profile">
+          <div class="speaker-profile-head">
+            <h3 class="speaker-name">ユウキ</h3>
+            <span class="speaker-role-tag">大学1年生・生活者</span>
+          </div>
+          <p class="speaker-bio">19歳、文学部で一人暮らしを始めたばかり。後悔を消せば今の友人を失うかも、未来を見れば怖くて動けなくなるかも――と揺れる等身大の問いかけ役。</p>
+        </article>
+
+        <article class="speaker-profile">
+          <div class="speaker-profile-head">
+            <h3 class="speaker-name">ノア・アダムス</h3>
+            <span class="speaker-role-tag">未来学者</span>
+          </div>
+          <p class="speaker-bio">元テックエンジニアでシリコンバレーのシンクタンク所属。未来の観測を「最強のフィードバック・ループ」と捉え、希望と軌道修正の可能性を語る。</p>
+        </article>
+
+        <article class="speaker-profile">
+          <div class="speaker-profile-head">
+            <h3 class="speaker-name">橘 隼人</h3>
+            <span class="speaker-role-tag">元ゲーム開発者</span>
+          </div>
+          <p class="speaker-bio">あらゆる事象をゲームシステムとプレイヤー心理から解剖。「セーブデータの書き換え」と「攻略ネタバレ動画」という仕様の違いをドライに見抜く。</p>
+        </article>
+
+        <article class="speaker-profile">
+          <div class="speaker-profile-head">
+            <h3 class="speaker-name">篠原 恵理</h3>
+            <span class="speaker-role-tag">認知神経科学者</span>
+          </div>
+          <p class="speaker-bio">人間の脳がいかに現実や記憶を再構築し、錯覚やバイアスを生むかを探求。過去修正がもたらす「現在の人格の喪失」を鋭く指摘する。</p>
+        </article>
+
+        <article class="speaker-profile">
+          <div class="speaker-profile-head">
+            <h3 class="speaker-name">ハインリヒ・シュミット</h3>
+            <span class="speaker-role-tag">歴史学者</span>
+          </div>
+          <p class="speaker-bio">東ドイツ時代を経験した近現代史の研究者。予言回避の悲劇や記憶の書き換えを見つめてきたからこそ、「止まった時間を救う悔恨」の重みも知る。</p>
+        </article>
+
+        <article class="speaker-profile">
+          <div class="speaker-profile-head">
+            <h3 class="speaker-name">慧海（えかい）</h3>
+            <span class="speaker-role-tag">現代の禅僧</span>
+          </div>
+          <p class="speaker-bio">地方の古寺で坐禅会や人生相談を続ける。過去への後悔も未来への保証も、どちらも「今ここ」への不安が生む執着であると静かにほどく。</p>
+        </article>
+      </div>
+
+      <div class="filter-toolbar" role="region" aria-label="発言者ハイライト操作">
+        <span class="jp-label">読み方ガイド：特定の語り手の主張を全章を通してハイライトして追うこともできます</span>
+        <div class="filter-buttons">
+          <button type="button" class="btn-kiln is-active" aria-pressed="true" onclick="highlightSpeaker('all', this)">全員を表示（標準）</button>
+          <button type="button" class="btn-kiln" aria-pressed="false" onclick="highlightSpeaker('yuki', this)">ユウキ</button>
+          <button type="button" class="btn-kiln" aria-pressed="false" onclick="highlightSpeaker('noah', this)">ノア・アダムス</button>
+          <button type="button" class="btn-kiln" aria-pressed="false" onclick="highlightSpeaker('tachibana', this)">橘 隼人</button>
+          <button type="button" class="btn-kiln" aria-pressed="false" onclick="highlightSpeaker('shinohara', this)">篠原 恵理</button>
+          <button type="button" class="btn-kiln" aria-pressed="false" onclick="highlightSpeaker('schmidt', this)">シュミット</button>
+          <button type="button" class="btn-kiln" aria-pressed="false" onclick="highlightSpeaker('ekai', this)">慧海</button>
+        </div>
+        <div id="filter-status" class="filter-status-note" aria-live="polite">現在、全6名の対話を標準表示しています。</div>
+      </div>
+    </section>
+
+    <!-- THEME 1 -->
+    <section class="chapter-section reveal-on-scroll" aria-labelledby="theme-1-heading">
+      <div class="chapter-header">
+        <span class="mono-code">THEME 01 // FIRST PRINCIPLES</span>
+        <h2 id="theme-1-heading" class="chapter-title">その選択は「何を変える権限」なのか――仕様と記憶の前提を問う</h2>
+        <p class="chapter-subhead">「介入できる過去」と「見るだけの未来」、その非対称な仕組みを解剖する</p>
+      </div>
+
+      <div class="editor-prompt">
+        <span class="editor-prompt-role">編集部からの問いかけ</span>
+        <p>「過去の後悔を1つだけやり直す」ことと、「10年後の様子を5分間だけ覗き見する」こと。どちらも1回限りの特別な機会ですが、私たちが手にする権限の性質はまったく異なります。まずは率直な迷いから出発し、それぞれの選択肢が持つ仕組みと前提を整理してみましょう。</p>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="speech-card" data-speaker="yuki">
+          <div class="speech-meta">
+            <h3 class="speech-speaker">ユウキ</h3>
+            <span class="speech-affiliation">大学1年生・生活者の視点</span>
+            <span class="speech-angle">素朴な恐れと迷い</span>
+          </div>
+          <div class="speech-body">
+            <blockquote>「最初から一番迷ってしまうんですけど、私はどっちも怖くて決めきれないです……。だって、もし『過去のやり直し』を選んで、あの時言えなかった一言をやり直してスッキリしたとしても、そのせいで今の友達と出会えなくなったりしたらどうしようって不安になりますし……。かといって『10年後を覗く』方を選んで、5分間だけ未来の自分を見たときに、もし全然笑ってなくて暗い部屋に一人でいたら、今の自分の方向性が間違ってるって突きつけられるみたいで、今日からどうやって生きればいいか分からなくなりそうで……。この2つって、どちらのほうが失敗しないんでしょうか……？」</blockquote>
+          </div>
+        </article>
+
+        <article class="speech-card" data-speaker="noah">
+          <div class="speech-meta">
+            <h3 class="speech-speaker">ノア・アダムス</h3>
+            <span class="speech-affiliation">未来学者</span>
+            <span class="speech-angle">未来は最強のGPS</span>
+          </div>
+          <div class="speech-body">
+            <blockquote>「ユウキさん、迷う必要はありません！圧倒的に『10年後を覗く』一択ですよ。想像してみてください。過去というのはすでに完了したデータに過ぎません。たった1つの引っかかりを消してスッキリしたところで、その先の10年間に新しい後悔が生まれない保証はどこにもないんです。でも、10年後の5分間という未来データは違います。これは未来から現在への最強のフィードバック・ループですよ！もし未来の自分が笑っていたら『今の方向性でOKだ！』という確信が得られますし、たとえ暗い顔をしていたとしても『見たら変えたくなるかも』という懸念こそが最大の価値なんです。今から10年かけて軌道修正する時間が丸ごと残されているんですから。人生のナビゲーションに最新のGPSを搭載するようなものですよ。」</blockquote>
+          </div>
+        </article>
+
+        <article class="speech-card" data-speaker="tachibana">
+          <div class="speech-meta">
+            <h3 class="speech-speaker">橘 隼人</h3>
+            <span class="speech-affiliation">元ゲーム開発者</span>
+            <span class="speech-angle">介入権 vs 観測権</span>
+          </div>
+          <div class="speech-body">
+            <blockquote>「ノアさん、それはちょっと楽観的すぎますね。システム仕様の観点から分解しましょう。この二択は、プレイヤーに与えられる権限が根本的に違います。『過去をやり直す』は、確定済みのセーブデータに1回だけ介入できる『アクション（書き換え権限）』です。一方、『10年後を覗く』は、行動介入ゼロの『5分間の攻略ネタバレ映像（観測権限）』に過ぎません。ゲームのネタバレ動画を見て『うわ、このルートバッドエンドだ』と気づいたとして、じゃあ分岐点がどこにあるか映像の5分だけで分かりますか？分からないんですよ。逆に『過去をやり直す』方は、自分の手でパラメータを直接書き換えられる実弾です。ただ、書き換えた瞬間に現在の環境変数まで全部再計算されるリスクがある。つまり『予測不能な再抽選チケット』か『文脈不明の5分間の切り抜き映像』か、という仕様比較になります。」</blockquote>
+          </div>
+        </article>
+
+        <article class="speech-card" data-speaker="shinohara">
+          <div class="speech-meta">
+            <h3 class="speech-speaker">篠原 恵理</h3>
+            <span class="speech-affiliation">認知神経科学者</span>
+            <span class="speech-angle">記憶の再構成と誤認</span>
+          </div>
+          <div class="speech-body">
+            <blockquote>「橘さんのシステム分解に、認知神経科学の視点を重ねてみましょう。私たちが『過去をやり直してスッキリしたい』と願うとき、脳は過去の出来事を固定された事実のように錯覚していますが、実際には記憶は想起するたびに脳が再構築した物語に過ぎません。仮に1つの選択をやり直しても、人間の脳は現状に順応すると別の『もしあの時〜していれば』という反事実的思考を自動的に生成します。つまり『スッキリする』という報酬は一時的な錯覚に終わる可能性が高いのです。一方で、ノアさんが推す『10年後の5分間』にも深刻な認知バイアスが潜んでいます。人間はたった5分の断片映像から、前後の文脈を勝手に補完して過剰な意味づけを行う生き物です。未来の自分が笑っていた理由が『単なるテレビ番組への笑い』であっても、脳は『自分の人生の選択が正しかった証拠だ』と誤認してしまうのではないでしょうか？」</blockquote>
+          </div>
+        </article>
+
+        <article class="speech-card" data-speaker="schmidt">
+          <div class="speech-meta">
+            <h3 class="speech-speaker">ハインリヒ・シュミット</h3>
+            <span class="speech-affiliation">歴史学者</span>
+            <span class="speech-angle">予言回避の皮肉</span>
+          </div>
+          <div class="speech-body">
+            <blockquote>「ふむ……篠原さんの指摘には深く頷かされますな。歴史を振り返れば、人間がいかに『たった1つの過去を修正すれば理想の現在が手に入る』という幻想と、『未来の予言を覗き見れば破滅を避けられる』という傲慢に振り回されてきたかがよく分かります。私は東ドイツ時代を生き、壁が崩壊する前と後で人々の記憶がいかに都合よく書き換えられるかを見てきました。『あの時こうしていれば』という後悔は、現在の不満を正当化するための便利な言い訳に過ぎないことが多いのです。しかし同時に、未来を覗くこともまた危険だ。ギリシャ神話のオイディプス王を引くまでもなく、予言を見た人間は『変えたくなる』衝動に駆られ、その回避行動そのものによって自ら破滅を招き寄せるものです。歴史は繰り返す、とは限りませんが、韻を踏むのです。たった5分の未来映像が、あなたを自由にする保証などどこにあるというのでしょうか？」</blockquote>
+          </div>
+        </article>
+
+        <article class="speech-card" data-speaker="ekai">
+          <div class="speech-meta">
+            <h3 class="speech-speaker">慧海</h3>
+            <span class="speech-affiliation">現代の禅僧</span>
+            <span class="speech-angle">今への不安という共通根</span>
+          </div>
+          <div class="speech-body">
+            <blockquote>「ほう、皆さん随分と『過去』や『未来』という時間の手綱を握りしめておられるようですな。ユウキさんは失敗を恐れて立ち止まり、ノアさんは未来の保証を買いに走り、橘さんは仕様の損得を弾き、篠原さんは脳の錯覚を暴き、シュミットさんは歴史の皮肉を嘆いておられる。しかし、よくよく眺めてみれば、『過去をやり直してスッキリしたい』というのも、『10年後を覗いて今の方向性が合っているか確かめたい』というのも、根っこは全く同じですぞ。どちらも『今この瞬間の不安や不完全さに耐えられない』という心が生み出した執着に過ぎません。過去を消して軽くなろうとする足し算も、未来の答え合わせをして安心しようとする足し算も、一度その手をパッと開いて『不完全なままの今』を引き受けてみれば、案外どちらも要らぬものだと気づくものですよ。」</blockquote>
+          </div>
+        </article>
+      </div>
+
+      <aside class="analysis-panel" aria-label="選択肢の仕様比較表">
+        <div class="analysis-header">
+          <h3 class="analysis-title">対比表：過去修正と未来覗き見の「仕組みの非対称性」</h3>
+          <span class="mono-code">STRUCTURAL COMPARISON</span>
+        </div>
+        <div class="kiln-table-wrap">
+          <table class="kiln-table">
+            <thead>
+              <tr>
+                <th>比較の軸</th>
+                <th>過去をやり直す（介入権）</th>
+                <th>10年後を覗く（観測権）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>与えられる権限</strong></td>
+                <td>確定済みの因果・記憶へ直接書き込む「実弾」</td>
+                <td>行動介入ゼロ、5分間の断片を見る「切り抜き映像」</td>
+              </tr>
+              <tr>
+                <td><strong>期待する効用</strong></td>
+                <td>原因が特定された引っかかりを消し、心を軽くする</td>
+                <td>今の方向性が合っているか、ベクトルを検証する</td>
+              </tr>
+              <tr>
+                <td><strong>認知・心理の罠</strong></td>
+                <td>別の「もし〜していれば」が再び生まれ、錯覚に終わる恐れ</td>
+                <td>5分間の前後の文脈を脳が勝手に補完し、過剰に意味づける</td>
+              </tr>
+              <tr>
+                <td><strong>根本的な代償</strong></td>
+                <td>記憶と因果の再配線による「現在の自己」の変容・消滅</td>
+                <td>見た映像に10年間心を縛られ続ける「自己監視」の息苦しさ</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </aside>
+    </section>
+
+    <!-- THEME 2 -->
+    <section class="chapter-section reveal-on-scroll" aria-labelledby="theme-2-heading">
+      <div class="chapter-header">
+        <span class="mono-code">THEME 02 // HIDDEN COSTS</span>
+        <h2 id="theme-2-heading" class="chapter-title">背中合わせの代償――「現在の自分が消える」か「未来に監視される」か</h2>
+        <p class="chapter-subhead">どちらを選んでも逃れられない、実存的なパラドックスが姿を見せる</p>
+      </div>
+
+      <div class="editor-prompt">
+        <span class="editor-prompt-role">編集部からの問いかけ</span>
+        <p>仕組みが見えてくると、それぞれの選択肢が抱える「重すぎる副作用」が浮かび上がってきます。過去を1点だけピンポイントで直せるとすれば、本当に合理的な選択と言えるのか。そして、10年後の5分間を覗いた人間は、本当に安心して残りの10年を歩めるのでしょうか。対立はさらに深まります。</p>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="speech-card" data-speaker="tachibana">
+          <div class="speech-meta">
+            <h3 class="speech-speaker">橘 隼人</h3>
+            <span class="speech-affiliation">元ゲーム開発者</span>
+            <span class="speech-angle">原因特定済みの精度</span>
+          </div>
+          <div class="speech-body">
+            <blockquote>「ノアさんの『未来データは最強のGPSになる』って主張、ゲームデザインの観点から言わせてもらうと完全に破綻してますよ。10年後の5分間なんて、クリア直前のラストダンジョンでボスと戦ってる映像を5秒だけ見せられるようなもんです。HPが削れてるのを見て『まずい、方向性が間違ってる！』と焦ったところで、10年前のどの分岐フラグを踏み間違えたかなんてデバッグ不能じゃないですか。それなら『あの時こうしていれば』と原因のコードがはっきり特定できている過去の1点をピンポイントで修正する方が、バグ修正としては圧倒的に精度が高いですよ。少なくとも、プレイヤー自身が『ここを直したい』と明確な入力パラメータを持っている分、過去のやり直しの方がはるかに合理的なリソース投資ですね。」</blockquote>
+          </div>
+        </article>
+
+        <article class="speech-card" data-speaker="noah">
+          <div class="speech-meta">
+            <h3 class="speech-speaker">ノア・アダムス</h3>
+            <span class="speech-affiliation">未来学者</span>
+            <span class="speech-angle">ベクトル検証の威力</span>
+          </div>
+          <div class="speech-body">
+            <blockquote>「橘さん、それは人生を『一本道のプログラム』と決めつけた発想ですよ！想像してみてください。10年後の5分間を見る目的は、過去の分岐フラグを特定することじゃありません。今歩んでいる方向性の『ベクトル検証』なんです！たとえば、今の仕事を続けて10年後にボロボロの顔をしていたら、『今の延長線上には望む未来がない』という決定的なアラートになる。それだけで今日から進路を変える十分な理由になるんですよ。逆に、過去のたった1つのバグを直したところで、その先の10年で同じ思考グセの人間が同じ失敗を繰り返すだけです。未来の5分は、過去への後悔というバックミラーを見るのをやめさせ、これからの10年というフロントガラスに視線を向けさせる最強の起爆剤なんですよ！」</blockquote>
+          </div>
+        </article>
+
+        <article class="speech-card" data-speaker="shinohara">
+          <div class="speech-meta">
+            <h3 class="speech-speaker">篠原 恵理</h3>
+            <span class="speech-affiliation">認知神経科学者</span>
+            <span class="speech-angle">現在の人格の消滅</span>
+          </div>
+          <div class="speech-body">
+            <blockquote>「お二人とも前提を見落としています。まず橘さんの『過去のピンポイント修正』ですが、脳科学の観点から言えば、それは事実上の『現在のあなたの消滅』を意味します。人のアイデンティティや価値観は、過去の失敗や後悔を含む記憶ネットワークの総体によって形成されています。最大の後悔を1つ書き換えた瞬間、その後の人生の経験や人間関係がすべて再配線され、結果として『スッキリしたい』と願っていた現在の人格そのものが消えてしまう可能性が高いのです。つまり、報酬を受け取るはずの『今のあなた』が存在しなくなる。これはバグ修正ではなく、別の人格への上書き保存に過ぎないのではないでしょうか？」</blockquote>
+          </div>
+        </article>
+
+        <article class="speech-card" data-speaker="schmidt">
+          <div class="speech-meta">
+            <h3 class="speech-speaker">ハインリヒ・シュミット</h3>
+            <span class="speech-affiliation">歴史学者</span>
+            <span class="speech-angle">魂の棘と最後の救済</span>
+          </div>
+          <div class="speech-body">
+            <blockquote>「篠原さんの言う通り、過去の修正は『現在の自己の否定』という重い代償を伴いますな。しかし、だからといってノアさんのように『未来を見れば前向きに軌道修正できる』と言い切れるほど、人間は合理的な生き物ではありません。私は東ドイツで、体制の未来を予見しようとして疑心暗鬼に陥り、隣人さえ信じられなくなった人々を嫌というほど見てきました。また歴史上、たった1つの過去の過ち――『あの時、家族を守れなかった』『あの時、沈黙を選んでしまった』という悔恨に一生心を食い潰され、今日を生きることさえできなくなった人間も無数にいるのです。人格が変わるリスクを負ってでも、その魂の棘を抜かなければ一歩も前に進めない人間にとって、過去のやり直しは単なるデータの書き換えではなく、生きるための最後の救済になり得るというのでしょうか？」</blockquote>
+          </div>
+        </article>
+
+        <article class="speech-card" data-speaker="yuki">
+          <div class="speech-meta">
+            <h3 class="speech-speaker">ユウキ</h3>
+            <span class="speech-affiliation">大学1年生・生活者の視点</span>
+            <span class="speech-angle">10年間の自己監視</span>
+          </div>
+          <div class="speech-body">
+            <blockquote>「あの、すみません……お話を聞いていて、ますます頭がこんがらがってきました……。篠原さんの言うみたいに、過去をやり直したら『今の私』じゃなくなって、今の友達との思い出まで消えちゃうかもしれないなんて怖すぎます……。でも、ノアさんの言う『10年後を覗く』方も、テーマにあるみたいに『見たら変えたくなるかも』ってことは、結局未来を見ても『このままで大丈夫！』って安心できる人なんてほとんどいないんじゃないでしょうか……？だって、笑ってる未来を見たら『油断したらこの未来が消えるかも』って怖くなるし、暗い未来を見たら『絶対変えなきゃ！』って焦るわけですよね？それって、未来を覗いた瞬間に、これから10年間ずっとその5分間の映像に監視されながら生きるみたいで、すごく息苦しくないですかね……？」</blockquote>
+          </div>
+        </article>
+
+        <article class="speech-card" data-speaker="ekai">
+          <div class="speech-meta">
+            <h3 class="speech-speaker">慧海</h3>
+            <span class="speech-affiliation">現代の禅僧</span>
+            <span class="speech-angle">外側の魔法への依存</span>
+          </div>
+          <div class="speech-body">
+            <blockquote>「ほう、ユウキさんが一番核心を突きましたな。『見たら変えたくなるかも』と最初から分かっている未来を覗こうとするのも、『消せばスッキリするはず』と信じ込んで過去をいじろうとするのも、どちらも『今の自分をまるで信用できていない』証拠ですぞ。ノアさんは未来の映像を羅針盤と呼び、橘さんは過去の修正をバグ直しと呼びましたが、どちらも『外側の魔法のチケット』に自分の人生の舵を丸投げしている点では同じ穴の狢です。シュミットさんが仰るような魂の棘も、それを無理やり引き抜けば別の傷口が開くだけ。未来の5分を覗いて一喜一憂するのも、心の自由を自ら手放すようなものですよ。」</blockquote>
+          </div>
+        </article>
+      </div>
+
+      <figure class="turning-quote">
+        <p>「笑ってる未来を見たら『油断したらこの未来が消えるかも』って怖くなるし、暗い未来を見たら『絶対変えなきゃ！』って焦るわけですよね？それって、未来を覗いた瞬間に、これから10年間ずっとその5分間の映像に監視されながら生きるみたいで、すごく息苦しくないですかね……？」</p>
+        <footer>―― ユウキ（未来観測が安心ではなく「10年間の自己呪縛」を生む矛盾を突いた言葉）</footer>
+      </figure>
+
+      <!-- Interactive Paradox Explorer -->
+      <div class="analysis-panel" aria-label="ジレンマ構造の解説切り替え">
+        <div class="analysis-header">
+          <h3 class="analysis-title">構造解剖：2つの選択が抱える「パラドックスの連鎖」</h3>
+          <div class="paradox-controls">
+            <button type="button" id="btn-paradox-past" class="btn-kiln is-active" aria-pressed="true" onclick="switchParadox('past')">過去修正：自己消滅の罠</button>
+            <button type="button" id="btn-paradox-future" class="btn-kiln" aria-pressed="false" onclick="switchParadox('future')">未来覗き見：自己監視の罠</button>
+          </div>
+        </div>
+        <div id="paradox-stage" class="paradox-stage">
+          <!-- Populated dynamically / starts with Past paradox cleanly -->
+          <div class="paradox-steps" id="paradox-steps">
+            <div class="paradox-step">
+              <strong>1. 動機：今の苦痛を消したい</strong>
+              <span>「あの時こうしていれば」という後悔の1点を書き換えて、現在の心を軽くしたいと願う。</span>
+            </div>
+            <div class="paradox-step">
+              <strong>2. 作用：記憶と因果の再配線</strong>
+              <span>失敗とそこから得た学び・人間関係が丸ごと書き換わり、別ルートを歩んだ記憶ネットワークが生成される。</span>
+            </div>
+            <div class="paradox-step is-risk">
+              <strong>3. 帰結：報酬を受け取る「現在の私」の消滅</strong>
+              <span>スッキリしたかったはずの現在の人格が別の人格へ上書きされ、喜びを受け取る主体そのものが失われる。</span>
+            </div>
+          </div>
+          <div id="paradox-svg-box">
+            <svg viewBox="0 0 320 200" width="100%" height="185" role="img" aria-label="自己消滅リスクの連鎖図">
+              <rect x="4" y="4" width="312" height="192" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <circle cx="62" cy="100" r="26" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="62" y="104" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface)">過去</text>
+              <path d="M 88 100 Q 150 40 246 56" fill="none" stroke="var(--tertiary)" stroke-width="2"/>
+              <path d="M 88 100 Q 150 155 246 144" fill="none" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <circle cx="256" cy="56" r="26" fill="var(--tertiary)"/>
+              <text x="256" y="60" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-primary)">別人の今</text>
+              <circle cx="256" cy="144" r="26" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <text x="256" y="148" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">元の自分</text>
+              <text x="165" y="34" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--tertiary)">記憶ネットワークの再配線</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THEME 3 -->
+    <section class="chapter-section reveal-on-scroll" aria-labelledby="theme-3-heading">
+      <div class="chapter-header">
+        <span class="mono-code">THEME 03 // CONDITIONS & LIMITS</span>
+        <h2 id="theme-3-heading" class="chapter-title">使い分けの境界線――「緊急治療」か「仮説の偵察」か、あるいは手放す自由か</h2>
+        <p class="chapter-subhead">人生のどの状態にあるかによって逆転する価値と、人間が陥る自己診断の盲点</p>
+      </div>
+
+      <div class="editor-prompt">
+        <span class="editor-prompt-role">編集部からの問いかけ</span>
+        <p>双方に致命的とも言えるリスクがあるならば、このカードが本当に人の助けになるのはどのような状況なのでしょうか。過去のやり直しを肯定できる境界線と、未来の5分間に縛られずに済む条件、そして「そもそも自分はどちらを選ぶべき状態なのか」を正しく見極められるのかという根源的な問いへと踏み込みます。</p>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="speech-card" data-speaker="schmidt">
+          <div class="speech-meta">
+            <h3 class="speech-speaker">ハインリヒ・シュミット</h3>
+            <span class="speech-affiliation">歴史学者</span>
+            <span class="speech-angle">蘇生のための緊急治療</span>
+          </div>
+          <div class="speech-body">
+            <blockquote>「前回の議論を踏まえ、私は『過去のやり直し』が正当化される境界線について深く考えてみました。もしその選択が単なる『あの時別の株を買っていれば』『別の会社に入っていれば』という損得の心残りであるなら、過去をいじるのは愚の骨頂です。しかし、歴史の荒波の中で、たった一つの決断の遅れによって大切な人を喪い、それ以来『自分の時計が完全に止まってしまった』人間が存在するのも事実です。過去の修正というカードは、未来を豊かにするための道具ではなく、時間が止まった人間を再び現在へと蘇生させるための『緊急治療』としてのみ、初めてその重い代償に見合う価値を持つのではないでしょうか。」</blockquote>
+          </div>
+        </article>
+
+        <article class="speech-card" data-speaker="noah">
+          <div class="speech-meta">
+            <h3 class="speech-speaker">ノア・アダムス</h3>
+            <span class="speech-affiliation">未来学者</span>
+            <span class="speech-angle">仮説データとしての未来</span>
+          </div>
+          <div class="speech-body">
+            <blockquote>「シュミットさんの『緊急治療』という定義、すごく納得感があります！そして、それと対比する形で『10年後を覗く』価値もはっきり見えますよ。ユウキさんが先ほど『未来を見たら10年間ずっと映像に監視されて息苦しくないか？』と鋭い指摘をしてくれましたよね。確かに、未来の5分を『変えられない運命の答え合わせ』として見るから苦しくなるんです。そうではなく、10年後の自分の表情や周りの環境を『今の自分の習慣が作り出す一つのシミュレーション結果（仮説データ）』としてクールに受け取る覚悟がある人なら、5分間の観測は最高の戦略ツールになります。笑っていれば自信を加速させ、疲れていれば今日から舵を切る。未来を恐れるのではなく、データとして使いこなすんです。」</blockquote>
+          </div>
+        </article>
+
+        <article class="speech-card" data-speaker="tachibana">
+          <div class="speech-meta">
+            <h3 class="speech-speaker">橘 隼人</h3>
+            <span class="speech-affiliation">元ゲーム開発者</span>
+            <span class="speech-angle">現在状態による使い分け</span>
+          </div>
+          <div class="speech-body">
+            <blockquote>「なるほど、お二人の話をシステム仕様として統合すると、この二択は『プレイヤーの現在ステータスによる使い分け』ってことですね。非常にロジカルです。つまり、過去の後悔というデバフ（状態異常）が重すぎて行動不能になっているプレイヤーにとっては、『過去のやり直し』というセーブデータ復元＆再構築スキルが唯一の打開策になる。一方で、現状のHPは十分にあって、ただ『この育成ルートで合っているか』と迷っているプレイヤーにとっては、『10年後の覗き見』という偵察スキルの方がはるかに効率的ですよ。バグを抱えたまま進むか、未踏のマップを偵察するか。自分が今どちらの段階にいるかで、カードの期待値が真逆に逆転するわけです。」</blockquote>
+          </div>
+        </article>
+
+        <article class="speech-card" data-speaker="shinohara">
+          <div class="speech-meta">
+            <h3 class="speech-speaker">篠原 恵理</h3>
+            <span class="speech-affiliation">認知神経科学者</span>
+            <span class="speech-angle">自己診断バイアスの盲点</span>
+          </div>
+          <div class="speech-body">
+            <blockquote>「橘さんの『現在ステータスによる使い分け』は明快ですが、認知神経科学の視点から一つ致命的な問題を指摘せざるを得ません。それは『人間は自分がどちらのステータスにいるのかを正確に自己診断できない』という点です。脳には『現在の不満の原因を過去の特定の出来事に帰属させやすい』というバイアスがあります。本当は単なる現在の迷いに過ぎないのに、『あの過去さえ直せば自分は救われる』と錯覚して過去の修正カードを切り、結果として現在の大切な記憶や人間関係まで破壊してしまうリスクが極めて高いのです。逆に、未来を『クールな仮説データ』として受け止められるほど感情と認知を切り離せる人間が、果たしてどれほど存在するでしょうか？」</blockquote>
+          </div>
+        </article>
+
+        <article class="speech-card" data-speaker="ekai">
+          <div class="speech-meta">
+            <h3 class="speech-speaker">慧海</h3>
+            <span class="speech-affiliation">現代の禅僧</span>
+            <span class="speech-angle">使わずに手放す贅沢</span>
+          </div>
+          <div class="speech-body">
+            <blockquote>「ほう、皆さん随分と『どうすればこの1回限りのカードを賢く使いこなせるか』と腕まくりをしておられますな。緊急治療だの、偵察スキルだの、いやはや見事な理屈です。しかし、立ち止まって考えてみなさい。『この1回を絶対に失敗しまい』『最も効率よく使おう』と力めば力むほど、あなたはその魔法のチケットに心を縛られ、肝心の『今日という一日』を疎かにすることになりますぞ。私から見れば、過去を直す権利も、未来を覗く権利も、どちらも手に入れた瞬間に『使わずにそっと引き出しの奥へ仕舞う』のが一番の贅沢で、一番心が自由になる使い方かもしれませんな。」</blockquote>
+          </div>
+        </article>
+
+        <article class="speech-card" data-speaker="yuki">
+          <div class="speech-meta">
+            <h3 class="speech-speaker">ユウキ</h3>
+            <span class="speech-affiliation">大学1年生・生活者の視点</span>
+            <span class="speech-angle">理屈を超えた問いかけ</span>
+          </div>
+          <div class="speech-body">
+            <blockquote>「『治療としての過去』と『偵察としての未来』っていう整理、すごく分かりやすかったです……！でも、篠原さんの言う『自分がどっちの状態か勘違いしちゃうかも』っていうのも、慧海さんの『使わないのが一番自由かも』っていうのも、どっちも図星すぎて胸が痛いです……。あの、ここまで理屈や仕組みをたくさん伺ってきたんですけど、もし本当にこの『1回だけ使えるチケット』が目の前にポンって置かれたとしたら、専門家の皆さんは『理屈の上での最適解』じゃなくて、ご自身の本音としてどっちを選ばれますか……？それとも、やっぱり使わないんでしょうか……？」</blockquote>
+          </div>
+        </article>
+      </div>
+
+      <figure class="turning-quote">
+        <p>「過去の修正というカードは、未来を豊かにするための道具ではなく、時間が止まった人間を再び現在へと蘇生させるための『緊急治療』としてのみ、初めてその重い代償に見合う価値を持つのではないでしょうか。」</p>
+        <footer>―― ハインリヒ・シュミット（「過去修正」に倫理的・実存的な存在意義を取り戻した再定義）</footer>
+      </figure>
+    </section>
+
+    <!-- THEME 4 -->
+    <section class="chapter-section reveal-on-scroll" aria-labelledby="theme-4-heading">
+      <div class="chapter-header">
+        <span class="mono-code">THEME 04 // PERSONAL VERDICT</span>
+        <h2 id="theme-4-heading" class="chapter-title">理屈を超えた本音の決断――6人が選んだ「それぞれの1枚」</h2>
+        <p class="chapter-subhead">専門家の看板を下ろし、一人称の生き様としてチケットに向き合ったとき</p>
+      </div>
+
+      <div class="editor-prompt">
+        <span class="editor-prompt-role">編集部からの問いかけ</span>
+        <p>「あなた自身なら、本音ではどちらを選びますか」。ユウキさんの真っ直ぐな問いに、それまで分析と論理を交わしてきた5人の専門家も、自身の人生と価値観を懸けた一人称の答えを語りました。その先に立ち現れた、全員が頷いた着地点とは何だったのでしょうか。</p>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="speech-card" data-speaker="noah">
+          <div class="speech-meta">
+            <h3 class="speech-speaker">ノア・アダムス</h3>
+            <span class="speech-affiliation">未来学者</span>
+            <span class="speech-verdict-badge verdict-future">選択：10年後を覗く</span>
+          </div>
+          <div class="speech-body">
+            <blockquote>「ユウキさんの直球の質問、最高ですね！私自身の本音で答えるなら、迷わず『10年後を覗く』を選びます。だって想像してみてください、これまでの失敗や後悔も全部含めて、今の私が作られているんです。過去を1ミリでも書き換えたら、今の仲間も、今のワクワクする挑戦も消えてしまうかもしれない。そんなのもったいなさすぎますよ！それなら、10年後の自分が笑っているか、どんな新しい景色の中にいるかを5分間だけ覗いて、『よし、今の方向性でさらにアクセルを踏もう！』って今日のエネルギーに変えたいですね。」</blockquote>
+          </div>
+        </article>
+
+        <article class="speech-card" data-speaker="tachibana">
+          <div class="speech-meta">
+            <h3 class="speech-speaker">橘 隼人</h3>
+            <span class="speech-affiliation">元ゲーム開発者</span>
+            <span class="speech-verdict-badge verdict-future">選択：10年後を覗く</span>
+          </div>
+          <div class="speech-body">
+            <blockquote>「俺も自分の本音で選ぶなら『10年後を覗く』ですね。理由はシンプルで、過去を書き換えて今の自分の記憶やスキル、経験値がリセットされるのは、システム仕様上『セーブデータの破損』と同じだからです。ここまで積み上げてきたパラメータを失うリスクは高すぎますよ。それに対して、10年後の5分間はリスクゼロの偵察データです。たとえ5分の切り抜きで前後の文脈が分からなくても、『10年後に自分がどんな環境にいるか』という断片情報さえ手に入れば、今の攻略ルートを微調整する十分なヒントになりますからね。」</blockquote>
+          </div>
+        </article>
+
+        <article class="speech-card" data-speaker="shinohara">
+          <div class="speech-meta">
+            <h3 class="speech-speaker">篠原 恵理</h3>
+            <span class="speech-affiliation">認知神経科学者</span>
+            <span class="speech-verdict-badge verdict-future">選択：10年後を覗く</span>
+          </div>
+          <div class="speech-body">
+            <blockquote>「私も『10年後を覗く』を選びます。脳科学者として、過去の記憶ネットワークを書き換えることは、現在の『私』という意識の連続性を自ら断ち切る行為に等しく、どうしても受け入れられません。たとえ後悔が消えても、それを喜ぶはずの現在の私が消えてしまっては本末転倒です。それならば、10年後の5分間を覗いて、その断片映像に対して自分の脳がどのようなバイアスや感情反応を起こすのかを冷静に観察したいですね。『見たら変えたくなる』という衝動さえも、自分が今本当に望んでいる方向性を知るための貴重なデータになるのではないでしょうか？」</blockquote>
+          </div>
+        </article>
+
+        <article class="speech-card" data-speaker="schmidt">
+          <div class="speech-meta">
+            <h3 class="speech-speaker">ハインリヒ・シュミット</h3>
+            <span class="speech-affiliation">歴史学者</span>
+            <span class="speech-verdict-badge verdict-past">選択：過去をやり直す</span>
+          </div>
+          <div class="speech-body">
+            <blockquote>「ふむ……皆さんが『今の自分を失いたくない』と未来を選ぶ中、私はあえて『過去のやり直し』を選びましょう。歴史を学ぶ者として、未来の予言を覗き見る傲慢さはどうしても戒めたいのです。そして何より、人は長く生きていれば、どれほど理屈で納得しようとしても、たった一つだけ『あの時、大切な人を傷つけたまま修復できなかった』という消えない悔恨を抱えることがあるものです。今の私が別人になる代償を払ってでも、あるいは歴史の歯車が狂うリスクを負ってでも、そのたった一つの痛みだけをやり直したい――人間の弱さと言われようと、それが私の偽らざる本音ですな。」</blockquote>
+          </div>
+        </article>
+
+        <article class="speech-card" data-speaker="ekai">
+          <div class="speech-meta">
+            <h3 class="speech-speaker">慧海</h3>
+            <span class="speech-affiliation">現代の禅僧</span>
+            <span class="speech-verdict-badge verdict-future">選択：10年後を覗く</span>
+          </div>
+          <div class="speech-body">
+            <blockquote>「ほう、皆さん見事に腹が決まりましたな。今の自分を愛おしむ者は未来を覗き、どうしても消えぬ痛みを抱える者は過去を直す。どちらも人間らしい、実に立派な決断ですぞ。ちなみに拙僧は、あえて『10年後を覗く』を選びましょう。ただし、未来の自分が笑っていようが、泣いていようが、『なるほど、10年後はそうなるか』と茶を飲んで笑い飛ばし、何一つ変えようとせずに今日を生きるために使いますよ。未来を見て一喜一憂せず、ただ今の歩みを味わうための5分間――それならば、覗いてみるのも一興ですな。」</blockquote>
+          </div>
+        </article>
+
+        <article class="speech-card" data-speaker="yuki">
+          <div class="speech-meta">
+            <h3 class="speech-speaker">ユウキ</h3>
+            <span class="speech-affiliation">大学1年生・生活者の視点</span>
+            <span class="speech-verdict-badge verdict-synthesis">気づき：10年後を覗く</span>
+          </div>
+          <div class="speech-body">
+            <blockquote>「あの……皆さんのお話を聞いていて、なんだかすごく霧が晴れた気がします……！結局、『過去をやり直す』か『10年後を覗く』かって、どっちが正解かのクイズじゃなくて、『今の自分をそのまま大切にしたいか（未来派）』と、『今の自分を変えてでも消したい後悔があるか（過去派）』っていう、自分の本心を映す鏡だったんですね……！私、最初はどっちも怖くて決められなかったんですけど、今の友達や大学生活を消したくないって思った時点で、自分の中ではもう答えが出てたみたいです。本当にありがとうございました……！」</blockquote>
+          </div>
+        </article>
+      </div>
+
+      <aside class="analysis-panel" aria-label="6人の最終選択分布">
+        <div class="analysis-header">
+          <h3 class="analysis-title">最終選択の分布：5名が未来を、1名が過去を選んだ理由</h3>
+          <span class="mono-code">FINAL DECISION // 5 : 1</span>
+        </div>
+        <div class="verdict-chart">
+          <div class="verdict-bar-track" role="img" aria-label="10年後を覗くが5名、過去をやり直すが高齢歴史学者1名">
+            <div class="verdict-bar-future">10年後を覗く（5名：ノア / 橘 / 篠原 / 慧海 / ユウキ）</div>
+            <div class="verdict-bar-past">1名</div>
+          </div>
+          <div class="verdict-axis-grid">
+            <div class="washi-card is-moss">
+              <span class="mono-code">FUTURE ORIENTED (5/6)</span>
+              <h4 class="washi-card-title">「今の経験と連続性を失いたくない」</h4>
+              <p>失敗も後悔も今の自分を形作る一部であり、現在の大切なつながりを手放さずに前へ進むための確認・観察として未来を覗く選択。</p>
+            </div>
+            <div class="washi-card is-cinnabar">
+              <span class="mono-code">PAST ORIENTED (1/6)</span>
+              <h4 class="washi-card-title">「今の自分が消えても救いたい悔恨がある」</h4>
+              <p>損得の計算ではなく、時間が止まるほどの深い傷や大切な人への痛みを癒やすために、現在の自己を差し出してでも選び直す決断。</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- SUMMARY / EPILOGUE -->
+    <section class="chapter-section reveal-on-scroll" aria-labelledby="summary-heading">
+      <div class="chapter-header">
+        <span class="mono-code">EPILOGUE & INSIGHTS</span>
+        <h2 id="summary-heading" class="chapter-title">議論の総括――二択の先に見えた「4つの本質」</h2>
+        <p class="chapter-subhead">どちらのチケットを選ぶかを決めるのは、魔法ではなく使い手自身の「今」</p>
+      </div>
+
+      <p class="lede-prose">
+        4つの論点を巡る対話を通じて、当初は単なる好みの問題に見えた二択は、私たち自身の時間感覚と自己肯定のあり方を映し出す「自己認識の鏡」へと姿を変えました。議論全体から導き出された4つの重要な視座を整理します。
+      </p>
+
+      <div class="insights-grid">
+        <article class="washi-card">
+          <span class="insight-num">INSIGHT 01</span>
+          <h3 class="washi-card-title">過去を変えることは、現在の自分を書き換えることと表裏一体</h3>
+          <p>「あの時こうしていれば」という後悔は、今の自分の人格や人間関係を支える土台の一部でもあります。過去を修正してスッキリする選択は、現在の自分が別人へと再配線される代償と切り離せません。</p>
+        </article>
+
+        <article class="washi-card">
+          <span class="insight-num">INSIGHT 02</span>
+          <h3 class="washi-card-title">未来を覗く価値は「運命の確認」ではなく「仮説の検算」</h3>
+          <p>10年後の5分間を「変えられない答え合わせ」として見れば、良い映像でも悪い映像でも心に呪縛がかかります。「今の習慣を続けた場合のシミュレーション」として受け止めて初めて、今日を変える羅針盤になります。</p>
+        </article>
+
+        <article class="washi-card">
+          <span class="insight-num">INSIGHT 03</span>
+          <h3 class="washi-card-title">どちらを選ぶか想像するだけで、本心に気づける</h3>
+          <p>魔法のチケットが存在しなくても、「今の自分が消えてでもやり直したい過去があるか」「今の自分を肯定したまま先を見たいか」と自問すること自体が、現在の幸福度と未処理の課題を映す自己診断になります。</p>
+        </article>
+
+        <article class="washi-card">
+          <span class="insight-num">INSIGHT 04</span>
+          <h3 class="washi-card-title">最も自由な使い方は「チケットに舵を預けないこと」</h3>
+          <p>過去や未来という外側の特効薬に頼り切るのではなく、不完全なままの「今日という一日」を自分の足で歩く主権を手放さない姿勢こそが、後悔を減らし未来を拓く唯一の確実な方法です。</p>
+        </article>
+      </div>
+
+      <div class="washi-card is-cinnabar" style="max-width: 72ch;">
+        <span class="mono-code">OPEN HORIZON // 議論の死角として残された視点</span>
+        <h3 class="washi-card-title">個人の選択が「他者の人生」に触れるとき</h3>
+        <p>本座談会では主に「個人のアイデンティティと心の納得」に焦点を当てましたが、もし自分の過去を書き換えた結果、家族やパートナー、子どもなど「他者の幸福な現在」まで変わってしまうとしたらどうでしょうか。また、20代・50代・80代と残り時間の感覚が変わるにつれて、この天秤はどう傾くのか――そこにはまだ深い探究の余地が残されています。</p>
+      </div>
+    </section>
+
+    <!-- NEXT STEP / INTERACTIVE SELF-REFLECTION MIRROR -->
+    <section class="chapter-section reveal-on-scroll" aria-labelledby="next-step-heading">
+      <div class="chapter-header">
+        <span class="mono-code">NEXT STEP // SELF-REFLECTION MIRROR</span>
+        <h2 id="next-step-heading" class="chapter-title">読者への問いかけ――あなた自身の「鏡」を覗いてみる</h2>
+        <p class="chapter-subhead">3つの質問から今の現在地を確かめ、今日からできる実践へつなげる</p>
+      </div>
+
+      <div class="mirror-tool" role="region" aria-labelledby="mirror-tool-title">
+        <div>
+          <span class="mono-code">INTERACTIVE DIAGNOSTIC</span>
+          <h3 id="mirror-tool-title" class="washi-card-title" style="margin-bottom: var(--space-xs);">もし今、あなたの机に「1回限りのチケット」が置かれていたら</h3>
+          <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.9375rem;">
+            座談会で浮かび上がった3つの軸について、今の直感に近いものを選んでみてください。あなた自身の現在地に応じた「日常への実践ステップ」が表示されます。
+          </p>
+        </div>
+
+        <div class="mirror-question-group">
+          <span class="mirror-question-label">問い1：頭から離れない過去の引っかかりを思い浮かべたとき、どう感じますか？</span>
+          <div class="mirror-options" id="q1-options">
+            <button type="button" class="mirror-option-btn" aria-pressed="false" onclick="setMirrorAnswer('q1', 'keep', this)">今の大切な縁や学びが消えるなら、過去は変えたくない</button>
+            <button type="button" class="mirror-option-btn" aria-pressed="false" onclick="setMirrorAnswer('q1', 'heal', this)">今の自分が変わってでも、どうしてもやり直したい痛みがある</button>
+          </div>
+        </div>
+
+        <div class="mirror-question-group">
+          <span class="mirror-question-label">問い2：10年後の5分間を見る機会があったら、何を受け取りたいですか？</span>
+          <div class="mirror-options" id="q2-options">
+            <button type="button" class="mirror-option-btn" aria-pressed="false" onclick="setMirrorAnswer('q2', 'verify', this)">今の習慣や方向性が合っているか、仮説の検算をしたい</button>
+            <button type="button" class="mirror-option-btn" aria-pressed="false" onclick="setMirrorAnswer('q2', 'free', this)">見ることで焦りたくないので、映像には縛られずにいたい</button>
+          </div>
+        </div>
+
+        <div class="mirror-question-group" style="border-bottom: none; padding-bottom: 0;">
+          <span class="mirror-question-label">問い3：今この瞬間のあなたにとって、一番しっくりくる姿勢はどれですか？</span>
+          <div class="mirror-options" id="q3-options">
+            <button type="button" class="mirror-option-btn" aria-pressed="false" onclick="setMirrorAnswer('q3', 'past_heal', this)">立ち止まった心の時計を、もう一度動かし直したい</button>
+            <button type="button" class="mirror-option-btn" aria-pressed="false" onclick="setMirrorAnswer('q3', 'future_scout', this)">今の自分を肯定したまま、進む先の方角を確かめたい</button>
+            <button type="button" class="mirror-option-btn" aria-pressed="false" onclick="setMirrorAnswer('q3', 'drawer', this)">チケットは引き出しに仕舞い、不完全な今日を味わいたい</button>
+          </div>
+        </div>
+
+        <div id="mirror-result" class="mirror-result-box" aria-live="polite">
+          <span class="mono-code">MIRROR REFLECTION</span>
+          <h4 id="mirror-result-title" class="mirror-result-heading">3つの問いを選ぶと、あなたの現在地がここに映し出されます</h4>
+          <p id="mirror-result-body" style="margin: 0; color: var(--on-surface-variant);">
+            直感で選んだ答えが、そのまま今のあなたが一番大切にしている時間軸を教えてくれます。どの選択肢を選んでも、下にある「日常への3つの実践」から今すぐ試せる一歩が見つかります。
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <div class="chapter-header" style="margin-bottom: var(--space-md);">
+          <span class="mono-code">ACTIONABLE PRACTICES</span>
+          <h3 class="analysis-title">日常へ持ち帰る3つの実践</h3>
+        </div>
+        <ol class="action-plan-list">
+          <li class="action-plan-item" id="action-1">
+            <span class="mono-code">ACTION 01</span>
+            <h4>「過去の引っかかり」の棚卸し</h4>
+            <p>頭から離れない後悔を1つ紙に書き出し、「もしそれを消したら、今の大切な人間関係や学びも消えるとしたら、それでも消したいか？」と自問します。答えが「いいえ」なら、その過去は現在の自分を支える経験値として役割を終えたと判断し、そっと手放します。</p>
+          </li>
+          <li class="action-plan-item" id="action-2">
+            <span class="mono-code">ACTION 02</span>
+            <h4>「10年後の火曜日の朝」の擬似シミュレーション</h4>
+            <p>今の生活習慣・仕事・人間関係をそのまま10年間続けた場合、「10年後の火曜日の朝、自分はどんな部屋でどんな表情をしているか」を5分間の映像として具体的に思い描きます。そこに違和感や疲労感があれば、今日できる1つの小さな行動変更へ変換します。</p>
+          </li>
+          <li class="action-plan-item" id="action-3">
+            <span class="mono-code">ACTION 03</span>
+            <h4>迷ったときの「時間軸の切り替えスイッチ」</h4>
+            <p>過去の失敗を引きずって動けない時は「もしやり直せたとして、今の自分が消えてもいいのか？」と問いかけて現在を肯定し、将来の不安で迷う時は「10年後の自分が今の自分を見たら何と言うか？」と視座を未来へ移して一歩を決めます。</p>
+          </li>
+        </ol>
+      </div>
+
+      <div>
+        <div class="chapter-header" style="margin-bottom: var(--space-md);">
+          <span class="mono-code">FURTHER INQUIRY</span>
+          <h3 class="analysis-title">さらに深めるための「次なる3つの問い」</h3>
+        </div>
+        <ul class="inquiry-list">
+          <li class="inquiry-item">Q1. もし「過去をやり直す」ことで、大切な他者の運命まで変わってしまうとしたら、それでも自分の後悔を消すことは許されるのか？</li>
+          <li class="inquiry-item">Q2. 残り時間の感覚が大きく変わる人生の後半や晩年において、過去と未来の天秤はどちらへ傾くのだろうか？</li>
+          <li class="inquiry-item">Q3. もし1回だけ使えるチケットを「自分のためではなく、大切な誰かのために使う」としたら、あなたは過去と未来のどちらを手渡すだろうか？</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="colophon">
+      <span>座談会特集：「過去の後悔をやり直す」vs「10年後を覗き見」――6つの視点による対話記録</span>
+      <span class="mono-code">ARCHIVE EDITION // 2026</span>
+    </footer>
+  </main>
+
+  <script>
+    const SPEAKER_NAMES = {
+      all: `全員を表示（標準）`,
+      yuki: `ユウキ（生活者の視点）`,
+      noah: `ノア・アダムス（未来学者）`,
+      tachibana: `橘 隼人（元ゲーム開発者）`,
+      shinohara: `篠原 恵理（認知神経科学者）`,
+      schmidt: `ハインリヒ・シュミット（歴史学者）`,
+      ekai: `慧海（現代の禅僧）`
+    };
+
+    const PARADOX_DATA = {
+      past: {
+        steps: [
+          {
+            title: `1. 動機：今の苦痛を消したい`,
+            text: `「あの時こうしていれば」という後悔の1点を書き換えて、現在の心を軽くしたいと願う。`,
+            risk: false
+          },
+          {
+            title: `2. 作用：記憶と因果の再配線`,
+            text: `失敗とそこから得た学び・人間関係が丸ごと書き換わり、別ルートを歩んだ記憶ネットワークが生成される。`,
+            risk: false
+          },
+          {
+            title: `3. 帰結：報酬を受け取る「現在の私」の消滅`,
+            text: `スッキリしたかったはずの現在の人格が別の人格へ上書きされ、喜びを受け取る主体そのものが失われる。`,
+            risk: true
+          }
+        ],
+        svg: `
+          <svg viewBox="0 0 320 200" width="100%" height="185" role="img" aria-label="自己消滅リスクの連鎖図">
+            <rect x="4" y="4" width="312" height="192" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+            <circle cx="62" cy="100" r="26" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="62" y="104" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface)">過去</text>
+            <path d="M 88 100 Q 150 40 246 56" fill="none" stroke="var(--tertiary)" stroke-width="2"/>
+            <path d="M 88 100 Q 150 155 246 144" fill="none" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <circle cx="256" cy="56" r="26" fill="var(--tertiary)"/>
+            <text x="256" y="60" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-primary)">別人の今</text>
+            <circle cx="256" cy="144" r="26" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <text x="256" y="148" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">元の自分</text>
+            <text x="165" y="34" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--tertiary)">記憶ネットワークの再配線</text>
+          </svg>
+        `
+      },
+      future: {
+        steps: [
+          {
+            title: `1. 動機：今の方向性を確かめたい`,
+            text: `10年後の5分間を覗いて、自分が笑っているか・望む環境にいるかを確認して安心したい。`,
+            risk: false
+          },
+          {
+            title: `2. 作用：断片映像への過剰な意味づけ`,
+            text: `笑っていれば「油断したら消える」と怯え、暗ければ「変えねば」と焦り、前後の文脈を脳が補完し続ける。`,
+            risk: false
+          },
+          {
+            title: `3. 帰結：5分間の映像による10年間の自己監視`,
+            text: `安心を得るはずの観測権が、これからの10年間ずっと心を縛り続ける息苦しい呪縛へと反転する。`,
+            risk: true
+          }
+        ],
+        svg: `
+          <svg viewBox="0 0 320 200" width="100%" height="185" role="img" aria-label="自己監視ループの連鎖図">
+            <rect x="4" y="4" width="312" height="192" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+            <rect x="210" y="36" width="84" height="58" fill="var(--secondary)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="252" y="69" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-primary)">5分間の映像</text>
+            <circle cx="72" cy="132" r="28" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="72" y="136" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface)">今の自分</text>
+            <path d="M 210 65 Q 115 55 78 102" fill="none" stroke="var(--tertiary)" stroke-width="1.8"/>
+            <path d="M 100 140 Q 195 162 246 98" fill="none" stroke="var(--secondary)" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <text x="135" y="48" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--tertiary)">焦り・監視の視線</text>
+            <text x="186" y="168" text-anchor="middle" font-family="var(--font-label)" font-size="9" fill="var(--secondary)">10年間の回避・執着</text>
+          </svg>
+        `
+      }
+    };
+
+    const mirrorState = { q1: null, q2: null, q3: null };
+
+    function highlightSpeaker(speakerId, clickedBtn) {
+      const buttons = document.querySelectorAll('.filter-buttons .btn-kiln');
+      buttons.forEach(function (btn) {
+        btn.classList.remove('is-active');
+        btn.setAttribute('aria-pressed', 'false');
+      });
+      if (clickedBtn) {
+        clickedBtn.classList.add('is-active');
+        clickedBtn.setAttribute('aria-pressed', 'true');
+      }
+
+      const cards = document.querySelectorAll('.speech-card');
+      cards.forEach(function (card) {
+        const cardSpeaker = card.getAttribute('data-speaker');
+        card.classList.remove('is-dimmed', 'is-highlighted');
+        if (speakerId !== 'all') {
+          if (cardSpeaker === speakerId) {
+            card.classList.add('is-highlighted');
+          } else {
+            card.classList.add('is-dimmed');
+          }
+        }
+      });
+
+      const statusEl = document.getElementById('filter-status');
+      if (statusEl) {
+        if (speakerId === 'all') {
+          statusEl.textContent = `現在、全6名の対話を標準表示しています。`;
+        } else {
+          const label = SPEAKER_NAMES[speakerId] || speakerId;
+          statusEl.textContent = `${label}の発言を全4章にわたってハイライトしています。`;
+        }
+      }
+    }
+
+    function switchParadox(mode) {
+      const data = PARADOX_DATA[mode];
+      if (!data) return;
+
+      const btnPast = document.getElementById('btn-paradox-past');
+      const btnFuture = document.getElementById('btn-paradox-future');
+      if (btnPast && btnFuture) {
+        const isPast = mode === 'past';
+        btnPast.classList.toggle('is-active', isPast);
+        btnPast.setAttribute('aria-pressed', isPast ? 'true' : 'false');
+        btnFuture.classList.toggle('is-active', !isPast);
+        btnFuture.setAttribute('aria-pressed', !isPast ? 'true' : 'false');
+      }
+
+      const stepsContainer = document.getElementById('paradox-steps');
+      if (stepsContainer) {
+        stepsContainer.innerHTML = data.steps.map(function (step) {
+          const riskClass = step.risk ? ' is-risk' : '';
+          return `<div class="paradox-step${riskClass}"><strong>${step.title}</strong><span>${step.text}</span></div>`;
+        }).join('');
+      }
+
+      const svgContainer = document.getElementById('paradox-svg-box');
+      if (svgContainer) {
+        svgContainer.innerHTML = data.svg;
+      }
+    }
+
+    function setMirrorAnswer(questionKey, value, clickedBtn) {
+      mirrorState[questionKey] = value;
+
+      const group = document.getElementById(`${questionKey}-options`);
+      if (group) {
+        const btns = group.querySelectorAll('.mirror-option-btn');
+        btns.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', 'false');
+        });
+      }
+      if (clickedBtn) {
+        clickedBtn.setAttribute('aria-pressed', 'true');
+      }
+
+      updateMirrorResult();
+    }
+
+    function updateMirrorResult() {
+      const titleEl = document.getElementById('mirror-result-title');
+      const bodyEl = document.getElementById('mirror-result-body');
+      if (!titleEl || !bodyEl) return;
+
+      const a1 = document.getElementById('action-1');
+      const a2 = document.getElementById('action-2');
+      const a3 = document.getElementById('action-3');
+      [a1, a2, a3].forEach(function (el) {
+        if (el) el.style.borderLeftColor = 'var(--secondary)';
+      });
+
+      if (!mirrorState.q1 || !mirrorState.q2 || !mirrorState.q3) {
+        const answeredCount = [mirrorState.q1, mirrorState.q2, mirrorState.q3].filter(Boolean).length;
+        titleEl.textContent = `あと ${3 - answeredCount} つの問いを選ぶと、鏡の答えが揃います`;
+        bodyEl.textContent = `直感で構いません。選んだ組み合わせから、あなたが今大切にしている時間軸と最初の一歩を映し出します。`;
+        return;
+      }
+
+      if (mirrorState.q1 === 'heal' || mirrorState.q3 === 'past_heal') {
+        titleEl.textContent = `あなたの鏡：「痛みを癒やし、止まった時計を動かす」とき`;
+        bodyEl.textContent = `今のあなたは、単なる損得ではなく「このまま抱え続けるには重すぎる引っかかり」と向き合っています。まずは下の「ACTION 01：過去の引っかかりの棚卸し」で、それが本当に今の自分を消してまで手放すべき傷なのか、それともすでに今の自分を支える経験値に変わったのかを、静かに紙へ書き出して見極めてみてください。`;
+        if (a1) a1.style.borderLeftColor = 'var(--tertiary)';
+      } else if (mirrorState.q3 === 'drawer' || mirrorState.q2 === 'free') {
+        titleEl.textContent = `あなたの鏡：「チケットを仕舞い、今日の主権を取り戻す」とき`;
+        bodyEl.textContent = `あなたは過去を悔やむことにも、未来の映像に監視されることにも距離を置き、「不完全なままの今」を自分の足で歩きたいと感じています。下の「ACTION 03：時間軸の切り替えスイッチ」を手元に置き、過去の迷いや将来の不安が顔を出したときだけ、そっと視点を整えてみてください。`;
+        if (a3) a3.style.borderLeftColor = 'var(--tertiary)';
+      } else {
+        titleEl.textContent = `あなたの鏡：「今の自分を肯定し、10年先の方角を検算する」とき`;
+        bodyEl.textContent = `今の人間関係や積み重ねを大切にしながら、これからの方向性に確信やヒントを求めている状態です。運命の答え合わせとしてではなく、仮説の検算として下の「ACTION 02：10年後の火曜日の朝の擬似シミュレーション」を試すことで、今日変えるべき小さな一歩が見えてきます。`;
+        if (a2) a2.style.borderLeftColor = 'var(--tertiary)';
+      }
+    }
+
+    (function initScrollReveal() {
+      const targets = document.querySelectorAll('.reveal-on-scroll');
+      if (!('IntersectionObserver' in window) || targets.length === 0) {
+        targets.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      targets.forEach(function (el) { observer.observe(el); });
+    })();
+  </script>
+</body>
+</html>
