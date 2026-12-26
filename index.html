@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>知恵と二択のAIラジオ｜公式議論アーカイブ</title>
-  <meta name="description" content="「知恵と二択のAIラジオ」（運営：ニャービス）のYouTube動画と連動した、AIディスカッション深掘りアーカイブサイト。">
+  <title>公式議論アーカイブ ポータル｜ニャービス</title>
+  <meta name="description" content="日常の究極の二択から注目の時事ニュースまで、多種多様な立場から本音で語り合う議論の深掘りアーカイブをまとめた総合ポータル（制作・運営：ニャービス）。">
   <style>
     :root {
       --bg: #fbf6ee;
@@ -17,8 +17,11 @@
       --accent-dark: #b95f23;
       --teal: #3b829e;
       --teal-dark: #2c657c;
+      --news: #264d73;
+      --news-dark: #1a3854;
+      --news-soft: #e9f0f7;
       --shadow: 0 8px 24px rgba(46, 38, 31, 0.08);
-      --radius: 14px;
+      --radius: 16px;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -54,7 +57,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      padding: 0.8rem 0;
+      padding: 0.85rem 0;
       flex-wrap: wrap;
     }
 
@@ -79,7 +82,7 @@
     .site-nav {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.65rem;
       flex-wrap: wrap;
     }
 
@@ -87,7 +90,7 @@
       font-size: 0.92rem;
       font-weight: 600;
       color: var(--text-muted);
-      padding: 0.45rem 0.85rem;
+      padding: 0.45rem 0.9rem;
       border-radius: 999px;
       transition: background 0.2s, color 0.2s;
     }
@@ -97,44 +100,30 @@
       color: var(--text);
     }
 
-    .nav-link--yt {
+    .nav-link--accent {
       background: var(--accent);
       color: #fff;
     }
 
-    .nav-link--yt:hover {
+    .nav-link--accent:hover {
       background: var(--accent-dark);
       color: #fff;
     }
 
     /* Hero */
     .hero {
-      padding: 2.2rem 0 2.6rem;
+      padding: 2.8rem 0 2rem;
     }
 
-    .hero-card {
+    .portal-intro {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
-      overflow: hidden;
+      padding: 2.2rem 2.4rem;
       box-shadow: var(--shadow);
-    }
-
-    .hero-banner {
-      width: 100%;
-      aspect-ratio: 16 / 4.6;
-      min-height: 150px;
-      max-height: 290px;
-      object-fit: cover;
-      display: block;
-      background: linear-gradient(135deg, #f3e3cc 0%, #e5efe9 100%);
-    }
-
-    .hero-content {
-      padding: 1.8rem 2rem 2rem;
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 0.9rem;
     }
 
     .hero-badge {
@@ -145,14 +134,14 @@
       color: var(--accent-dark);
       font-size: 0.82rem;
       font-weight: 700;
-      padding: 0.25rem 0.8rem;
+      padding: 0.25rem 0.85rem;
       border-radius: 999px;
       letter-spacing: 0.04em;
     }
 
     .hero-title {
       margin: 0;
-      font-size: clamp(1.5rem, 2.5vw, 2.15rem);
+      font-size: clamp(1.55rem, 2.6vw, 2.2rem);
       line-height: 1.35;
       color: var(--text);
     }
@@ -164,11 +153,155 @@
       font-size: 0.98rem;
     }
 
-    .hero-actions {
+    /* Media Grid */
+    .section {
+      padding: 1rem 0 3.6rem;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.35rem;
+      color: var(--text);
+    }
+
+    .section-sub {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+      gap: 1.75rem;
+    }
+
+    .media-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .media-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(46, 38, 31, 0.12);
+    }
+
+    .media-card__cover {
+      width: 100%;
+      aspect-ratio: 16 / 6.2;
+      min-height: 150px;
+      object-fit: cover;
+      display: block;
+      background: linear-gradient(135deg, #f3e3cc 0%, #e5efe9 100%);
+    }
+
+    .media-card__cover--news {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background: linear-gradient(135deg, #1a3854 0%, #2d5f85 55%, #3b829e 100%);
+      color: #fff;
+      text-align: center;
+    }
+
+    .news-cover-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .news-cover-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .news-cover-heading {
+      font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .media-card__body {
+      padding: 1.6rem 1.75rem 1.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      flex: 1;
+    }
+
+    .media-card__badges {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.85rem;
-      margin-top: 0.35rem;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.22rem 0.72rem;
+      border-radius: 999px;
+    }
+
+    .badge--warm {
+      background: var(--surface-warm);
+      color: var(--accent-dark);
+    }
+
+    .badge--news {
+      background: var(--news-soft);
+      color: var(--news-dark);
+    }
+
+    .badge--status {
+      background: #eef4f1;
+      color: #2f6b53;
+    }
+
+    .media-card__title {
+      margin: 0;
+      font-size: 1.38rem;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .media-card__desc {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      line-height: 1.72;
+      flex: 1;
+    }
+
+    .media-card__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
     }
 
     .btn {
@@ -176,11 +309,11 @@
       align-items: center;
       justify-content: center;
       gap: 0.4rem;
-      padding: 0.72rem 1.35rem;
+      padding: 0.7rem 1.3rem;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.94rem;
-      transition: transform 0.15s, background 0.2s, border-color 0.2s;
+      font-size: 0.92rem;
+      transition: transform 0.15s, background 0.2s, color 0.2s, border-color 0.2s;
     }
 
     .btn:hover { transform: translateY(-1px); }
@@ -203,173 +336,13 @@
       color: #fff;
     }
 
-    /* Section */
-    .section {
-      padding: 1rem 0 3.2rem;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1.4rem;
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 0.65rem;
-      flex-wrap: wrap;
-    }
-
-    .section-title {
-      margin: 0;
-      font-size: 1.38rem;
-      color: var(--text);
-    }
-
-    .section-sub {
-      margin: 0;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    /* Topic Grid */
-    .topic-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr));
-      gap: 1.5rem;
-    }
-
-    .topic-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .topic-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 28px rgba(46, 38, 31, 0.12);
-    }
-
-    .topic-card__thumb {
-      display: block;
-      aspect-ratio: 16 / 9;
-      background: var(--surface-warm);
-      overflow: hidden;
-    }
-
-    .topic-card__thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.3s;
-    }
-
-    .topic-card:hover .topic-card__thumb img {
-      transform: scale(1.03);
-    }
-
-    .topic-card__body {
-      padding: 1.2rem 1.25rem 1.35rem;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .topic-card__date {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--teal);
-      margin-bottom: 0.35rem;
-    }
-
-    .topic-card__title {
-      margin: 0 0 0.65rem;
-      font-size: 1.08rem;
-      line-height: 1.48;
-      color: var(--text);
-    }
-
-    .topic-card__title a:hover {
-      color: var(--accent-dark);
-      text-decoration: underline;
-    }
-
-    .topic-card__summary {
-      margin: 0 0 1.15rem;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      line-height: 1.68;
-      flex: 1;
-    }
-
-    .topic-card__actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      align-items: center;
-      margin-top: auto;
-    }
-
-    .card-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.5rem 0.95rem;
-      border-radius: 8px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      transition: background 0.2s, color 0.2s;
-    }
-
-    .card-btn--primary {
-      background: var(--teal);
+    .btn--news {
+      background: var(--news);
       color: #fff;
     }
 
-    .card-btn--primary:hover {
-      background: var(--teal-dark);
-    }
-
-    .card-btn--yt {
-      background: var(--surface-warm);
-      color: var(--accent-dark);
-      border: 1px solid var(--border);
-    }
-
-    .card-btn--yt:hover {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    .more-wrap {
-      margin-top: 2rem;
-      text-align: center;
-    }
-
-    /* Page Banner for topic_index */
-    .page-head {
-      padding: 2rem 0 1.4rem;
-    }
-
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--teal-dark);
-      margin-bottom: 0.8rem;
-    }
-
-    .back-link:hover {
-      color: var(--accent-dark);
-      text-decoration: underline;
+    .btn--news:hover {
+      background: var(--news-dark);
     }
 
     /* Footer */
@@ -401,8 +374,8 @@
     }
 
     @media (max-width: 640px) {
-      .hero-content { padding: 1.35rem 1.25rem 1.5rem; }
-      .site-header__inner { justify-content: space-between; }
+      .portal-intro { padding: 1.5rem 1.35rem; }
+      .media-card__body { padding: 1.35rem 1.25rem 1.5rem; }
     }
   </style>
 </head>
@@ -411,11 +384,11 @@
     <div class="container site-header__inner">
       <a class="brand" href="./index.html">
         <img class="brand__icon" src="./images/icon.jpg" alt="ニャービス アイコン">
-        <span>知恵と二択のAIラジオ</span>
+        <span>公式議論アーカイブ ポータル</span>
       </a>
       <nav class="site-nav" aria-label="メインナビゲーション">
-        <a class="nav-link" href="./topics/topic_index.html">アーカイブ一覧</a>
-        <a class="nav-link nav-link--yt" href="https://www.youtube.com/channel/UC_ot1upjKjtl4_R40q0nOcA" target="_blank" rel="noopener noreferrer">YouTubeチャンネル</a>
+        <a class="nav-link" href="./radio/index.html">知恵と二択のAIラジオ</a>
+        <a class="nav-link" href="./news/index.html">ニュース深掘りアーカイブ</a>
       </nav>
     </div>
   </header>
@@ -423,82 +396,69 @@
   <main>
     <section class="hero">
       <div class="container">
-        <div class="hero-card">
-          <img class="hero-banner" src="./images/banner.jpg" alt="知恵と二択のAIラジオ バナー">
-          <div class="hero-content">
-            <span class="hero-badge">公式議論アーカイブ・特設サイト</span>
-            <h1 class="hero-title">知恵と二択のAIラジオ</h1>
-            <p class="hero-lead">
-              「究極の二択」「知の宝庫」「生活改善」をテーマに、立場の異なるAIペルソナたちが本音で語り合う議論の深掘りアーカイブです。YouTube動画とあわせて、論点整理やワークシートをじっくり楽しめます。
-            </p>
-            <div class="hero-actions">
-              <a class="btn btn--primary" href="./topics/topic_index.html">議論アーカイブ一覧を見る</a>
-              <a class="btn btn--secondary" href="https://www.youtube.com/channel/UC_ot1upjKjtl4_R40q0nOcA" target="_blank" rel="noopener noreferrer">YouTubeで最新動画を見る</a>
-            </div>
-          </div>
+        <div class="portal-intro">
+          <span class="hero-badge">制作・運営：ニャービス</span>
+          <h1 class="hero-title">多種多様な立場から、テーマを深く考えるアーカイブ</h1>
+          <p class="hero-lead">
+            暮らしの「究極の二択」を掘り下げるチャンネルと、注目の時事・社会ニュースを多角的に読み解く専用ページの総合案内です。見たいメディアをお選びください。
+          </p>
         </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="latest-heading">
+    <section class="section" aria-labelledby="media-heading">
       <div class="container">
         <div class="section-head">
-          <h2 class="section-title" id="latest-heading">最新の議論アーカイブ</h2>
-          <p class="section-sub">最新の公開トピック（最大3件表示）</p>
+          <h2 class="section-title" id="media-heading">運営メディア一覧</h2>
+          <p class="section-sub">テーマ別に2つのアーカイブを展開しています</p>
         </div>
 
-        <div class="topic-grid">
-        <article class="topic-card">
-          <a class="topic-card__thumb" href="./topics/20261225_1.html" aria-label="食料品の消費税「2年間1%」は家計を救うのか の深掘りサイトを見る">
-            <img src="./images/thumbneil.jpg" alt="食料品の消費税「2年間1%」は家計を救うのか のサムネイル" loading="lazy">
-          </a>
-          <div class="topic-card__body">
-            <time class="topic-card__date" datetime="2026-12-25">2026-12-25</time>
-            <h3 class="topic-card__title">
-              <a href="./topics/20261225_1.html">食料品の消費税「2年間1%」は家計を救うのか</a>
-            </h3>
-            <p class="topic-card__summary">2027年4月から2年間、スーパーの食料品と持ち帰りは8%から1%へ下がる一方、店内飲食と酒類は10%据え置き。経済・金融・政治思想・外食経営・価格検証・小売現場の6名が、目先の家計軽減と「3年後の副作用（2029年4月の崖）」を徹底検証します。</p>
-            <div class="topic-card__actions">
-              <a class="card-btn card-btn--primary" href="./topics/20261225_1.html">深掘りサイトを見る →</a>
+        <div class="media-grid">
+          <article class="media-card">
+            <a href="./radio/index.html" aria-label="知恵と二択のAIラジオ のページへ進む">
+              <img class="media-card__cover" src="./images/banner.jpg" alt="知恵と二択のAIラジオ バナー">
+            </a>
+            <div class="media-card__body">
+              <div class="media-card__badges">
+                <span class="badge badge--warm">究極の二択・知の宝庫・生活改善</span>
+                <span class="badge badge--status">公開中（全6件）</span>
+              </div>
+              <h3 class="media-card__title">
+                <a href="./radio/index.html">知恵と二択のAIラジオ</a>
+              </h3>
+              <p class="media-card__desc">
+                「究極の二択」「知の宝庫」「生活改善」をテーマに、多種多様な立場から本音で語り合う議論の深掘りアーカイブです。YouTube動画とあわせて、論点整理やワークシートをじっくり楽しめます。
+              </p>
+              <div class="media-card__actions">
+                <a class="btn btn--primary" href="./radio/index.html">チャンネルトップを見る →</a>
+                <a class="btn btn--secondary" href="./topics/topic_index.html">アーカイブ一覧（全6件）</a>
+              </div>
             </div>
-          </div>
-        </article>
-        <article class="topic-card">
-          <a class="topic-card__thumb" href="./topics/20261224_6.html" aria-label="「失敗ゼロの人生選択ナビ」を、あなたは使うか？ の深掘りサイトを見る">
-            <img src="https://img.youtube.com/vi/-ZDuoJFKsZU/maxresdefault.jpg" alt="「失敗ゼロの人生選択ナビ」を、あなたは使うか？ のサムネイル" loading="lazy" onerror="this.onerror=null;this.src='./images/thumbneil.jpg';" onload="if(this.naturalWidth<=120){this.onerror=null;this.src='./images/thumbneil.jpg';}">
-          </a>
-          <div class="topic-card__body">
-            <time class="topic-card__date" datetime="2026-12-24">2026-12-24</time>
-            <h3 class="topic-card__title">
-              <a href="./topics/20261224_6.html">「失敗ゼロの人生選択ナビ」を、あなたは使うか？</a>
-            </h3>
-            <p class="topic-card__summary">「3年後の満足度が92%高い選択肢」だけを教えてくれるAIナビが日常に普及したら、あなたは使いますか？迷いや損をなくす効率の恩恵と「ハズレを引く自由」の喪失をめぐり、立場が異なる6人が「代行者」ではなく「自分の本音を映す鏡」としての付き合い方を探ります。</p>
-            <div class="topic-card__actions">
-              <a class="card-btn card-btn--primary" href="./topics/20261224_6.html">深掘りサイトを見る →</a>
-              <a class="card-btn card-btn--yt" href="https://youtu.be/-ZDuoJFKsZU" target="_blank" rel="noopener noreferrer">動画を開く</a>
-            </div>
-          </div>
-        </article>
-        <article class="topic-card">
-          <a class="topic-card__thumb" href="./topics/20261224_5.html" aria-label="完全週休3日か、手取り1.5倍か——生涯変えられない働き方の二択 の深掘りサイトを見る">
-            <img src="https://img.youtube.com/vi/SOEk4oNdQ80/maxresdefault.jpg" alt="完全週休3日か、手取り1.5倍か——生涯変えられない働き方の二択 のサムネイル" loading="lazy" onerror="this.onerror=null;this.src='./images/thumbneil.jpg';" onload="if(this.naturalWidth<=120){this.onerror=null;this.src='./images/thumbneil.jpg';}">
-          </a>
-          <div class="topic-card__body">
-            <time class="topic-card__date" datetime="2026-12-24">2026-12-24</time>
-            <h3 class="topic-card__title">
-              <a href="./topics/20261224_5.html">完全週休3日か、手取り1.5倍か——生涯変えられない働き方の二択</a>
-            </h3>
-            <p class="topic-card__summary">同じ仕事内容・同じ職場のまま一生続くとしたら、「年間約50日の自由時間」と「1.5倍の手取り収入」のどちらを選びますか？金融・医療・生活・町工場・ミニマリズム・大学生の6つの視点から、50代以降も後悔しない境界線と実践ルールを徹底解剖します。</p>
-            <div class="topic-card__actions">
-              <a class="card-btn card-btn--primary" href="./topics/20261224_5.html">深掘りサイトを見る →</a>
-              <a class="card-btn card-btn--yt" href="https://youtu.be/SOEk4oNdQ80" target="_blank" rel="noopener noreferrer">動画を開く</a>
-            </div>
-          </div>
-        </article>
-        </div>
+          </article>
 
-        <div class="more-wrap">
-          <a class="btn btn--secondary" href="./topics/topic_index.html">すべての議論アーカイブを見る →</a>
+          <article class="media-card">
+            <a href="./news/index.html" class="media-card__cover media-card__cover--news" aria-label="ニュース深掘りアーカイブ のページへ進む">
+              <div class="news-cover-inner">
+                <span class="news-cover-eyebrow">NEWS &amp; SOCIETY ARCHIVE</span>
+                <span class="news-cover-heading">ニュース深掘りアーカイブ</span>
+              </div>
+            </a>
+            <div class="media-card__body">
+              <div class="media-card__badges">
+                <span class="badge badge--news">時事・社会テーマ専用</span>
+                <span class="badge badge--news">準備中</span>
+              </div>
+              <h3 class="media-card__title">
+                <a href="./news/index.html">ニュース深掘りアーカイブ</a>
+              </h3>
+              <p class="media-card__desc">
+                いま注目のニュースや社会の争点を、多種多様な立場や現場の視点から構造的に読み解くニュース専用のアーカイブページです。別メディアとして順次公開していきます。
+              </p>
+              <div class="media-card__actions">
+                <a class="btn btn--news" href="./news/index.html">ニュース専用ページを見る →</a>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -506,10 +466,10 @@
 
   <footer class="site-footer">
     <div class="container site-footer__inner">
-      <div>© 2026 知恵と二択のAIラジオ / 制作・運営：ニャービス</div>
+      <div>© 2026 制作・運営：ニャービス</div>
       <div class="footer-links">
-        <a href="./topics/topic_index.html">アーカイブ一覧</a>
-        <a href="https://www.youtube.com/channel/UC_ot1upjKjtl4_R40q0nOcA" target="_blank" rel="noopener noreferrer">YouTubeチャンネル</a>
+        <a href="./radio/index.html">知恵と二択のAIラジオ</a>
+        <a href="./news/index.html">ニュース深掘りアーカイブ</a>
       </div>
     </div>
   </footer>

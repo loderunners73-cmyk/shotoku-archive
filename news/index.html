@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ニュース深掘りアーカイブ｜公式議論アーカイブ</title>
+  <meta name="description" content="いま注目のニュースや社会課題を、多種多様な立場・現場の視点から構造的に読み解くニュース専用の議論アーカイブページ。">
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-soft: #eaf0f6;
+      --border: #d7e2ec;
+      --text: #1c2a38;
+      --text-muted: #526476;
+      --accent: #264d73;
+      --accent-dark: #1a3854;
+      --teal: #3b829e;
+      --teal-dark: #2c657c;
+      --warm: #d97736;
+      --shadow: 0 8px 24px rgba(28, 42, 56, 0.08);
+      --radius: 14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .site-header {
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+
+    .site-header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .brand__icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      background: var(--surface-soft);
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-link:hover {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 2.2rem 0 2.4rem;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.85rem;
+    }
+
+    .back-link:hover {
+      color: var(--teal-dark);
+      text-decoration: underline;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-banner {
+      padding: 2.4rem 2.2rem;
+      background: linear-gradient(135deg, #1a3854 0%, #264d73 55%, #3b829e 100%);
+      color: #fff;
+    }
+
+    .hero-banner__eyebrow {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-banner__title {
+      margin: 0;
+      font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+      line-height: 1.35;
+    }
+
+    .hero-content {
+      padding: 1.75rem 2.2rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      background: var(--surface-soft);
+      color: var(--accent-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-lead {
+      margin: 0;
+      color: var(--text-muted);
+      max-width: 72ch;
+      font-size: 0.98rem;
+    }
+
+    /* Section */
+    .section {
+      padding: 0.6rem 0 3.6rem;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.35rem;
+      color: var(--text);
+    }
+
+    .section-sub {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr));
+      gap: 1.5rem;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 2.6rem 1.8rem;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .empty-state__title {
+      margin: 0 0 0.6rem;
+      font-size: 1.12rem;
+      color: var(--text);
+    }
+
+    .empty-state__text {
+      margin: 0 auto 1.4rem;
+      max-width: 56ch;
+      font-size: 0.93rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.68rem 1.3rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: transform 0.15s, background 0.2s, color 0.2s;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn--secondary {
+      background: var(--surface);
+      color: var(--accent-dark);
+      border: 1.5px solid var(--accent);
+    }
+
+    .btn--secondary:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--surface-soft);
+      border-top: 1px solid var(--border);
+      padding: 1.8rem 0;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .site-footer__inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-dark);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .hero-banner, .hero-content { padding-left: 1.3rem; padding-right: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="./index.html">
+        <img class="brand__icon" src="../images/icon.jpg" alt="ニャービス アイコン">
+        <span>ニュース深掘りアーカイブ</span>
+      </a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a class="nav-link" href="../index.html">総合トップ</a>
+        <a class="nav-link" href="../radio/index.html">知恵と二択のAIラジオ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <a class="back-link" href="../index.html">← 総合トップへ戻る</a>
+        <div class="hero-card">
+          <div class="hero-banner">
+            <div class="hero-banner__eyebrow">NEWS &amp; SOCIETY ARCHIVE</div>
+            <h1 class="hero-banner__title">ニュース深掘りアーカイブ</h1>
+          </div>
+          <div class="hero-content">
+            <span class="hero-badge">時事・社会テーマ専用ページ</span>
+            <p class="hero-lead">
+              話題のニュースや社会の争点を、多種多様な立場や現場の視点から構造的に読み解くニュース専用の議論アーカイブです。今後の新メディア展開にあわせて、公開記事をこちらに掲載していきます。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="news-list-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="news-list-heading">ニュース記事一覧</h2>
+          <p class="section-sub">公開準備中</p>
+        </div>
+
+        <div class="topic-grid">
+          <div class="empty-state">
+            <h3 class="empty-state__title">現在、ニュース専用ページの公開を準備しています</h3>
+            <p class="empty-state__text">
+              新しい時事・社会テーマの記事が公開され次第、こちらに順次追加されます。日常の二択や生活改善をテーマにした議論は「知恵と二択のAIラジオ」からご覧いただけます。
+            </p>
+            <a class="btn btn--secondary" href="../radio/index.html">知恵と二択のAIラジオを見る →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>© 2026 ニュース深掘りアーカイブ / 制作・運営：ニャービス</div>
+      <div class="footer-links">
+        <a href="../index.html">総合トップ</a>
+        <a href="../radio/index.html">知恵と二択のAIラジオ</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
