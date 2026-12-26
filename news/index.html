@@ -128,31 +128,28 @@
     }
 
     .hero-banner {
-      padding: 2.4rem 2.2rem;
+      width: 100%;
+      aspect-ratio: 16 / 4.6;
+      min-height: 150px;
+      max-height: 290px;
+      object-fit: cover;
+      object-position: center 54%;
+      display: block;
       background: linear-gradient(135deg, #1a3854 0%, #264d73 55%, #3b829e 100%);
-      color: #fff;
     }
 
-    .hero-banner__eyebrow {
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.82);
-      margin-bottom: 0.4rem;
-    }
-
-    .hero-banner__title {
+    .hero-title {
       margin: 0;
-      font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+      font-size: clamp(1.5rem, 2.5vw, 2.15rem);
       line-height: 1.35;
+      color: var(--text);
     }
 
     .hero-content {
-      padding: 1.75rem 2.2rem 2rem;
+      padding: 1.8rem 2rem 2rem;
       display: flex;
       flex-direction: column;
-      gap: 0.95rem;
+      gap: 1rem;
     }
 
     .hero-badge {
@@ -440,12 +437,10 @@
       <div class="container">
         <a class="back-link" href="../index.html">← 総合トップへ戻る</a>
         <div class="hero-card">
-          <div class="hero-banner">
-            <div class="hero-banner__eyebrow">NEWS &amp; SOCIETY ARCHIVE</div>
-            <h1 class="hero-banner__title">ニュース深掘りアーカイブ</h1>
-          </div>
+          <img class="hero-banner" src="../images/news_banner.jpg" alt="ニュース深掘りアーカイブ バナー">
           <div class="hero-content">
             <span class="hero-badge">時事・社会テーマ専用ページ</span>
+            <h1 class="hero-title">ニュース深掘りアーカイブ</h1>
             <p class="hero-lead">
               話題のニュースや社会の争点を、多種多様な立場や現場の視点から構造的に読み解くニュース専用の議論アーカイブです。今後の新メディア展開にあわせて、公開記事をこちらに掲載していきます。
             </p>
@@ -461,21 +456,34 @@
       <div class="container">
         <div class="section-head">
           <h2 class="section-title" id="news-list-heading">最新のニュースアーカイブ</h2>
-          <p class="section-sub"><!-- NEWS_SECTION_SUB -->公開準備中<!-- /NEWS_SECTION_SUB --></p>
+          <p class="section-sub"><!-- NEWS_SECTION_SUB -->最新の公開トピック（最大3件表示）<!-- /NEWS_SECTION_SUB --></p>
         </div>
 
         <div class="topic-grid">
-        <div class="empty-state">
-          <h3 class="empty-state__title">現在、ニュース専用ページの公開を準備しています</h3>
-          <p class="empty-state__text">
-            新しい時事・社会テーマの記事が公開され次第、こちらに順次追加されます。日常の二択や生活改善をテーマにした議論は「知恵と二択のAIラジオ」からご覧いただけます。
-          </p>
-          <a class="btn btn--secondary" href="../radio/index.html">知恵と二択のAIラジオを見る →</a>
+        <article class="topic-card">
+          <a class="topic-card__thumb" href="./topics/20261225_1.html" aria-label="食料品の消費税「2年間1%」は家計を救うのか の深掘りサイトを見る">
+            <img src="../images/thumbneil.jpg" alt="食料品の消費税「2年間1%」は家計を救うのか のサムネイル" loading="lazy">
+          </a>
+          <div class="topic-card__body">
+            <time class="topic-card__date" datetime="2026-12-25">2026-12-25</time>
+            <h3 class="topic-card__title">
+              <a href="./topics/20261225_1.html">食料品の消費税「2年間1%」は家計を救うのか</a>
+            </h3>
+            <p class="topic-card__summary">2027年4月から2年間、スーパーの食料品と持ち帰りは8%から1%へ下がる一方、店内飲食と酒類は10%据え置き。経済・金融・政治思想・外食経営・価格検証・小売現場の6名が、目先の家計軽減と「3年後の副作用（2029年4月の崖）」を徹底検証します。</p>
+            <div class="topic-card__actions">
+              <a class="card-btn card-btn--primary" href="./topics/20261225_1.html">深掘りサイトを見る →</a>
+            </div>
+          </div>
+        </article>
         </div>
         </div>
         </div>
 
-        <!-- NEWS_MORE_WRAP --><!-- /NEWS_MORE_WRAP -->
+        <!-- NEWS_MORE_WRAP -->
+        <div class="more-wrap">
+          <a class="btn btn--secondary" href="./topics/topic_index.html">すべてのニュースアーカイブを見る →</a>
+        </div>
+        <!-- /NEWS_MORE_WRAP -->
       </div>
     </section>
   </main>
