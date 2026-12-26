@@ -1,0 +1,2146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>位置情報、切りますか？——子どものスマホGPS見守りをめぐる座談会</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: unbleached linen and river clay (Kiln) */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Semantic */
+      --positive: #4a5d46;
+      --warning: #8a6f48;
+      --focus: #1c1b18;
+
+      /* Fonts (Japanese-first pairing per design_foundation) */
+      --font-headline: 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans JP', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 3px solid var(--secondary);
+      --rule-cinnabar-left: 3px solid var(--tertiary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* Type scale (Narrative, tuned for Shippori Mincho & Noto Sans JP) */
+      --display-size: clamp(2rem, 1.35rem + 2.8vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 980px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    .label-mono {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+    }
+
+    .label-jp {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      text-transform: none;
+      color: var(--on-surface-variant);
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 0;
+    }
+
+    .prose-measure {
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    /* Masthead / Opening Title Block */
+    .article-header {
+      border-bottom: var(--rule-sumi);
+      padding-bottom: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.16em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      line-height: 1.2;
+      user-select: none;
+    }
+
+    .lead-copy {
+      margin-top: var(--space-lg);
+      color: var(--on-surface);
+      font-size: var(--subhead-size);
+      font-family: var(--font-headline);
+      font-weight: 400;
+      line-height: 1.7;
+      max-width: 44em;
+    }
+
+    /* Twilight architectural ink illustration */
+    .hero-scene {
+      grid-column: 1 / -1;
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+      margin-top: var(--space-md);
+    }
+
+    .hero-scene svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      color: var(--on-surface);
+    }
+
+    .scene-caption {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .scene-caption-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .scene-caption-text {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    /* Sections & Dividers */
+    .chapter-section {
+      border-top: var(--rule-linen);
+      padding-top: var(--space-2xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Washi spine panels */
+    .washi-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .washi-card-moss {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .washi-card-cinnabar {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-cinnabar-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* Stance A vs B comparison */
+    .stance-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .stance-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .stance-card--alt {
+      border-left: var(--rule-moss-left);
+    }
+
+    .stance-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .stance-list {
+      margin: var(--space-xs) 0 0;
+      padding-left: var(--space-lg);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      font-size: 0.95rem;
+    }
+
+    /* Participant Roster */
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .member-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .member-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .member-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .member-role {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    .member-bio {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+      line-height: 1.6;
+    }
+
+    /* Interactive Navigator & Turning Point Map */
+    .arc-panel {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .arc-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .arc-btn {
+      appearance: none;
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .arc-btn:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .arc-btn.is-active {
+      background-color: var(--surface-container-high);
+      border-color: var(--outline);
+      border-left: var(--rule-cinnabar-left);
+    }
+
+    .arc-btn-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .arc-detail {
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .arc-detail-copy {
+      flex: 1 1 320px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .arc-detail-copy p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      appearance: none;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.88;
+    }
+
+    .btn-secondary {
+      appearance: none;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    /* Speaker Spotlight Control Bar */
+    .spotlight-bar {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .spotlight-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .spotlight-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .speaker-pill {
+      appearance: none;
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .speaker-pill:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .speaker-pill.is-selected {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .spotlight-options {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      color: var(--on-surface);
+      font-size: 0.875rem;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Chapter Banner & Moderator Prompt */
+    .chapter-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .chapter-motif {
+      width: 110px;
+      height: 62px;
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+
+    .moderator-box {
+      background-color: var(--surface-container);
+      border-left: var(--rule-cinnabar-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .moderator-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--tertiary);
+      letter-spacing: 0.06em;
+    }
+
+    .moderator-question {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .moderator-context {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+
+    /* Roundtable Quotes Stream */
+    .dialogue-stream {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .speech-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: opacity var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .speech-card.is-highlighted {
+      background-color: var(--surface-container);
+      border-left: var(--rule-moss-left);
+    }
+
+    .speech-card.is-dimmed {
+      opacity: 0.36;
+    }
+
+    .speech-card.is-hidden-by-filter {
+      display: none;
+    }
+
+    .speech-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-xs) var(--space-md);
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-xs);
+    }
+
+    .speech-speaker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .speaker-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .speaker-affiliation {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .speech-stance-tag {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.125rem var(--space-sm);
+    }
+
+    .speech-body {
+      margin: 0;
+      font-size: var(--body-size);
+      line-height: 1.85;
+      color: var(--on-surface);
+      max-width: 66ch;
+    }
+
+    .speech-quote-mark {
+      font-family: var(--font-headline);
+      color: var(--secondary);
+      font-weight: 600;
+      margin-right: var(--space-xs);
+    }
+
+    /* Editorial Bridge / Summary after each chapter */
+    .editorial-bridge {
+      background-color: var(--background);
+      border-top: var(--rule-linen);
+      border-bottom: var(--rule-linen);
+      padding: var(--space-md) 0;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+
+    .bridge-tag {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--secondary);
+      border: 1px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      white-space: nowrap;
+    }
+
+    .bridge-text {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.7;
+    }
+
+    /* Conclusion: Insights Grid & Action Plan */
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .insight-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .insight-num {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.5rem;
+      color: var(--secondary);
+      line-height: 1.1;
+    }
+
+    .insight-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .insight-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+
+    /* Interactive Action Checklist & Reader Reflection */
+    .reflection-panel {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .action-checklist {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .action-item {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .action-item:hover {
+      border-color: var(--outline);
+    }
+
+    .action-item.is-checked {
+      background-color: var(--surface-container);
+      border-color: var(--secondary);
+    }
+
+    .action-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 0.15rem;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .action-item-text {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .action-item-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+
+    .action-item-desc {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    /* Stance selector & textarea */
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+
+    .stance-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .stance-option-btn {
+      appearance: none;
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .stance-option-btn:hover {
+      border-color: var(--outline);
+    }
+
+    .stance-option-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .note-textarea {
+      width: 100%;
+      min-height: 104px;
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.95rem;
+      line-height: 1.65;
+      resize: vertical;
+    }
+
+    .reflection-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .save-status {
+      font-size: 0.85rem;
+      color: var(--secondary);
+      font-weight: 500;
+      min-height: 1.5em;
+    }
+
+    /* Next-step open questions */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .question-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-cinnabar-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .question-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .question-card p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+
+    /* Footer */
+    .article-footer {
+      border-top: var(--rule-sumi);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Scroll reveal */
+    .reveal-block {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal-block.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .article-header {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+      }
+      .hero-scene {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .chapter-header {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .chapter-motif {
+        display: none;
+      }
+      .editorial-bridge {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-block {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid" id="top">
+
+    <!-- 1. Masthead / Opening Title Block -->
+    <header class="article-header">
+      <div>
+        <div class="header-meta">
+          <span class="label-mono">SPECIAL ROUNDTABLE / 2026</span>
+          <span class="label-jp">特集座談会：デジタル時代の親子と境界線</span>
+        </div>
+        <h1 class="display-title">位置情報、切りますか？<br>見守りと見張りの境界線</h1>
+        <p class="subhead-moss">愛の安全か、信じる自立か——夕暮れの通学路と台所から問い直す「親子の信頼」</p>
+        <p class="lead-copy">
+          小中学生のスマートフォン所持率が8割を超え、GPS見守りアプリで子どもの現在地を24時間把握できることが「当たり前」になりつつある。突発的な事故や犯罪から命を守る防波堤なのか、それとも行動の余白と自己効力感を奪う「見えない電子首輪」なのか。子育て中の保護者、当事者世代の学生、心理学・法制度・情報セキュリティの専門家、そして地域を見つめる営業職の父——立場を異にする6名が集い、安易な折衷案に逃げず、家庭が直面するこの切実なジレンマを4つのテーマで徹底的に語り合った。
+        </p>
+      </div>
+      <div class="seal-stamp" aria-hidden="true">特別座談会</div>
+
+      <!-- Editorial Visual Anchor: Twilight Footbridge & Crossing Paths -->
+      <figure class="hero-scene">
+        <svg viewBox="0 0 480 230" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Horizon and dusk sky bands -->
+          <rect x="0" y="0" width="480" height="230" fill="var(--surface-container-low)"/>
+          <circle cx="355" cy="96" r="38" fill="var(--surface-container)" stroke="var(--tertiary)" stroke-width="1.2" opacity="0.85"/>
+          <!-- Distant suburban roofs & utility poles -->
+          <path d="M18 168 L52 146 L86 168 M102 168 L138 150 L172 168 M370 168 L404 148 L438 168" stroke="var(--outline-variant)" stroke-width="1.2"/>
+          <line x1="210" y1="54" x2="210" y2="168" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+          <line x1="194" y1="68" x2="226" y2="68" stroke="var(--on-surface-variant)" stroke-width="1.2"/>
+          <line x1="198" y1="80" x2="222" y2="80" stroke="var(--on-surface-variant)" stroke-width="1.2"/>
+          <!-- Overhead power lines -->
+          <path d="M0 64 Q105 92 210 68 Q345 102 480 72" stroke="var(--outline-variant)" stroke-width="1"/>
+          <path d="M0 78 Q105 104 210 80 Q345 112 480 86" stroke="var(--outline-variant)" stroke-width="1"/>
+          <!-- Overpass / Pedestrian bridge railing -->
+          <line x1="24" y1="142" x2="456" y2="142" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="24" y1="168" x2="456" y2="168" stroke="var(--on-surface)" stroke-width="1.6"/>
+          <line x1="60" y1="142" x2="60" y2="168" stroke="var(--on-surface)" stroke-width="1.2"/>
+          <line x1="120" y1="142" x2="120" y2="168" stroke="var(--on-surface)" stroke-width="1.2"/>
+          <line x1="180" y1="142" x2="180" y2="168" stroke="var(--on-surface)" stroke-width="1.2"/>
+          <line x1="240" y1="142" x2="240" y2="168" stroke="var(--on-surface)" stroke-width="1.2"/>
+          <line x1="300" y1="142" x2="300" y2="168" stroke="var(--on-surface)" stroke-width="1.2"/>
+          <line x1="360" y1="142" x2="360" y2="168" stroke="var(--on-surface)" stroke-width="1.2"/>
+          <line x1="420" y1="142" x2="420" y2="168" stroke="var(--on-surface)" stroke-width="1.2"/>
+          <!-- Forking paths below the overpass -->
+          <path d="M240 168 C240 192, 145 204, 88 224" stroke="var(--secondary)" stroke-width="1.6" stroke-dasharray="4 4"/>
+          <path d="M240 168 C240 194, 340 202, 398 224" stroke="var(--tertiary)" stroke-width="1.6"/>
+          <!-- Subtle GPS pin vs shadow on path -->
+          <circle cx="355" cy="96" r="5" fill="var(--tertiary)"/>
+          <circle cx="145" cy="203" r="4" fill="var(--secondary)"/>
+        </svg>
+        <figcaption class="scene-caption">
+          <span class="label-mono">OPENING FRAME / 17:00</span>
+          <p class="scene-caption-title">午後5時の歩道橋、分かれるふたつの道</p>
+          <p class="scene-caption-text">
+            街灯が灯り始める境界の時間。手元の画面で現在地を確かめたい「守る側の祈り」と、誰の目も気にせず自分の足で遠回りしたい「歩く側の自由」が、日常の交差点ですれ違う。
+          </p>
+        </figcaption>
+      </figure>
+    </header>
+
+    <!-- 2. Issue Framing: Two Opposing Poles -->
+    <section class="reveal-block" aria-labelledby="framing-heading">
+      <div class="header-meta">
+        <span class="label-mono">BACKGROUND / 00</span>
+        <span class="label-jp">議論の前提：ふたつの切実な正義</span>
+      </div>
+      <h2 class="section-heading" id="framing-heading">なぜ「オンかオフか」で家族は引き裂かれるのか</h2>
+      <p class="prose-measure">
+        防犯アプリや端末標準の「探す」機能は、共働き世帯が増え、犯罪や自然災害への警戒が高まる中で急速に定着した。だが、この機能は単なる設定スイッチではなく、親の監護義務と子どもの人格権が正面からぶつかり合う場所でもある。座談会を始めるにあたり、編集部は議論の出発点となるふたつの対立軸を整理した。
+      </p>
+
+      <div class="stance-grid">
+        <article class="stance-card">
+          <span class="label-mono">POSITION A / SAFETY FIRST</span>
+          <h3 class="stance-title">常時把握・安全最優先の立場</h3>
+          <ul class="stance-list">
+            <li>児童が巻き込まれる重大事件や交通事故、大規模災害は前触れなく発生し、1分の位置特定遅れが生死を分ける。</li>
+            <li>「プライバシー」や「自立」は、子どもが生きて無事でいてこそ成り立つ価値であり、万が一の後悔は一生取り返しがつかない。</li>
+            <li>端末代や通信料を負担し、未成年者の法的監護責任を負う以上、居場所の把握は親の正当な責務である。</li>
+          </ul>
+        </article>
+
+        <article class="stance-card stance-card--alt">
+          <span class="label-mono">POSITION B / AUTONOMY &amp; TRUST</span>
+          <h3 class="stance-title">原則オフ・自立とプライバシー尊重の立場</h3>
+          <ul class="stance-list">
+            <li>24時間監視される環境では、子どもは「目を盗む工夫」や嘘ばかりを覚え、自ら危険を察知・回避する力が育たない。</li>
+            <li>未成年の子どもであっても一人の人間としての尊厳があり、誰にも覗かれない「秘密と孤独の領域」を持つ権利がある。</li>
+            <li>デジタルな監視網に頼るのではなく、日々の対話と「困ったときは自分からSOSを出す」信頼関係こそが真の安全網となる。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Participants Roster -->
+    <section class="chapter-section reveal-block" aria-labelledby="roster-heading">
+      <div class="header-meta">
+        <span class="label-mono">PARTICIPANTS / 06</span>
+        <span class="label-jp">座談会 出席者プロフィール</span>
+      </div>
+      <h2 class="section-heading" id="roster-heading">立場と専門を異にする6名の語り手</h2>
+      <p class="prose-measure">
+        日々の暮らしで子どもを見守る親、実際に監視を経験してきた若者、そして心理・法制度・情報技術の専門家たちが一堂に会した。それぞれの生活実感と知見が、議論を思いもよらない深みへと押し広げていく。
+      </p>
+
+      <div class="roster-grid">
+        <article class="member-card">
+          <div class="member-header">
+            <h3 class="member-name">佐藤 恵美</h3>
+            <span class="label-mono">01 / PARENT</span>
+          </div>
+          <p class="member-role">スーパー勤務・42歳・2児の母</p>
+          <p class="member-bio">中学1年の娘と小学4年の息子を育てる。防犯意識から一般スマホへの切替時にGPSアプリを導入した当事者。</p>
+        </article>
+
+        <article class="member-card">
+          <div class="member-header">
+            <h3 class="member-name">高橋 ゆうと</h3>
+            <span class="label-mono">02 / STUDENT</span>
+          </div>
+          <p class="member-role">情報科学部 大学1年生・18歳</p>
+          <p class="member-bio">高校時代から親に位置情報アプリを強制されていた経験を持つ。若者同士の位置情報共有文化のリアルを知る。</p>
+        </article>
+
+        <article class="member-card">
+          <div class="member-header">
+            <h3 class="member-name">ユミ・タナカ</h3>
+            <span class="label-mono">03 / PSYCHOLOGY</span>
+          </div>
+          <p class="member-role">社会心理学者・元カウンセラー</p>
+          <p class="member-bio">臨床心理と集団力学の視点から、思春期の子どもの発達やSNS時代の心の境界線を研究している。</p>
+        </article>
+
+        <article class="member-card">
+          <div class="member-header">
+            <h3 class="member-name">渡辺 律子</h3>
+            <span class="label-mono">04 / LAW &amp; POLICY</span>
+          </div>
+          <p class="member-role">デジタル法務・AI社会の法整備研究者</p>
+          <p class="member-bio">個人情報保護や国際人権規範を軸に、テクノロジーの普及に伴う権利と義務の境界線を提言する。</p>
+        </article>
+
+        <article class="member-card">
+          <div class="member-header">
+            <h3 class="member-name">神谷 玲</h3>
+            <span class="label-mono">05 / SECURITY</span>
+          </div>
+          <p class="member-role">情報工学・サイバー防衛アナリスト</p>
+          <p class="member-bio">監視システムの構造やデータ漏洩リスク、アルゴリズムが人間の信頼関係に与える影響を技術面から分析する。</p>
+        </article>
+
+        <article class="member-card">
+          <div class="member-header">
+            <h3 class="member-name">井上 悟</h3>
+            <span class="label-mono">06 / CITIZEN</span>
+          </div>
+          <p class="member-role">営業職・2児の父</p>
+          <p class="member-bio">外回りの営業現場と昔ながらの地域の定食屋を愛する生活者。データでは測れない人と人との空気感を大切にする。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Interactive Discussion Arc Map & Speaker Spotlight -->
+    <section class="chapter-section reveal-block" aria-labelledby="guide-heading">
+      <div class="header-meta">
+        <span class="label-mono">NAVIGATION / READING GUIDE</span>
+        <span class="label-jp">議論の軌跡と発言者フォーカス</span>
+      </div>
+      <h2 class="section-heading" id="guide-heading">4つのテーマで深まる対話の地図</h2>
+
+      <div class="arc-panel" role="region" aria-label="議論の4章ナビゲーター">
+        <div class="arc-steps">
+          <button type="button" class="arc-btn is-active" id="arc-btn-1" onclick="selectArcStep(1)">
+            <span class="label-mono">THEME 01</span>
+            <span class="arc-btn-title">日常のリアルと電子首輪</span>
+          </button>
+          <button type="button" class="arc-btn" id="arc-btn-2" onclick="selectArcStep(2)">
+            <span class="label-mono">THEME 02</span>
+            <span class="arc-btn-title">命の防衛線と尊厳の衝突</span>
+          </button>
+          <button type="button" class="arc-btn" id="arc-btn-3" onclick="selectArcStep(3)">
+            <span class="label-mono">THEME 03</span>
+            <span class="arc-btn-title">監視社会と信頼の空洞化</span>
+          </button>
+          <button type="button" class="arc-btn" id="arc-btn-4" onclick="selectArcStep(4)">
+            <span class="label-mono">THEME 04</span>
+            <span class="arc-btn-title">画面を伏せる覚悟と余白</span>
+          </button>
+        </div>
+
+        <div class="arc-detail">
+          <div class="arc-detail-copy">
+            <span class="label-jp" id="arc-detail-kicker">第1章の焦点：親の生活実感 vs 子どもの閉塞感</span>
+            <p id="arc-detail-desc">パート中にも青い点を見て安堵する母と、放課後の寄り道を監視されて裏技に走る子。「見守りは本当に安全を生んでいるのか」という最初の問いが投げかけられる。</p>
+          </div>
+          <a href="#chapter-1" class="btn-primary" id="arc-jump-link">この章を読む</a>
+        </div>
+      </div>
+
+      <!-- Speaker Spotlight Control -->
+      <div class="spotlight-bar" role="region" aria-label="発言者スポットライト">
+        <div class="spotlight-top">
+          <span class="label-jp">発言者をハイライトして、一人の思考の軌跡を追うことができます：</span>
+          <span class="label-mono" id="spotlight-status">ALL SPEAKERS ACTIVE (24)</span>
+        </div>
+        <div class="spotlight-buttons">
+          <button type="button" class="speaker-pill is-selected" data-speaker="all" onclick="filterSpeaker('all')">全員を表示</button>
+          <button type="button" class="speaker-pill" data-speaker="sato" onclick="filterSpeaker('sato')">佐藤 恵美（母）</button>
+          <button type="button" class="speaker-pill" data-speaker="takahashi" onclick="filterSpeaker('takahashi')">高橋 ゆうと（学生）</button>
+          <button type="button" class="speaker-pill" data-speaker="tanaka" onclick="filterSpeaker('tanaka')">ユミ・タナカ（心理）</button>
+          <button type="button" class="speaker-pill" data-speaker="watanabe" onclick="filterSpeaker('watanabe')">渡辺 律子（法務）</button>
+          <button type="button" class="speaker-pill" data-speaker="kamiya" onclick="filterSpeaker('kamiya')">神谷 玲（技術）</button>
+          <button type="button" class="speaker-pill" data-speaker="inoue" onclick="filterSpeaker('inoue')">井上 悟（父）</button>
+        </div>
+        <div class="spotlight-options">
+          <label class="checkbox-label">
+            <input type="checkbox" id="isolate-speaker-toggle" onchange="toggleIsolateMode()">
+            <span>選択した発言者の意見だけを抽出して表示する</span>
+          </label>
+          <span>初期状態では全発言が文脈に沿って表示されています</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 1 -->
+    <section class="chapter-section reveal-block" id="chapter-1" aria-labelledby="ch1-heading">
+      <div class="chapter-header">
+        <div>
+          <span class="label-mono">THEME 01 / EVERYDAY REALITY</span>
+          <h2 class="section-heading" id="ch1-heading">第1章：日常のリアル——親の「安心」は、いつ子どもの「電子首輪」に変わるのか</h2>
+        </div>
+        <!-- Motif: School locker & tethered phone -->
+        <svg class="chapter-motif" viewBox="0 0 110 62" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="12" y="8" width="38" height="46" stroke="currentColor" stroke-width="1.3"/>
+          <line x1="20" y1="18" x2="42" y2="18" stroke="currentColor" stroke-width="1"/>
+          <line x1="20" y1="23" x2="42" y2="23" stroke="currentColor" stroke-width="1"/>
+          <rect x="64" y="24" width="18" height="30" rx="2" stroke="var(--secondary)" stroke-width="1.4"/>
+          <circle cx="73" cy="36" r="2.5" fill="var(--tertiary)"/>
+          <path d="M82 39 C95 39, 98 20, 106 16" stroke="var(--outline-variant)" stroke-width="1.2" stroke-dasharray="3 2"/>
+        </svg>
+      </div>
+
+      <div class="moderator-box">
+        <span class="moderator-label">進行役からの問いかけ（論点提示）</span>
+        <p class="moderator-question">「スマホを持たせる親、持たされる子ども。日々の生活の中でGPS見守りアプリは実際にどう機能し、どこに擦れ違いが生まれているのでしょうか？」</p>
+        <p class="moderator-context">まずは制度論や理想論を離れ、それぞれの日常にある生々しい実感から話し合いが始まった。</p>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="speech-card" data-speaker="sato">
+          <div class="speech-meta">
+            <div class="speech-speaker">
+              <h3 class="speaker-title">佐藤 恵美</h3>
+              <span class="speaker-affiliation">42歳・2児の母</span>
+            </div>
+            <span class="speech-stance-tag">生活者の実感・安全への願い</span>
+          </div>
+          <p class="speech-body">
+            <span class="speech-quote-mark">「</span>うちの中学1年の娘と小4の息子にも、キッズスマホから一般のスマホへ切り替える際に、条件としてGPS見守りアプリを入れさせました。正直なところ、毎日のニュースで子どもが巻き込まれる痛ましい事件や突発的な事故を見るたびに胸が締め付けられて、パートでスーパーのレジ打ちをしている間も『今どこにいるのかしら』『無事に塾に着いたかしら』とソワソワしてしまうんです。スマホを開いて地図上に子どもの青いアイコンが動いているのを確認できて、ようやくホッと息がつける。月数百円で子どもの安全と親の安心が買えるなら、親の責任として切るなんて選択肢はとても考えられません。でもね、最近娘が『友達とファストフード店に寄っただけでLINEで聞かれるのが本当に息苦しい』って、スマホをカバンの奥底にわざと放り込むようになってしまって……。親の安心が、知らず知らず子どもの息苦しさになってるのかしらって胸がチクッと痛むのも、嘘偽りのない本音なんです。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="takahashi">
+          <div class="speech-meta">
+            <div class="speech-speaker">
+              <h3 class="speaker-title">高橋 ゆうと</h3>
+              <span class="speaker-affiliation">18歳・大学1年生</span>
+            </div>
+            <span class="speech-stance-tag">当事者の本音・電子首輪の閉塞感</span>
+          </div>
+          <p class="speech-body">
+            <span class="speech-quote-mark">「</span>恵美さんの心配する気持ち、うちの母の過保護っぷりを見てたからめちゃくちゃ分かるんすよ！ でも子どもの立場から本音を言わせてもらうと、マジで息詰まるんすよね！ 俺も高校に入学した時に位置情報アプリを強制的に入れられたんですけど、あれって完全に『見えない電子首輪』で繋がれてる感覚なんすよ。友達と放課後に『ちょっとあそこのゲーセン寄って行こうぜ』とか『あいつの好きな子への告白に付き合えよ』みたいな、青春のちょっとした寄り道やくだらない冒険って誰にでもあるじゃないですか。そういうのが全部親のスマホに筒抜けで、即座に『そこどこにいるの？』ってLINEが飛んでくる。大切な思い出になるはずの時間が、一瞬で『監視されてる後ろめたさ』に変わっちゃうんすよ。そしたら結局、スマホをわざと部室のロッカーに置いたまま出かけたり、ネットで位置情報偽装アプリを探したりして、親の目を盗む裏技スキルだけが爆上がりするんすよね。それって完全に本末転倒じゃないですか！
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="tanaka">
+          <div class="speech-meta">
+            <div class="speech-speaker">
+              <h3 class="speaker-title">ユミ・タナカ</h3>
+              <span class="speaker-affiliation">社会心理学者</span>
+            </div>
+            <span class="speech-stance-tag">心理学・親の不安の外部委託</span>
+          </div>
+          <p class="speech-body">
+            <span class="speech-quote-mark">「</span>お二人の切実な吐露に、この問題の心理的本質が鮮やかに現れていますね。臨床心理と社会心理の観点から見ると、GPS常時見守りとは、実は『子どもの安全確保』という大義名分を借りた『親の不安の外部委託』という側面を強く持っています。親御さんが抱える現代社会への漠然とした不安を、テクノロジーによってデジタルに可視化し、安易にコントロールしようとしているわけですね。しかし発達心理学において、子どもが健全に自立するためには『親の目が届かない秘密の領域』や、自分で道に迷い、不安になりながらも自分で判断して無事に帰宅するという『小さなリスクと失敗の克服経験』が不可欠です。常に親に見守られている環境は、物理的な危険を未然に防ぐ一方で、子どもから『自分の力で危険を察知し回避できた』という自己効力感や、親との心理的境界線を確立する機会を静かに奪ってしまう重大なリスクを孕んでいます。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="watanabe">
+          <div class="speech-meta">
+            <div class="speech-speaker">
+              <h3 class="speaker-title">渡辺 律子</h3>
+              <span class="speaker-affiliation">デジタル法務研究者</span>
+            </div>
+            <span class="speech-stance-tag">権利と契約・家庭内のプライバシー</span>
+          </div>
+          <p class="speech-body">
+            <span class="speech-quote-mark">「</span>当事者の心理と実感を受け止めつつ、私は権利と契約の観点からこの状況を法的に整理すべきだと考えます。日本国憲法第13条が保障する個人の尊厳とプライバシー権、そして国連子どもの権利条約第16条が定めるプライバシーの保護は、たとえ未成年の子どもであっても、家庭内において本来不可侵の権利です。『親が端末代と通信料を全額支払っているから』『親には未成年者に対する監護・監督義務があるから』という理由だけで、24時間365日の網羅的な位置情報トラッキングを一方的に正当化することは、法的には『優越的地位の濫用』に近い構造を生んでいます。位置情報の把握を親の絶対的特権にするのではなく、子どもが一人の権利主体として納得し合意しているのか。利用目的を『緊急時の防犯・災害時』に厳格に限定し、日常の行動監視を禁止するような家庭内ルールの明文化と規約化が、本来は不可欠であるはずです。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="kamiya">
+          <div class="speech-meta">
+            <div class="speech-speaker">
+              <h3 class="speaker-title">神谷 玲</h3>
+              <span class="speaker-affiliation">情報セキュリティアナリスト</span>
+            </div>
+            <span class="speech-stance-tag">システム構造・欺瞞行動の誘発</span>
+          </div>
+          <p class="speech-body">
+            <span class="speech-quote-mark">「</span>情報セキュリティとシステム工学の視点から見ると、この『常時見守り』というアーキテクチャには致命的な構造的欠陥が存在します。第一に『外部センサーへの過剰依存による自律的センシング能力の退化』です。親が画面上のGPSドットを見守ることで安心し、子ども自身が周囲の不審者や危険な環境変化を肌で察知する野生のセンサーが磨かれなくなってしまう。第二に『監視網の死角の拡大と欺瞞の誘発』です。高橋さんが指摘した通り、監視システムが稼働すると、対象者は必ず『監視を回避する欺瞞行動』を取るようになります。端末の電源を切る、友人に端末を預ける、意図的に機内モードにする。結果として、本当に事件や事故、突発的な災害に巻き込まれた最も危険な瞬間に限って、端末が手元に存在しないという最悪のセキュリティインシデントを誘発する構造的矛盾を抱えているのです。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="inoue">
+          <div class="speech-meta">
+            <div class="speech-speaker">
+              <h3 class="speaker-title">井上 悟</h3>
+              <span class="speaker-affiliation">営業職・2児の父</span>
+            </div>
+            <span class="speech-stance-tag">生活記憶・省略された泥臭い対話</span>
+          </div>
+          <p class="speech-body">
+            <span class="speech-quote-mark">「</span>いやぁ、皆さんのお話を聞いていて、営業マンとしても二人の子を持つ親世代としても身につまされますねぇ。僕らの子どもの頃なんて、夕方5時のチャイムが鳴ったら帰る、何かあれば公衆電話から10円玉を握りしめて『ちょっと友達の家寄ってくる！』って電話するくらいでしたよ。寄り道した駄菓子屋の親父に怒られたり、近所の抜け道で迷子になりかけたりしながら、『あ、この道は暗いから危ないな』って自分で街の空気を肌で覚えたもんです。それが今は、スマホの画面に子どもの居場所が1メートル単位で表示される。恵美さんの『安心したい』って気持ちも本当に胸に刺さるし、ゆうと君の『首輪をつけられてるみたいだ』って叫びも痛いほど良く分かる。便利なのは間違いありませんが、僕らはデジタルと引き換えに、街の人の目や親子の泥臭い対話を省略しちゃってるんじゃないですかね。
+          </p>
+        </article>
+      </div>
+
+      <div class="editorial-bridge">
+        <span class="bridge-tag">論点の整理 ①</span>
+        <p class="bridge-text">
+          第1章で浮かび上がったのは、「安全かプライバシーか」という単純な図式だけでは語れない構造だった。GPSは親の不安を鎮める一方で、子どもに「端末をロッカーに置く」といった回避行動を誘発し、いざという時に最も無防備になるという逆説が指摘された。だがそれでも、「もし何か起きたら」という親の恐怖は消えない。議論は次の衝突点へと踏み込んでいく。
+        </p>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2 -->
+    <section class="chapter-section reveal-block" id="chapter-2" aria-labelledby="ch2-heading">
+      <div class="chapter-header">
+        <div>
+          <span class="label-mono">THEME 02 / THE BOUNDARY LINE</span>
+          <h2 class="section-heading" id="ch2-heading">第2章：限界線の衝突——「1%の命の危険」と「人格の尊厳」は両立しうるか</h2>
+        </div>
+        <!-- Motif: Dusk streetlamp & long shadow -->
+        <svg class="chapter-motif" viewBox="0 0 110 62" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <line x1="28" y1="10" x2="28" y2="54" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M28 12 Q40 10, 44 16" stroke="currentColor" stroke-width="1.3"/>
+          <circle cx="44" cy="18" r="3" fill="var(--tertiary)"/>
+          <polygon points="44,21 20,54 74,54" fill="var(--surface-container)" opacity="0.8"/>
+          <line x1="28" y1="54" x2="96" y2="54" stroke="currentColor" stroke-width="1.2"/>
+        </svg>
+      </div>
+
+      <div class="moderator-box">
+        <span class="moderator-label">進行役からの問いかけ（論点提示）</span>
+        <p class="moderator-question">「万が一の事故や事件を1%でも防げるなら、親は子どもに嫌われても監視を続けるべきなのでしょうか。それとも、安全を名目にした管理には超えてはならない一線があるのでしょうか？」</p>
+        <p class="moderator-context">表面的な妥協を排し、「命の保護」と「生きる力・尊厳の不可侵」というふたつの原則が真っ向から対峙する。</p>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="speech-card" data-speaker="sato">
+          <div class="speech-meta">
+            <div class="speech-speaker">
+              <h3 class="speaker-title">佐藤 恵美</h3>
+              <span class="speaker-affiliation">42歳・2児の母</span>
+            </div>
+            <span class="speech-stance-tag">親の覚悟・1%でも命を守る</span>
+          </div>
+          <p class="speech-body">
+            <span class="speech-quote-mark">「</span>渡辺さんや神谷さんのおっしゃる理屈は、頭ではとても立派だと思いますよ。でもね、実際に夕暮れの薄暗い通学路で、子どもの帰宅が普段より30分遅れたときの親の生きた心地のしなさを想像してみてほしいんです！ 交通事故に遭ったのかもしれない、見知らぬ誰かに連れ去られたのかもしれないって、心臓が破裂しそうになりながら警察に電話するか迷うあの極限の恐怖。もしGPSをつけていなくて、何か取り返しのつかない事件に巻き込まれたら、親は一生涯自分を責め続けて後悔の中で生きていくことになるんですよ！ 『子どものプライバシーを尊重した結果、命を落としました』なんて、親として墓前で絶対に言えません。人格の自立や秘密の自由なんて、子どもが生きて無事でいてくれて初めて成り立つものじゃないですか。1件の最悪の悲劇を防げる確率が1%でもあるなら、私は娘に嫌われようが毒親と呼ばれようが、GPSを持たせる方を選びます！
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="takahashi">
+          <div class="speech-meta">
+            <div class="speech-speaker">
+              <h3 class="speaker-title">高橋 ゆうと</h3>
+              <span class="speaker-affiliation">18歳・大学1年生</span>
+            </div>
+            <span class="speech-stance-tag">反論・安全という名の「飼育」への危機感</span>
+          </div>
+          <p class="speech-body">
+            <span class="speech-quote-mark">「</span>恵美さん、その『命を守るためなら何をしても許される』っていう大義名分が、子どもからすると一番逃げ場のない重い呪いなんすよ！ 親が愛と心配を盾にしてきたら、子どもは絶対にそれ以上反論できないじゃないですか。でも、そうやって24時間デジタルな檻の中で『安全に』飼育された子どもが、18歳や20歳になって突然一人暮らしを始めたり社会に出たりした時、一体どうなると思いますか？ 誰かに見守られて監視されてないと不安で何も決断できない、悪意を持った人に騙されても自分で気づけない、本当の意味で無防備で脆弱な人間が出来上がるだけなんじゃないですか？ 命が一番大事なのは当たり前です。でも、生きるっていうのは単に心臓が動いてることじゃなくて、自分の足で歩いて、失敗して、時に怪我をしながら世界の広さを知ることのはずです。親の不安の身代わりにされて、生きる手応えそのものを奪われるのは耐えられないっす！
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="tanaka">
+          <div class="speech-meta">
+            <div class="speech-speaker">
+              <h3 class="speaker-title">ユミ・タナカ</h3>
+              <span class="speaker-affiliation">社会心理学者</span>
+            </div>
+            <span class="speech-stance-tag">信頼から「確証」への変質</span>
+          </div>
+          <p class="speech-body">
+            <span class="speech-quote-mark">「</span>お二人の感情の激突こそ、現代の親子関係が直面している最も深い行き詰まりですね。恵美さんの叫びは、我が子を失うことへの根源的な恐怖であり、親として否定できない純粋な愛です。しかし心理学的に見ると、その愛が過剰なモニタリングと結びついた時、親子関係は『信頼』ではなく『確証』によってしか維持できない極めて脆弱なものへと変質してしまいます。『信じているから見守る』のではなく、『見張っていないと信じられない』という不信のループです。そしてゆうとさんが訴える通り、監視下で育った子どもは『親の顔色やログの動きを先回りして生きる従順な優等生』か、あるいは『徹底的に嘘をついて自己を防衛する反逆者』という二極化に追い込まれます。命の保護という崇高な名目が、子どもの精神的な呼吸器を塞いでしまうという皮肉な逆転現象がここに生じています。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="watanabe">
+          <div class="speech-meta">
+            <div class="speech-speaker">
+              <h3 class="speaker-title">渡辺 律子</h3>
+              <span class="speaker-affiliation">デジタル法務研究者</span>
+            </div>
+            <span class="speech-stance-tag">人権の防波堤・親権の本質</span>
+          </div>
+          <p class="speech-body">
+            <span class="speech-quote-mark">「</span>恵美さんの切実な心情には深い敬意を表しますが、法学者として私は『命のためなら個人の尊厳を無制限に剥奪してよい』という論理に、断固として歯止めをかけなければなりません。人類の歴史上、安全と秩序を口実にして個人の自由やプライバシーを侵害した体制は、常に過度な統制と人間性の破壊をもたらしてきました。親権とは、子どもを自己の所有物として意のままに支配・監視する権利ではなく、子どもが一人の自立した権利主体として健全に成長することを社会から信託された『義務』です。居場所の常時監視は、身体の自由の拘束と本質的に紙一重です。もし『子どもの安全のため』という理由で常時監視を無条件に容認するなら、次は『スマホ内の全会話ログの取得』や『バイタルデータの常時解析』まで正当化されてしまう。親の愛情の暴走を防ぐ客観的境界線を引くことこそが、法の役割です。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="kamiya">
+          <div class="speech-meta">
+            <div class="speech-speaker">
+              <h3 class="speaker-title">神谷 玲</h3>
+              <span class="speaker-affiliation">情報セキュリティアナリスト</span>
+            </div>
+            <span class="speech-stance-tag">技術的事実・GPS防衛の幻想と漏洩リスク</span>
+          </div>
+          <p class="speech-body">
+            <span class="speech-quote-mark">「</span>対立を感情論ではなく技術的ファクトから冷徹に検証しましょう。親御さんが抱く『GPSによる完全な防衛』という前提そのものが、セキュリティの観点からは極めて危うい幻想です。第一に、明確な悪意を持った拉致犯や凶悪犯は、犯行時にまず被害者のスマホを取り上げて電源を切るか電波遮断ポーチに投入します。GPSが役に立つのは『偶発的な迷子』か『事故直後の位置特定』に過ぎません。第二に、位置情報アプリが収集するデータは海外の民間クラウドサーバーに蓄積されており、脆弱性を突かれれば悪意ある第三者に子どもの行動パターン、通学路、生活圏、立ち寄り先がリアルタイムで漏洩するリスクを伴います。つまり親は『わが子の誘拐を防ぐため』と信じながら、同時に『世界中にわが子の行動追跡データを無防備に晒す』という決定的なセキュリティ・トレードオフを背負わされているのです。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="inoue">
+          <div class="speech-meta">
+            <div class="speech-speaker">
+              <h3 class="speaker-title">井上 悟</h3>
+              <span class="speaker-affiliation">営業職・2児の父</span>
+            </div>
+            <span class="speech-stance-tag">体験談・四角い画面に頼りすぎる怖さ</span>
+          </div>
+          <p class="speech-body">
+            <span class="speech-quote-mark">「</span>恵美さんの必死な目を見ていると、うちの女房が子どもが小学生の頃に熱を出してオロオロしていたのを思い出して、とても他人事とは思えませんよ。でもね、ゆうと君の言う『息が詰まる』ってのも、男の僕から見ても本当に痛いほど分かるんです。僕だって若い頃、営業車で外回り中にサボって純喫茶でパフェ食ったり、上司に言えないような失敗を冷や汗かきながら自分でリカバーしたりして、なんとか一人前の社会人になってきたんですから。あの時もしGPSで会社から『井上、なんであそこの喫茶店に40分もいるんだ？』って追跡されてたら、発狂してとっくに会社を辞めてましたね。神谷さんの言うデータ漏洩の話も背筋が寒くなりますが、結局僕らは、スマホという画面の小さな四角い光に頼りすぎて、目の前にいる生身の人間と泥臭く向き合う覚悟をどこかに置き忘れてるんじゃないですかね。
+          </p>
+        </article>
+      </div>
+
+      <div class="editorial-bridge">
+        <span class="bridge-tag">論点の整理 ②</span>
+        <p class="bridge-text">
+          「安全のためなら監視もやむなし」という親の切迫した論理は、法的な「尊厳の境界線」と、技術的な「悪意ある犯罪には無力かつ行動データの外部漏洩リスクを伴う」という冷徹な事実によって大きく揺さぶられた。問題は家庭内の親子の感情にとどまらず、この仕組みが社会全体や次世代の人間関係に何をもたらすのかへと広がっていく。
+        </p>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3 -->
+    <section class="chapter-section reveal-block" id="chapter-3" aria-labelledby="ch3-heading">
+      <div class="chapter-header">
+        <div>
+          <span class="label-mono">THEME 03 / SOCIAL IMPACT</span>
+          <h2 class="section-heading" id="ch3-heading">第3章：社会への波紋——「確証の時代」が奪う健全な孤独と信頼の力</h2>
+        </div>
+        <!-- Motif: Empty night station platform & cold screen glow -->
+        <svg class="chapter-motif" viewBox="0 0 110 62" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <line x1="8" y1="50" x2="102" y2="50" stroke="currentColor" stroke-width="1.4"/>
+          <line x1="18" y1="12" x2="92" y2="12" stroke="currentColor" stroke-width="1.4"/>
+          <line x1="32" y1="12" x2="32" y2="50" stroke="currentColor" stroke-width="1.2"/>
+          <line x1="78" y1="12" x2="78" y2="50" stroke="currentColor" stroke-width="1.2"/>
+          <rect x="49" y="28" width="12" height="18" rx="1.5" stroke="var(--secondary)" stroke-width="1.2"/>
+          <circle cx="55" cy="37" r="2" fill="var(--tertiary)"/>
+        </svg>
+      </div>
+
+      <div class="moderator-box">
+        <span class="moderator-label">進行役からの問いかけ（論点提示）</span>
+        <p class="moderator-question">「親の視点から子どもを見守る習慣は、友人関係や将来の社会構造にどのような変化をもたらすのでしょうか。デジタルで不確実性を排除した先にある人間関係とは、どのような姿でしょうか？」</p>
+        <p class="moderator-context">視野を家庭の外へ広げたとき、保護者自身の内省とともに、デジタルネイティブ世代が抱える新たな同調圧力が語られた。</p>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="speech-card" data-speaker="sato">
+          <div class="speech-meta">
+            <div class="speech-speaker">
+              <h3 class="speaker-title">佐藤 恵美</h3>
+              <span class="speaker-affiliation">42歳・2児の母</span>
+            </div>
+            <span class="speech-stance-tag">自己省察・消えていた対話の回数</span>
+          </div>
+          <p class="speech-body">
+            <span class="speech-quote-mark">「</span>神谷さんのおっしゃるデータ漏洩の危険や、井上さんの営業のお話を聞いて、私自身ハッとさせられました。確かに私、いつの間にか『GPSで見えていること』に甘えてしまって、子どもが帰ってきたときに『今日学校で何かあった？』って目を見て聞く回数が減っていたかもしれない。画面の点を見て『あ、塾にいるな、無事だな』って安心しちゃって、娘が今どんな表情で歩いてるのか、心の中で何を抱えて悩んでいるのかに思いが至らなくなっていたんじゃないかって……。親が自分の不安を鎮めたいがために、テクノロジーに子育ての肝心な対話を丸投げして、そのくせ『あなたのためよ』って押し付けていたとしたら、それは母親として本当に恥ずかしいことです。でも、じゃあ明日からアプリを消せるかと言われたら、やっぱりまだ手が震えるほど怖い。この恐怖は一体どこから来るんでしょうね。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="takahashi">
+          <div class="speech-meta">
+            <div class="speech-speaker">
+              <h3 class="speaker-title">高橋 ゆうと</h3>
+              <span class="speaker-affiliation">18歳・大学1年生</span>
+            </div>
+            <span class="speech-stance-tag">若者文化・友人間の相互監視社会</span>
+          </div>
+          <p class="speech-body">
+            <span class="speech-quote-mark">「</span>恵美さんがそうやって自分の弱さを認めてくれたの、めちゃくちゃグッと刺さりました。でも俺が一番ヤバいと思う社会的な問題は、子どもの頃からGPSで監視されるのが当たり前になった世代が大人になったらどうなるかってことなんすよ。俺らの世代って、友達同士でも位置情報共有アプリ（Life360やwhooなど）で常につながってたりするんですけど、それって一見仲良しに見えて、実は『誰がどこで誰と遊んでるか』を24時間監視し合ってる同調圧力なんすよね。『あいつ今あそこにいるのに自分だけ誘われてない』とか。子どもの頃に親から受けていた監視の構造を、今度は自分たちで友達同士に複製して、息苦しい相互監視社会を自ら作り出してる。信じ合うことより、デジタルに確認し合うことでしか安心できない人間関係が社会のデフォルトになっちゃうんじゃないかって、めっちゃ怖くなるんすよ！
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="tanaka">
+          <div class="speech-meta">
+            <div class="speech-speaker">
+              <h3 class="speaker-title">ユミ・タナカ</h3>
+              <span class="speaker-affiliation">社会心理学者</span>
+            </div>
+            <span class="speech-stance-tag">パノプティコンの内面化と孤独の喪失</span>
+          </div>
+          <p class="speech-body">
+            <span class="speech-quote-mark">「</span>高橋さんの洞察は極めて鋭利です。まさに哲学者ベンサムが構想し、フーコーが論じた『パノプティコン（一望監視施設）』の内面化そのものですね。監視者が外側にいるのではなく、被監視者自身が監視の視線を自分の内面に取り込み、自らを律するようになる。子どもの頃から位置情報を親に把握され続けた人間は、『誰かに見られている自分』しか演じられなくなってしまいます。そこでは、他者の視線から完全に遮断された『健全な孤独』を味わうことができません。孤独とは孤立ではなく、自分自身と深く対話し、独自の思考や創造性を育むための極めて贅沢で神聖な精神的土壌です。常時見守りテクノロジーが社会の標準になるということは、私たちが人間として内省し、精神的に成熟するための土壌を、効率と安心の名の下に構造的に干からびさせることを意味しています。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="watanabe">
+          <div class="speech-meta">
+            <div class="speech-speaker">
+              <h3 class="speaker-title">渡辺 律子</h3>
+              <span class="speaker-affiliation">デジタル法務研究者</span>
+            </div>
+            <span class="speech-stance-tag">監視資本主義と不可逆性への警鐘</span>
+          </div>
+          <p class="speech-body">
+            <span class="speech-quote-mark">「</span>タナカ先生の指摘を社会制度の観点から補足すれば、これは『監視資本主義』と『父権的パターナリズム』の危険な癒着です。巨大テック企業は親の不安を巧みに煽り、『良き親であるならこの見守りアプリを入れるべきだ』という社会的規範を商業的に醸成してきました。しかし、その結果生じるのは『監視の不可逆性』です。一度社会に導入された監視インフラは、対象が成長しても容易に撤廃されません。家庭内でGPS監視を受容して育った若者は、就職先で企業からPCのキーストロークや視線トラッキングを強制されても、国家から行動ログの提出を求められても、それを『安全のためなら当然のコスト』として無批判に受け入れる従順な監視社会の歯車になってしまう。私たちは家庭内の小さなアプリを通じて、民主主義社会の根底を揺るがす倫理的選択をしているのです。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="kamiya">
+          <div class="speech-meta">
+            <div class="speech-speaker">
+              <h3 class="speaker-title">神谷 玲</h3>
+              <span class="speaker-affiliation">情報セキュリティアナリスト</span>
+            </div>
+            <span class="speech-stance-tag">技術倫理・信頼のアルゴリズム的代替</span>
+          </div>
+          <p class="speech-body">
+            <span class="speech-quote-mark">「</span>技術倫理の視点から言えば、この問題の本質は『トラスト（信頼）のアルゴリズム的代替』の破綻にあります。暗号理論の世界では『ゼロトラスト』、すなわち何も信頼せず常に検証するというアーキテクチャが基本ですが、これを生身の人間の家庭や共同体に持ち込むと、人間関係そのものが壊死します。人間関係における『信頼』とは、相手が見えない場所にいて、裏切る自由も選択肢もある中で、それでも『あの子は大丈夫だ』と信じて委ねるという『不確実性への賭け』によってのみ成立するものです。位置情報をGPSで100%確定させ、不確実性をゼロにすることは、信頼の証明ではなく、信頼の放棄そのものに他なりません。アルゴリズムによる検証可能性を手に入れた社会は、皮肉にも、人間同士が生身で信じ合う能力を永遠に喪失することになるのです。確証への執着は、絆の自殺です。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="inoue">
+          <div class="speech-meta">
+            <div class="speech-speaker">
+              <h3 class="speaker-title">井上 悟</h3>
+              <span class="speaker-affiliation">営業職・2児の父</span>
+            </div>
+            <span class="speech-stance-tag">地域の目・生身のセーフティネット</span>
+          </div>
+          <p class="speech-body">
+            <span class="speech-quote-mark">「</span>神谷さんのおっしゃる『不確実性に賭けるのが信頼だ』って言葉、営業の現場にいる人間としても胸にグサッと刺さりましたよ。僕が通ってる古い定食屋の親父さんもね、『客の顔を見りゃ、今日いいことあったか辛いことあったか大体わかる』って言うんです。それはデータを取ってるんじゃなくて、長年人と人が向き合ってきた勘と情なんですよね。昔の町内会だって、頑固オヤジが路地でタバコ吸いながら子どもたちを見てて、『お前、暗くなる前に早く帰りな！』って声をかけてくれた。あの頃はおせっかいで煙たかったけれど、あれこそが生身の人間が作る地域のセーフティネットだったんじゃないですか。それを全部スマホの画面に押し込めて、親と子だけで不安を抱え込んで、お互いを疑いながら画面を見つめてる……。僕らは本当に豊かな社会を作ったのか、深く考えさせられますね。
+          </p>
+        </article>
+      </div>
+
+      <div class="editorial-bridge">
+        <span class="bridge-tag">論点の整理 ③</span>
+        <p class="bridge-text">
+          「確証を得ることは、信頼を放棄することである」——神谷の言葉が、議論の空気を一変させた。親子の問題を社会全体の構造と照らし合わせたとき、誰もが「完璧な管理マニュアル」など存在しないことを悟り始める。では、恐怖も反発も消えない現実の中で、私たちは明日をどう生きればいいのか。座談会は静かな終着点へ向かう。
+        </p>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4 -->
+    <section class="chapter-section reveal-block" id="chapter-4" aria-labelledby="ch4-heading">
+      <div class="chapter-header">
+        <div>
+          <span class="label-mono">THEME 04 / EVENING RESOLVE</span>
+          <h2 class="section-heading" id="ch4-heading">第4章：夕暮れの答え——割り切れない迷いを抱えて、画面を伏せる覚悟</h2>
+        </div>
+        <!-- Motif: Face-down phone on kitchen counter & warm pot -->
+        <svg class="chapter-motif" viewBox="0 0 110 62" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <line x1="10" y1="48" x2="100" y2="48" stroke="currentColor" stroke-width="1.4"/>
+          <rect x="20" y="42" width="26" height="5" rx="1" stroke="currentColor" stroke-width="1.3" fill="var(--surface-container)"/>
+          <path d="M62 48 L64 30 L88 30 L90 48 Z" stroke="var(--secondary)" stroke-width="1.3"/>
+          <line x1="60" y1="30" x2="92" y2="30" stroke="var(--secondary)" stroke-width="1.4"/>
+          <path d="M70 24 Q68 18 72 13 M80 24 Q78 17 82 12" stroke="var(--outline-variant)" stroke-width="1.2"/>
+        </svg>
+      </div>
+
+      <div class="moderator-box">
+        <span class="moderator-label">進行役からの問いかけ（論点提示）</span>
+        <p class="moderator-question">「オンかオフかの二択では割り切れない葛藤をそのまま引き受けたうえで、親と子は日々どのような距離感で向き合っていくことができるのでしょうか？」</p>
+        <p class="moderator-context">安易な折衷案に逃げず、不完全さや揺らぎを抱えたまま歩み寄る家族の風景が、出席者それぞれの言葉で紡がれていく。</p>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="speech-card" data-speaker="sato">
+          <div class="speech-meta">
+            <div class="speech-speaker">
+              <h3 class="speaker-title">佐藤 恵美</h3>
+              <span class="speaker-affiliation">42歳・2児の母</span>
+            </div>
+            <span class="speech-stance-tag">母の受け入れ・揺れ動く迷いの肯定</span>
+          </div>
+          <p class="speech-body">
+            <span class="speech-quote-mark">「</span>皆さんのお話を聞いて、私の中で張り詰めていたものが静かにほどけたような気がします。親の役目って、子どもを絶対に怪我させない無菌室に閉じ込めることじゃなくて、いつか怪我をして泣きながら帰ってきたときに、温かいご飯を作って『痛かったね、大丈夫だよ』って抱きしめてあげることだったんですよね。でも、だからといって『明日から完全に放任して平気な親』になんて、私はきっとなれません。夕方になって雨が降ってくれば心配になるし、スマホを見れば胸がざわつく。きっと私はこれからも、子どもの安全を祈る母としての弱さと、子どもの自立を願う親としての覚悟の間で、毎日毎日揺れ動きながら生きていくんだと思います。でも、それでいいんですよね。その割り切れない迷いと葛藤こそが、私が母親としてあの子たちと向き合っている証拠なんだって、今日初めて思えました。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="takahashi">
+          <div class="speech-meta">
+            <div class="speech-speaker">
+              <h3 class="speaker-title">高橋 ゆうと</h3>
+              <span class="speaker-affiliation">18歳・大学1年生</span>
+            </div>
+            <span class="speech-stance-tag">子の本心・本当に欲しい「見えない確信」</span>
+          </div>
+          <p class="speech-body">
+            <span class="speech-quote-mark">「</span>恵美さんのその言葉を聞いて、なんか母の顔が浮かんで泣きそうになりました。俺たち子どもも、ただ自由になりたいって突っ張ってるだけじゃなくて、本当は親がどれだけ自分を心配してくれてるか、痛いほど知ってるんすよ。だからこそ、GPSで見張られてると『俺ってそんなに信用されてないのかな』って悲しくなるし、逆に完全に放任されたら『どうでもいいのかな』って不安になる。結局俺たちが本当に欲しいのって、GPSの正確な位置情報じゃなくて、『何かあったら絶対に助けてくれる』っていう見えない確信なんですよね。だから、親が心配でたまらなくてスマホを握りしめてることも、俺たちが窮屈で文句言いながら改札を出ることも、全部含めてぶつかり合って、少しずつ距離感を測り直していくしかない。そのめんどくさい擦れ違いこそが、親子で生きてるってことなのかもしれません。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="tanaka">
+          <div class="speech-meta">
+            <div class="speech-speaker">
+              <h3 class="speaker-title">ユミ・タナカ</h3>
+              <span class="speaker-affiliation">社会心理学者</span>
+            </div>
+            <span class="speech-stance-tag">子離れのレッスン・信じて画面を伏せる痛み</span>
+          </div>
+          <p class="speech-body">
+            <span class="speech-quote-mark">「</span>お二人の対話の中に、私たちが大切にすべき物語の核心がありますね。テクノロジーは私たちに『完全な管理』という全能感の甘い誘惑を差し出してきます。しかし、人間が他者と真に結びつくのは、完全なコントロールの中ではなく、お互いの弱さや不安を認め、不確実性という暗闇の中に一歩足を踏み出す勇気の中においてです。親が『心配でたまらないけれど、信じてスマホの画面を伏せる』という小さな痛み。子が『監視を嫌がりながらも、親の祈りの重みを知る』という切なさ。その両者が交錯する夕暮れの数十分間にこそ、子どもは親の庇護を脱して自らの足で立つ旅を始め、親は子離れという最も気高く孤独な愛のレッスンを果たすのです。位置情報をオンにするかオフにするかというボタンの二択の向こう側に、人間が生きることの豊かな陰影が存在します。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="watanabe">
+          <div class="speech-meta">
+            <div class="speech-speaker">
+              <h3 class="speaker-title">渡辺 律子</h3>
+              <span class="speaker-affiliation">デジタル法務研究者</span>
+            </div>
+            <span class="speech-stance-tag">制度の限界と「余白」を残す成熟</span>
+          </div>
+          <p class="speech-body">
+            <span class="speech-quote-mark">「</span>法や制度の限界を、お二人の生の声が鮮やかに突きつけてくれました。法律は権利の境界線を定義し、暴走を止める防波堤にはなれますが、人と人が互いを信じ、愛し、手放していくという生の営みそのものを規定することはできません。真に成熟した社会とは、法やテクノロジーの網の目を隅々まで張り巡らせてリスクをゼロにする社会ではなく、制度と監視が届かない『余白』の中に、人間同士の信頼と対話が息づく空間を残し続けられる社会です。位置情報のスイッチは、単なる機能の設定ではなく、家庭という最小単位の社会において『どこまで他者の領分を尊重し、どこから不確実性を引き受けるか』という、終わりのない対話の扉そのものです。その扉を開け続ける努力を放棄しないことこそが、私たちが守るべき尊厳の原点であり、法が目指す究極の理想です。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="kamiya">
+          <div class="speech-meta">
+            <div class="speech-speaker">
+              <h3 class="speaker-title">神谷 玲</h3>
+              <span class="speaker-affiliation">情報セキュリティアナリスト</span>
+            </div>
+            <span class="speech-stance-tag">真のセキュリティ・レジリエンスを信じる盾</span>
+          </div>
+          <p class="speech-body">
+            <span class="speech-quote-mark">「</span>システム設計者として、私の最終的な結論を述べましょう。完璧なセキュリティシステムとは、あらゆるリスクを検知・排除するシステムではなく、システムが破綻した時、すなわち異常や障害が発生した時に、人間が自律的に立ち直る『レジリエンス（回復力）』を阻害しないシステムのことです。GPSによる常時追跡は、一見完璧な防壁に見えて、人間の心理的レジリエンスを構造的に破壊する危険を孕んでいました。人間社会においてリスクを完全にゼロにすることは不可能です。ならば私たちは、位置情報の点を見るのをやめ、通信が途絶した暗闇の中で子どもが自ら考え、判断し、帰ってくる力を信じるしかない。不完全さを受け入れることこそが、あらゆるテクノロジーの支配に対する、人間の究極の防衛策であり、真のセキュリティなのです。信じる覚悟こそが盾です。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="inoue">
+          <div class="speech-meta">
+            <div class="speech-speaker">
+              <h3 class="speaker-title">井上 悟</h3>
+              <span class="speaker-affiliation">営業職・2児の父</span>
+            </div>
+            <span class="speech-stance-tag">夕暮れの改札・人を動かす温もり</span>
+          </div>
+          <p class="speech-body">
+            <span class="speech-quote-mark">「</span>いやぁ、なんだか胸が熱くなって、言葉に詰まっちゃいますね。夕方、駅の改札を出ると、大勢のサラリーマンや学生たちが足早に家路を急いでいます。ポケットの中ではスマホが震えて、誰かが誰かの無事を気遣っている。恵美さんのように台所で鍋を火にかけながら、スマホの画面を伏せて『信じて待とう』と息を呑むお母さんがいる。そしてゆうと君のように、夕焼け空を見上げながら、カバンの中のスマホの重みを感じて『よし、帰ろう』と家へ足を向ける子どもがいる。デジタルがどれだけ進化しても、最後に人を動かすのは、画面の青いピンじゃなくて、『温かいご飯を作って待っててくれる人がいる』っていう、あの匂いや温もりなんですね。割り切れない迷いを抱えたまま、今日もお互いに向かって歩いていく。その姿こそが、家族の本当の愛なんじゃないでしょうか。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONCLUSION & NEXT STEPS -->
+    <section class="chapter-section reveal-block" id="conclusion" aria-labelledby="conclusion-heading">
+      <div class="header-meta">
+        <span class="label-mono">SYNTHESIS &amp; NEXT STEPS</span>
+        <span class="label-jp">終章：座談会の総括と、読者への問いかけ</span>
+      </div>
+      <h2 class="section-heading" id="conclusion-heading">割り切れない葛藤の先に残った「4つの視点」と「次の一歩」</h2>
+      <p class="prose-measure">
+        4つのテーマをめぐる対話は、「オンにすべき」「オフにすべき」という単純な勝敗を決めることなく幕を閉じた。しかし、立場の違いを超えて全員の言葉が重なり合った場所から、現代の家族と社会を見つめ直すための確かな指針が浮かび上がっている。
+      </p>
+
+      <!-- 4 Key Insights -->
+      <div class="insights-grid">
+        <article class="insight-card">
+          <span class="insight-num">01</span>
+          <h3 class="insight-title">「確証」の追求は「信頼」の放棄である</h3>
+          <p class="insight-desc">位置をリアルタイムに把握して安心するのは、相手ではなくシステムを信じている状態。本当の信頼は、見えない相手の自由を受け入れる「不確実性への賭け」によってのみ育まれる。</p>
+        </article>
+
+        <article class="insight-card">
+          <span class="insight-num">02</span>
+          <h3 class="insight-title">監視は「健全な孤独」と回復力を奪う</h3>
+          <p class="insight-desc">常に親の視線に晒されると、子どもが自分自身と対話する孤独や、道に迷いながら自力で立て直す経験が失われ、困難への心理的レジリエンスが弱体化する。</p>
+        </article>
+
+        <article class="insight-card">
+          <span class="insight-num">03</span>
+          <h3 class="insight-title">安全神話のパラドックス（回避行動）</h3>
+          <p class="insight-desc">監視を強めるほど、端末をロッカーに置く・偽装するといった回避行動が生まれ、真に緊急事態が起きた瞬間に端末が手元にないという致命的な死角を生む。</p>
+        </article>
+
+        <article class="insight-card">
+          <span class="insight-num">04</span>
+          <h3 class="insight-title">親の役割は「無菌室」ではなく「帰る場所」</h3>
+          <p class="insight-desc">子どもを生涯危険から完全に隔離することではなく、外の世界で傷つき迷って帰ってきたときに、温かい食事と無条件の受容で迎え入れる安全基地であり続けること。</p>
+        </article>
+      </div>
+
+      <!-- Interactive Reader Reflection & Action Plan -->
+      <div class="reflection-panel" role="region" aria-label="読者のための実践チェックと振り返り">
+        <div>
+          <span class="label-mono">NEXT ACTION / FOR YOUR HOME</span>
+          <h3 class="stance-title" style="margin-top: var(--space-xs);">家庭と社会で試せる「4つの実践ヒント」と、あなたの現在地</h3>
+          <p style="margin: var(--space-xs) 0 0; font-size: 0.9375rem; color: var(--on-surface-variant);">
+            座談会から導かれた実践の選択肢と、読者自身の考えを整理するためのワークスペースです。選んだ内容やメモはブラウザ内のセッションに保存され、後から見直すことができます。
+          </p>
+        </div>
+
+        <div class="action-checklist">
+          <label class="action-item" id="action-wrap-1">
+            <input type="checkbox" id="action-1" onchange="toggleActionItem(1)">
+            <span class="action-item-text">
+              <span class="action-item-title">1. 家庭内対話の定期アップデート</span>
+              <span class="action-item-desc">位置情報設定を「一度入れたら終わり」にせず、進学や学年の節目ごとに「どこまで見せ、どこから秘密とするか」を対等に話し合い更新する。</span>
+            </span>
+          </label>
+
+          <label class="action-item" id="action-wrap-2">
+            <input type="checkbox" id="action-2" onchange="toggleActionItem(2)">
+            <span class="action-item-text">
+              <span class="action-item-title">2. 手動チェックイン・緊急時限定運用</span>
+              <span class="action-item-desc">24時間自動追跡をデフォルトにせず、「塾に着いた」「帰る」ときに子ども自身が押して知らせる手動通知や、災害・緊急時限定モードを優先する。</span>
+            </span>
+          </label>
+
+          <label class="action-item" id="action-wrap-3">
+            <input type="checkbox" id="action-3" onchange="toggleActionItem(3)">
+            <span class="action-item-text">
+              <span class="action-item-title">3. 親の「画面伏せ」自制トレーニング</span>
+              <span class="action-item-desc">子どもが外出している間、親自身が不安に耐え、あえてスマホの画面を伏せて家事や自分の時間に集中し、子離れの練習を日々意識する。</span>
+            </span>
+          </label>
+
+          <label class="action-item" id="action-wrap-4">
+            <input type="checkbox" id="action-4" onchange="toggleActionItem(4)">
+            <span class="action-item-text">
+              <span class="action-item-title">4. 地域の緩やかな見守りへの参加</span>
+              <span class="action-item-desc">家庭内アプリだけに閉じこもらず、通学路の店舗や見守り隊、近所の挨拶など、生身の目線が街に分散する地域のセーフティネットを見直す。</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="form-field">
+          <span class="field-label">いまのあなたの立場・感覚に最も近いものはどれですか？</span>
+          <div class="stance-options" role="group" aria-label="あなたの現在のスタンス">
+            <button type="button" class="stance-option-btn" data-stance="safety" onclick="selectReaderStance('safety')">安全最優先・常時把握が必要</button>
+            <button type="button" class="stance-option-btn" data-stance="conditional" onclick="selectReaderStance('conditional')">ルールや期限を決めて限定運用</button>
+            <button type="button" class="stance-option-btn" data-stance="manual" onclick="selectReaderStance('manual')">緊急時や手動連絡に切り替えたい</button>
+            <button type="button" class="stance-option-btn" data-stance="trust" onclick="selectReaderStance('trust')">位置情報は切り、対話と信頼に委ねる</button>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="field-label" for="reader-memo">あなたにとっての「見守り」と「見張り」の境界線（思考メモ）</label>
+          <textarea id="reader-memo" class="note-textarea" placeholder="記事を読んで感じたことや、ご家庭・ご自身の経験を自由に書き留めてください……" oninput="onMemoInput()"></textarea>
+        </div>
+
+        <div class="reflection-actions">
+          <span class="save-status" id="save-status" aria-live="polite">未記録（チェックやメモは自動保存されます）</span>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn-secondary" id="reset-reflection-btn" onclick="resetReflection(this)">記録をリセット</button>
+            <button type="button" class="btn-primary" onclick="exportReflection()">メモをテキスト保存</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Unresolved Questions for the Reader -->
+      <div>
+        <span class="label-mono">OPEN QUESTIONS / FOR FURTHER THOUGHT</span>
+        <h3 class="section-heading" style="font-size: var(--subhead-size); margin-bottom: var(--space-md);">最後に、あなたへ残された3つの問いかけ</h3>
+        <div class="questions-list">
+          <article class="question-card">
+            <h3>問い 1：自己責任論の社会で、親は孤立せずに「手放す覚悟」を持てるか？</h3>
+            <p>万が一子どもが事件や事故に巻き込まれた際、「なぜGPSを持たせていなかったのか」と親の監督責任が厳しく問われがちな現代社会において、個々の親が孤立したまま監視を手放せるでしょうか。社会全体でリスクや不確実性を受け止める仕組みをどう再構築すべきでしょうか。</p>
+          </article>
+
+          <article class="question-card">
+            <h3>問い 2：「位置情報共有＝友情の証」という同調圧力とどう向き合うか？</h3>
+            <p>家庭内の親子関係にとどまらず、若者世代の友人同士でも常時位置情報を共有することが仲間外れを防ぐ条件になりつつあります。相互監視の息苦しさから抜け出すためのデジタル・ウェルビーイングを、家庭や学校でどう語り合えるでしょうか。</p>
+          </article>
+
+          <article class="question-card">
+            <h3>問い 3：完全な安全と引き換えに失われる「人間らしい失敗と秘密の権利」とは？</h3>
+            <p>テクノロジーがあらゆる行動を可視化できるようになった高度監視社会の中で、子どもが親の知らないところで道に迷い、小さな失敗をし、秘密を胸にしまって成長していく権利を、私たちはどう再定義し、守り抜くことができるでしょうか。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="article-footer">
+      <div>
+        <strong>特集座談会：子どものスマホ位置情報は親が常時把握すべきか切るべきか</strong><br>
+        <span>記録日：2026年12月27日 ／ 編集・構成：座談会記録アーカイブより</span>
+      </div>
+      <a href="#top" class="btn-secondary">記事の先頭へ戻る</a>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const arcData = {
+      1: {
+        kicker: `第1章の焦点：親の生活実感 vs 子どもの閉塞感`,
+        desc: `パート中にも青い点を見て安堵する母と、放課後の寄り道を監視されて裏技に走る子。「見守りは本当に安全を生んでいるのか」という最初の問いが投げかけられる。`,
+        href: `#chapter-1`
+      },
+      2: {
+        kicker: `第2章の焦点：命を守る責務 vs 人格と尊厳の不可侵`,
+        desc: `「1%でも防げるなら毒親と呼ばれてもいい」と叫ぶ母に、法学者は「権利の境界線」を、技術者は「GPS防衛の幻想とデータ漏洩リスク」を突きつける。`,
+        href: `#chapter-2`
+      },
+      3: {
+        kicker: `第3章の焦点：相互監視社会の到来 vs 不確実性への賭け`,
+        desc: `親子の関係にとどまらず、若者同士の同調圧力や「健全な孤独」の喪失へ。そして「確証を求めることは信頼の放棄である」という決定的な命題が共有される。`,
+        href: `#chapter-3`
+      },
+      4: {
+        kicker: `第4章の焦点：割り切れない迷いを抱えて、夕暮れの家路へ`,
+        desc: `正解やマニュアルはない。それでも心配しながらスマホを伏せて待つ母と、窮屈さに文句を言いながら愛の重みを感じて帰る子の夕暮れに、生の温もりが宿る。`,
+        href: `#chapter-4`
+      }
+    };
+
+    const speakerNames = {
+      all: `ALL SPEAKERS ACTIVE (24)`,
+      sato: `SPOTLIGHT: 佐藤 恵美（4件の発言）`,
+      takahashi: `SPOTLIGHT: 高橋 ゆうと（4件の発言）`,
+      tanaka: `SPOTLIGHT: ユミ・タナカ（4件の発言）`,
+      watanabe: `SPOTLIGHT: 渡辺 律子（4件の発言）`,
+      kamiya: `SPOTLIGHT: 神谷 玲（4件の発言）`,
+      inoue: `SPOTLIGHT: 井上 悟（4件の発言）`
+    };
+
+    let currentSpeakerFilter = `all`;
+    let isolateSpeaker = false;
+
+    let reflectionState = {
+      actions: [],
+      stance: ``,
+      memo: ``,
+      updatedAt: ``
+    };
+
+    let memoSaveTimer = null;
+
+    function selectArcStep(step) {
+      const data = arcData[step];
+      if (!data) return;
+
+      for (let i = 1; i <= 4; i++) {
+        const btn = document.getElementById(`arc-btn-${i}`);
+        if (btn) {
+          if (i === step) {
+            btn.classList.add(`is-active`);
+          } else {
+            btn.classList.remove(`is-active`);
+          }
+        }
+      }
+
+      const kickerEl = document.getElementById(`arc-detail-kicker`);
+      const descEl = document.getElementById(`arc-detail-desc`);
+      const linkEl = document.getElementById(`arc-jump-link`);
+
+      if (kickerEl) kickerEl.textContent = data.kicker;
+      if (descEl) descEl.textContent = data.desc;
+      if (linkEl) linkEl.setAttribute(`href`, data.href);
+    }
+
+    function applySpeakerSpotlight() {
+      const cards = document.querySelectorAll(`.speech-card`);
+      cards.forEach(function (card) {
+        const cardSpeaker = card.getAttribute(`data-speaker`);
+        card.classList.remove(`is-highlighted`, `is-dimmed`, `is-hidden-by-filter`);
+
+        if (currentSpeakerFilter === `all`) {
+          return;
+        }
+        if (cardSpeaker === currentSpeakerFilter) {
+          card.classList.add(`is-highlighted`);
+        } else if (isolateSpeaker) {
+          card.classList.add(`is-hidden-by-filter`);
+        } else {
+          card.classList.add(`is-dimmed`);
+        }
+      });
+
+      const statusEl = document.getElementById(`spotlight-status`);
+      if (statusEl) {
+        statusEl.textContent = speakerNames[currentSpeakerFilter] || speakerNames.all;
+      }
+    }
+
+    function filterSpeaker(speaker) {
+      currentSpeakerFilter = speaker;
+      const pills = document.querySelectorAll(`.speaker-pill`);
+      pills.forEach(function (pill) {
+        if (pill.getAttribute(`data-speaker`) === speaker) {
+          pill.classList.add(`is-selected`);
+        } else {
+          pill.classList.remove(`is-selected`);
+        }
+      });
+      applySpeakerSpotlight();
+    }
+
+    function toggleIsolateMode() {
+      const checkbox = document.getElementById(`isolate-speaker-toggle`);
+      if (checkbox) {
+        isolateSpeaker = checkbox.checked;
+      }
+      applySpeakerSpotlight();
+    }
+
+    function renderReflectionUI() {
+      for (let i = 1; i <= 4; i++) {
+        const cb = document.getElementById(`action-${i}`);
+        const wrap = document.getElementById(`action-wrap-${i}`);
+        const checked = reflectionState.actions.indexOf(i) !== -1;
+        if (cb) cb.checked = checked;
+        if (wrap) {
+          if (checked) {
+            wrap.classList.add(`is-checked`);
+          } else {
+            wrap.classList.remove(`is-checked`);
+          }
+        }
+      }
+
+      const stanceBtns = document.querySelectorAll(`.stance-option-btn`);
+      stanceBtns.forEach(function (btn) {
+        if (btn.getAttribute(`data-stance`) === reflectionState.stance) {
+          btn.classList.add(`is-active`);
+        } else {
+          btn.classList.remove(`is-active`);
+        }
+      });
+
+      const memoEl = document.getElementById(`reader-memo`);
+      if (memoEl && memoEl.value !== reflectionState.memo) {
+        memoEl.value = reflectionState.memo || ``;
+      }
+
+      const statusEl = document.getElementById(`save-status`);
+      if (statusEl) {
+        if (reflectionState.updatedAt) {
+          statusEl.textContent = `記録済み（最終更新：${reflectionState.updatedAt}）`;
+        } else {
+          statusEl.textContent = `未記録（チェックやメモは自動保存されます）`;
+        }
+      }
+    }
+
+    async function persistReflectionState() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, `0`);
+      const mm = String(now.getMinutes()).padStart(2, `0`);
+      reflectionState.updatedAt = `${hh}:${mm}`;
+      renderReflectionUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            actions: reflectionState.actions,
+            stance: reflectionState.stance,
+            memo: reflectionState.memo,
+            updatedAt: reflectionState.updatedAt
+          });
+        } catch (err) {
+          const statusEl = document.getElementById(`save-status`);
+          if (statusEl) statusEl.textContent = `保存中にエラーが発生しました。もう一度お試しください。`;
+        }
+      }
+    }
+
+    function toggleActionItem(index) {
+      const cb = document.getElementById(`action-${index}`);
+      if (!cb) return;
+      const pos = reflectionState.actions.indexOf(index);
+      if (cb.checked && pos === -1) {
+        reflectionState.actions.push(index);
+      } else if (!cb.checked && pos !== -1) {
+        reflectionState.actions.splice(pos, 1);
+      }
+      persistReflectionState();
+    }
+
+    function selectReaderStance(stance) {
+      reflectionState.stance = reflectionState.stance === stance ? `` : stance;
+      persistReflectionState();
+    }
+
+    function onMemoInput() {
+      const memoEl = document.getElementById(`reader-memo`);
+      if (!memoEl) return;
+      reflectionState.memo = memoEl.value;
+      const statusEl = document.getElementById(`save-status`);
+      if (statusEl) statusEl.textContent = `入力中…`;
+
+      if (memoSaveTimer) clearTimeout(memoSaveTimer);
+      memoSaveTimer = setTimeout(function () {
+        persistReflectionState();
+      }, 400);
+    }
+
+    function resetReflection(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `もう一度押して確定`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `記録をリセット`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `記録をリセット`;
+      reflectionState = {
+        actions: [],
+        stance: ``,
+        memo: ``,
+        updatedAt: ``
+      };
+      renderReflectionUI();
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(reflectionState);
+      }
+    }
+
+    function exportReflection() {
+      const actionTitles = {
+        1: `1. 家庭内対話の定期アップデート`,
+        2: `2. 手動チェックイン・緊急時限定運用`,
+        3: `3. 親の「画面伏せ」自制トレーニング`,
+        4: `4. 地域の緩やかな見守りへの参加`
+      };
+      const stanceLabels = {
+        safety: `安全最優先・常時把握が必要`,
+        conditional: `ルールや期限を決めて限定運用`,
+        manual: `緊急時や手動連絡に切り替えたい`,
+        trust: `位置情報は切り、対話と信頼に委ねる`
+      };
+
+      const checkedList = reflectionState.actions.length
+        ? reflectionState.actions.map(function (id) { return `- [x] ` + (actionTitles[id] || id); }).join(`\n`)
+        : `- 選択なし`;
+      const stanceText = stanceLabels[reflectionState.stance] || `未選択`;
+      const memoText = reflectionState.memo ? reflectionState.memo : `（記入なし）`;
+
+      const content = [
+        `位置情報、切りますか？——座談会 振り返りメモ`,
+        `==================================================`,
+        ``,
+        `[選んだ実践ヒント]`,
+        checkedList,
+        ``,
+        `[現在のスタンス]`,
+        stanceText,
+        ``,
+        `[「見守り」と「見張り」の境界線についてのメモ]`,
+        memoText
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `gps-roundtable-reflection.txt`
+        });
+      } else {
+        const statusEl = document.getElementById(`save-status`);
+        if (statusEl) statusEl.textContent = `プレビュー環境ではダウンロードが制限されています。`;
+      }
+    }
+
+    function initScrollReveal() {
+      const blocks = document.querySelectorAll(`.reveal-block`);
+      if (!(`IntersectionObserver` in window)) {
+        blocks.forEach(function (el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      blocks.forEach(function (el) { observer.observe(el); });
+    }
+
+    async function initApp() {
+      initScrollReveal();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            reflectionState = {
+              actions: Array.isArray(saved.actions) ? saved.actions : [],
+              stance: typeof saved.stance === `string` ? saved.stance : ``,
+              memo: typeof saved.memo === `string` ? saved.memo : ``,
+              updatedAt: typeof saved.updatedAt === `string` ? saved.updatedAt : ``
+            };
+          }
+        } catch (err) {
+          // Ignore load error and start fresh
+        }
+      }
+
+      renderReflectionUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
