@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>すべてのニュースアーカイブ｜ニュース深掘りアーカイブ</title>
+  <meta name="description" content="「ニュース深掘りアーカイブ」（運営：ニャービス）の公開済みニュース記事全一覧ページ。">
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-soft: #eaf0f6;
+      --border: #d7e2ec;
+      --text: #1c2a38;
+      --text-muted: #526476;
+      --accent: #264d73;
+      --accent-dark: #1a3854;
+      --teal: #3b829e;
+      --teal-dark: #2c657c;
+      --warm: #d97736;
+      --shadow: 0 8px 24px rgba(28, 42, 56, 0.08);
+      --radius: 14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    .site-header {
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+
+    .site-header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .brand__icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      background: var(--surface-soft);
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-link:hover {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    .page-head {
+      padding: 2rem 0 1.4rem;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.8rem;
+    }
+
+    .back-link:hover {
+      color: var(--teal-dark);
+      text-decoration: underline;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(1.5rem, 2.5vw, 2.15rem);
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .hero-lead {
+      margin: 0.6rem 0 0;
+      color: var(--text-muted);
+      max-width: 72ch;
+      font-size: 0.98rem;
+    }
+
+    .section {
+      padding: 1rem 0 3.6rem;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.35rem;
+      color: var(--text);
+    }
+
+    .section-sub {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr));
+      gap: 1.5rem;
+    }
+
+    .topic-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .topic-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(28, 42, 56, 0.12);
+    }
+
+    .topic-card__thumb {
+      display: block;
+      aspect-ratio: 16 / 9;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+
+    .topic-card__thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s;
+    }
+
+    .topic-card:hover .topic-card__thumb img {
+      transform: scale(1.03);
+    }
+
+    .topic-card__body {
+      padding: 1.2rem 1.25rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .topic-card__date {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 0.35rem;
+    }
+
+    .topic-card__title {
+      margin: 0 0 0.65rem;
+      font-size: 1.08rem;
+      line-height: 1.48;
+      color: var(--text);
+    }
+
+    .topic-card__title a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .topic-card__summary {
+      margin: 0 0 1.15rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.68;
+      flex: 1;
+    }
+
+    .topic-card__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      margin-top: auto;
+    }
+
+    .card-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .card-btn--primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .card-btn--primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .card-btn--yt {
+      background: var(--surface-soft);
+      color: var(--accent-dark);
+      border: 1px solid var(--border);
+    }
+
+    .card-btn--yt:hover {
+      background: var(--warm);
+      color: #fff;
+      border-color: var(--warm);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 2.6rem 1.8rem;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .empty-state__title {
+      margin: 0 0 0.6rem;
+      font-size: 1.12rem;
+      color: var(--text);
+    }
+
+    .empty-state__text {
+      margin: 0 auto 1.4rem;
+      max-width: 56ch;
+      font-size: 0.93rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.68rem 1.3rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: transform 0.15s, background 0.2s, color 0.2s;
+    }
+
+    .btn--secondary {
+      background: var(--surface);
+      color: var(--accent-dark);
+      border: 1.5px solid var(--accent);
+    }
+
+    .btn--secondary:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .site-footer {
+      background: var(--surface-soft);
+      border-top: 1px solid var(--border);
+      padding: 1.8rem 0;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .site-footer__inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-dark);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="../index.html">
+        <img class="brand__icon" src="../../images/icon.jpg" alt="ニャービス アイコン">
+        <span>ニュース深掘りアーカイブ</span>
+      </a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a class="nav-link" href="../../index.html">総合トップ</a>
+        <a class="nav-link" href="../index.html">ニュース専用トップ</a>
+        <a class="nav-link" href="../../radio/index.html">知恵と二択のAIラジオ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <a class="back-link" href="../index.html">← ニュース専用トップへ戻る</a>
+        <h1 class="hero-title">すべてのニュースアーカイブ</h1>
+        <p class="hero-lead">公開済みの時事・社会トピックを新しい順に掲載しています（全0件）。</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="all-news-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="all-news-heading">ニュースアーカイブ一覧</h2>
+          <p class="section-sub">全0件</p>
+        </div>
+
+        <div class="topic-grid">
+        <div class="empty-state">
+          <h3 class="empty-state__title">現在、公開済みのニュース記事はありません</h3>
+          <p class="empty-state__text">
+            新しい時事・社会テーマの記事が公開され次第、こちらに順次掲載されます。
+          </p>
+          <a class="btn btn--secondary" href="../../radio/index.html">知恵と二択のAIラジオを見る →</a>
+        </div>
+        </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>© 2026 ニュース深掘りアーカイブ / 制作・運営：ニャービス</div>
+      <div class="footer-links">
+        <a href="../../index.html">総合トップ</a>
+        <a href="../index.html">ニュース専用トップ</a>
+        <a href="../../radio/index.html">知恵と二択のAIラジオ</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
