@@ -1,0 +1,2274 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>救急車「軽症有料化（7,700円）」は全国導入すべきか——6人の専門家・現場当事者による特別座談会</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;600;700;900&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Broadsheet) */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --primary-hover: #7a0b30;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1f6e43;
+      --warning: #9a6312;
+      --focus: #990f3d;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif JP', 'Bitter', serif;
+      --font-body: 'Noto Serif JP', 'Source Serif 4', serif;
+      --font-label: 'Noto Sans JP', 'Source Sans 3', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.6vw, 3.35rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.25vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.78;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+    }
+
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.28;
+    }
+
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    .measure {
+      max-width: 68ch;
+    }
+
+    /* Masthead */
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm) var(--space-lg);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .masthead-desk {
+      color: var(--primary);
+    }
+
+    .masthead-meta {
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg) var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .masthead-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.68;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+    }
+
+    /* Chapter Navigation Strip */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-column);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .chapter-nav a {
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color var(--dur-micro) var(--ease-out);
+    }
+
+    .chapter-nav a:hover {
+      color: var(--primary-hover);
+      text-decoration-thickness: 2px;
+    }
+
+    /* Hairline Columns (Key Figures) */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+    }
+
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .columns > :last-child {
+      padding-right: 0;
+    }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2.05rem);
+      font-weight: 700;
+      line-height: 1.15;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .kpi-value--accent {
+      color: var(--primary);
+    }
+
+    .kpi-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    /* Section Header */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .section-header {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    /* Bare Teal Tag (used only on --background) */
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+    }
+
+    .tag-claret {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      background: transparent;
+      padding: 0;
+    }
+
+    /* Roster of 6 Panelists */
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+
+    .roster-item {
+      padding: var(--space-md) var(--space-lg);
+      border-left: var(--rule-column);
+      border-bottom: var(--rule-column);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    .roster-item:nth-child(3n+1) {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .roster-item:nth-child(3n) {
+      padding-right: 0;
+    }
+
+    .roster-item:nth-last-child(-n+3) {
+      border-bottom: 0;
+    }
+
+    .roster-role {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .roster-name {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .roster-bio {
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+    }
+
+    /* Spotlight Control Bar */
+    .spotlight-bar {
+      background: var(--surface-container-low);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .spotlight-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+    }
+
+    .spotlight-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .spotlight-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .btn-filter {
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-filter:hover {
+      background: var(--surface-container-high);
+    }
+
+    .btn-filter.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-filter.is-active:hover {
+      background: var(--primary-hover);
+    }
+
+    .spotlight-mode-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .spotlight-toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      min-height: 44px;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .spotlight-toggle-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Moderator Prompt Block */
+    .moderator-box {
+      background: var(--surface-container-low);
+      border-left: 4px solid var(--outline);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .moderator-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .moderator-text {
+      max-width: 68ch;
+      color: var(--on-surface);
+      line-height: 1.78;
+    }
+
+    /* Roundtable Dialogue Grid */
+    .dialogue-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+
+    .speech-card {
+      padding: var(--space-lg);
+      border-left: var(--rule-column);
+      border-bottom: var(--rule-column);
+      background: var(--background);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+      transition: opacity var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .speech-card:nth-child(odd) {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .speech-card:nth-child(even) {
+      padding-right: 0;
+    }
+
+    .speech-card:nth-last-child(-n+2) {
+      border-bottom: 0;
+    }
+
+    .speech-card.is-highlighted {
+      background: var(--primary-container);
+      border-left: 3px solid var(--primary);
+      padding-left: var(--space-lg);
+      padding-right: var(--space-lg);
+    }
+
+    .speech-card.is-highlighted .tag {
+      color: var(--on-primary-container);
+    }
+
+    .speech-card.is-dimmed {
+      opacity: 0.42;
+    }
+
+    .speech-card.is-hidden {
+      display: none;
+    }
+
+    .speech-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-xs) var(--space-sm);
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-xs);
+    }
+
+    .speech-identity {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .speech-speaker {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.09375rem;
+      color: var(--on-surface);
+    }
+
+    .speech-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .speech-body {
+      font-size: var(--body-size);
+      line-height: 1.82;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Pull Quote */
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-md) 0;
+      margin-block: var(--space-xs);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .pull-quote blockquote {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: clamp(1.2rem, 1.05rem + 0.65vw, 1.55rem);
+      font-weight: 600;
+      line-height: 1.48;
+      color: var(--on-surface);
+    }
+
+    .pull-quote cite {
+      font-style: normal;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Data Figure Panels */
+    .figure-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+      gap: 0;
+    }
+
+    .figure-col {
+      padding-inline: var(--space-lg);
+      border-left: var(--rule-column);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+
+    .figure-col:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .figure-col:last-child {
+      padding-right: 0;
+    }
+
+    .figure-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      line-height: 1.3;
+    }
+
+    .figure-standfirst {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    .figure-source {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    .chart-wrap {
+      min-height: 190px;
+      width: 100%;
+    }
+
+    .chart-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Interactive Fact vs Hypothesis Toggle Box */
+    .lens-panel {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .lens-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+    }
+
+    .lens-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-column);
+      padding-top: var(--space-md);
+    }
+
+    .lens-col {
+      padding-inline: var(--space-lg);
+      border-left: var(--rule-column);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+
+    .lens-col:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .lens-col:last-child {
+      padding-right: 0;
+    }
+
+    .lens-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: var(--space-sm);
+      font-size: 0.96875rem;
+      line-height: 1.7;
+    }
+
+    /* Broadsheet Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+
+    table.broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+      line-height: 1.65;
+    }
+
+    table.broadsheet-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-ink);
+      vertical-align: bottom;
+    }
+
+    table.broadsheet-table tbody td {
+      padding: var(--space-md);
+      border-top: var(--rule-column);
+      vertical-align: top;
+    }
+
+    table.broadsheet-table thead th:first-child,
+    table.broadsheet-table tbody td:first-child {
+      padding-left: 0;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    table.broadsheet-table thead th:last-child,
+    table.broadsheet-table tbody td:last-child {
+      padding-right: 0;
+    }
+
+    .num-cell {
+      font-variant-numeric: lining-nums tabular-nums;
+      text-align: right;
+    }
+
+    /* Interactive Scenario Simulator (Chapter 5) */
+    .sim-box {
+      background: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-section);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .sim-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .sim-btn {
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .sim-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .sim-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .sim-result {
+      background: var(--background);
+      border: var(--rule-ink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .sim-compare {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: var(--rule-column);
+      padding-top: var(--space-md);
+      gap: 0;
+    }
+
+    .sim-col {
+      padding-inline: var(--space-md);
+      border-left: var(--rule-column);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    .sim-col:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .sim-col:last-child {
+      padding-right: 0;
+    }
+
+    .sim-verdict {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .verdict-exempt { color: var(--positive); }
+    .verdict-warn { color: var(--error); }
+    .verdict-charge { color: var(--primary); }
+    .verdict-voucher { color: var(--tertiary); }
+
+    /* Safety Valves Summary Grid */
+    .valves-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+
+    .valve-item {
+      padding: var(--space-lg);
+      border-left: var(--rule-column);
+      border-bottom: var(--rule-column);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    .valve-item:nth-child(odd) {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .valve-item:nth-child(even) {
+      padding-right: 0;
+    }
+
+    .valve-item:nth-last-child(-n+2) {
+      border-bottom: 0;
+    }
+
+    /* Reflection Tool (Next Step) */
+    .reflection-panel {
+      background: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-section);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .reflection-group {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .reflection-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .reflection-output {
+      background: var(--background);
+      border: var(--rule-ink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      justify-self: start;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Footer */
+    .article-footer {
+      border-top: var(--rule-ink);
+      padding-block: var(--space-lg) var(--space-2xl);
+      display: grid;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+
+    /* Subtle Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 860px) {
+      .columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-md) 0;
+      }
+      .columns > :nth-child(3) {
+        border-left: 0;
+        padding-left: 0;
+      }
+      .roster-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .roster-item:nth-child(n) {
+        border-left: var(--rule-column);
+        padding: var(--space-md);
+      }
+      .roster-item:nth-child(odd) {
+        border-left: 0;
+        padding-left: 0;
+      }
+      .roster-item:nth-last-child(-n+3) {
+        border-bottom: var(--rule-column);
+      }
+      .roster-item:nth-last-child(-n+2) {
+        border-bottom: 0;
+      }
+      .dialogue-grid,
+      .figure-split,
+      .lens-grid,
+      .sim-compare,
+      .valves-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .speech-card:nth-child(n),
+      .figure-col:nth-child(n),
+      .lens-col:nth-child(n),
+      .sim-col:nth-child(n),
+      .valve-item:nth-child(n) {
+        border-left: 0;
+        padding-inline: 0;
+      }
+      .speech-card:nth-last-child(-n+2),
+      .valve-item:nth-last-child(-n+2) {
+        border-bottom: var(--rule-column);
+      }
+      .speech-card:last-child,
+      .valve-item:last-child {
+        border-bottom: 0;
+      }
+      .figure-col,
+      .lens-col,
+      .sim-col {
+        padding-block: var(--space-md);
+        border-top: var(--rule-column);
+      }
+      .figure-col:first-child,
+      .lens-col:first-child,
+      .sim-col:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .speech-card.is-highlighted {
+        padding-inline: var(--space-md);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .columns,
+      .roster-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .columns > *,
+      .roster-item:nth-child(n) {
+        border-left: 0;
+        padding-inline: 0;
+        border-bottom: var(--rule-column);
+        padding-block: var(--space-sm);
+      }
+      .columns > :last-child,
+      .roster-item:last-child {
+        border-bottom: 0;
+      }
+      .sim-box,
+      .reflection-panel {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header>
+      <div class="masthead-line">
+        <span class="masthead-desk">特集座談会・社会医療レポート</span>
+        <span class="masthead-meta">2026年12月26日 公開｜救急医療と受益者負担</span>
+      </div>
+      <div class="masthead">
+        <span class="masthead-kicker">公助の無償原則は限界か、それとも最後の砦か</span>
+        <h1>救急車「軽症有料化（7,700円）」は全国導入すべきか</h1>
+        <p class="standfirst">
+          年間720万件を超える出動、伸び続ける現場到着時間、1回あたり約45,000円の公費負担——。三重県松阪地区や茨城県、長崎市で始まった「緊急性の低い救急搬送への選定療養費（原則7,700円）徴収」は、崩壊寸前の救急医療を救う特効薬となるのか。それとも、経済的理由による受診控えで救える命を落とすのか。救命・内科・経済・自治体・法務・在宅介護の6人が、現場の実態と制度の死角を徹底的に議論した。
+        </p>
+        <nav class="chapter-nav" aria-label="記事目次">
+          <a href="#chapter-1">第1章：7,700円の是非と制度の前提</a>
+          <a href="#chapter-2">第2章：現場遅延と受診控えの衝突</a>
+          <a href="#chapter-3">第3章：各主体の事情と責任の構図</a>
+          <a href="#chapter-4">第4章：後出し判定と夜間交通の死角</a>
+          <a href="#chapter-5">第5章：合意に至った「4つの安全弁」</a>
+          <a href="#closing">総括と次の問い</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- KEY FIGURES -->
+    <section aria-label="議論の前提となる主要データ">
+      <div class="columns">
+        <div>
+          <span class="kpi-label">全国の年間救急出動</span>
+          <span class="kpi-value kpi-value--accent">720万件超</span>
+          <span class="kpi-delta">過去最多を更新・到着平均10.3分</span>
+        </div>
+        <div>
+          <span class="kpi-label">入院不要の軽症割合</span>
+          <span class="kpi-value">約46〜48%</span>
+          <span class="kpi-delta">搬送人員の半数近くが外来のみ</span>
+        </div>
+        <div>
+          <span class="kpi-label">1出動あたりの公費</span>
+          <span class="kpi-value">約45,000円</span>
+          <span class="kpi-delta">消防法第39条により消防は無償</span>
+        </div>
+        <div>
+          <span class="kpi-label">茨城県の先行実績</span>
+          <span class="kpi-value kpi-value--accent">軽症 約25%減</span>
+          <span class="kpi-delta">指定23病院・救命率悪化なし</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTICIPANTS ROSTER & SPOTLIGHT CONTROL -->
+    <section class="section-open" aria-label="出席者と閲覧ガイド">
+      <div class="section-header">
+        <span class="section-label">出席者プロフィール</span>
+        <h2>医療・経済・行政・法務・介護——異なる最前線から集まった6名</h2>
+        <p class="measure">
+          本座談会は、単なる賛否の応酬にとどまらず、制度の綻びと生活現場の実情を多角的に検証するため、立場と専門領域の異なる6名によって構成されている。
+        </p>
+      </div>
+
+      <div class="roster-grid">
+        <div class="roster-item">
+          <span class="roster-role">救命・急性期医療の立場</span>
+          <span class="roster-name">黒崎 隼人（外科医）</span>
+          <p class="roster-bio">救急現場の最前線に立つ外科医。重症者の救命率低下を防ぐため、限られた救急資源の合理的な配分と明確な抑止策を主張する。</p>
+        </div>
+        <div class="roster-item">
+          <span class="roster-role">臨床倫理・公衆衛生の立場</span>
+          <span class="roster-name">白石 恵（内科医）</span>
+          <p class="roster-bio">科学的根拠と患者への共感を両立させる内科医。初期症状からの自己判断の難しさと、受診控えによる致死的見逃しを強く警戒する。</p>
+        </div>
+        <div class="roster-item">
+          <span class="roster-role">公共政策・経済学の立場</span>
+          <span class="roster-name">ジョン・スミス（経済学者）</span>
+          <p class="roster-bio">行動経済学と市場原理の観点から、無償サービスの過剰消費や価格シグナル、適切なインセンティブ設計の必要性を分析する。</p>
+        </div>
+        <div class="roster-item">
+          <span class="roster-role">地域行政・地方都市の立場</span>
+          <span class="roster-name">木村 美咲（地方市役所職員）</span>
+          <p class="roster-bio">地方自治体の実務を担う職員。都会と異なる夜間の交通事情や消防財政の苦悩、住民合意の難しさを当事者として代弁する。</p>
+        </div>
+        <div class="roster-item">
+          <span class="roster-role">法務・リスク管理の立場</span>
+          <span class="roster-name">石橋 渡（法務専門家）</span>
+          <p class="roster-bio">企業の法務・コンプライアンス部門でリスク検証を担当。消防法との整合性や、徴収窓口での紛争・訴訟リスクを厳格に点検する。</p>
+        </div>
+        <div class="roster-item">
+          <span class="roster-role">在宅介護・暮らしの立場</span>
+          <span class="roster-name">松永 澄江（訪問介護士）</span>
+          <p class="roster-bio">在宅介護と看取りの現場に25年携わるベテラン介護士。年金暮らしの独居高齢者が深夜に直面する恐怖と孤立の現実を突きつける。</p>
+        </div>
+      </div>
+
+      <!-- Interactive Speaker Spotlight -->
+      <div class="spotlight-bar" role="region" aria-label="発言者ハイライト機能">
+        <div class="spotlight-top">
+          <span class="spotlight-title">読み方ガイド：特定の出席者の発言を全章通して追跡・強調できます</span>
+          <div class="spotlight-buttons" id="spotlight-buttons">
+            <button type="button" class="btn-filter is-active" data-speaker="all" onclick="setSpeakerSpotlight('all')">全員を表示</button>
+            <button type="button" class="btn-filter" data-speaker="kurosaki" onclick="setSpeakerSpotlight('kurosaki')">黒崎（外科医）</button>
+            <button type="button" class="btn-filter" data-speaker="shiraishi" onclick="setSpeakerSpotlight('shiraishi')">白石（内科医）</button>
+            <button type="button" class="btn-filter" data-speaker="john" onclick="setSpeakerSpotlight('john')">ジョン（経済学者）</button>
+            <button type="button" class="btn-filter" data-speaker="kimura" onclick="setSpeakerSpotlight('kimura')">木村（市役所）</button>
+            <button type="button" class="btn-filter" data-speaker="ishibashi" onclick="setSpeakerSpotlight('ishibashi')">石橋（法務）</button>
+            <button type="button" class="btn-filter" data-speaker="matsunaga" onclick="setSpeakerSpotlight('matsunaga')">松永（介護士）</button>
+          </div>
+        </div>
+        <div class="spotlight-mode-row">
+          <label class="spotlight-toggle-label">
+            <input type="checkbox" id="filter-only-toggle" onchange="toggleOnlySelected()">
+            <span>選択した出席者の発言だけを抽出して読む</span>
+          </label>
+          <span id="spotlight-status">現在、6名全員の議論を時系列どおりに表示しています。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 1 -->
+    <section id="chapter-1" class="section-open reveal">
+      <div class="section-header">
+        <span class="section-label">第1章｜前提・財源と仕組みの検証</span>
+        <h2>7,700円の抑止力は「重症者の命」を救うのか、それとも「受診控え」を生むのか</h2>
+      </div>
+
+      <div class="moderator-box">
+        <span class="moderator-label">進行役の問いかけ</span>
+        <p class="moderator-text">
+          全国の救急出動は年間720万件を超え、その約半数を「入院不要の軽症」が占めています。こうしたなか、三重県松阪地区や茨城県、長崎市などでは、緊急性のない搬送患者に対して原則7,700円（税込）の選定療養費を徴収する取り組みが広がりました。まずは、この仕組みが置かれている法的な前提や財源の実態を踏まえ、「全国導入」をどう評価すべきか、各々の視点から基本的な立ち位置をお聞きします。
+        </p>
+      </div>
+
+      <!-- Data Figure Split -->
+      <div class="figure-split">
+        <div class="figure-col">
+          <h3 class="figure-title">先行2地域に見る「徴収実態」と「抑止効果」</h3>
+          <p class="figure-standfirst">松阪地区では9割以上が免除されつつ、茨城県では軽症搬送が約25%減少した。</p>
+          <div class="chart-wrap">
+            <svg viewBox="0 0 460 195" role="img" aria-label="三重県松阪地区の実際の徴収割合7.4%と、茨城県23病院の軽症搬送減少率25%を示す棒グラフ">
+              <!-- Baseline & grid -->
+              <line x1="20" y1="30" x2="440" y2="30" stroke="var(--outline-variant)" stroke-width="1"/>
+              <line x1="20" y1="100" x2="440" y2="100" stroke="var(--outline-variant)" stroke-width="1"/>
+              <line x1="20" y1="170" x2="440" y2="170" stroke="var(--outline)" stroke-width="1"/>
+
+              <!-- Bar 1: Matsusaka -->
+              <text x="20" y="22" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-surface)">三重県松阪地区（導入後3か月）：救急搬送患者に占める徴収割合</text>
+              <rect x="20" y="42" width="380" height="28" fill="var(--data-context)"/>
+              <rect x="20" y="42" width="28" height="28" fill="var(--data-1)"/>
+              <text x="56" y="61" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--data-1)">7.4% 徴収（紹介状なし・緊急性低）</text>
+              <text x="400" y="61" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">92.6% 免除</text>
+
+              <!-- Bar 2: Ibaraki -->
+              <text x="20" y="118" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-surface)">茨城県全域（23病院）：導入後の軽症搬送数の変化</text>
+              <rect x="20" y="132" width="380" height="28" fill="var(--data-context)"/>
+              <rect x="20" y="132" width="95" height="28" fill="var(--data-2)"/>
+              <text x="123" y="151" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--data-2)">約25% 減少（収容時間も短縮）</text>
+            </svg>
+          </div>
+          <span class="figure-source">出典：三重県松阪地区基幹3病院検証報告・茨城県および日本救急医学会等の検証報告</span>
+        </div>
+
+        <div class="figure-col">
+          <h3 class="figure-title">現行制度の法的スキーム：なぜ病院が徴収するのか</h3>
+          <p class="figure-standfirst">消防法第39条が無償を定めるため、病院の「選定療養費」を活用している。</p>
+          <div class="chart-wrap">
+            <svg viewBox="0 0 460 195" role="img" aria-label="119番通報から消防による無償搬送、病院での選定療養費7,700円判定までの流れ図">
+              <!-- Box 1: Fire Dept -->
+              <rect x="10" y="24" width="130" height="92" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="22" y="48" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--primary)">① 消防機関（救急隊）</text>
+              <text x="22" y="70" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">公費 約45,000円/回</text>
+              <text x="22" y="90" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">消防法第39条により</text>
+              <text x="22" y="105" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">搬送自体は原則無償</text>
+
+              <!-- Arrow 1 -->
+              <line x1="140" y1="70" x2="170" y2="70" stroke="var(--outline)" stroke-width="1.5"/>
+              <polygon points="170,65 180,70 170,75" fill="var(--outline)"/>
+
+              <!-- Box 2: Hospital -->
+              <rect x="180" y="24" width="135" height="92" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="192" y="48" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--tertiary)">② 搬送先の大病院</text>
+              <text x="192" y="70" font-family="var(--font-body)" font-size="12" font-weight="700" fill="var(--on-surface)">医師が緊急性を判定</text>
+              <text x="192" y="90" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">健康保険法に基づく</text>
+              <text x="192" y="105" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">選定療養費の枠組み</text>
+
+              <!-- Arrow 2 -->
+              <line x1="315" y1="70" x2="340" y2="70" stroke="var(--outline)" stroke-width="1.5"/>
+              <polygon points="340,65 350,70 340,75" fill="var(--outline)"/>
+
+              <!-- Box 3: Decision -->
+              <rect x="350" y="18" width="100" height="46" fill="var(--background)" stroke="var(--data-2)" stroke-width="1.5"/>
+              <text x="360" y="38" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-2)">緊急性あり・入院</text>
+              <text x="360" y="54" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)">徴収免除（0円）</text>
+
+              <rect x="350" y="76" width="100" height="46" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+              <text x="360" y="96" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-primary-container)">緊急性なし・軽症</text>
+              <text x="360" y="112" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-primary-container)">原則 7,700円請求</text>
+
+              <text x="10" y="160" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">※消防が料金を徴収するのではなく、大病院が紹介状なし受診と同様の</text>
+              <text x="10" y="176" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">「選定療養費」として事後的に請求する仕組みが採用されている。</text>
+            </svg>
+          </div>
+          <span class="figure-source">整理：消防法第39条および健康保険法選定療養費スキーム</span>
+        </div>
+      </div>
+
+      <!-- 6 Panelists Dialogue -->
+      <div class="dialogue-grid">
+        <article class="speech-card" data-speaker="kurosaki">
+          <div class="speech-header">
+            <div class="speech-identity">
+              <span class="speech-speaker">黒崎 隼人</span>
+              <span class="speech-title">外科医</span>
+            </div>
+            <span class="tag">推進｜現場の防衛策</span>
+          </div>
+          <p class="speech-body">
+            議論の余地はありません。現状の救急体制はすでに崩壊寸前であり、直ちに外科的メスを入れる必要があります。全国の年間救急出動件数は720万件を超え、過去最多を更新し続けています。そのうち入院を必要としない軽症者が約46%を占めている。これは異常な事態です。救急車が出払っているせいで、急性心筋梗塞や重度外傷の患者への現場到着が数分遅れ、助かるはずの命が失われるリスクが日常化しているのです。三重県松阪地区や茨城県が踏み切った「救急搬送後の医師判定による選定療養費7,700円徴収」は、悪質なタクシー代わりの利用や安易な要請を遮断するための最小限の防衛策です。感情論で反対する前に、救急車が無料であることによって「真の重症者」が誰に殺されているのか、その現場の危機的現実を直視すべきです。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="shiraishi">
+          <div class="speech-header">
+            <div class="speech-identity">
+              <span class="speech-speaker">白石 恵</span>
+              <span class="speech-title">内科医</span>
+            </div>
+            <span class="tag-claret">慎重｜トリアージの限界</span>
+          </div>
+          <p class="speech-body">
+            黒崎先生のおっしゃる救急現場の過酷さは痛いほど理解していますし、医療従事者の疲弊は限界に達しています。ですが、医学的な観点から申し上げると、制度の前提には極めて重大な懸念があります。それは「結果的に軽症だったこと」と「要請した時点で緊急性がなかったこと」は全く別だということです。例えば、致死的な心筋梗塞や解離性大動脈瘤、あるいはくも膜下出血の超初期症状は、患者本人にとっては「少し強い胸焼け」や「肩こり」「いつもと違う頭痛」に過ぎないことが多々あります。医学的知識のない一般市民が、自分自身の症状の軽重を正確にトリアージすることは不可能です。「もし軽症と判定されたら7,700円を請求される」という経済的ペナルティの恐怖は、本来呼ぶべき高齢者や基礎疾患を持つ患者に強い受診控えを引き起こします。その代償は患者の命そのものです。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="john">
+          <div class="speech-header">
+            <div class="speech-identity">
+              <span class="speech-speaker">ジョン・スミス</span>
+              <span class="speech-title">経済学者</span>
+            </div>
+            <span class="tag">推進｜価格シグナル</span>
+          </div>
+          <p class="speech-body">
+            数字は嘘をつきません。要するに、これはインセンティブ設計と公共財の過剰消費の問題なのです。救急車の出動1回には、自治体の公費、すなわち税金から約45,000円のコストが投入されています。それにもかかわらず利用者側の価格シグナルが「ゼロ円」に固定されているため、経済学の基本原理通り、フリーライダーと過剰需要が必然的に発生しているわけです。茨城県の先行データを見れば、23の基幹病院で選定療養費を導入した結果、軽症搬送が約25%減少したという明確な実証エビデンスが出ています。価格弾力性が働いた証拠です。7,700円という価格は、富裕層には痛痒がなく困窮者を締め出すという批判もありますが、安易なコンビニ受診や移動手段代わりの利用に対する抑止力として極めて合理的です。問題は有料化の是非ではなく、価格設定と免除プロトコルの最適化です。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="kimura">
+          <div class="speech-header">
+            <div class="speech-identity">
+              <span class="speech-speaker">木村 美咲</span>
+              <span class="speech-title">地方市役所職員</span>
+            </div>
+            <span class="tag-claret">慎重｜地方の交通事情</span>
+          </div>
+          <p class="speech-body">
+            市役所の立場から地域の現実をお話ししますと、これを全国一律で導入すると言われても、地方の現場では大きな壁にぶつかります。都会のように夜間でも流しのタクシーが走り、夜間急病センターが機能している地域ならともかく、うちのような地方都市では夜間になると民間のタクシーはほぼゼロになり、公共交通も完全にストップします。車を持たない独居高齢者が深夜に高熱を出したり、激痛に襲われたりした時、移動手段は物理的に救急車しかないのが現実なんです。自治体の消防予算が逼迫し、救急隊員の時間外勤務が増大しているのは事実ですが、市民からは「高い税金を払っているのに、救急車を呼んだら罰金を取られるのか」という激しい反発が予想されます。代替となる夜間の移動支援インフラがないまま有料化だけを先行させれば、住民の安全を守れません。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="ishibashi">
+          <div class="speech-header">
+            <div class="speech-identity">
+              <span class="speech-speaker">石橋 渡</span>
+              <span class="speech-title">法務専門家</span>
+            </div>
+            <span class="tag-claret">慎重｜法的・訴訟リスク</span>
+          </div>
+          <p class="speech-body">
+            少々お待ちください。法務およびリスク管理の観点から、制度の前提を厳密に整理する必要があります。まず大前提として、消防法第39条において「救急業務は市町村が無償で行う」と明記されており、消防機関自身が搬送費用を直接徴収することは法的に不可能です。そのため現在行われている手法は、健康保険法上の「選定療養費」を援用し、搬送先の特定機能病院や大病院が外来受診のペナルティとして事後的に徴収するという法的な迂回策をとっています。ここに重大な法的・実務的リスクが潜んでいます。「緊急性が認められなかった」という判定基準を誰が、どの段階で確定させるのか。医師法第19条の応召義務との関係や、後から「心筋梗塞の前兆だったのに7,700円を請求され、納得できない」と患者側から訴訟を起こされるリスクを病院側が一方的に背負わされることになります。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="matsunaga">
+          <div class="speech-header">
+            <div class="speech-identity">
+              <span class="speech-speaker">松永 澄江</span>
+              <span class="speech-title">訪問介護士</span>
+            </div>
+            <span class="tag-claret">反対｜独居高齢者の恐怖</span>
+          </div>
+          <p class="speech-body">
+            綺麗事はいいけどさ、夜中の3時に独居のお年寄りの部屋でオムツを替えて、冷たくなった手を握っているあたし達の現場を見てから言ってほしいわね。一人暮らしで年金月6万円でギリギリ暮らしているおばあちゃんがね、夜中に胸が苦しくなったり足がもつれて転倒した時、「救急車呼んだら7,700円取られるかもしれない」って聞いたらどうすると思う？ 100%朝まで我慢するのよ。「迷惑かけちゃいけない、お金も払えない」って布団の中で震えて耐えて、朝ヘルパーが訪問した時には意識不明の心肺停止。そんな事例がこれから全国でボロボロ出ますよ。数字の専門家は「25%減った」って手柄みたいに言うけれど、その減った25%の中に、恐怖で我慢して手遅れになった命が何件混ざっているのか、誰が追跡調査してくれたっていうのさ。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2 -->
+    <section id="chapter-2" class="section-open reveal">
+      <div class="section-header">
+        <span class="section-label">第2章｜価値観の正面衝突</span>
+        <h2>「現場到着の遅れ」と「自宅での手遅れ」——命と命のトレードオフにどう向き合うか</h2>
+      </div>
+
+      <div class="moderator-box">
+        <span class="moderator-label">進行役の問いかけ</span>
+        <p class="moderator-text">
+          第1章で浮かび上がったのは、単なる「無料か有料か」という費用の話ではなく、救急車が来ないことによる「重症者の死亡リスク」と、有料化を恐れることによる「自宅での手遅れリスク」という、二つの命を巡る深刻なジレンマです。さらに、徴収の窓口となる病院現場の混乱も懸念されています。医療現場と市民生活の最前線から、この対立する利益と現実をどう受け止めるか、率直な意見を求めます。
+        </p>
+      </div>
+
+      <!-- Interactive Conflict Map / Fact vs Hypothesis Lens -->
+      <div class="lens-panel" role="region" aria-label="対立構造と確定事実・仮説の整理">
+        <div class="lens-controls">
+          <div>
+            <h3>議論の境界線を整理する</h3>
+            <p class="figure-standfirst">感情論を離れ、「対立の構図」と「事実／仮説の切り分け」を切り替えて確認できます。</p>
+          </div>
+          <div class="spotlight-buttons">
+            <button type="button" class="btn-filter is-active" id="lens-btn-conflict" onclick="setLensMode('conflict')">対立の構造を見る</button>
+            <button type="button" class="btn-filter" id="lens-btn-facts" onclick="setLensMode('facts')">確定事実と仮説を見る</button>
+          </div>
+        </div>
+
+        <div class="lens-grid" id="lens-content">
+          <div class="lens-col">
+            <span class="tag">マクロ視点：医療インフラ維持派</span>
+            <ul class="lens-list">
+              <li><strong>黒崎（外科医）：</strong>救急パンクは重症者の死に直結。現場到着の遅延を止めるため経済的抑止が必要。</li>
+              <li><strong>ジョン（経済学者）：</strong>価格ゼロの公共財は過剰消費を招く。1回4.5万円の公費浪費を止めるシグナルが不可欠。</li>
+            </ul>
+          </div>
+          <div class="lens-col">
+            <span class="tag-claret">ミクロ視点：人権・現場実態防御派</span>
+            <ul class="lens-list">
+              <li><strong>白石（内科医）：</strong>胸痛や頭痛が結果的に軽症でも、初期段階での受診控えは致死的な見逃しを生む。</li>
+              <li><strong>松永（訪問介護士）：</strong>深夜に独居高齢者が7,700円を恐れて我慢すれば、翌朝に手遅れになる。</li>
+              <li><strong>木村（市役所）・石橋（法務）：</strong>夜間の移動手段空白や、窓口でのカスハラ・訴訟リスクを放置できない。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="pull-quote">
+        <blockquote>
+          「救急医療の使命は『重症者だけを救うこと』ではなく、『重症化するかもしれない患者を一人も取りこぼさないこと』です」
+        </blockquote>
+        <cite>—— 白石 恵（内科医）</cite>
+      </div>
+
+      <div class="dialogue-grid">
+        <article class="speech-card" data-speaker="kurosaki">
+          <div class="speech-header">
+            <div class="speech-identity">
+              <span class="speech-speaker">黒崎 隼人</span>
+              <span class="speech-title">外科医</span>
+            </div>
+            <span class="tag">生存率の低下という現実</span>
+          </div>
+          <p class="speech-body">
+            白石先生や松永さんの心情的な配慮は理解できますが、それは現場の残酷な現実から目を背けた偽善に過ぎません。救急医療における最大の罪は「助けられたはずの重症者を、軽症者の過剰搬送の巻き添えにして見殺しにすること」です。現に全国で救急車の現場到着時間は平均10分を超え、10年前より数分も遅延しています。心室細動の患者にとって、この数分の遅れは生存率の決定的な低下を意味します。「足がないから」「昼間は待たされるから」「夜中に寂しくなったから」と救急車を呼ぶ軽症者を野放しにすることは、間接的に重症者の酸素を奪っているのと同義です。痛みを伴わない改革などあり得ません。7,700円という明確な代償を示すことでしか、破綻寸前の救急医療というコモンズ（共有資源）を守ることはできないのです。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="shiraishi">
+          <div class="speech-header">
+            <div class="speech-identity">
+              <span class="speech-speaker">白石 恵</span>
+              <span class="speech-title">内科医</span>
+            </div>
+            <span class="tag-claret">結果論への警鐘</span>
+          </div>
+          <p class="speech-body">
+            黒崎先生、それはあまりに結果論に基づいた暴力的な議論です。救急医療の使命は「重症者だけを救うこと」ではなく、「重症化するかもしれない患者を一人も取りこぼさないこと」です。臨床の現場において、最初から「私は軽症です」と確信して来る患者ばかりではありません。例えば高齢者の非典型的な心筋梗塞は、胸痛すら伴わず、単なる倦怠感や吐き気として現れます。結果的に入院に至らず外来点滴で帰宅できたからといって、その受診が「不要不急の不正利用」だったと断定できるのでしょうか。7,700円の請求書を突きつけられた患者は、「二度と救急車は呼ばない」と心に誓います。そして次に本当に致死的な発作が起きた時、受診をためらって命を落とす。私たちは患者を教育するために医療をやっているのではなく、命を守るためにやっているのです。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="john">
+          <div class="speech-header">
+            <div class="speech-identity">
+              <span class="speech-speaker">ジョン・スミス</span>
+              <span class="speech-title">経済学者</span>
+            </div>
+            <span class="tag">制度工学としての免除設計</span>
+          </div>
+          <p class="speech-body">
+            白石先生の論理は、医療の不確実性を盾にした典型的な「ゼロリスク信仰」です。経済学的に見れば、どのような社会システムであってもリソースは有限であり、完全無欠のセーフティネットなど存在しません。すべての軽症の疑いを無制限に公費で受け入れれば、待ち時間の増大という「非金銭的コスト」が全員に課され、結果として最も緊急度の高い重症患者がトリアージから漏れて死亡するという、最悪の市場の失敗に直面します。先行自治体のデータが示す通り、7,700円という価格シグナルは、受診の必要性を自問させるフィルターとして機能しています。問題は「取るか取らないか」の二者択一ではなく、結果的に軽症であっても医学的正当性があった場合の免除規定をいかに精緻に設計するかという制度工学の問題に集約されるべきです。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="kimura">
+          <div class="speech-header">
+            <div class="speech-identity">
+              <span class="speech-speaker">木村 美咲</span>
+              <span class="speech-title">地方市役所職員</span>
+            </div>
+            <span class="tag-claret">行政への信頼と地域差</span>
+          </div>
+          <p class="speech-body">
+            ジョン先生、その制度工学を実際に住民の前で説明し、窓口で矢面に立つのは地方自治体の職員なんです。都会の大病院の理屈だけで全国導入を強行されたら、地方の現場は激しい混乱に陥ります。茨城県で成果が出たからといって、全国の自治体が同じ条件ではありません。うちの市では、救急要請の約6割が高齢者世帯です。もし救急車の有料化を導入すれば、「市は高齢者を見捨てる気か」「救急車を呼ぶ金がない貧乏人は死ねというのか」という声が議会でも噴出します。消防は住民サービスの中で最も信頼されている最後の砦です。その砦を有料化という形で締め出せば、行政への信頼は根底から失われます。まず自治体がやるべきは、夜間のオンデマンド交通や安心相談窓口の整備であって、患者への課金ではありません。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="ishibashi">
+          <div class="speech-header">
+            <div class="speech-identity">
+              <span class="speech-speaker">石橋 渡</span>
+              <span class="speech-title">法務専門家</span>
+            </div>
+            <span class="tag-claret">病院窓口の紛争リスク</span>
+          </div>
+          <p class="speech-body">
+            推進派と慎重派の対立の根本には、「医療機関に対する不信と責任転嫁」の構造があります。法務の観点から最も懸念されるのは、この制度が導入された場合、病院の医事課や当直医に対する患者・家族からのクレームやハラスメント、さらには債権未回収トラブルが激増する点です。松阪市のデータでも徴収率は搬送者の7.4%にとどまっていますが、裏を返せば「なぜ隣の患者は免除で、自分は7,700円取られるのか」という説明責任を病院側が一身に背負わされているということです。もし医師がトラブルを恐れて徴収を躊躇すれば制度は形骸化し、逆に厳格に徴収すれば「医師の誤診で軽症扱いされた」として民事訴訟に発展しかねません。医療従事者を守る法的な防波堤がないまま現場に丸投げすることは、組織防衛上容認できません。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="matsunaga">
+          <div class="speech-header">
+            <div class="speech-identity">
+              <span class="speech-speaker">松永 澄江</span>
+              <span class="speech-title">訪問介護士</span>
+            </div>
+            <span class="tag-claret">孤立の現実と介護支援</span>
+          </div>
+          <p class="speech-body">
+            黒崎先生は「偽善」って言ったけどね、現場の泥水をすすったこともないのに偉そうなこと言わないでよ。救急車を呼ぶお年寄りがみんな悪気があって呼んでるとでも思ってるの？ 夜中に一人で暮らしていて、急に息が苦しくなって、手元には相談できる家族もいない。タクシー会社に電話しても「夜間はやってません」って断られる。その極限の恐怖の中で、震える手で119番を押すのよ。それを「コンビニ感覚のフリーライダー」と一緒くたにして7,700円の踏み絵を踏ませるなんて、血も涙もないよ。助かる重症者を助けたいなら、救急車を有料にするんじゃなくて、あたしたち訪問介護や訪問看護が夜間にもっと動けるように財政支援しなさいよ。原因を作っている社会の仕組みを放置して、一番弱い年寄りの財布を脅すなんて絶対に許せないわ。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3 -->
+    <section id="chapter-3" class="section-open reveal">
+      <div class="section-header">
+        <span class="section-label">第3章｜制度の裏側と行動原理</span>
+        <h2>なぜ救急車改革は進まず、病院窓口に負担が集中するのか</h2>
+      </div>
+
+      <div class="moderator-box">
+        <span class="moderator-label">進行役の問いかけ</span>
+        <p class="moderator-text">
+          議論をさらに一歩深めるため、関係者それぞれの「制度的な動機や制約」に目を向けたいと思います。なぜ国は消防法を改正して直接有料化するのではなく、自治体や病院による選定療養費という複雑な仕組みに頼っているのでしょうか。病院経営、自治体財政、消防の搬送義務という各主体の事情を冷静に解きほぐしていきます。
+        </p>
+      </div>
+
+      <!-- Stakeholder Matrix Table -->
+      <div class="table-wrap">
+        <table class="broadsheet-table">
+          <thead>
+            <tr>
+              <th>関係主体</th>
+              <th>確認されている制約・制度条件</th>
+              <th>議論で浮かび上がった行動原理と懸念</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>国の省庁（消防・厚労）</td>
+              <td>消防法第39条の無償原則と国民皆保険制度の維持</td>
+              <td>正面からの法改正に伴う政治的反発を避けつつ、既存の選定療養費の枠組みで自治体・病院単位の運用を容認する構造</td>
+            </tr>
+            <tr>
+              <td>地方自治体・消防本部</td>
+              <td>救急隊1隊の維持費は年数千万円〜1億円規模。現場での不搬送判断は法的ハードルが極めて高い</td>
+              <td>増隊の財政負担を回避したい誘因がある一方、住民からの反発や搬送現場での紛争を恐れる板挟み状態</td>
+            </tr>
+            <tr>
+              <td>急性期基幹病院</td>
+              <td>夜間当直の負担は限界に近いが、軽症外来対応の診療報酬は薄い</td>
+              <td>増収目的というより、当直疲労による医療過誤を防ぎ急性期医療に集中するための「需要抑制フィルター」として活用。ただし窓口トラブルが集中</td>
+            </tr>
+            <tr>
+              <td>市民・福祉介護現場</td>
+              <td>地方・夜間における民間タクシーや公共交通の縮小・撤退</td>
+              <td>代替の移動手段が存在しない地域では、救急車が「医療機関へ届く唯一の足」になってしまっている現実</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="dialogue-grid">
+        <article class="speech-card" data-speaker="john">
+          <div class="speech-header">
+            <div class="speech-identity">
+              <span class="speech-speaker">ジョン・スミス</span>
+              <span class="speech-title">経済学者</span>
+            </div>
+            <span class="tag">迂回策の政治経済学</span>
+          </div>
+          <p class="speech-body">
+            構造的インセンティブを解剖しましょう。なぜ厚生労働省や総務省消防庁は、正面から消防法を改正して救急車を有料化せず、自治体や病院の「選定療養費」という複雑な迂回策を使わせているのか。仮説として言えば、国にとっては「国民皆保険と無償の消防」という建前を維持し、国民の政治的批判を回避しつつ、実質的な出動抑制の泥をかぶる役割を地方自治体と個別病院に押し付けるという、極めて合理的な政治的インセンティブが働いていると考えられます。一方で病院側にもインセンティブがあります。急性期充実体制加算などを維持するためには救急受入実績が必要ですが、軽症者で当直帯が埋まれば高点数の手術や入院管理ができません。選定療養費は、増収のためではなく、自院の医療機能を防衛するための「非公式な参入障壁」として機能しているのです。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="shiraishi">
+          <div class="speech-header">
+            <div class="speech-identity">
+              <span class="speech-speaker">白石 恵</span>
+              <span class="speech-title">内科医</span>
+            </div>
+            <span class="tag-claret">医療安全への防衛反応</span>
+          </div>
+          <p class="speech-body">
+            ジョン先生の分析は一理ありますが、病院が参入障壁のために選定療養費を使っているという見方は、臨床現場の実態から見れば少し穿ちすぎではないでしょうか。私たち現場の医師が求めているのは、患者の選別や排除ではなく、純粋に「医療の安全」です。当直帯に軽症患者の対応で夜通し追われれば、翌日の通常診療や緊急手術に重大な医療過誤リスクが生じます。医師が選定療養費を支持するのは、経営的思惑などではなく、ヒューマンエラーによる医療事故から患者を守るための悲痛な防衛反応です。ただし、だからといって病院が単独で「7,700円の審判者」になることは、医師と患者の信頼関係を根本から破壊します。診察室で「あなたは軽症だからお金を払ってください」と宣告する役割を医師に負わせるべきではありません。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="kimura">
+          <div class="speech-header">
+            <div class="speech-identity">
+              <span class="speech-speaker">木村 美咲</span>
+              <span class="speech-title">地方市役所職員</span>
+            </div>
+            <span class="tag-claret">増隊1億円という財政の壁</span>
+          </div>
+          <p class="speech-body">
+            行政側のインセンティブについても、裏の事情を率直に申し上げます。多くの自治体にとって、救急車の出動件数が増え続けた場合の選択肢は「救急隊を増隊するか」「出動を抑制するか」の二者択一です。しかし救急隊を1隊増やすには、高規格救急車と資器材で数千万円、さらに24時間体制を維持するために9名程度の人員配置が必要で、年間1億円近い公費が固定費としてかかります。財政難に喘ぐ地方都市にとって、救急隊の増設は極めて困難です。そのため、財政当局としては「選定療養費によって市民が自主的に要請を控えてくれるなら、これほど安上がりな解決策はない」という強力な誘因が働きます。しかし、それは本来行政が整備すべき夜間医療体制や地域交通の不備を、市民の自己責任と自己負担にすり替えているだけではないでしょうか。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="ishibashi">
+          <div class="speech-header">
+            <div class="speech-identity">
+              <span class="speech-speaker">石橋 渡</span>
+              <span class="speech-title">法務専門家</span>
+            </div>
+            <span class="tag-claret">公法から私法への責任転嫁</span>
+          </div>
+          <p class="speech-body">
+            木村さんの指摘は本質を突いています。法的に見れば、これは行政の責任逃れという構造的リスクを孕んでいます。消防機関が現場で「あなたは軽症だから不搬送にします」と拒否することは、消防法上の搬送義務違反や国家賠償請求の対象になり得るため、救急隊は要請があれば原則搬送せざるを得ません。その結果、搬送責任を免れた消防機関が患者を病院に送り届け、診察室に入った瞬間に病院側が「選定療養費」という私法上の契約責任として患者に請求書を回す。この構造は、公法上の救急行政の責任を私立・公立病院の窓口に転嫁する構図です。もし病院側が請求を巡って患者と紛争になった際、自治体や国は一切の法的責任を負いません。この法的な不均衡としがらみを解消しない限り、全国展開など到底不可能です。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="kurosaki">
+          <div class="speech-header">
+            <div class="speech-identity">
+              <span class="speech-speaker">黒崎 隼人</span>
+              <span class="speech-title">外科医</span>
+            </div>
+            <span class="tag">膠着の中で機能した現実</span>
+          </div>
+          <p class="speech-body">
+            石橋さんの言う責任転嫁の構造は認めます。ですが、行政や法制度のしがらみを言い訳にして議論を停滞させている間にも、現場の救急車は走り続け、現場の医師はすり潰されています。国や自治体の思惑がどうであれ、選定療養費という武器を使わなければ、茨城県の25%減という劇的な成果は出せなかった。これは仮説ではなく冷然たる事実です。救急隊が現場で断れない、法改正も進まないという制度的膠着状態の中で、現場を守るために唯一機能したのがこの仕組みだったということです。しがらみを批判して制度を潰すのではなく、現場の医師や病院が過度な矢面に立たずに済むよう、徴収のルールをマニュアル化し、客観的なトリアージ基準を行政が公認することこそが建設的な議論ではないですか。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="matsunaga">
+          <div class="speech-header">
+            <div class="speech-identity">
+              <span class="speech-speaker">松永 澄江</span>
+              <span class="speech-title">訪問介護士</span>
+            </div>
+            <span class="tag-claret">救急隊員への詰め寄り</span>
+          </div>
+          <p class="speech-body">
+            黒崎先生、マニュアル化すれば現場の角が立たないなんて、そんな甘いもんじゃないよ。病院の受付でお金を取られるって分かったら、お年寄りや家族は救急隊員に「運ぶ前に、お金かかるか教えてくれ」って詰め寄るに決まってるじゃない。救急隊員だって人間だよ、「医者の判断だから分かりません」って言って現場で揉めて、出発が10分遅れたら本末転倒でしょうが。行政も病院も、自分たちの予算や過労を防ぐためのインセンティブばかり主張して、一番肝心な「夜中に放り出される住民の受け皿」を誰も作ろうとしていない。お金を取る仕組みを作るエネルギーがあるなら、なぜ呼ぶ前に相談できて、安心してタクシーや往診を呼べる仕組みにそのお金と知恵を使えないのさ。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4 -->
+    <section id="chapter-4" class="section-open reveal">
+      <div class="section-header">
+        <span class="section-label">第4章｜制度のボトルネック</span>
+        <h2>議論の死角——「後出しジャンケン」と「夜間の移動空白」という本当の壁</h2>
+      </div>
+
+      <div class="moderator-box">
+        <span class="moderator-label">進行役の問いかけ</span>
+        <p class="moderator-text">
+          これまで行政や医療機関が「適正利用」を呼びかけたり、電話相談窓口である救急安心センター（#7119）を整備したりしてきたにもかかわらず、なぜ救急出動の増加は止まらなかったのでしょうか。また、現在の選定療養費の仕組みには市民の納得感を大きく損なう構造的な欠陥はないのか。制度と生活現場の間に横たわる真のボトルネックを掘り下げます。
+        </p>
+      </div>
+
+      <!-- Bottleneck Diagram -->
+      <div class="figure-split">
+        <div class="figure-col" style="grid-column: 1 / -1; border-left: 0; padding-inline: 0;">
+          <h3 class="figure-title">市民が「納得できない」構造的断絶のメカニズム</h3>
+          <p class="figure-standfirst">要請時の恐怖・相談窓口の非連動・夜間交通の欠如が重なり、「結果論としての課金」が起きている。</p>
+          <div class="chart-wrap" style="min-height: 150px;">
+            <svg viewBox="0 0 880 145" role="img" aria-label="深夜の急変から移動手段の不在、#7119との非連動を経て病院で事後課金に至る3つのボトルネックを示す図">
+              <!-- Node 1 -->
+              <rect x="8" y="18" width="245" height="96" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="22" y="42" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--primary)">ボトルネック①：主観的危機と時間軸</text>
+              <text x="22" y="64" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">要請時点では命の危険を感じる</text>
+              <text x="22" y="84" font-family="var(--font-label)" font-size="11.5" fill="var(--on-surface-variant)">素人には重症かどうかの判断が不能</text>
+              <text x="22" y="101" font-family="var(--font-label)" font-size="11.5" fill="var(--on-surface-variant)">（事後の検査結果と時間差が発生）</text>
+
+              <line x1="253" y1="66" x2="296" y2="66" stroke="var(--outline)" stroke-width="1.5"/>
+              <polygon points="296,61 306,66 296,71" fill="var(--outline)"/>
+
+              <!-- Node 2 -->
+              <rect x="306" y="18" width="268" height="96" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="320" y="42" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--primary)">ボトルネック②：中間インフラと#7119</text>
+              <text x="320" y="64" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">夜間の代替移動手段が空白</text>
+              <text x="320" y="84" font-family="var(--font-label)" font-size="11.5" fill="var(--on-surface-variant)">地方は夜間タクシー不在。また#7119は</text>
+              <text x="320" y="101" font-family="var(--font-label)" font-size="11.5" fill="var(--on-surface-variant)">人口カバー率約7割で病院免除と非連動</text>
+
+              <line x1="574" y1="66" x2="617" y2="66" stroke="var(--outline)" stroke-width="1.5"/>
+              <polygon points="617,61 627,66 617,71" fill="var(--outline)"/>
+
+              <!-- Node 3 -->
+              <rect x="627" y="18" width="245" height="96" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+              <text x="641" y="42" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-primary-container)">ボトルネック③：後出し判定の矛盾</text>
+              <text x="641" y="64" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">「結果的軽症」で7,700円請求</text>
+              <text x="641" y="84" font-family="var(--font-label)" font-size="11.5" fill="var(--on-primary-container)">#7119で「呼んで」と言われたのに</text>
+              <text x="641" y="101" font-family="var(--font-label)" font-size="11.5" fill="var(--on-primary-container)">病院で請求される理不尽も発生</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialogue-grid">
+        <article class="speech-card" data-speaker="ishibashi">
+          <div class="speech-header">
+            <div class="speech-identity">
+              <span class="speech-speaker">石橋 渡</span>
+              <span class="speech-title">法務専門家</span>
+            </div>
+            <span class="tag-claret">時間軸のズレという瑕疵</span>
+          </div>
+          <p class="speech-body">
+            制度の隠れたボトルネックとして、最も根深いのは「事後的判定の後出しジャンケン構造」です。患者側から見れば、救急車を呼んだ時点では激痛や恐怖の中で命の危機を感じている。しかし搬送され、検査を受け、点滴を受けた結果として「異常なし・入院不要」となった途端に、過去に遡って「あなたの要請は緊急性がなかった」と判定され、7,700円が課される。この時間軸のズレこそが、納得感を致命的に損なわせる根本原因です。法的な契約関係で言えば、要件が事後的にしか確定しないペナルティを一方的に課すことに等しい。もし有料化を全国標準とするならば、「結果論としての軽症」ではなく、「要請時における主観的・客観的妥当性」をいかに評価するかという、事前の判定基準が担保されていなければ法治国家の制度として瑕疵があります。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="shiraishi">
+          <div class="speech-header">
+            <div class="speech-identity">
+              <span class="speech-speaker">白石 恵</span>
+              <span class="speech-title">内科医</span>
+            </div>
+            <span class="tag-claret">#7119と病院判定の分断</span>
+          </div>
+          <p class="speech-body">
+            石橋先生の指摘通り、後出しジャンケン構造は医療倫理の根幹を揺るがします。そしてもう一つの決定的なボトルネックは、国や自治体が推奨する「救急安心センター（#7119）」の不完全性です。現在、#7119の普及率は全国で約7割にとどまり、地方では未実施の県も多く存在します。さらに、電話口で看護師や相談員がトリアージを行う際、医療過誤リスクを恐れるあまり「少しでも不安なら救急車を呼んでください」と案内せざるを得ない安全側のバイアスが構造的に働きます。結果として、市民が真面目に#7119に電話して「呼んでいい」と言われたから呼んだのに、病院に運ばれたら「軽症だから7,700円」と請求されるという理不尽な事態が実際に起きています。相談窓口と病院の判定基準が分断されていることこそが最大の機能不全です。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="kimura">
+          <div class="speech-header">
+            <div class="speech-identity">
+              <span class="speech-speaker">木村 美咲</span>
+              <span class="speech-title">地方市役所職員</span>
+            </div>
+            <span class="tag-claret">交通政策の欠陥</span>
+          </div>
+          <p class="speech-body">
+            行政側から見た最大のボトルネックは、先ほども触れた「夜間・休日の民間移動インフラの絶対的空白」です。都会ではアプリ一つで深夜でも数分でタクシーが来ますが、地方都市や中山間地域では、タクシー運転手の高齢化と人手不足によって夜間営業から撤退する事業者が相次いでいます。深夜に急病になった市民が自力で病院に行こうとしても、自家用車を運転できない高齢者や単身者には、物理的に移動手段が存在しないのです。つまり市民にとって救急車は、「贅沢な無料サービス」として使われているのではなく、「地域にそれしか残されていない唯一の公共交通」として機能してしまっている。移動のセーフティネットが崩壊しているという交通政策の欠陥を、救急医療の有料化という医療政策だけで解決しようとすること自体に無理があるのです。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="matsunaga">
+          <div class="speech-header">
+            <div class="speech-identity">
+              <span class="speech-speaker">松永 澄江</span>
+              <span class="speech-title">訪問介護士</span>
+            </div>
+            <span class="tag-claret">残された選択肢のなさ</span>
+          </div>
+          <p class="speech-body">
+            美咲さんの言う通りだよ。あたしたちの利用者の家でもね、夜中に熱を出して「救急車呼ぶほどじゃないかもしれないから、タクシーで夜間診療所に行きたい」って思っても、タクシー会社に電話したら「夜間はやってません」の留守電音声。家族がいれば車で送ってもらえるけど、独居老人はどうすりゃいいのさ。結局、朝まで苦痛に耐えるか、覚悟を決めて119番するしかない。それを「安易な軽症利用」と切り捨てるのは現場への侮辱だよ。ボトルネックの正体はね、医療の問題じゃなくて「夜中に一人で倒れた人間を、病院まで安全に運ぶ移動手段が日本から消え失せていること」なんだよ。そこを埋めないで7,700円の壁だけ作ったら、行き場を失った弱者は自宅でじっと耐えて衰弱死するしかないじゃないか。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="john">
+          <div class="speech-header">
+            <div class="speech-identity">
+              <span class="speech-speaker">ジョン・スミス</span>
+              <span class="speech-title">経済学者</span>
+            </div>
+            <span class="tag">中間市場と免責リンク</span>
+          </div>
+          <p class="speech-body">
+            極めて明快なボトルネックの抽出です。要するに、問題は二重のミスマッチにあります。第一に「要請時トリアージ（#7119）と病院受入時判定のインセンティブの分断」。第二に「高コストな高規格救急車（4.5万円）と、安価な移動手段（民間タクシー数千円）の間に、中間的な移動インフラが完全に欠落していること」です。経済学的には、救急車という最高級の資源に対し、代替財が存在しないために需要が集中している状態です。したがって、選定療養費を正当な価格シグナルとして機能させるための前提条件は、#7119の判定と選定療養費免除を法的に直結させる「免責リンク」の構築と、救急車未満・民間タクシー以上の「福祉・医療搬送サービス」への公的補助による中間市場の創出であると論理的に帰結します。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="kurosaki">
+          <div class="speech-header">
+            <div class="speech-identity">
+              <span class="speech-speaker">黒崎 隼人</span>
+              <span class="speech-title">外科医</span>
+            </div>
+            <span class="tag">合意へ向けた病巣の特定</span>
+          </div>
+          <p class="speech-body">
+            皆さんの指摘によって、切除すべき病巣の輪郭が完全に明確になりました。我々急性期医療の医師も、夜間に足がなくて困窮している独居高齢者を罰したいわけではない。排除したいのは、自家用車があるのに夜間外来の待ち時間をスキップするために救急車を使うような真のモラルハザード層です。石橋先生の言う後出しジャンケンの解消、白石先生の言う#7119との判定連動、木村さんや松永さんの訴える夜間移動インフラの保障。これら3つの安全弁がパッケージとして組み合わされるのであれば、医師会も救急医学会も、ただの課金徴収係として孤立することなく、正当なトリアージとして選定療養費を運用できます。感情的な対立を超えて、導入のための具体的条件を合意する土台が整いました。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5 -->
+    <section id="chapter-5" class="section-open reveal">
+      <div class="section-header">
+        <span class="section-label">第5章｜合意への設計図</span>
+        <h2>全国導入に不可欠な「4つの安全弁」と多層型トリアージモデル</h2>
+      </div>
+
+      <div class="moderator-box">
+        <span class="moderator-label">進行役の問いかけ</span>
+        <p class="moderator-text">
+          これまでの議論を通じ、救急車の「安易な利用」を減らして真の重症者を救う必要性と、「夜間の移動手段の空白」「相談窓口との非連動」「生活弱者への打撃」を放置してはならないという共通認識が形成されました。では、無条件の全国一律導入でもなく、現状の放置でもない解決策として、どのような条件を備えれば全国的な制度設計として合意できるのか、最終的な提言をまとめます。
+        </p>
+      </div>
+
+      <div class="dialogue-grid">
+        <article class="speech-card" data-speaker="kurosaki">
+          <div class="speech-header">
+            <div class="speech-identity">
+              <span class="speech-speaker">黒崎 隼人</span>
+              <span class="speech-title">外科医</span>
+            </div>
+            <span class="tag">安全弁：客観的除外基準</span>
+          </div>
+          <p class="speech-body">
+            最終的な着地点として、私は「4大安全弁を法制化した上での条件付き全国導入」を提案します。第一に、現場の医師を守るため、徴収基準の客観的ガイドラインを国と日本救急医学会で策定することです。搬送時の血圧・脈拍・意識レベルの異常、あるいは重篤疾患が疑われる特定の症候群（レッドフラグ）が確認できた場合は、結果的に入院に至らなくても「要請時の緊急性あり」として選定療養費を100%免除する。これにより、医師個人の裁量や主観に起因する患者とのトラブルを完全に遮断します。救急医療のキャパシティを守ることと、良心的な患者を守ることは両立可能です。無秩序な現状維持を排し、厳格なルールに基づいた持続可能な救急体制へと舵を切るべきです。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="shiraishi">
+          <div class="speech-header">
+            <div class="speech-identity">
+              <span class="speech-speaker">白石 恵</span>
+              <span class="speech-title">内科医</span>
+            </div>
+            <span class="tag">安全弁：#7119完全免責連動</span>
+          </div>
+          <p class="speech-body">
+            黒崎先生の客観的ガイドライン提案に強く賛同します。その上で、私が絶対に譲れない第二の条件は「#7119および救急相談アプリとの完全な免責連動」です。市民が救急車を呼ぶ前に相談窓口を利用し、そこで「救急要請が望ましい」と指示された場合は、紹介状と同等の効力を持つ照会コードを発行し、病院窓口での選定療養費を無条件で免除する仕組みを全国一律で構築することです。これがあれば、一般市民が「お金がかかるかもしれない」と恐れて手遅れになる受診控えを完全に防ぐことができます。国民に判断の責任を丸投げするのではなく、公的な相談システムが背中を押した搬送については公助がその費用責任を引き受ける。これこそが医療倫理にかなったセーフティネットのあり方です。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="kimura">
+          <div class="speech-header">
+            <div class="speech-identity">
+              <span class="speech-speaker">木村 美咲</span>
+              <span class="speech-title">地方市役所職員</span>
+            </div>
+            <span class="tag">安全弁：夜間移送バウチャー</span>
+          </div>
+          <p class="speech-body">
+            自治体の立場から、第三の必須条件として「夜間オンデマンド移送バウチャーと民間連携」を提案します。救急車を呼ぶ理由の根本にある夜間交通の空白を埋めるため、国と自治体が共同で補助金を拠出し、#7119で「緊急性なし・急病外来受診推奨」と判定された市民に対し、提携する福祉タクシーや民間救急を割引または定額で即時配車できるシステムをセットで導入することです。消防の救急車を動かす45,000円の公費に比べれば、民間タクシーへの数千円の助成は自治体にとっても遥かに安上がりで費用対効果が高いはずです。「救急車はダメだが、代わりの安全な足は用意する」。この選択肢を提示できて初めて、地方の住民や議会に対しても胸を張って制度導入を説明できます。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="matsunaga">
+          <div class="speech-header">
+            <div class="speech-identity">
+              <span class="speech-speaker">松永 澄江</span>
+              <span class="speech-title">訪問介護士</span>
+            </div>
+            <span class="tag">安全弁：要配慮世帯の自動除外</span>
+          </div>
+          <p class="speech-body">
+            あたしからも、絶対に削っちゃいけない第四の条件を念押しさせてもらうよ。それは「生活困窮者・重度要介護者・独居認知症高齢者の自動除外」だよ。生活保護世帯や無料低額診療の対象者はもちろんだけど、年金暮らしの独居高齢者や、認知症で自分で電話相談もできないような人たちから、機械的にお金を巻き上げるような制度にしたら絶対にダメ。地域の民生委員やケアマネジャー、訪問介護と連携して、あらかじめ把握している要配慮世帯については、最初から選定療養費の対象外にする仕組みを自治体が作ること。黒崎先生や白石先生の言う安全弁に、この福祉の防波堤が加わるなら、あたしだって反対ばかりは言わないよ。誰一人としてお金を理由に朝まで放置されない社会にしておくれよ。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="ishibashi">
+          <div class="speech-header">
+            <div class="speech-identity">
+              <span class="speech-speaker">石橋 渡</span>
+              <span class="speech-title">法務専門家</span>
+            </div>
+            <span class="tag">法整備と事後不服申立</span>
+          </div>
+          <p class="speech-body">
+            皆さんの合意案は、法的・コンプライアンス的にも極めて堅牢なモデルへと昇華されました。この4本柱を法的に担保するためには、厚生労働省の療養担当規則を改正し、選定療養費の徴収要件に「#7119連動免除」および「客観的重症度除外基準」を明記することが不可欠です。さらに、患者側の権利保護として、徴収判定に不服がある場合の「地域医療協議会への事後不服申立窓口」を設置することで、病院と患者の直接紛争を防ぐ法的手続きの適正化（デュー・プロセスの保障）が完成します。消防法第39条の無償原則と健康保険法の受益者負担が、対立を乗り越えて「協調的な役割分担」へと制度的整合性を獲得したと評価できます。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="john">
+          <div class="speech-header">
+            <div class="speech-identity">
+              <span class="speech-speaker">ジョン・スミス</span>
+              <span class="speech-title">経済学者</span>
+            </div>
+            <span class="tag">多層型トリアージの完成</span>
+          </div>
+          <p class="speech-body">
+            実に見事な着地点です。本議論が到達したモデルは、単なる妥協の産物ではなく、インセンティブ理論と行動経済学の観点から極めて洗練された「多層型トリアージ・アーキテクチャ」です。7,700円というペナルティを背景にしつつ、#7119という正しい行動を選択した者には「免除」というインセンティブを与え、さらに夜間タクシーという安価な代替財へ誘導するナッジが組み込まれています。これにより、ゼロ価格による過剰需要を抑制しつつ、真の重症者への救急資源の配分効率を最大化し、社会的余剰と生命安全保障の双方が達成されます。全国一律の機械的導入ではなく、この4大安全弁を備えた自治体から順次展開していくことこそが、最も確実で抵抗の少ない道筋です。
+          </p>
+        </article>
+      </div>
+
+      <!-- Summary of 4 Safety Valves -->
+      <div class="valves-grid" aria-label="命を守る4大安全弁のまとめ">
+        <div class="valve-item">
+          <span class="tag-claret">安全弁 01｜事前相談との免責連動</span>
+          <h3>#7119・救急アプリ連動による免責プロテクション</h3>
+          <p>呼ぶ前に#7119等へ相談し「救急要請を推奨」された照会番号があれば、結果的に軽症でも徴収を100%免除し、受診控えを遮断する。</p>
+        </div>
+        <div class="valve-item">
+          <span class="tag-claret">安全弁 02｜代替移動手段の整備</span>
+          <h3>夜間・休日の民間搬送バウチャー</h3>
+          <p>#7119で「緊急性低」と判定された場合でも、定額・補助付きで即時手配できる福祉タクシー・民間救急の仕組みを自治体が並行配備する。</p>
+        </div>
+        <div class="valve-item">
+          <span class="tag-claret">安全弁 03｜医師個人の裁量排除</span>
+          <h3>客観的除外基準と事後不服申立窓口</h3>
+          <p>バイタル異常やレッドフラグ症状があれば入院の有無を問わず免除。不服時は第三者機関が審査し、病院窓口での直接紛争を防ぐ。</p>
+        </div>
+        <div class="valve-item">
+          <span class="tag-claret">安全弁 04｜弱者保護の防波堤</span>
+          <h3>生活困窮者・要介護・独居認知症高齢者の自動除外</h3>
+          <p>生活保護・無料低額診療対象者や地域のケア体制で把握する要配慮世帯は制度上あらかじめ対象外とし、経済的理由による放置を防ぐ。</p>
+        </div>
+      </div>
+
+      <!-- Interactive Scenario Simulator -->
+      <div class="sim-box" role="region" aria-label="4大安全弁ケース別シミュレーション">
+        <div class="section-header">
+          <span class="section-label">ケース別検証シミュレーター</span>
+          <h3>もしこの場面で救急車を呼んだら？——「単純導入」と「4大安全弁モデル」の違い</h3>
+          <p class="figure-standfirst">実際の議論で挙げられた5つのケースを選び、判定と現場の対応がどう変わるかを比較できます。</p>
+        </div>
+
+        <div class="sim-tabs" id="sim-tabs">
+          <button type="button" class="sim-btn is-active" data-case="0" onclick="selectCase(0)">ケース1：#7119推奨で搬送・結果軽症</button>
+          <button type="button" class="sim-btn" data-case="1" onclick="selectCase(1)">ケース2：独居・要介護高齢者の深夜転倒</button>
+          <button type="button" class="sim-btn" data-case="2" onclick="selectCase(2)">ケース3：深夜の強い胸痛・バイタル異常</button>
+          <button type="button" class="sim-btn" data-case="3" onclick="selectCase(3)">ケース4：夜間タクシー不在で自力移動困難</button>
+          <button type="button" class="sim-btn" data-case="4" onclick="selectCase(4)">ケース5：自家用車あり・待ち時間回避</button>
+        </div>
+
+        <div class="sim-result" id="sim-result">
+          <!-- Populated by JS & initialized for Case 0 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING SYNTHESIS & NEXT STEPS -->
+    <section id="closing" class="section-open reveal">
+      <div class="section-header">
+        <span class="section-label">総括とネクストステップ</span>
+        <h2>「無償の神話」と「一律課金」を超えて——これから私たちが注視すべき4つの指標</h2>
+        <p class="measure">
+          6人の議論がたどり着いた結論は、公助の無償性に依存したまま現場を疲弊させ続ける不作為でも、市民に自己責任を押し付ける無条件の有料化でもない。「救急車を真の重症者のために守る規律」と「誰も手遅れにしない4つの安全弁」を同時に実装する道筋だった。今後、全国各地域での検討や制度設計を見守るうえで、私たちは以下の4つの検証指標に目を配る必要がある。
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="broadsheet-table">
+          <thead>
+            <tr>
+              <th>今後のモニタリング指標</th>
+              <th>確認すべき具体的な問い</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. 救急搬送困難事案と収容時間</td>
+              <td>導入地域において、心肺停止・脳卒中・急性冠症候群など一刻を争う重症患者の受入先決定までの時間短縮が持続しているか。</td>
+            </tr>
+            <tr>
+              <td>2. 在宅・搬送前後の手遅れ動向</td>
+              <td>徴収への不安から受診を控えた結果、自宅で重症化・心肺停止に至った事案がないか、地域医師会と消防が合同で追跡公開しているか。</td>
+            </tr>
+            <tr>
+              <td>3. #7119の接続率とトリアージ精度</td>
+              <td>相談件数の急増に伴って「電話がつながらない」というボトルネックが起きていないか。体制拡充と病院免責の連動が機能しているか。</td>
+            </tr>
+            <tr>
+              <td>4. 医療従事者の負担と未収金比率</td>
+              <td>徴収判定をめぐる窓口での抗議（カスタマーハラスメント）や未収金回収の負担が、当直医や事務スタッフの新たな疲弊を生んでいないか。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Reader Next-Step Reflection -->
+      <div class="reflection-panel" role="region" aria-label="読者のための思考整理ボード">
+        <div class="section-header">
+          <span class="section-label">読者への問いかけ｜ネクストステップ</span>
+          <h3>もし、あなたの住む地域で導入が議論されたら</h3>
+          <p class="figure-standfirst">
+            救急医療を守るためにあなたが最も重く見るリスクと、必須だと考える条件を選んでください。議論の論点と、地域で確認すべきアクションを整理します。
+          </p>
+        </div>
+
+        <div class="reflection-group">
+          <span class="kpi-label">問い1：いま最も懸念されるリスクはどれだと感じますか？</span>
+          <div class="reflection-options" id="q1-options">
+            <button type="button" class="btn-filter is-active" data-q1="delay" onclick="selectReflection('q1', 'delay')">軽症搬送による救急車の到着遅延・重症者の救命リスク</button>
+            <button type="button" class="btn-filter" data-q1="hesitation" onclick="selectReflection('q1', 'hesitation')">7,700円を恐れた高齢者・困窮者の受診控えと手遅れ</button>
+            <button type="button" class="btn-filter" data-q1="transit" onclick="selectReflection('q1', 'transit')">地方・夜間の移動手段空白と現場窓口の混乱</button>
+          </div>
+        </div>
+
+        <div class="reflection-group">
+          <span class="kpi-label">問い2：導入するなら、まず最初に整備すべき安全弁はどれですか？</span>
+          <div class="reflection-options" id="q2-options">
+            <button type="button" class="btn-filter is-active" data-q2="7119" onclick="selectReflection('q2', '7119')">① #7119相談と連動した100%免除ルール</button>
+            <button type="button" class="btn-filter" data-q2="voucher" onclick="selectReflection('q2', 'voucher')">② 夜間福祉タクシー等のオンデマンド補助</button>
+            <button type="button" class="btn-filter" data-q2="criteria" onclick="selectReflection('q2', 'criteria')">③ 医師個人の裁量を排した客観基準と不服申立</button>
+            <button type="button" class="btn-filter" data-q2="welfare" onclick="selectReflection('q2', 'welfare')">④ 生活困窮・要介護・独居認知症世帯の自動保護</button>
+          </div>
+        </div>
+
+        <div class="reflection-output" id="reflection-output">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER / SOURCES -->
+    <footer class="article-footer">
+      <strong>出典・参考情報について</strong>
+      <p>
+        本特集は、総務省消防庁の救急・救助の現況に関する公表統計（年間出動件数720万件超、現場到着所要時間平均約10.3分、病院収容所要時間約42分、軽症割合約46〜48%、1出動あたり公費負担試算約45,000円）、三重県松阪地区基幹3病院における選定療養費導入検証（2024年6月開始・実徴収割合7.4%）、茨城県全域の指定23病院における導入検証および日本救急医学会等の報告（2024年12月本格導入・軽症搬送約25%減）、長崎市の導入動向（2025年7月）、ならびに消防法第39条および健康保険法に基づく選定療養費制度の枠組みをもとに構成・編集しました。
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    // 1. Scroll Reveal Observer
+    (function initReveal() {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(function (el) { obs.observe(el); });
+    })();
+
+    // 2. Speaker Spotlight & Filter
+    let currentSpeaker = 'all';
+    const speakerNames = {
+      all: `6名全員`,
+      kurosaki: `黒崎 隼人（外科医）`,
+      shiraishi: `白石 恵（内科医）`,
+      john: `ジョン・スミス（経済学者）`,
+      kimura: `木村 美咲（地方市役所職員）`,
+      ishibashi: `石橋 渡（法務専門家）`,
+      matsunaga: `松永 澄江（訪問介護士）`
+    };
+
+    function applySpotlight() {
+      const onlyToggle = document.getElementById('filter-only-toggle');
+      const onlySelected = onlyToggle ? onlyToggle.checked : false;
+      const cards = document.querySelectorAll('.speech-card');
+      const statusEl = document.getElementById('spotlight-status');
+
+      cards.forEach(function (card) {
+        const sp = card.getAttribute('data-speaker');
+        card.classList.remove('is-highlighted', 'is-dimmed', 'is-hidden');
+
+        if (currentSpeaker === 'all') {
+          return;
+        }
+        if (sp === currentSpeaker) {
+          card.classList.add('is-highlighted');
+        } else if (onlySelected) {
+          card.classList.add('is-hidden');
+        } else {
+          card.classList.add('is-dimmed');
+        }
+      });
+
+      if (statusEl) {
+        if (currentSpeaker === 'all') {
+          statusEl.textContent = `現在、6名全員の議論を時系列どおりに表示しています。`;
+        } else if (onlySelected) {
+          statusEl.textContent = `現在、${speakerNames[currentSpeaker]}の発言のみを抽出表示しています。`;
+        } else {
+          statusEl.textContent = `現在、${speakerNames[currentSpeaker]}の発言を全章にわたって強調表示しています。`;
+        }
+      }
+    }
+
+    function setSpeakerSpotlight(speakerId) {
+      currentSpeaker = speakerId;
+      const container = document.getElementById('spotlight-buttons');
+      if (container) {
+        const btns = container.querySelectorAll('.btn-filter');
+        btns.forEach(function (btn) {
+          if (btn.getAttribute('data-speaker') === speakerId) {
+            btn.classList.add('is-active');
+          } else {
+            btn.classList.remove('is-active');
+          }
+        });
+      }
+      applySpotlight();
+    }
+
+    function toggleOnlySelected() {
+      applySpotlight();
+    }
+
+    // 3. Chapter 2 Interactive Lens (Conflict vs Fact/Hypothesis)
+    function setLensMode(mode) {
+      const btnConflict = document.getElementById('lens-btn-conflict');
+      const btnFacts = document.getElementById('lens-btn-facts');
+      const content = document.getElementById('lens-content');
+      if (!content) return;
+
+      if (btnConflict && btnFacts) {
+        btnConflict.classList.toggle('is-active', mode === 'conflict');
+        btnFacts.classList.toggle('is-active', mode === 'facts');
+      }
+
+      if (mode === 'conflict') {
+        content.innerHTML = `
+          <div class="lens-col">
+            <span class="tag">マクロ視点：医療インフラ維持派</span>
+            <ul class="lens-list">
+              <li><strong>黒崎（外科医）：</strong>救急パンクは重症者の死に直結。現場到着の遅延を止めるため経済的抑止が必要。</li>
+              <li><strong>ジョン（経済学者）：</strong>価格ゼロの公共財は過剰消費を招く。1回4.5万円の公費浪費を止めるシグナルが不可欠。</li>
+            </ul>
+          </div>
+          <div class="lens-col">
+            <span class="tag-claret">ミクロ視点：人権・現場実態防御派</span>
+            <ul class="lens-list">
+              <li><strong>白石（内科医）：</strong>胸痛や頭痛が結果的に軽症でも、初期段階での受診控えは致死的な見逃しを生む。</li>
+              <li><strong>松永（訪問介護士）：</strong>深夜に独居高齢者が7,700円を恐れて我慢すれば、翌朝に手遅れになる。</li>
+              <li><strong>木村（市役所）・石橋（法務）：</strong>夜間の移動手段空白や、窓口でのカスハラ・訴訟リスクを放置できない。</li>
+            </ul>
+          </div>
+        `;
+      } else {
+        content.innerHTML = `
+          <div class="lens-col">
+            <span class="tag">確認された確定事実（公的データ・先行事例）</span>
+            <ul class="lens-list">
+              <li>全国の救急出動は年720万件超、軽症割合は約46〜48%、1出動あたりの公費負担は約45,000円。</li>
+              <li>茨城県23病院では軽症搬送が約25%減少し、収容時間も短縮。救命率の有意な悪化は確認されていない。</li>
+              <li>松阪地区の実徴収割合は搬送全体の7.4%にとどまり、紹介状持参や緊急性認定時は免除されている。</li>
+              <li>現行制度は消防法第39条ではなく、健康保険法の「選定療養費」を病院が請求するスキームである。</li>
+            </ul>
+          </div>
+          <div class="lens-col">
+            <span class="tag-claret">議論で検証された構造的仮説</span>
+            <ul class="lens-list">
+              <li>7,700円の障壁は「安易な利用」だけでなく、本来受診すべき高齢者・低所得者の初期症状も遮断するのではないか。</li>
+              <li>軽症利用の背景には市民のモラル低下だけでなく、「夜間の移動インフラ空白」という交通政策上の欠落がある。</li>
+              <li>病院側にとっては増収ではなく過重労働と医療過誤を防ぐ防衛手段だが、窓口への紛争集中リスクを招いている。</li>
+            </ul>
+          </div>
+        `;
+      }
+    }
+
+    // 4. Chapter 5 Scenario Simulator
+    const scenarioData = [
+      {
+        title: `ケース1：夜間に急な息苦しさを感じ、#7119に相談。「救急要請を推奨」されたため搬送されたが、検査の結果は過換気症候群で外来点滴のみ（軽症）だった`,
+        simpleVerdict: `7,700円請求の恐れ（後出し矛盾）`,
+        simpleClass: `verdict-warn`,
+        simpleDesc: `現行の病院単独判定では、相談窓口の案内と病院の免除基準が法的に連動していない地域が多く、「#7119の指示どおり呼んだのに請求された」という不信や窓口トラブルが発生しやすい。`,
+        safeVerdict: `免除（0円）｜安全弁①適用`,
+        safeClass: `verdict-exempt`,
+        safeDesc: `#7119が発行する照会番号によって紹介状と同等の免責効力が働き、結果的に入院不要であっても100%免除される。相談して呼ぶ行動を後押しし、受診控えを防ぐ。`
+      },
+      {
+        title: `ケース2：年金暮らしの独居・要介護高齢者（軽度認知症あり）が深夜に室内で転倒し、動けず苦痛を訴えて119番要請。打撲のみで入院は不要となった`,
+        simpleVerdict: `請求対象になり得て、受診控えのリスク大`,
+        simpleClass: `verdict-warn`,
+        simpleDesc: `自ら電話相談アプリ等を使いこなすことが難しく、7,700円の負担を恐れて翌朝まで我慢し、脱水や骨折・急変で手遅れになる危険性が高い。`,
+        safeVerdict: `自動除外（0円）｜安全弁④適用`,
+        safeClass: `verdict-exempt`,
+        safeDesc: `自治体の福祉・介護連携（ケアマネ・民生委員等の把握情報）により、生活困窮者や要介護・独居認知症高齢者は制度上あらかじめ対象外として保護される。`
+      },
+      {
+        title: `ケース3：深夜に強い胸痛と冷や汗があり、心筋梗塞を疑って救急車を要請。搬送時は血圧・心電図に異常傾向が見られたが、精査の結果、重度の逆流性食道炎等で帰宅となった`,
+        simpleVerdict: `当直医の裁量次第で判定が揺らぐ懸念`,
+        simpleClass: `verdict-warn`,
+        simpleDesc: `結果として入院に至らなかったため、基準が曖昧だと医師個人の判断に依存し、「なぜ取るのか」「誤診ではないか」という説明負担や訴訟リスクが医師に集中する。`,
+        safeVerdict: `免除（0円）｜安全弁③適用`,
+        safeClass: `verdict-exempt`,
+        safeDesc: `「搬送時のバイタル異常」「胸痛等のレッドフラグ症状」という国・学会合意の客観的基準に該当するため、医師の主観によらず自動的に免除。不服申立窓口も担保される。`
+      },
+      {
+        title: `ケース4：深夜の地方都市で高熱が出た単身高齢者。タクシー会社は夜間営業終了で移動手段がなく、#7119に相談したところ「緊急性低・急病外来受診を推奨」と判定された`,
+        simpleVerdict: `手段がなく救急車を使うか朝まで耐える二択`,
+        simpleClass: `verdict-warn`,
+        simpleDesc: `代替の交通インフラがないため、やむを得ず救急車を呼ぶと公費45,000円が使われ、病院で軽症判定を受ける悪循環に陥る。`,
+        safeVerdict: `夜間福祉タクシーを手配｜安全弁②適用`,
+        safeClass: `verdict-voucher`,
+        safeDesc: `#7119の判定に連動し、自治体が補助する「夜間オンデマンド福祉タクシー・民間搬送バウチャー」を定額で即時手配。救急車を温存しつつ安全に受診できる。`
+      },
+      {
+        title: `ケース5：日中の外来待ち時間を避けたいという理由で、自家用車があるにもかかわらず、事前の#7119相談もせず、バイタル異常もない軽微な症状で救急車を呼んだ`,
+        simpleVerdict: `原則 7,700円徴収`,
+        simpleClass: `verdict-charge`,
+        safeVerdict: `原則 7,700円徴収（適正な価格シグナル）`,
+        safeClass: `verdict-charge`,
+        safeDesc: `4大安全弁（事前相談・移動困窮・客観的緊急症状・要配慮世帯）のいずれにも該当しない真の安易利用として明確に選定療養費を請求。悪質なフリーライドを抑止する。`
+      }
+    ];
+
+    function selectCase(idx) {
+      const tabs = document.getElementById('sim-tabs');
+      if (tabs) {
+        const btns = tabs.querySelectorAll('.sim-btn');
+        btns.forEach(function (b) {
+          b.classList.toggle('is-active', Number(b.getAttribute('data-case')) === idx);
+        });
+      }
+
+      const item = scenarioData[idx];
+      const resultEl = document.getElementById('sim-result');
+      if (!item || !resultEl) return;
+
+      resultEl.innerHTML = `
+        <div>
+          <span class="kpi-label">想定シナリオ</span>
+          <p class="speech-body" style="margin-top: var(--space-xs);"><strong>${item.title}</strong></p>
+        </div>
+        <div class="sim-compare">
+          <div class="sim-col">
+            <span class="kpi-label">安全弁なしの単純導入の場合</span>
+            <span class="sim-verdict ${item.simpleClass}">${item.simpleVerdict}</span>
+            <p class="figure-standfirst">${item.simpleDesc}</p>
+          </div>
+          <div class="sim-col">
+            <span class="kpi-label">4大安全弁モデルの場合</span>
+            <span class="sim-verdict ${item.safeClass}">${item.safeVerdict}</span>
+            <p class="figure-standfirst">${item.safeDesc}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // 5. Closing Reader Reflection
+    let reflectionQ1 = 'delay';
+    let reflectionQ2 = '7119';
+
+    const q1Insights = {
+      delay: {
+        label: `「救急車の到着遅延・重症者の救命リスク」を重視する視点`,
+        summary: `黒崎（外科医）やジョン・スミス（経済学者）の危機感と重なります。年間720万件超の出動と現場到着10分超という状況では、経済的抑止力を含めた実効あるブレーキが不可欠です。ただし、白石（内科医）が指摘する「結果論で罰しない免除基準」をセットにすることで初めて、重症者救命と医療倫理を両立できます。`
+      },
+      hesitation: {
+        label: `「高齢者・困窮者の受診控えと手遅れリスク」を重視する視点`,
+        summary: `白石（内科医）や松永（訪問介護士）の警告と深く共鳴します。先行地域で軽症搬送が減ったとしても、その中に我慢して手遅れになった人が含まれていないかを検証する追跡調査と、年金暮らし・要介護世帯への徹底した事前除外が制度設計の生命線になります。`
+      },
+      transit: {
+        label: `「地方・夜間の移動空白と現場窓口の混乱」を重視する視点`,
+        summary: `木村（市役所職員）や石橋（法務専門家）が突きつけた構造問題に直結します。夜間にタクシーもバスもない地域では、救急車の有料化だけでは市民の足が奪われるだけです。代替の移動インフラ整備と、病院窓口に紛争を押し付けない客観ルールが前提条件となります。`
+      }
+    };
+
+    const q2Actions = {
+      '7119': [
+        `お住まいの都道府県・市町村で「#7119（救急安心センター）」が24時間利用可能か確認する`,
+        `#7119で救急要請を勧められた場合、搬送先病院での選定療養費免除と連動する仕組みがあるか調べる`,
+        `夜間・休日の受診判断に迷った際、あらかじめかかりつけ医や相談窓口の連絡先を手元に控えておく`
+      ],
+      voucher: [
+        `自治体内に夜間や休日でも稼働している民間救急・福祉タクシー・休日夜間急病センターがあるか確認する`,
+        `住民向けデマンド交通や移動支援制度に関する自治体議会・保健福祉計画の議論に注目する`,
+        `家族や地域の高齢者世帯と、救急車以外で受診できる時間帯やルートを平時に共有しておく`
+      ],
+      criteria: [
+        `導入地域の病院が「どのような症状・バイタルなら軽症でも免除されるか」を事前公開しているか確認する`,
+        `請求判断に疑問が生じた際、病院窓口以外で相談できる自治体の医療安全相談窓口等を確認する`,
+        `救急医療の現場負担やカスタマーハラスメント防止策について、地域の広報・報告に目を通す`
+      ],
+      welfare: [
+        `地域包括支援センターやケアマネジャー、民生委員が把握している要配慮世帯への支援網を確認する`,
+        `無料低額診療事業や生活保護・公費負担医療が、救急搬送時の選定療養費除外と連動しているか調べる`,
+        `身近な独居高齢者が「お金がかかるから」と夜間受診を我慢しないよう、免除要件を分かりやすく伝えておく`
+      ]
+    };
+
+    function renderReflection() {
+      const out = document.getElementById('reflection-output');
+      if (!out) return;
+      const q1 = q1Insights[reflectionQ1];
+      const acts = q2Actions[reflectionQ2];
+      if (!q1 || !acts) return;
+
+      out.innerHTML = `
+        <div>
+          <span class="tag">あなたの視点の整理</span>
+          <h4 style="margin-top: var(--space-xs);">${q1.label}</h4>
+          <p class="speech-body" style="margin-top: var(--space-xs);">${q1.summary}</p>
+        </div>
+        <div style="border-top: var(--rule-column); padding-top: var(--space-md);">
+          <span class="kpi-label">地域で確認しておきたい3つのネクストステップ</span>
+          <ul class="lens-list" style="margin-top: var(--space-xs);">
+            <li>${acts[0]}</li>
+            <li>${acts[1]}</li>
+            <li>${acts[2]}</li>
+          </ul>
+        </div>
+      `;
+    }
+
+    function selectReflection(group, val) {
+      if (group === 'q1') {
+        reflectionQ1 = val;
+        const container = document.getElementById('q1-options');
+        if (container) {
+          container.querySelectorAll('.btn-filter').forEach(function (btn) {
+            btn.classList.toggle('is-active', btn.getAttribute('data-q1') === val);
+          });
+        }
+      } else {
+        reflectionQ2 = val;
+        const container = document.getElementById('q2-options');
+        if (container) {
+          container.querySelectorAll('.btn-filter').forEach(function (btn) {
+            btn.classList.toggle('is-active', btn.getAttribute('data-q2') === val);
+          });
+        }
+      }
+      renderReflection();
+    }
+
+    // Initialize interactive sections on load
+    selectCase(0);
+    renderReflection();
+  </script>
+</body>
+</html>
