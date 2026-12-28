@@ -1,0 +1,2414 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>カスハラ対策の企業義務化は現場を救うのか、顧客との信頼を分断するのか｜特集座談会</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing Style Tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      --font-headline: 'Noto Serif JP', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans JP', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 2. Participant & Semantic Extensions */
+      --positive: #2b6e52;
+      --warning: #9a6312;
+      --focus: #1f4e5f;
+      --gold-wash: #fbf4dc;
+      --border-subtle: #c8c4b8;
+
+      --speaker-1-bg: #e8f1ee; --speaker-1-ink: #1b4d3e; /* 松永 澄江 */
+      --speaker-2-bg: #f8ebe9; --speaker-2-ink: #7d291e; /* 冬月 綾乃 */
+      --speaker-3-bg: #f5eedc; --speaker-3-ink: #6b4506; /* 柴田 宗一 */
+      --speaker-4-bg: #e7eff3; --speaker-4-ink: #183e4d; /* 田中 健太 */
+      --speaker-5-bg: #eeeaf5; --speaker-5-ink: #443266; /* ユミ・タナカ */
+      --speaker-6-bg: #eceef0; --speaker-6-ink: #24292e; /* 渡辺 律子 */
+
+      /* 3. Narrative Type Scale */
+      --display-size: clamp(2rem, 1.4rem + 2.4vw, 3.1rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Dossier Section Bar */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      line-height: 1.3;
+    }
+    .dossier-pill-jp {
+      letter-spacing: 0.02em;
+      text-transform: none;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.04em;
+    }
+
+    /* Masthead / Hero */
+    .hero-header {
+      padding-top: var(--space-md);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.25;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+    .hero-standfirst {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.6;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg);
+      max-width: 62ch;
+    }
+    .hero-lead-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 4px solid var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .hero-lead-copy p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+    }
+    .hero-lead-copy p:last-child { margin-bottom: 0; }
+    .hero-lead-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .kpi-tile {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-top: 2px solid var(--outline);
+    }
+    .kpi-num {
+      font-family: 'Source Serif 4', var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-num-accent { color: var(--secondary); }
+    .kpi-label {
+      font-size: 0.8125rem;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section Navigation Index */
+    .toc-strip {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-bottom: var(--card-border);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .toc-heading {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .toc-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.45rem 0.85rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .toc-num {
+      font-family: var(--font-label);
+      color: var(--secondary);
+      font-weight: 600;
+      font-size: 0.8125rem;
+    }
+
+    /* Cast Directory & Speaker Focus Bar */
+    .cast-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .cast-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: var(--card-border);
+    }
+    .cast-controls-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .cast-filter-status {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .reset-focus-btn {
+      min-height: 44px;
+      padding: 0.4rem 0.9rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .reset-focus-btn:hover { opacity: 0.88; }
+    .reset-focus-btn[disabled] {
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
+      cursor: default;
+      opacity: 0.7;
+    }
+
+    .cast-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .cast-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      text-align: left;
+      cursor: pointer;
+      min-height: 44px;
+      transition: box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .cast-card:hover {
+      background: var(--surface-container);
+    }
+    .cast-card.is-selected {
+      background: var(--gold-wash);
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+    .cast-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .speaker-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--badge-radius);
+      font-size: 0.75rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .cast-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .cast-role {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .cast-bio {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+      margin: var(--space-xs) 0 0;
+    }
+
+    /* Speaker color utility classes */
+    .sp-matsunaga .speaker-badge { background: var(--speaker-1-bg); color: var(--speaker-1-ink); }
+    .sp-fuyutsuki .speaker-badge { background: var(--speaker-2-bg); color: var(--speaker-2-ink); }
+    .sp-shibata .speaker-badge { background: var(--speaker-3-bg); color: var(--speaker-3-ink); }
+    .sp-tanaka .speaker-badge { background: var(--speaker-4-bg); color: var(--speaker-4-ink); }
+    .sp-yumi .speaker-badge { background: var(--speaker-5-bg); color: var(--speaker-5-ink); }
+    .sp-watanabe .speaker-badge { background: var(--speaker-6-bg); color: var(--speaker-6-ink); }
+
+    /* Background & Chart Section */
+    .context-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.1875rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+    .figure-card-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md);
+    }
+    .chart-wrap {
+      position: relative;
+      min-height: 280px;
+      width: 100%;
+    }
+    .source-caption {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-xs);
+    }
+
+    /* Timeline & 3 Requirements */
+    .timeline-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 7.5rem minmax(0, 1fr);
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      align-items: baseline;
+    }
+    .timeline-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .timeline-date {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .timeline-text {
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .req-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .req-card {
+      background: var(--surface-container);
+      border-top: 2px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .req-num {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .req-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0 0 var(--space-xs);
+    }
+    .req-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* Roundtable Theme Blocks */
+    .theme-section {
+      padding-top: var(--space-md);
+    }
+    .theme-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+    .moderator-prompt {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .moderator-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .moderator-tag {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--badge-radius);
+    }
+    .moderator-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .moderator-question {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Statements Stack */
+    .statements-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .statement-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: 15rem minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+      transition: opacity var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .statement-card.is-dimmed {
+      opacity: 0.32;
+    }
+    .statement-card.is-highlighted {
+      background: var(--surface-container-low);
+      box-shadow: inset 4px 0 0 0 var(--primary-container), 0 1px 0 var(--outline-variant);
+    }
+    .statement-speaker {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border-right: 1px solid var(--outline-variant);
+      padding-right: var(--space-md);
+    }
+    .statement-order {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .statement-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .statement-role {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .statement-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .statement-kicker {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--secondary);
+      line-height: 1.5;
+      margin: 0;
+    }
+    .statement-quote {
+      margin: 0;
+      padding: 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+      line-height: 1.8;
+    }
+    .statement-quote p {
+      margin: 0 0 var(--space-sm);
+    }
+    .statement-quote p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Editorial Desk Synthesis Box */
+    .synthesis-box {
+      margin-top: var(--space-lg);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .synthesis-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      margin: 0 0 var(--space-md);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .synthesis-cols {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .synthesis-col h4 {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs);
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: var(--space-xs);
+    }
+    .synthesis-col ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+    }
+    .synthesis-col li {
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Side-effect Grid & Stakeholder Table */
+    .side-effect-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .side-effect-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--data-4);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .side-effect-card h4 {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .side-effect-card p {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      margin-top: var(--space-lg);
+    }
+    table.stakeholder-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+    table.stakeholder-table th {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: 1.5px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      white-space: nowrap;
+    }
+    table.stakeholder-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    table.stakeholder-table tr:last-child td { border-bottom: 0; }
+
+    /* Interactive 3-Round Rule Simulator */
+    .simulator-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .sim-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .sim-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin: 0 0 var(--space-xs);
+    }
+    .sim-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .sim-scene-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .sim-scene-btn {
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .sim-scene-btn:hover {
+      background: var(--surface-container);
+    }
+    .sim-scene-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .sim-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .sim-step-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-top: 3px solid var(--secondary);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .sim-step-card.is-step-warn { border-top-color: var(--data-2); }
+    .sim-step-card.is-step-exit { border-top-color: var(--data-4); }
+    .sim-step-label {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .sim-step-card.is-step-warn .sim-step-label { color: var(--tertiary); }
+    .sim-step-card.is-step-exit .sim-step-label { color: var(--error); }
+    .sim-step-heading {
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0;
+    }
+    .sim-step-script {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      line-height: 1.6;
+      margin-top: var(--space-xs);
+    }
+    .sim-step-note {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+      margin-top: auto;
+      padding-top: var(--space-xs);
+    }
+
+    /* Action Charter (Theme 5) */
+    .charter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .charter-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .charter-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-sm);
+    }
+    .charter-badge {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--badge-radius);
+    }
+    .charter-card h4 {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      margin: 0 0 var(--space-sm);
+    }
+    .charter-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+    }
+    .charter-list li { margin-bottom: var(--space-xs); }
+
+    /* Closing Conclusion & Next Step */
+    .conclusion-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+    }
+    .conclusion-lead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.6;
+      color: var(--secondary);
+      margin: 0 0 var(--space-md);
+      max-width: 60ch;
+    }
+    .conclusion-body p {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md);
+    }
+    .watch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .watch-item {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .watch-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .watch-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin: 0 0 var(--space-xs);
+    }
+    .watch-desc {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* Next Step Interactive Prompt Cards */
+    .nextstep-box {
+      margin-top: var(--space-lg);
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .nextstep-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin: 0 0 var(--space-xs);
+    }
+    .nextstep-sub {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md);
+    }
+    .role-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .role-tab-btn {
+      min-height: 44px;
+      padding: 0.45rem 0.95rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .role-tab-btn.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .role-reflection-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .role-reflection-q {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .role-reflection-checks {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: 0.5rem 0.65rem;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-label:hover {
+      background: var(--surface-container);
+    }
+    .check-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+    }
+    .check-progress {
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Footer */
+    .article-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .hero-lead-box,
+      .context-grid,
+      .statement-card,
+      .sim-steps-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .statement-speaker {
+        border-right: 0;
+        border-bottom: 1px solid var(--outline-variant);
+        padding-right: 0;
+        padding-bottom: var(--space-sm);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .hero-lead-metrics {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .timeline-item {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-xs);
+      }
+      .conclusion-panel {
+        padding: var(--space-lg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Opening Masthead / Hero -->
+    <header class="hero-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">ROUNDTABLE BRIEFING</span>
+          <span class="dossier-meta">特集座談会｜2026年10月施行・改正労働施策総合推進法をめぐる徹底検証</span>
+        </div>
+        <span class="dossier-meta">2026.12｜全5テーマ・読了目安 約15分</span>
+      </div>
+
+      <h1 class="hero-title">カスハラ対策の企業義務化は現場を救うのか、顧客との信頼を分断するのか</h1>
+      <p class="hero-standfirst">2026年10月、中小企業を含むすべての事業主に義務づけられた「カスハラ防壁」。法制度、心理、BtoB商務、個店接客、消費者批評、訪問介護という6つの持ち場から、理想と現実のギャップ、そして持続可能な「現場サバイバルモデル」を問い直す。</p>
+
+      <div class="hero-lead-box">
+        <div class="hero-lead-copy">
+          <p><strong>【編集部リード】</strong>2026年（令和8年）10月1日、改正労働施策総合推進法が施行され、大企業から個人経営の店舗・事業所に至るまで、すべての事業主にカスタマーハラスメント（カスハラ）防止のための雇用管理上の措置が法定義務化された。</p>
+          <p>働く人を暴言や理不尽な要求から守るための「法的防壁」が整備された一方で、現場からは「形式的なマニュアルがかえって客を逆上させる」「被害後の報告書作成が二次被害になっている」「BtoBの下請けや密室の介護では法律が使えない」といった切実な声が上がる。消費者側からも「企業の不手際に対する正当な抗議までクレーマー扱いされるのではないか」という懸念は消えない。</p>
+          <p>本特集では、立場の異なる6名の有識者・現場当事者を招き、5つの論点に沿って徹底的に意見を交わしていただいた。議論の進行は、編集部が中立的な聞き手として務める。</p>
+        </div>
+        <div class="hero-lead-metrics" aria-label="公的実態調査の主要指標">
+          <div class="kpi-tile">
+            <div class="kpi-num kpi-num-accent">27.9%</div>
+            <div class="kpi-label">過去3年間にカスハラ相談があった企業の割合（前回調査比 +8.4pt）</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-num">10.8%</div>
+            <div class="kpi-label">過去3年間にカスハラ被害を経験した労働者の割合</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-num">30%超</div>
+            <div class="kpi-label">被害経験後に「何もしなかった（泣き寝入り）」と回答した割合</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-num kpi-num-accent">86.8%</div>
+            <div class="kpi-label">相談を受けた企業のうち「該当事例あり」と判断した割合</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Strip -->
+    <nav class="toc-strip" aria-label="座談会目次">
+      <div class="toc-heading">TABLE OF CONTENTS｜本座談会の構成（各テーマへ移動）</div>
+      <div class="toc-links">
+        <a class="toc-btn" href="#background"><span class="toc-num">00</span> 制度とデータ</a>
+        <a class="toc-btn" href="#theme-1"><span class="toc-num">01</span> 現場の実感と乖離</a>
+        <a class="toc-btn" href="#theme-2"><span class="toc-num">02</span> 二次被害と副作用</a>
+        <a class="toc-btn" href="#theme-3"><span class="toc-num">03</span> 立場と利害の衝突</a>
+        <a class="toc-btn" href="#theme-4"><span class="toc-num">04</span> 逆転の突破口</a>
+        <a class="toc-btn" href="#theme-5"><span class="toc-num">05</span> 明日の行動原則</a>
+        <a class="toc-btn" href="#conclusion"><span class="toc-num">06</span> 総括と次の問い</a>
+      </div>
+    </nav>
+
+    <!-- Cast Directory + Interactive Speaker Focus -->
+    <section class="cast-section" aria-labelledby="cast-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">PARTICIPANTS</span>
+          <span class="dossier-meta">出席者紹介（クリックで特定の発言者の意見をハイライト表示できます）</span>
+        </div>
+      </div>
+      <h2 id="cast-heading" class="theme-heading" style="margin-bottom: var(--space-xs);">議論に参加した6つの視点</h2>
+
+      <div class="cast-controls">
+        <div class="cast-controls-label">
+          <span>発言者フォーカス：</span>
+          <span id="focus-status" class="cast-filter-status">全員の意見を通常表示中</span>
+        </div>
+        <button type="button" id="reset-focus-btn" class="reset-focus-btn" onclick="clearSpeakerFocus()" disabled>全員表示に戻す</button>
+      </div>
+
+      <div class="cast-grid">
+        <button type="button" class="cast-card sp-matsunaga" data-speaker="matsunaga" onclick="toggleSpeakerFocus('matsunaga')">
+          <div class="cast-card-top">
+            <span class="speaker-badge">在宅介護・現場当事者</span>
+            <span class="dossier-meta">FOCUS</span>
+          </div>
+          <h3 class="cast-name">松永 澄江</h3>
+          <div class="cast-role">ベテラン訪問介護士（現場歴25年）</div>
+          <p class="cast-bio">認知症ケアや看取りの最前線に立ち続ける実務家。密室で利用者と向き合うヘルパーの身体と暮らしの重みから、机上の理想論を問い直す。</p>
+        </button>
+
+        <button type="button" class="cast-card sp-fuyutsuki" data-speaker="fuyutsuki" onclick="toggleSpeakerFocus('fuyutsuki')">
+          <div class="cast-card-top">
+            <span class="speaker-badge">消費者目線・批評</span>
+            <span class="dossier-meta">FOCUS</span>
+          </div>
+          <h3 class="cast-name">冬月 綾乃</h3>
+          <div class="cast-role">レビュー評論家・メディア分析</div>
+          <p class="cast-bio">マーケティングの裏側や企業・消費者の矛盾を冷静に読み解く批評家。企業の過失隠蔽や正当なクレームの封殺リスクに鋭く切り込む。</p>
+        </button>
+
+        <button type="button" class="cast-card sp-shibata" data-speaker="shibata" onclick="toggleSpeakerFocus('shibata')">
+          <div class="cast-card-top">
+            <span class="speaker-badge">個店経営・対面接客</span>
+            <span class="dossier-meta">FOCUS</span>
+          </div>
+          <h3 class="cast-name">柴田 宗一</h3>
+          <div class="cast-role">割烹料理人・店主（カウンター8席）</div>
+          <p class="cast-bio">原価と手間の制約の中で客と向き合う職人。マニュアル棒読みの危険性を突きつけつつ、現場の呼吸と間合いから解決の糸口を探る。</p>
+        </button>
+
+        <button type="button" class="cast-card sp-tanaka" data-speaker="tanaka" onclick="toggleSpeakerFocus('tanaka')">
+          <div class="cast-card-top">
+            <span class="speaker-badge">BtoB実務・経済合理性</span>
+            <span class="dossier-meta">FOCUS</span>
+          </div>
+          <h3 class="cast-name">田中 健太</h3>
+          <div class="cast-role">中堅商社マン</div>
+          <p class="cast-bio">データと経済的インパクトを重視する実務派。店頭以上に深刻なサプライチェーン内の優越的地位の濫用と、中小企業の防衛コストを分析。</p>
+        </button>
+
+        <button type="button" class="cast-card sp-yumi" data-speaker="yumi" onclick="toggleSpeakerFocus('yumi')">
+          <div class="cast-card-top">
+            <span class="speaker-badge">心理学・集団力学</span>
+            <span class="dossier-meta">FOCUS</span>
+          </div>
+          <h3 class="cast-name">ユミ・タナカ</h3>
+          <div class="cast-role">社会心理学者（元臨床心理士）</div>
+          <p class="cast-bio">現代社会の閉塞感やSNS時代の空気、感情労働のメカニズムを研究。加害者側の心理背景と現場スタッフの燃え尽き構造を解き明かす。</p>
+        </button>
+
+        <button type="button" class="cast-card sp-watanabe" data-speaker="watanabe" onclick="toggleSpeakerFocus('watanabe')">
+          <div class="cast-card-top">
+            <span class="speaker-badge">法制度・ガバナンス</span>
+            <span class="dossier-meta">FOCUS</span>
+          </div>
+          <h3 class="cast-name">渡辺 律子</h3>
+          <div class="cast-role">法整備・ガバナンス専門家</div>
+          <p class="cast-bio">法制度設計とテクノロジー活用によるリスク管理を専門とする。改正法と厚労省告示第51号の法的趣旨を踏まえ、組織的な防衛体制を構想する。</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- Background & Official Data -->
+    <section id="background" aria-labelledby="bg-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">BACKGROUND &amp; DATA</span>
+          <span class="dossier-meta">議論の前提となる法制度の枠組みと公的統計</span>
+        </div>
+      </div>
+      <h2 id="bg-heading" class="theme-heading">2026年10月義務化の全体像と、被害実態の客観データ</h2>
+
+      <div class="context-grid">
+        <div class="figure-card">
+          <h3 class="figure-card-title">迷惑行為の内容別内訳（複数回答・主要項目）</h3>
+          <p class="figure-card-sub">暴言が約4割を占める一方、威嚇や執拗な繰り返し、長時間拘束が現場を疲弊させている。</p>
+          <div class="chart-wrap">
+            <canvas id="harassmentChart" aria-label="迷惑行為の内容別内訳グラフ"></canvas>
+          </div>
+          <div class="source-caption">出典：厚生労働省「令和5年度 職場のハラスメントに関する実態調査」</div>
+        </div>
+
+        <div class="figure-card">
+          <h3 class="figure-card-title">法制化・義務化までのタイムライン</h3>
+          <p class="figure-card-sub">東京都の条例を皮切りに国法へと広がり、猶予期間なく全企業へ適用された。</p>
+          <ul class="timeline-list">
+            <li class="timeline-item">
+              <span class="timeline-date">2024年10月</span>
+              <span class="timeline-text">東京都議会で全国初の「カスハラ防止条例」が成立（何人も行ってはならないと規定）。</span>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-date">2025年4月</span>
+              <span class="timeline-text">東京都条例が全面施行。都内企業で名札見直しや基本方針策定が加速。</span>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-date">2025年6月</span>
+              <span class="timeline-text">改正労働施策総合推進法（令和7年法律第63号）が可決・成立・公布。</span>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-date">2026年2月</span>
+              <span class="timeline-text">厚生労働省が防止措置指針（令和8年厚労省告示第51号）を告示。</span>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-date">2026年4月</span>
+              <span class="timeline-text">運用通達および解釈Q&amp;Aが公表され、実務上の措置義務の範囲が確定（同年9月改訂）。</span>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-date">2026年10月1日</span>
+              <span class="timeline-text"><strong>改正法施行。</strong>大企業・中小企業の区別なくすべての事業主に措置義務が発生。違反時の是正勧告や企業名公表規定が適用。</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="req-strip" aria-label="厚労省告示第51号によるカスハラの定義3要件">
+        <div class="req-card">
+          <div class="req-num">REQUIREMENT 01｜行為主体</div>
+          <h4 class="req-title">顧客・取引先等からの言動</h4>
+          <p class="req-desc">店頭の一般消費者（BtoC）だけでなく、発注元や取引先（BtoB）、施設利用者からの言動も対象に含まれる。</p>
+        </div>
+        <div class="req-card">
+          <div class="req-num">REQUIREMENT 02｜言動の相当性</div>
+          <h4 class="req-title">社会通念上許容される範囲を超過</h4>
+          <p class="req-desc">「要求内容の妥当性」と「手段・態様の相当性」の2軸で客観判定。商品瑕疵への正当な苦情は明確に除外される。</p>
+        </div>
+        <div class="req-card">
+          <div class="req-num">REQUIREMENT 03｜就業環境の害</div>
+          <h4 class="req-title">労働者の心身の苦痛・支障</h4>
+          <p class="req-desc">身体的・精神的な苦痛を与えられ、労働者の就業環境に看過できない支障が生じることで成立する。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- THEME 1 -->
+    <section id="theme-1" class="theme-section" aria-labelledby="t1-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">THEME 01</span>
+          <span class="dossier-meta">現場の実感と法制度のギャップ</span>
+        </div>
+      </div>
+      <h2 id="t1-heading" class="theme-heading">第1章｜義務化は本当に「現場の盾」になったのか？</h2>
+
+      <div class="moderator-prompt">
+        <div class="moderator-header">
+          <span class="moderator-tag">編集部からの問いかけ</span>
+          <span class="moderator-sub">論点：生活者・現場当事者の実感</span>
+        </div>
+        <p class="moderator-question">2026年10月から、中小企業を含むすべての事業主にカスハラ対策が法定義務化されました。法律という「防壁」ができたことで、介護や接客、取引の最前線、あるいは消費者の実感として、現場の空気は変わったのでしょうか。それぞれの持ち場からの率直な実感を伺います。</p>
+      </div>
+
+      <div class="statements-list">
+        <article class="statement-card sp-matsunaga" data-speaker="matsunaga">
+          <div class="statement-speaker">
+            <span class="statement-order">VOICE 01</span>
+            <span class="speaker-badge">訪問介護・現場</span>
+            <h3 class="statement-name">松永 澄江</h3>
+            <span class="statement-role">ベテラン訪問介護士</span>
+          </div>
+          <div class="statement-body">
+            <p class="statement-kicker">「密室で怒鳴られるヘルパーに、お偉いさんのマニュアルは1ミリも盾にならない」</p>
+            <blockquote class="statement-quote">
+              <p>あたしら訪問介護の現場じゃね、法律で義務化されたって言われたところで、正直ため息しか出ないのよ。だって考えてもごらんなさい。夜中に一人で利用者さんの家に入って、認知症が進んだおじいさんや、介護疲れで限界の家族から「金払ってんだから言うこと聞け」「泥棒」って罵倒されたとき、一体誰が守ってくれるっていうの？</p>
+              <p>事務所に電話したって「記録つけて毅然と対応して」って言われるだけ。名札を苗字だけにしたって、家に入りゃ顔もフルネームも筒抜けなんだから何の防具にもなりゃしないわよ。厚労省の調査じゃ被害者の3割が泣き寝入りって言うけど、現場感覚からすりゃ7割は飲み込んでるわ。波風立てて担当外されたら利用者の生活が壊れるし、事業所だって契約切られるのを怖がって「まあまあ」で済ませる。生身の人間が一人で耐えてる現実を直視しなきゃ話にならないわ。</p>
+            </blockquote>
+          </div>
+        </article>
+
+        <article class="statement-card sp-fuyutsuki" data-speaker="fuyutsuki">
+          <div class="statement-speaker">
+            <span class="statement-order">VOICE 02</span>
+            <span class="speaker-badge">消費者批評</span>
+            <h3 class="statement-name">冬月 綾乃</h3>
+            <span class="statement-role">レビュー評論家</span>
+          </div>
+          <div class="statement-body">
+            <p class="statement-kicker">「正当な苦情まで“クレーマー認定”する企業の隠蔽装置にならないか」</p>
+            <blockquote class="statement-quote">
+              <p>松永さんの現場の切実さは理解しますが、消費者側の視点から言わせてもらえば、この法律は企業の「正当な苦情の隠蔽装置」として悪用されるリスクが極めて高いですね。例えば、家電が初期不良で動かない、ECで頼んだ商品が届かない、あるいは契約内容と違う請求が来たときに、怒りを込めて抗議したとします。すると企業側はマニュアル通りに「お客様、その強い口調は厚労省告示第51号のカスハラに該当しますので通話録音を打ち切ります」と一方的にシャットアウトできるわけです。</p>
+              <p>レビューサイトを見ても、企業の明らかな過失に対する正当な低評価やクレームが、法改正を盾に「悪質な業務妨害」として削除要請される事例がすでに散見されます。怒る側にも理由があるのに、感情のトーンだけを取り出してクレーマー認定し、自社の不手際を免責する。これでは消費者の権利行使を委縮させるだけですし、企業が自浄作用を失うことにもなりかねませんよ。</p>
+            </blockquote>
+          </div>
+        </article>
+
+        <article class="statement-card sp-shibata" data-speaker="shibata">
+          <div class="statement-speaker">
+            <span class="statement-order">VOICE 03</span>
+            <span class="speaker-badge">個店経営</span>
+            <h3 class="statement-name">柴田 宗一</h3>
+            <span class="statement-role">割烹料理人・店主</span>
+          </div>
+          <div class="statement-body">
+            <p class="statement-kicker">「突っぱねる大義名分は前進だが、マニュアル棒読みは火に油を注ぐだけだ」</p>
+            <blockquote class="statement-quote">
+              <p>冬月の言う企業の自己保身もわかるが、俺たちカウンター商売からすりゃ、理不尽な客を法的に突っぱねられる大義名分ができたこと自体は一歩前進だ。客が神様面して店員に怒鳴り散らしたり、酒に酔って「土下座しろ」だの「SNSで晒すぞ」だの脅すなんざ、飯食わせる以前の営業妨害だからな。俺の店なら包丁置いて「帰れ、二度と敷居を跨ぐな」で塩撒いて終わりだが、チェーン店やバイトの若い連中はそうはいかねえ。本部の顔色窺ってヘラヘラ謝らされて、心壊して辞めていくのを何人も見てきた。</p>
+              <p>ただな、法律ができたからって、現場の空気が綺麗さっぱり良くなると思うのは大間違いだ。客と店員なんてのは、最後は面と向かった人間同士の呼吸と間合いで決まるもんだ。「告示第何条が〜」なんてマニュアル棒読みで客を裁こうとしたら、余計に火に油を注いで大炎上するに決まってる。法律を盾にする前に、客の言い分を聞く耳と、一線を越えたら叩き出す覚悟の両方が要るんだよ。</p>
+            </blockquote>
+          </div>
+        </article>
+
+        <article class="statement-card sp-tanaka" data-speaker="tanaka">
+          <div class="statement-speaker">
+            <span class="statement-order">VOICE 04</span>
+            <span class="speaker-badge">BtoB実務</span>
+            <h3 class="statement-name">田中 健太</h3>
+            <span class="statement-role">中堅商社マン</span>
+          </div>
+          <div class="statement-body">
+            <p class="statement-kicker">「BtoBの取引現場では“通報すれば契約を切られる”という構造的沈黙が続く」</p>
+            <blockquote class="statement-quote">
+              <p>柴田さんの仰る通り、現場の覚悟論だけでは組織は守れませんが、ビジネスの構造から見ると、店頭のBtoC以上に根深いのがBtoBの取引現場なんですよ。厚労省の指針は取引先からの言動も対象に含めていますが、現実のサプライチェーンで下請け企業が発注元の大企業に向かって「その無理な仕様変更や納期短縮の要求はカスハラです」なんて言えるわけがないでしょう。言った瞬間に次のコンペから外され、契約を非更新にされて会社が倒産しますからね。</p>
+              <p>経済合理性で動く企業間取引では、力関係の非対称性が圧倒的です。大企業の購買担当者が笑顔で突きつける「他社はもっと安く短納期でやると言ってますが」という理不尽な圧力こそ、現場の営業マンやエンジニアを最も精神的に追い詰めている。この法改正が形式的な基本方針の社内掲示だけで終われば、中小企業や下請けは「法律はあるのに使えない」という二重の絶望を抱えることになります。</p>
+            </blockquote>
+          </div>
+        </article>
+
+        <article class="statement-card sp-yumi" data-speaker="yumi">
+          <div class="statement-speaker">
+            <span class="statement-order">VOICE 05</span>
+            <span class="speaker-badge">社会心理学</span>
+            <h3 class="statement-name">ユミ・タナカ</h3>
+            <span class="statement-role">社会心理学者</span>
+          </div>
+          <div class="statement-body">
+            <p class="statement-kicker">「生活不安という無力感の代償として、店員がサンドバッグにされている」</p>
+            <blockquote class="statement-quote">
+              <p>皆さんの現場の実感をお聞きして、胸が痛む思いです。社会心理学の観点から見ますと、カスハラがここまで急増した背景には、現代社会特有の「無力感の代償行為」という集団心理が深く関係しています。生活不安や先の見えない閉塞感の中で、人は自分の人生をコントロールできているという感覚を失いがちです。その鬱屈したフラストレーションが、「お金を払っている側」という一時的な優位性が保証された店舗や窓口、電話口で一気に噴出してしまうのですね。</p>
+              <p>店員を血の通った生身の人間としてではなく、システムの一部、あるいは自分の尊厳を回復するためのサンドバッグとして無意識に扱ってしまうのです。冬月さんが指摘された「正当な怒り」がカスハラへと暴走してしまうのも、話を聞いてもらえない焦燥感が防衛反応として攻撃性に転化するためです。義務化によって防壁を作ることは不可欠ですが、同時にこの攻撃性の根本にある心理的孤立にも目を向ける必要がありますね。</p>
+            </blockquote>
+          </div>
+        </article>
+
+        <article class="statement-card sp-watanabe" data-speaker="watanabe">
+          <div class="statement-speaker">
+            <span class="statement-order">VOICE 06</span>
+            <span class="speaker-badge">法制度設計</span>
+            <h3 class="statement-name">渡辺 律子</h3>
+            <span class="statement-role">法整備専門家</span>
+          </div>
+          <div class="statement-body">
+            <p class="statement-kicker">「法律は現場に客を裁かせるものではなく、事業主に“組織の防衛ライン”を義務づけた」</p>
+            <blockquote class="statement-quote">
+              <p>皆さんの現場の実感と懸念は、まさに法制度設計が直面している核心的ジレンマを突いています。しかし誤解してはならないのは、2026年10月の労働施策総合推進法改正は、個々の現場従業員に客を裁く権限を与えるものではなく、事業主に対して「労働者を孤立させず、組織として守る防衛ラインを構築すること」を義務付けたという点です。松永さんが仰るように、現場の個人が密室で理不尽に耐え、3割以上が泣き寝入りしている実態こそが、法が介入すべき安全配慮義務違反の領域なのです。</p>
+              <p>指針告示第51号では、要求内容の妥当性と手段・態様の相当性という明確な2軸を提示しました。冬月さんが懸念される正当な苦情の封殺を防ぐためにも、企業は主観的な感情論ではなく客観的証拠に基づいた事実確認を行わなければなりません。また田中さんが指摘されたBtoBの構造的優越に対しても、行政勧告や企業名公表という実効性を伴う枠組みが動き出しています。</p>
+            </blockquote>
+          </div>
+        </article>
+      </div>
+
+      <aside class="synthesis-box" aria-label="第1章 論点整理">
+        <h3 class="synthesis-title"><span>編集部整理メモ｜第1章で見えた「法と現場の距離」</span></h3>
+        <div class="synthesis-cols">
+          <div class="synthesis-col">
+            <h4>確定している制度の枠組み</h4>
+            <ul>
+              <li>全事業主に対し、方針明確化・相談窓口設置・事実確認・被害者配慮・プライバシー保護等の措置が義務化。</li>
+              <li>厚労省実態調査では被害経験者の3割超が「何もしなかった」と回答しているが、介護などの密室ではさらに潜在化しているとの現場証言が出た。</li>
+            </ul>
+          </div>
+          <div class="synthesis-col">
+            <h4>浮き彫りになった現場の課題</h4>
+            <ul>
+              <li>「形式的なマニュアルや名札の苗字化」だけでは、訪問介護の密室やBtoB取引の圧力から個人を守れない。</li>
+              <li>経営陣が「毅然と対応せよ」と訓示するのみで、摩擦のコストを非正規スタッフや末端に丸投げする懸念がある。</li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- THEME 2 -->
+    <section id="theme-2" class="theme-section" aria-labelledby="t2-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">THEME 02</span>
+          <span class="dossier-meta">現場に降りかかる新たなリスクと負担</span>
+        </div>
+      </div>
+      <h2 id="t2-heading" class="theme-heading">第2章｜守るはずの仕組みが、なぜ現場を苦しめるのか？</h2>
+
+      <div class="moderator-prompt">
+        <div class="moderator-header">
+          <span class="moderator-tag">編集部からの問いかけ</span>
+          <span class="moderator-sub">論点：義務化に伴う副作用と現場の負荷</span>
+        </div>
+        <p class="moderator-question">「労働者を孤立させない」という理念で始まった義務化ですが、実際に運用が始まると、現場や中小企業には想像以上の負担や新たなリスクが降りかかっているとの声も聞かれます。対策を導入したことでかえって生じている“意図せざる副作用”について検証します。</p>
+      </div>
+
+      <div class="statements-list">
+        <article class="statement-card sp-watanabe" data-speaker="watanabe">
+          <div class="statement-speaker">
+            <span class="statement-order">VOICE 01</span>
+            <span class="speaker-badge">法制度設計</span>
+            <h3 class="statement-name">渡辺 律子</h3>
+            <span class="statement-role">法整備専門家</span>
+          </div>
+          <div class="statement-body">
+            <p class="statement-kicker">「措置義務の形骸化と、法務人材を欠く中小企業の訴訟リスク」</p>
+            <blockquote class="statement-quote">
+              <p>法制度の実務面から分析すると、義務化によって現場と企業に降りかかっている最大のリスクは「措置義務の形式化」と「中小企業の対応格差」です。法改正は大企業だけでなく中小零細企業にも一律に適用されましたが、資金力のある大手はAI音声解析や弁護士直通の窓口を整備できる一方、従業員数十人の中小企業では専任の相談担当者すら置けず、総務が兼務で形ばかりの窓口を作っているのが実態です。</p>
+              <p>その結果、客観的な証拠保全ができないまま曖昧な対応を続け、被害を受けた従業員から「安全配慮義務を怠った」として損害賠償を請求される法的リスクを常に抱え込むことになります。さらに指針告示第51号が求める「迅速かつ正確な事実確認」のプロセスそのものが、法務知識のない現場管理職にとって過重な業務負荷となり、本来の事業運営を圧迫するという逆転現象も起きています。</p>
+            </blockquote>
+          </div>
+        </article>
+
+        <article class="statement-card sp-yumi" data-speaker="yumi">
+          <div class="statement-speaker">
+            <span class="statement-order">VOICE 02</span>
+            <span class="speaker-badge">社会心理学</span>
+            <h3 class="statement-name">ユミ・タナカ</h3>
+            <span class="statement-role">社会心理学者</span>
+          </div>
+          <div class="statement-body">
+            <p class="statement-kicker">「“笑顔で親切に”と“毅然と断れ”という感情労働の二重拘束」</p>
+            <blockquote class="statement-quote">
+              <p>心理学の視点から現場の負担を見ますと、最も深刻なのは従業員が強いられる「感情労働の二重拘束（ダブルバインド）」です。会社からは「顧客満足度を落とすな、笑顔で親切に対応せよ」と求められながら、同時に「カスハラには毅然と境界線を引け」と指示される。現場のスタッフ、特に若い方や非正規雇用の方にとって、この両立は極めて高度な認知的負荷を強いるものです。</p>
+              <p>「どこまでが親切な対応で、どこからが突っぱねるべきラインなのか」を瞬時に判断しなければならず、判断を誤れば客から罵倒され、引けば会社から「なぜ毅然と対応しないのか」と責められる。この板挟みの中で、現場は常に強い緊張状態に置かれ、感情の摩耗から適応障害やバーンアウト（燃え尽き症候群）に至るケースが後を絶ちません。制度ができたことで、かえって現場が自分の判断で戦わなければならないプレッシャーが増幅している側面を見過ごせません。</p>
+            </blockquote>
+          </div>
+        </article>
+
+        <article class="statement-card sp-tanaka" data-speaker="tanaka">
+          <div class="statement-speaker">
+            <span class="statement-order">VOICE 03</span>
+            <span class="speaker-badge">BtoB実務</span>
+            <h3 class="statement-name">田中 健太</h3>
+            <span class="statement-role">中堅商社マン</span>
+          </div>
+          <div class="statement-body">
+            <p class="statement-kicker">「防衛ITインフラの固定費と、離職・企業名公表の二者択一」</p>
+            <blockquote class="statement-quote">
+              <p>ユミさんの言う心理的負荷を、経営とコストの数字に換算するとさらに恐ろしい現実が見えてきます。今、カスハラ対策として推奨されている自動通話録音、AIテキスト化、感情解析ツールの導入には、初期費用だけでなく月額で1席あたり数千円から数万円のランニングコストがかかります。利益率が数パーセントしかない飲食や小売、中小の下請け製造業にとって、この「防衛コスト」は致命的な固定費の上昇です。</p>
+              <p>その一方で、対策を怠れば従業員の離職による採用コストの急増、求人倍率悪化、さらには労基署の是正勧告による企業名公表という、事業継続を揺るがす経済的打撃が待っている。つまり企業は、毎月重い防衛コストを払い続けるか、それとも人が辞めていくリスクを放置するかという、極めて過酷な二者択一を迫られているわけです。この経済的負担を吸収できない体力のない中小事業者が、真っ先に倒れていくリスクを強く懸念します。</p>
+            </blockquote>
+          </div>
+        </article>
+
+        <article class="statement-card sp-shibata" data-speaker="shibata">
+          <div class="statement-speaker">
+            <span class="statement-order">VOICE 04</span>
+            <span class="speaker-badge">個店経営</span>
+            <h3 class="statement-name">柴田 宗一</h3>
+            <span class="statement-role">割烹料理人・店主</span>
+          </div>
+          <div class="statement-body">
+            <p class="statement-kicker">「緩衝地帯が消え、言葉の拒絶が暴力沙汰を招く恐怖」</p>
+            <blockquote class="statement-quote">
+              <p>金の話もそうだが、現場で一番身体を張ってる連中に降りかかる最大の危険は「客の逆上による暴力沙汰」だ。マニュアル屋は簡単に「一線を越えたら対応をお断りしてください」なんて書くが、現場で怒り狂ってる客に向かってバイトの若い子が「規程ですのでお引き取りください」なんて言ってみろ。火に油注ぐどころか、「誰に向かって口利いてんだ！店長呼べ！」って胸ぐら掴まれたり、物を投げつけられたりするのがオチだ。</p>
+              <p>言葉で突っぱねるってのは、それ自体が相手への攻撃の合図になりかねねえんだよ。結局、本部が「毅然としたマニュアル」を作ったせいで、客と従業員の間にあったはずの「まあまあ、申し訳なかったね」っていう緩衝地帯が消し飛んで、0か100かの全面戦争になっちまう。机の上でルール書いた奴らは、目の前で大男に怒鳴られたときの恐怖なんざ一度も味わったことがねえんだよ。現場に丸腰で戦わせるな、って話だ。</p>
+            </blockquote>
+          </div>
+        </article>
+
+        <article class="statement-card sp-fuyutsuki" data-speaker="fuyutsuki">
+          <div class="statement-speaker">
+            <span class="statement-order">VOICE 05</span>
+            <span class="speaker-badge">消費者批評</span>
+            <h3 class="statement-name">冬月 綾乃</h3>
+            <span class="statement-role">レビュー評論家</span>
+          </div>
+          <div class="statement-body">
+            <p class="statement-kicker">「名札伏せと門前払いが、スマホ隠し撮りと“SNS私刑”へ地下潜行させている」</p>
+            <blockquote class="statement-quote">
+              <p>柴田さんの言う通り、マニュアルによる形式的な防衛は、かえって顧客側との感情的摩擦を極大化させますね。そしてもう一つの大きなリスクは、名札のイニシャル化や録音の導入が、かえって「SNSでの私刑・ネット炎上」という別ルートの暴力へ移行している点です。店頭で名札が伏せられ、マニュアル対応で門前払いされた顧客は、その鬱憤を晴らすためにスマホを取り出し、店員の対応を隠し撮りして「カスハラ対策を盾に客を追い出す悪質店舗」としてSNSに動画を投稿します。</p>
+              <p>ネット空間では文脈が切り取られ、店員個人の容姿や店舗の所在地があっという間に特定・拡散される。つまり、店頭の暴力から身を隠そうとした結果、ネット上での無期限のデジタルタトゥーという、より陰湿で回復不能な二次被害に晒されているわけです。企業が表面的な防護壁を築くほど、顧客との信頼関係は断絶し、地下へ潜った悪意がネットで炸裂する構造になっています。</p>
+            </blockquote>
+          </div>
+        </article>
+
+        <article class="statement-card sp-matsunaga" data-speaker="matsunaga">
+          <div class="statement-speaker">
+            <span class="statement-order">VOICE 06</span>
+            <span class="speaker-badge">訪問介護・現場</span>
+            <h3 class="statement-name">松永 澄江</h3>
+            <span class="statement-role">ベテラン訪問介護士</span>
+          </div>
+          <div class="statement-body">
+            <p class="statement-kicker">「被害者に反省文同然の調書を書かせる“報告書地獄”という二次被害」</p>
+            <blockquote class="statement-quote">
+              <p>冬月さん、そのネットの炎上も怖いけどね、現場の人間を一番すり減らしてるのは、法律ができてから急激に増えた「報告書地獄」という二次被害よ。何が起きたか事実確認しろって法律が言うから、理不尽に怒鳴られて泣きながら事務所に帰ってきたヘルパーに、管理職が「何時何分に相手が何を言ったか、正確に一語一句書け」「あんたの態度はどうだったのか、落ち度はなかったのか」って詰問するのよ。</p>
+              <p>被害に遭って傷ついてる生身の人間に対して、反省文みたいな報告書を何枚も書かせる。これ、完全に組織による二次加害じゃないの。結局ね、会社がやってるのは「うちは法律通りに記録を取ってます」っていう労基署向けの保身の証拠集めで、ボロボロになった現場の心の手当てなんて二の次なのよ。こんな書類作りのために時間取られて、次の利用者さんの家に行くのが遅れてまた怒られる。現場を助けるどころか、現場の首を絞めてるのよ、この制度は。</p>
+            </blockquote>
+          </div>
+        </article>
+      </div>
+
+      <div class="side-effect-grid" aria-label="対策導入で露呈した4つの副作用">
+        <div class="side-effect-card">
+          <h4>01｜防衛インフラの体力格差</h4>
+          <p>通話録音やAI解析の導入コストを吸収できない中小事業者は、兼務窓口のまま法的リスクと離職に晒される。</p>
+        </div>
+        <div class="side-effect-card">
+          <h4>02｜現場スタッフの二重拘束</h4>
+          <p>「笑顔で満足度向上」と「毅然と境界線を引く」の両立を現場個人の瞬時の判断に委ねることで燃え尽きが加速。</p>
+        </div>
+        <div class="side-effect-card">
+          <h4>03｜ネット私刑への暴力転移</h4>
+          <p>名札伏せや杓子定規な拒絶への反発が、スマホ隠し撮りと文脈を切り取ったSNS炎上（デジタルタトゥー）へ潜行。</p>
+        </div>
+        <div class="side-effect-card">
+          <h4>04｜報告書地獄という二次被害</h4>
+          <p>企業の「事実確認義務」が、被害を受けた従業員へ詳細な調書作成や落ち度の自己検証を強いる組織的負担へ変質。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- THEME 3 -->
+    <section id="theme-3" class="theme-section" aria-labelledby="t3-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">THEME 03</span>
+          <span class="dossier-meta">立場・思惑の対立と構造的ジレンマ</span>
+        </div>
+      </div>
+      <h2 id="t3-heading" class="theme-heading">第3章｜正当な苦情か、悪質なカスハラか。衝突する4つの正義</h2>
+
+      <div class="moderator-prompt">
+        <div class="moderator-header">
+          <span class="moderator-tag">編集部からの問いかけ</span>
+          <span class="moderator-sub">論点：企業の防衛権、消費者の権利、商取引の力関係、地域の持続性</span>
+        </div>
+        <p class="moderator-question">ここからは、立場によって真っ向から対立する論点を掘り下げます。消費者の権利を守る視点、法令の理念を貫く視点、BtoBの経済合理性、接客の誇り、そして生活を支える現場——それぞれの「譲れない一線」が交錯するとき、何が問題の本質として浮かび上がるのでしょうか。</p>
+      </div>
+
+      <div class="statements-list">
+        <article class="statement-card sp-fuyutsuki" data-speaker="fuyutsuki">
+          <div class="statement-speaker">
+            <span class="statement-order">VOICE 01</span>
+            <span class="speaker-badge">消費者批評</span>
+            <h3 class="statement-name">冬月 綾乃</h3>
+            <span class="statement-role">レビュー評論家</span>
+          </div>
+          <div class="statement-body">
+            <p class="statement-kicker">「実質値上げや品質劣化への不満を“悪質クレーマー”にすり替える構造的偽善」</p>
+            <blockquote class="statement-quote">
+              <p>ここで冷静に企業の思惑を解剖すべきです。なぜ今、産業界全体がこぞってカスハラ対策を推進しているのか。それは従業員を守るためという美談の裏で、原材料高騰による実質的な「ステルス値下げ・品質劣化」に対する消費者の不満を封じ込める最高の口実になるからです。内容量を減らし、店員を減らし、セルフ化を押し付けておきながら、客が「以前よりサービスが悪くなった」と苦情を言うと、待ってましたとばかりに「それはカスハラです」とシャットアウトする。</p>
+              <p>つまり、企業自身のコスト削減と品質低下が生んだ歪みを、すべて「悪質なクレーマーの暴走」という物語にすり替えて免責を図っているわけです。この構造的偽善を放置したまま、法で企業に武器だけを与えれば、正当な権利を主張する善良な消費者ほど沈黙を強いられ、市場の健全な淘汰メカニズムが完全に麻痺してしまいますよ。</p>
+            </blockquote>
+          </div>
+        </article>
+
+        <article class="statement-card sp-watanabe" data-speaker="watanabe">
+          <div class="statement-speaker">
+            <span class="statement-order">VOICE 02</span>
+            <span class="speaker-badge">法制度設計</span>
+            <h3 class="statement-name">渡辺 律子</h3>
+            <span class="statement-role">法整備専門家</span>
+          </div>
+          <div class="statement-body">
+            <p class="statement-kicker">「法は正当な苦情を明確に除外している。暴力から労働者を守る必然を否定するな」</p>
+            <blockquote class="statement-quote">
+              <p>冬月さんの指摘は刺激的ですが、企業の動機をすべて「不都合な事実の隠蔽」と断定するのは、法制度の客観的運用から見て明らかに穿ちすぎです。厚生労働省告示第51号指針は、要求内容の妥当性と手段・態様の相当性を明確に峻別しています。商品の欠陥や二重請求に対する苦情それ自体をカスハラと認定することは、通達および解釈Q&amp;A上、明確に禁じられています。</p>
+              <p>法律が規制しているのは、要求内容の正否にかかわらず行われる「土下座の強要」「人格否定の罵倒」「店舗への数時間の居座り」という、社会通念を逸脱した不法行為です。正当なクレームの権利を守ることと、現場で働く人間の尊厳と身体の安全を暴力から防護することは、全く矛盾しません。企業の自己保身への懸念を理由に法規制の必要性を否定することは、毎年何万人もの労働者が理不尽な暴力で心身を破壊されている現実から目を背ける議論のすり替えです。</p>
+            </blockquote>
+          </div>
+        </article>
+
+        <article class="statement-card sp-tanaka" data-speaker="tanaka">
+          <div class="statement-speaker">
+            <span class="statement-order">VOICE 03</span>
+            <span class="speaker-badge">BtoB実務</span>
+            <h3 class="statement-name">田中 健太</h3>
+            <span class="statement-role">中堅商社マン</span>
+          </div>
+          <div class="statement-body">
+            <p class="statement-kicker">「表で人権とカスハラ対策を掲げ、裏で下請けを兵糧攻めにする大企業の二重基準」</p>
+            <blockquote class="statement-quote">
+              <p>渡辺先生の正論は理解しますが、冬月さんの言う「企業の偽善」は、BtoBの世界では紛れもない現実なんですよ。大企業は対外的にはサステナビリティや人権尊重を声高にアピールし、自社のカスハラ基本方針を誇らしげに発表します。しかしその同じ企業が、調達部門では下請けサプライヤーに対して「原価高騰分の価格転嫁は一切認めない、嫌なら取引を切る」と冷酷に通告してくる。</p>
+              <p>これこそが、法律の網の目を巧みにくぐり抜ける最も洗練された構造的ハラスメントです。発注元という絶対的な優越的地位を利用した理不尽な取引条件の強要は、店頭の怒鳴り声よりもはるかに巨額の富を奪い、中小企業の従業員を低賃金と長時間労働に縛り付けている。表ではコンプライアンスの優等生を気取りながら、裏で下請けを兵糧攻めにする。この経済的格差の欺瞞を突かない限り、真の労働者保護などあり得ません。</p>
+            </blockquote>
+          </div>
+        </article>
+
+        <article class="statement-card sp-shibata" data-speaker="shibata">
+          <div class="statement-speaker">
+            <span class="statement-order">VOICE 04</span>
+            <span class="speaker-badge">個店経営</span>
+            <h3 class="statement-name">柴田 宗一</h3>
+            <span class="statement-role">割烹料理人・店主</span>
+          </div>
+          <div class="statement-body">
+            <p class="statement-kicker">「客を“潜在的な敵”と疑う監視社会に、商いの温かみは残らない」</p>
+            <blockquote class="statement-quote">
+              <p>田中、お前さんの言う大企業の汚え手口は腹が立つが、だからって商売の全部を「搾取としがらみ」で塗りつぶすなよ。俺たち街の個人店や現場の職人は、そんな大層な資本論で飯食ってるわけじゃねえ。客だって神様じゃなけりゃ敵でもねえんだよ。旨いもん作って喜んでもらいたい、客もそれに応えて「ごちそうさん」と金を払う。この互いの敬意があって初めて商売が成り立つんだ。</p>
+              <p>それを法律だマニュアルだと盾を構えて、客の顔色を「こいつはクレーマーか」と疑いながら接客するような店に、誰がまた来たいと思うんだ？冬月の言う企業の隠蔽も、田中の言う下請けいじめも、結局は顔の見える人間関係を捨てて、システムと損得勘定だけで客や取引先を管理しようとするから起きる歪みだろ。法でガチガチに縛って人と人の間にある「情」を根こそぎ奪い取ったら、残るのは殺伐とした監視社会だけだぞ。</p>
+            </blockquote>
+          </div>
+        </article>
+
+        <article class="statement-card sp-yumi" data-speaker="yumi">
+          <div class="statement-speaker">
+            <span class="statement-order">VOICE 05</span>
+            <span class="speaker-badge">社会心理学</span>
+            <h3 class="statement-name">ユミ・タナカ</h3>
+            <span class="statement-role">社会心理学者</span>
+          </div>
+          <div class="statement-body">
+            <p class="statement-kicker">「“相互警戒のスパイラル”が、二言で済むミスを全面対決に増幅させている」</p>
+            <blockquote class="statement-quote">
+              <p>柴田さんのお言葉は、私たちが失いかけている人間関係の本質を突いていますね。社会心理学では、これを「敵意の帰属バイアスと相互警戒のスパイラル」と呼びます。双方が「相手は自分を攻撃、あるいは利用しようとしている」という警戒心を抱くと、日常的な些細な言葉の綾や行き違いが、すべて悪意として解釈されてしまうのです。</p>
+              <p>店側が「客＝潜在的カスハラ加害者」として防犯カメラやマニュアルで身構えれば、客側も「店＝不親切で客を軽視する冷酷な組織」として敵意を募らせる。その結果、本来なら「すみません、すぐ取り替えますね」「ああ、助かったよ」の二言で終わるはずの日常のミスが、一気に弁護士や警察、SNSを巻き込んだ泥沼の全面対決へとエスカレートしてしまうのです。制度による防護は命を守るために必要ですが、その防壁が人々の信頼を完全に分断してしまう副作用を、私たちは今まさに目の当たりにしています。</p>
+            </blockquote>
+          </div>
+        </article>
+
+        <article class="statement-card sp-matsunaga" data-speaker="matsunaga">
+          <div class="statement-speaker">
+            <span class="statement-order">VOICE 06</span>
+            <span class="speaker-badge">訪問介護・現場</span>
+            <h3 class="statement-name">松永 澄江</h3>
+            <span class="statement-role">ベテラン訪問介護士</span>
+          </div>
+          <div class="statement-body">
+            <p class="statement-kicker">「厄介払いして契約を切ったあと、その人の明日の暮らしを誰が支えるのか」</p>
+            <blockquote class="statement-quote">
+              <p>あんたたち、法律の正論だの企業の陰謀だの心理学だのって、随分と頭のいい議論をしてるけどさ、あたしから言わせりゃ肝心なところが全部抜けてるわよ。柴田さんは「情で商売しろ」って言うけど、介護の現場で認知症のおじいさんに刃物突きつけられたとき、情だけでどうやって生き延びるのよ？一方で「客の権利だ」って喚く人に限って、現場がどれだけギリギリの人手で回してるか想像もしない。</p>
+              <p>いいかい、現場で客や利用者を叩き出して契約解除したら、その人は明日からどこで飯食って、誰がオムツ替えるんだい？社会から厄介払いして排除すりゃ現場は一時的に楽になるかもしれないけど、そのしわ寄せは巡り巡って別の現場や地域に回るだけじゃないの。対立して白黒つけることばかり考えて、生きていく暮らしの場をどう維持するのかって覚悟が、誰からも聞こえてこないのよ！</p>
+            </blockquote>
+          </div>
+        </article>
+      </div>
+
+      <div class="table-wrap" aria-label="ステークホルダー相関表">
+        <table class="stakeholder-table">
+          <thead>
+            <tr>
+              <th>主体</th>
+              <th>求める立ち位置</th>
+              <th>現場・制度への懸念とインセンティブ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>現場スタッフ</strong><br><span class="dossier-meta">レジ・窓口・訪問介護</span></td>
+              <td>暴言や拘束から身を守りたい。1人で矢面に立ちたくない。</td>
+              <td>「毅然と断れ」と言われても逆上が怖い。会社が本当に引き取ってくれるのか不信感がある。</td>
+            </tr>
+            <tr>
+              <td><strong>一般消費者・利用者</strong></td>
+              <td>不良品や不誠実な対応には正当に抗議したい。公正な扱いを受けたい。</td>
+              <td>感情を高ぶらせただけで「カスハラ」として切り捨てられるのではないかという警戒心。</td>
+            </tr>
+            <tr>
+              <td><strong>企業経営者・管理職</strong></td>
+              <td>安全配慮義務違反での賠償や企業名公表を回避し、離職を防ぎたい。</td>
+              <td>客離れやSNS炎上を恐れつつ、サービス低下への批判をマニュアル処理でかわす誘因も潜む。</td>
+            </tr>
+            <tr>
+              <td><strong>BtoB下請け・取引先</strong></td>
+              <td>発注元からの無理な納期・値下げ・威圧的言動を止めたい。</td>
+              <td>通報すれば「契約非更新」「コンペ除外」となる経済的恐怖から、制度を活用しにくい。</td>
+            </tr>
+            <tr>
+              <td><strong>行政・労働当局</strong></td>
+              <td>就業環境を守り、人手不足下での持続可能な雇用を確保したい。</td>
+              <td>個別の態様が千差万別であり、一律の数値基準を設けにくい運用の難しさがある。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- THEME 4 -->
+    <section id="theme-4" class="theme-section" aria-labelledby="t4-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">THEME 04</span>
+          <span class="dossier-meta">膠着を打ち破る実践的ソリューション</span>
+        </div>
+      </div>
+      <h2 id="t4-heading" class="theme-heading">第4章｜現場を孤立させず、信頼も壊さない「逆転の知恵」</h2>
+
+      <div class="moderator-prompt">
+        <div class="moderator-header">
+          <span class="moderator-tag">編集部からの問いかけ</span>
+          <span class="moderator-sub">論点：現場・仕組み・テクノロジー・取引構造の突破口</span>
+        </div>
+        <p class="moderator-question">マニュアルの棒読みは客を怒らせ、排除一辺倒では地域の暮らしも立ち行かない。一方で、現場スタッフを丸腰で戦わせるわけにもいきません。このジレンマを乗り越え、現場の安全と正当な対話を両立させるための具体的な「突破口」を提案していただけますか。</p>
+      </div>
+
+      <div class="statements-list">
+        <article class="statement-card sp-shibata" data-speaker="shibata">
+          <div class="statement-speaker">
+            <span class="statement-order">VOICE 01</span>
+            <span class="speaker-badge">個店経営</span>
+            <h3 class="statement-name">柴田 宗一</h3>
+            <span class="statement-role">割烹料理人・店主</span>
+          </div>
+          <div class="statement-body">
+            <p class="statement-kicker">「客の“トーン（感情）”と“ファクト（事実）”をその場で切り分ける」</p>
+            <blockquote class="statement-quote">
+              <p>対立して膠着してても始まらねえ。俺が現場で培ってきた逆転の知恵は、「客のトーン（感情）とファクト（事実）の即時分離」だ。怒鳴り込んでくる客ってのは、最初から悪意のクレーマーばかりじゃねえ。料理が遅い、注文と違う、そういった店の落ち度に対する苛立ちが、店員のオドオドした態度で爆発してるケースが多いんだ。</p>
+              <p>だから現場は、マニュアルで「お断りします」と突き放すんじゃなく、最初の3分間だけは「不快な思いをさせて申し訳ねえ、何があったか教えてくれ」と事実の器に徹する。だが、そこで人格攻撃や机叩きが出た瞬間、すっと声のトーンを落として「話は伺いますが、その怒鳴り声と乱暴な態度はうちの店では受け付けません」と静かに土俵を分けるんだ。相手の要求の筋と態度の無礼さをハッキリ切り分ける間合いさえ身につければ、客は恥じ入って冷静になるし、それでも暴れる本物の悪党だけを躊躇なく叩き出せる。</p>
+            </blockquote>
+          </div>
+        </article>
+
+        <article class="statement-card sp-fuyutsuki" data-speaker="fuyutsuki">
+          <div class="statement-speaker">
+            <span class="statement-order">VOICE 02</span>
+            <span class="speaker-badge">消費者批評</span>
+            <h3 class="statement-name">冬月 綾乃</h3>
+            <span class="statement-role">レビュー評論家</span>
+          </div>
+          <div class="statement-body">
+            <p class="statement-kicker">「待ち時間ゼロで責任部署へ届く“苦情伝達テンプレート”の標準化」</p>
+            <blockquote class="statement-quote">
+              <p>柴田さんの「事実と態度の分離」を、デジタルと消費者側のシステムに実装する逆転策を提案します。客が感情的に怒鳴り散らす最大の原因は、企業の電話窓口が「ただいま大変混み合っております」で何十分も待たされ、ようやく繋がったオペレーターが「確認します」を繰り返すからです。この初動の放置が、普通の生活者をモンスターに変えている。</p>
+              <p>ならば、客側にも「苦情伝達の客観テンプレート」を標準提供すべきです。①注文・利用番号、②発生日時と客観的事実、③被った具体的損害、④希望する対応（返金・交換・再発防止説明）の4項目を入力すれば、待ち時間ゼロで直ちに責任部署へ届き、対応進捗が可視化される仕組みです。感情的な罵倒を挟む余地をなくし、事実と要求を数値化して突きつければ、生活者は怒鳴る必要がなくなりますし、企業もマニュアルを盾にした言い逃れができなくなります。</p>
+            </blockquote>
+          </div>
+        </article>
+
+        <article class="statement-card sp-tanaka" data-speaker="tanaka">
+          <div class="statement-speaker">
+            <span class="statement-order">VOICE 03</span>
+            <span class="speaker-badge">BtoB実務</span>
+            <h3 class="statement-name">田中 健太</h3>
+            <span class="statement-role">中堅商社マン</span>
+          </div>
+          <div class="statement-body">
+            <p class="statement-kicker">「下請け個社の勇気に頼らず、取引適正化スコアをESG評価と株価に直結させる」</p>
+            <blockquote class="statement-quote">
+              <p>冬月さんの可視化アプローチは、BtoBの闇を打ち破る武器にもなります。下請け中小企業が単独で発注元大企業のカスハラを通報するのは自殺行為ですが、これを業界団体や第三者認証機関を介した「サプライチェーン取引適正化スコア」として構造化すれば話は別です。下請け各社が匿名で、発注元の無理な短納期強要や一方的な価格据え置き、担当者の威圧的言動をデータとして蓄積・格付けする。</p>
+              <p>このスコアが低ければ、経産省の取引調査の重点対象になり、大企業のサステナビリティ投資指標やESG評価が直撃して株価が下がる仕組みを作るのです。大企業を動かす唯一の力は「倫理」ではなく「経済的損失と市場評価の低下」です。下請け個社の勇気に依存するのではなく、理不尽な搾取を放置する企業ほど市場調達コストが跳ね上がるインセンティブ構造を設計することこそ、最も実効的な逆転策です。</p>
+            </blockquote>
+          </div>
+        </article>
+
+        <article class="statement-card sp-yumi" data-speaker="yumi">
+          <div class="statement-speaker">
+            <span class="statement-order">VOICE 04</span>
+            <span class="speaker-badge">社会心理学</span>
+            <h3 class="statement-name">ユミ・タナカ</h3>
+            <span class="statement-role">社会心理学者</span>
+          </div>
+          <div class="statement-body">
+            <p class="statement-kicker">「現場に判断させない“即時エスカレーション・スイッチ”による組織的肩代わり」</p>
+            <blockquote class="statement-quote">
+              <p>柴田さんの間合いと田中さんの構造改革を結ぶ心理的な逆転策として、私は現場スタッフを判定の重圧から解放する「即時エスカレーション・スイッチ（組織的肩代わり）」を提案したいですね。現場のスタッフ、特にアルバイトの方に「どこまでがカスハラか」をその場で判断させること自体が間違いなのです。</p>
+              <p>店頭カウンターの下にフットスイッチを設ける、あるいはインカムで特定の合図を出すだけで、裏に控える管理職や専門の対応チームが「ここからは私が代わります」と物理的に割って入る。一次対応者は一礼してその場を無言で離脱することを鉄の規律とするのです。客にとっても、権限のないバイトに怒鳴るより責任者と話す方が話が早く、店員にとっても「自分を組織が物理的に守ってくれた」という絶大な心理的安全性が生まれます。個人を盾にせず、組織が前に出る仕組み化こそが現場を救います。</p>
+            </blockquote>
+          </div>
+        </article>
+
+        <article class="statement-card sp-matsunaga" data-speaker="matsunaga">
+          <div class="statement-speaker">
+            <span class="statement-order">VOICE 05</span>
+            <span class="speaker-badge">訪問介護・現場</span>
+            <h3 class="statement-name">松永 澄江</h3>
+            <span class="statement-role">ベテラン訪問介護士</span>
+          </div>
+          <div class="statement-body">
+            <p class="statement-kicker">「退避を“敵前逃亡”にしない、契約時の“お預かり退避ルール”」</p>
+            <blockquote class="statement-quote">
+              <p>ユミ先生、その「即座にその場を離脱する」って知恵、あたしら訪問介護の現場でも命綱になるわよ。密室介護での逆転策はね、契約時に家族と交わす「お預かり退避ルール」の徹底なの。最初に「暴言や暴力があった場合、ヘルパーはその場で介護を中断し、事務所に連絡して退避します」って紙にサインをもらっておく。</p>
+              <p>で、実際に怒鳴られたら、言い返したり我慢したりせず、「あたしの判断ではこれ以上お世話できませんので、事務所のケアマネジャーに引き継ぎますね」って丁寧に言って、荷物まとめてサッと外に出るのよ。これを「敵前逃亡」じゃなく「プロとしての正しい安全手順」として事業所が100%認めて評価する。一人で戦わせない、危険を感じたらすぐ逃げて組織に預ける。これがあるだけで、ヘルパーの離職率は半分以下に減るし、利用者の家族だって「あ、これ以上やったら介護が打ち切られる」ってハッと我に返るのよ。</p>
+            </blockquote>
+          </div>
+        </article>
+
+        <article class="statement-card sp-watanabe" data-speaker="watanabe">
+          <div class="statement-speaker">
+            <span class="statement-order">VOICE 06</span>
+            <span class="speaker-badge">法制度設計</span>
+            <h3 class="statement-name">渡辺 律子</h3>
+            <span class="statement-role">法整備専門家</span>
+          </div>
+          <div class="statement-body">
+            <p class="statement-kicker">「AIによる事実と暴言の自動仕分けで、被害従業員の立証負担をゼロにする」</p>
+            <blockquote class="statement-quote">
+              <p>皆さんの実践的な逆転策は、まさに現代の法ガバナンスとテクノロジーが目指すべき地平を示しています。法制度設計者の立場からこれを統合するならば、「AI自動トリアージと立証負担ゼロ化の標準インフラ」の構築です。コールセンターや店頭の音声をAIがリアルタイムで解析し、柴田さんが仰る「事実（瑕疵内容）」と「態様（暴言・大声・拘束時間）」を自動で別々のトラックに仕分ける。</p>
+              <p>そして松永さんが苦しんでいた報告書作成を、AIが客観的な時系列ログとして自動生成し、厚労省告示第51号の要件該当性をスコアリングするのです。これにより、被害を受けた従業員の事務負担と精神的苦痛は完全にゼロになり、企業は客観的データに基づいて正当な苦情には即座に賠償・改善を行い、悪質な暴力には躊躇なく警察通報や接客拒否を発動できます。感情論を排したテクノロジーによる事実の可視化こそ、究極の防壁です。</p>
+            </blockquote>
+          </div>
+        </article>
+      </div>
+
+      <!-- Interactive Simulator: 3-Minute / 3-Round Rule -->
+      <div class="simulator-box" aria-labelledby="sim-heading">
+        <div class="sim-header">
+          <div>
+            <h3 id="sim-heading" class="sim-title">実践シミュレーター｜トーンとファクトを分ける「3分・3往復撤退ルール」</h3>
+            <p class="sim-sub">現場の場面を切り替えて、感情の暴走を受け止めつつ組織防衛へ引き継ぐ具体的な応対スクリプトを確認できます。</p>
+          </div>
+          <div class="sim-scene-btns" role="group" aria-label="場面の選択">
+            <button type="button" class="sim-scene-btn is-active" data-scene="retail" onclick="selectScene('retail')">店頭レジ・飲食</button>
+            <button type="button" class="sim-scene-btn" data-scene="call" onclick="selectScene('call')">電話窓口</button>
+            <button type="button" class="sim-scene-btn" data-scene="care" onclick="selectScene('care')">訪問介護の密室</button>
+            <button type="button" class="sim-scene-btn" data-scene="b2b" onclick="selectScene('b2b')">BtoB取引商談</button>
+          </div>
+        </div>
+        <div id="sim-steps-container" class="sim-steps-grid">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- THEME 5 -->
+    <section id="theme-5" class="theme-section" aria-labelledby="t5-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">THEME 05</span>
+          <span class="dossier-meta">明日から取れる具体的な備えと行動計画</span>
+        </div>
+      </div>
+      <h2 id="t5-heading" class="theme-heading">第5章｜企業・現場・生活者が今すぐ実行すべき「サバイバル行動原則」</h2>
+
+      <div class="moderator-prompt">
+        <div class="moderator-header">
+          <span class="moderator-tag">編集部からの問いかけ</span>
+          <span class="moderator-sub">論点：法務・心理・経営・現場規律・消費者行動の統合</span>
+        </div>
+        <p class="moderator-question">議論の締めくくりとして、2026年10月の義務化時代を生き抜くために、企業の経営者、最前線で働くスタッフ、そしてサービスを利用する生活者それぞれが「明日からすぐに取り入れられる行動計画」を提示していただきます。</p>
+      </div>
+
+      <div class="statements-list">
+        <article class="statement-card sp-watanabe" data-speaker="watanabe">
+          <div class="statement-speaker">
+            <span class="statement-order">VOICE 01</span>
+            <span class="speaker-badge">法制度設計</span>
+            <h3 class="statement-name">渡辺 律子</h3>
+            <span class="statement-role">法整備専門家</span>
+          </div>
+          <div class="statement-body">
+            <p class="statement-kicker">「“即時対応打ち切り権”の明文化と、BtoB契約約款の武装」</p>
+            <blockquote class="statement-quote">
+              <p>法制度の定着に向けて、企業経営者が今すぐ講ずべき具体的行動計画として、私は「組織防衛の3大実装条項」を提言します。第1に、就業規則および対外公表規程において「暴言・人格否定・長時間拘束が発生した場合、従業員は事前の許可なく対応を打ち切る権利を有する」旨を明文化し、法的免責を現場に与えること。</p>
+              <p>第2に、BtoBの全基本契約書および発注約款に「取引先からの過度な要求・威圧的言動が確認された場合、契約を即時解除し損害賠償を請求できる」というハラスメント排除条項を標準導入することです。第3に、相談窓口の運用において、通話ログや防犯カメラの客観データを一次証拠とし、被害を受けた従業員への過度な事情聴取や立証負担を原則禁止する規程を整備すること。法律を単なるお題目で終わらせず、現場の身体と雇用を守る実効的な法的シールドとして会社組織を再構築することが、経営の最優先課題です。</p>
+            </blockquote>
+          </div>
+        </article>
+
+        <article class="statement-card sp-yumi" data-speaker="yumi">
+          <div class="statement-speaker">
+            <span class="statement-order">VOICE 02</span>
+            <span class="speaker-badge">社会心理学</span>
+            <h3 class="statement-name">ユミ・タナカ</h3>
+            <span class="statement-role">社会心理学者</span>
+          </div>
+          <div class="statement-body">
+            <p class="statement-kicker">「“認知的脱同一化”の心の防護服と、15分クールダウンの制度化」</p>
+            <blockquote class="statement-quote">
+              <p>心理的アプローチからの行動計画として、私は現場スタッフを守る「認知的脱同一化と感情のデトックス習慣」を提案します。まず現場の個人が今すぐ身につけるべきは、「怒鳴っている相手は、あなた個人を攻撃しているのではなく、自身の無力感やストレスをぶつけているに過ぎない」と心理的距離を置く認知的枠組みです。理不尽な暴言を自分の人間性への否定として受け止めない心の防護服を着ること。</p>
+              <p>そして企業側は、クレーム対応後のスタッフに対して「15分間のクールダウンタイム」を義務付け、別室で温かい飲み物を飲んで感情をリセットできる空間を物理的に確保してください。さらに、日々の感情の澱を溜め込まず、同僚同士で「今日はこんな理不尽な客がいた」と安全に笑い飛ばして共感し合えるピアサポートの時間を週1回15分設けること。この心理的換気こそが、現場の心の健康を保つ最も確実な処方箋です。</p>
+            </blockquote>
+          </div>
+        </article>
+
+        <article class="statement-card sp-tanaka" data-speaker="tanaka">
+          <div class="statement-speaker">
+            <span class="statement-order">VOICE 03</span>
+            <span class="speaker-badge">BtoB実務</span>
+            <h3 class="statement-name">田中 健太</h3>
+            <span class="statement-role">中堅商社マン</span>
+          </div>
+          <div class="statement-body">
+            <p class="statement-kicker">「防衛コストを“採用投資”として予算化し、役員同席でBtoB赤字取引を見直す」</p>
+            <blockquote class="statement-quote">
+              <p>経済合理性と実務の観点から、企業が今すぐ取るべき行動計画は「防衛コストを離職防止・採用投資として予算化すること」です。通話録音やAIツールの導入費用を単なる余計な経費と捉えるのをやめ、従業員1人が辞めた場合の採用・育成損失数百万円と比較してください。中小企業であれば、国のIT導入補助金や雇用環境整備助成金をフル活用すれば、実質負担を大幅に抑えて防衛インフラを整備できます。</p>
+              <p>またBtoBの実務においては、全営業担当者に「取引先チェックシート」を配布し、発注元からの理不尽な要求頻度や担当者の言動を月次でスコアリングする。危険水域に達した取引先には、担当営業個人ではなく役員クラスが同席して「これ以上の無償対応は契約上不可能」と毅然と交渉する。現場に損を被らせて成立している赤字取引を洗い出し、健全な利益構造へ転換する経営の覚悟が必要です。</p>
+            </blockquote>
+          </div>
+        </article>
+
+        <article class="statement-card sp-shibata" data-speaker="shibata">
+          <div class="statement-speaker">
+            <span class="statement-order">VOICE 04</span>
+            <span class="speaker-badge">個店経営</span>
+            <h3 class="statement-name">柴田 宗一</h3>
+            <span class="statement-role">割烹料理人・店主</span>
+          </div>
+          <div class="statement-body">
+            <p class="statement-kicker">「現場の“引き際”を全社で統一する3分・3往復撤退ルール」</p>
+            <blockquote class="statement-quote">
+              <p>現場が明日から生き延びるための行動計画は、俺が叩き込んできた「3分・3往復撤退ルール」だ。これを全スタッフの絶対原則にするんだよ。1往復目は、相手の言い分を「何があったんですか」と3分間じっくり聞く。店のミスなら頭を下げて手当てする。だが2往復目で、机を叩く、怒鳴る、名札を盗み見るような無礼が出たら、スッと引いて「話は聞きますが、その怒鳴り声と態度はうちの店ではお断りです」と警告する。</p>
+              <p>それでも3往復目で暴言が止まらねえなら、一切言い返さず「これ以上の接客はできません。お引き取りください」と宣告して奥へ引っ込む。返事を待たずに警察を呼んでいい。客に媚びるな、だが喧嘩もするな。淡々と3往復で土俵を降りる。この現場の「引き際」が全社で統一されてりゃ、バイトの子だってビクビクせずに働けるし、本当に店を愛してくれるいい客だけがちゃんと残るんだよ。</p>
+            </blockquote>
+          </div>
+        </article>
+
+        <article class="statement-card sp-fuyutsuki" data-speaker="fuyutsuki">
+          <div class="statement-speaker">
+            <span class="statement-order">VOICE 05</span>
+            <span class="speaker-badge">消費者批評</span>
+            <h3 class="statement-name">冬月 綾乃</h3>
+            <span class="statement-role">レビュー評論家</span>
+          </div>
+          <div class="statement-body">
+            <p class="statement-kicker">「大声を出す愚をやめ、“事実の箇条書き”と“静かな不買”で企業を動かす」</p>
+            <blockquote class="statement-quote">
+              <p>生活者・消費者側の行動計画としては、感情の暴発を排した「建設的フィードバック憲章」の実践を呼びかけたいですね。不満や被害に遭ったとき、店員に大声を出すのは最悪の悪手です。相手が委縮してマニュアルに逃げ込むだけで、問題は何も解決しません。スマホを取り出し、①事実の経緯、②具体的な瑕疵、③希望する解決策を箇条書きにして、企業の公式窓口やカスタマーセンターに淡々とテキストで送りつける。感情ではなく事実で伝えるのが、最も企業を動かすスマートな消費者の権利行使です。</p>
+              <p>そして、理不尽な対応を繰り返す企業に対しては、店頭で怒鳴り散らすのではなく、客観的な利用体験をレビューに記録し、二度と利用しないという「静かな不買」を徹底することです。怒りを暴力に変える客と、責任を隠蔽する企業。その両方を市場から退場させるのは、冷静で賢明な消費者の事実に基づいた選択だけです。</p>
+            </blockquote>
+          </div>
+        </article>
+
+        <article class="statement-card sp-matsunaga" data-speaker="matsunaga">
+          <div class="statement-speaker">
+            <span class="statement-order">VOICE 06</span>
+            <span class="speaker-badge">訪問介護・現場</span>
+            <h3 class="statement-name">松永 澄江</h3>
+            <span class="statement-role">ベテラン訪問介護士</span>
+          </div>
+          <div class="statement-body">
+            <p class="statement-kicker">「生き延びるために逃げる勇気を。線引きは、再び笑い合うためのあたたかい盾」</p>
+            <blockquote class="statement-quote">
+              <p>みんな、本当にいい知恵を出してくれたわね。あたしから最後に現場の仲間と、世の中のすべての生活者に伝えたい行動計画はね、「生き延びるために、逃げる勇気を持つこと」よ。仕事なんてね、自分の心と身体を壊してまで続けるもんじゃないのよ。相手が利用者だろうが上客だろうが、理不尽に踏みつけられたら、笑顔なんて作らなくていい、荷物まとめてドアを閉めて逃げ出しなさい。それを「無責任」なんて責める会社や上司がいたら、そんな会社こっちから願い下げで辞めちゃえばいいの。</p>
+              <p>そして世の中の家族や買い物客にも言いたい。レジに立ってる子も、夜中にオムツ替えてるヘルパーも、誰かの大切な娘であり、息子であり、生身の命なのよ。「お客様」っていう看板を外せば、みんな同じ時代を助け合って生きてるただの人間じゃないの。線引きをして互いを守ることは、冷たいことじゃない。人と人がまた笑い合うための、一番あたたかい盾なのよ。</p>
+            </blockquote>
+          </div>
+        </article>
+      </div>
+
+      <!-- 3-Layer Action Charter Summary -->
+      <div class="charter-grid" aria-label="実践的合意モデル・3大行動原則">
+        <div class="charter-card">
+          <div class="charter-card-head">
+            <span class="charter-badge">原則 01｜個人・現場防衛</span>
+          </div>
+          <h4>1人で抱え込まない「3分・3往復撤退ルール」</h4>
+          <ul class="charter-list">
+            <li><strong>1往復目（傾聴）：</strong>最初の3分間は不満の事実を受け止める器に徹する。</li>
+            <li><strong>2往復目（警告）：</strong>暴言・威圧が出たらトーンを落とし、「態度はお断りする」と土俵を分ける。</li>
+            <li><strong>3往復目（撤退）：</strong>改まらない場合は即座に離脱し管理職へ引き継ぐ（密室では事前合意に基づく退避）。</li>
+          </ul>
+        </div>
+        <div class="charter-card">
+          <div class="charter-card-head">
+            <span class="charter-badge">原則 02｜企業・組織実装</span>
+          </div>
+          <h4>立証負担ゼロ化とBtoB契約の武装</h4>
+          <ul class="charter-list">
+            <li><strong>現場判定の禁止：</strong>アルバイトに判断させず、合図一つで管理職が代わる即時エスカレーションを徹底。</li>
+            <li><strong>AIログ自動生成：</strong>通話・会話ログをAIで記録し、被害従業員への調書負担（二次被害）を撤廃。</li>
+            <li><strong>BtoB契約条項：</strong>全基本契約にハラスメント時の即時解除条項を盛り込み、役員同席で交渉する。</li>
+          </ul>
+        </div>
+        <div class="charter-card">
+          <div class="charter-card-head">
+            <span class="charter-badge">原則 03｜生活者・社会合意</span>
+          </div>
+          <h4>感情を排した「建設的苦情伝達憲章」</h4>
+          <ul class="charter-list">
+            <li><strong>4点整理で伝える：</strong>①注文・契約番号、②日時と事実、③被った損害、④希望する対応を簡潔に伝達。</li>
+            <li><strong>静かな不買：</strong>不誠実な企業に対しては店頭で怒鳴らず、客観的記録と利用停止で市場から退出を促す。</li>
+            <li><strong>生身の敬意：</strong>「お客様」の看板を外し、同じ地域社会を支え合う人間同士として線引きを尊重する。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing Summary & Next Steps -->
+    <section id="conclusion" class="theme-section" aria-labelledby="conc-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">CONCLUSION &amp; NEXT STEP</span>
+          <span class="dossier-meta">座談会総括と読者への問いかけ</span>
+        </div>
+      </div>
+      <h2 id="conc-heading" class="theme-heading">終章｜「分断の壁」を越え、持続可能な信頼を取り戻すために</h2>
+
+      <div class="conclusion-panel">
+        <p class="conclusion-lead">「個人に客を裁かせず、組織が前面に出て多層で守る」「感情のトーンと事実のファクトを切り分ける」——6つの視点が辿り着いたのは、排除でも我慢でもない、第三の現場サバイバルモデルだった。</p>
+        <div class="conclusion-body">
+          <p>5つのテーマにわたる議論を通じて明らかになったのは、カスハラ対策の企業義務化が抱える深刻なトレードオフです。単に「毅然としたマニュアル」を配り、名札を苗字だけに変えるといった表層的な防衛は、現場スタッフを二重拘束や報告書地獄に追い込むだけでなく、SNSでの私刑や消費者からの不信感、さらにはBtoB取引における下請けの沈黙を深める危険を孕んでいます。</p>
+          <p>しかし同時に、厚労省告示第51号が示した「要求内容の妥当性」と「手段・態様の相当性」を分離する思考は、企業と顧客が再び健全に向き合うための確かな足場でもあります。店員や介護士が1人で矢面に立つのではなく、組織のスイッチひとつで管理職が引き取り、テクノロジーで客観ログを残し、生活者もまた怒鳴り声ではなく事実によって正当な権利を行使する。そうした「線引きのルール」を社会全体で共有できてこそ、対策は人と人を分断する壁ではなく、生身の尊厳を守る盾へと変わります。</p>
+        </div>
+
+        <h3 class="figure-card-title" style="margin-top: var(--space-lg);">今後この問題を追うための4つの定点観測ポイント</h3>
+        <div class="watch-grid">
+          <div class="watch-item">
+            <div class="watch-num">INDEX 01</div>
+            <h4 class="watch-title">是正勧告・企業名公表の第1号案件</h4>
+            <p class="watch-desc">2026年10月以降、措置義務違反でどの程度の不作為が公表対象となるか、その業種と企業規模の動向。</p>
+          </div>
+          <div class="watch-item">
+            <div class="watch-num">INDEX 02</div>
+            <h4 class="watch-title">安全配慮義務違反の司法判断</h4>
+            <p class="watch-desc">被害従業員が企業を提訴した際、裁判所がどこまでの防衛措置を「義務履行」と認めるかの判例蓄積。</p>
+          </div>
+          <div class="watch-item">
+            <div class="watch-num">INDEX 03</div>
+            <h4 class="watch-title">BtoB取引適正化の行政指導実績</h4>
+            <p class="watch-desc">カスハラ指針と下請法・フリーランス保護法が連携し、大企業の調達現場への調査が何件実施されるか。</p>
+          </div>
+          <div class="watch-item">
+            <div class="watch-num">INDEX 04</div>
+            <h4 class="watch-title">名札・録音施策の社会的受容度</h4>
+            <p class="watch-desc">苗字表記や自動録音が日常として定着するか、あるいは隠し撮り動画や炎上の摩擦がどう推移するか。</p>
+          </div>
+        </div>
+
+        <!-- Next Step Interactive Reflection -->
+        <div class="nextstep-box" aria-labelledby="nextstep-heading">
+          <h3 id="nextstep-heading" class="nextstep-title">読者へのネクストステップ｜あなたの持ち場から考える3つの問い</h3>
+          <p class="nextstep-sub">最後に、あなた自身の立場に近い視点を選んで、明日からの行動や職場・暮らしでの変化を点検してみてください。</p>
+
+          <div class="role-selector" role="group" aria-label="立場の選択">
+            <button type="button" class="role-tab-btn is-active" data-role="worker" onclick="selectReaderRole('worker')">現場で働く人として</button>
+            <button type="button" class="role-tab-btn" data-role="manager" onclick="selectReaderRole('manager')">経営者・管理職として</button>
+            <button type="button" class="role-tab-btn" data-role="consumer" onclick="selectReaderRole('consumer')">生活者・顧客として</button>
+          </div>
+
+          <div id="role-reflection-panel" class="role-reflection-card">
+            <div id="role-reflection-body"></div>
+            <div class="check-progress">
+              <span id="reflection-progress-text"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="article-footer">
+      <div><strong>出典・参照情報：</strong>厚生労働省「令和5年度 職場のハラスメントに関する実態調査」、改正労働施策総合推進法（令和7年法律第63号）、厚生労働省告示第51号指針および運用通達・解釈Q&amp;A（2026年10月施行時点）。</div>
+      <div><strong>編集注記：</strong>本ページは提供された座談会記録および公的資料に基づき、一般の読者向けに論点と発言を再構成した特集記事です。</div>
+    </footer>
+  </div>
+
+  <script>
+    // 1. Chart.js: Official MHLW Breakdown
+    function initHarassmentChart() {
+      const canvas = document.getElementById('harassmentChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const c1 = styles.getPropertyValue('--data-1').trim() || '#1f4e5f';
+      const c2 = styles.getPropertyValue('--data-2').trim() || '#d99000';
+      const c3 = styles.getPropertyValue('--data-3').trim() || '#2b6e52';
+      const c4 = styles.getPropertyValue('--data-4').trim() || '#b84a39';
+      const cInk = styles.getPropertyValue('--on-surface').trim() || '#17181a';
+      const cMuted = styles.getPropertyValue('--on-surface-variant').trim() || '#56585c';
+      const cGrid = styles.getPropertyValue('--outline-variant').trim() || '#dedad0';
+
+      new Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels: [
+            `暴言`,
+            `威嚇・脅迫`,
+            `何回も同じ内容の執拗なクレーム`,
+            `長時間拘束（数時間の居座り等）`,
+            `セクシュアルハラスメント行為`
+          ],
+          datasets: [{
+            label: `迷惑行為の割合（%）`,
+            data: [39.8, 14.7, 13.8, 11.1, 3.7],
+            backgroundColor: [c1, c2, c3, c4, cMuted],
+            borderRadius: 3,
+            barThickness: 22
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  return ` ${ctx.parsed.x}%`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: 45,
+              grid: { color: cGrid },
+              ticks: {
+                color: cMuted,
+                callback: function(val) { return val + `%`; }
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: {
+                color: cInk,
+                font: { size: 12, weight: '500' }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // 2. Speaker Focus Filter
+    let activeSpeaker = null;
+    const speakerNames = {
+      matsunaga: `松永 澄江（ベテラン訪問介護士）`,
+      fuyutsuki: `冬月 綾乃（レビュー評論家）`,
+      shibata: `柴田 宗一（割烹料理人・店主）`,
+      tanaka: `田中 健太（中堅商社マン）`,
+      yumi: `ユミ・タナカ（社会心理学者）`,
+      watanabe: `渡辺 律子（法整備専門家）`
+    };
+
+    function applySpeakerFocus() {
+      const castCards = document.querySelectorAll('.cast-card');
+      const statements = document.querySelectorAll('.statement-card');
+      const statusEl = document.getElementById('focus-status');
+      const resetBtn = document.getElementById('reset-focus-btn');
+
+      castCards.forEach(function(card) {
+        const sp = card.getAttribute('data-speaker');
+        if (activeSpeaker && sp === activeSpeaker) {
+          card.classList.add('is-selected');
+        } else {
+          card.classList.remove('is-selected');
+        }
+      });
+
+      statements.forEach(function(st) {
+        const sp = st.getAttribute('data-speaker');
+        st.classList.remove('is-dimmed', 'is-highlighted');
+        if (activeSpeaker) {
+          if (sp === activeSpeaker) {
+            st.classList.add('is-highlighted');
+          } else {
+            st.classList.add('is-dimmed');
+          }
+        }
+      });
+
+      if (statusEl) {
+        statusEl.textContent = activeSpeaker
+          ? `${speakerNames[activeSpeaker]} の発言をハイライト中`
+          : `全員の意見を通常表示中`;
+      }
+      if (resetBtn) {
+        resetBtn.disabled = !activeSpeaker;
+      }
+    }
+
+    function toggleSpeakerFocus(speakerId) {
+      if (activeSpeaker === speakerId) {
+        activeSpeaker = null;
+      } else {
+        activeSpeaker = speakerId;
+      }
+      applySpeakerFocus();
+    }
+
+    function clearSpeakerFocus() {
+      activeSpeaker = null;
+      applySpeakerFocus();
+    }
+
+    // 3. 3-Round Rule Simulator
+    const sceneData = {
+      retail: [
+        {
+          cls: ``,
+          label: `ROUND 01｜最初の3分間（傾聴）`,
+          title: `事実（ファクト）の器に徹する`,
+          script: `「ご不便をおかけして申し訳ございません。まず事実を確認いたしますので、何が起きたかお聞かせいただけますか」`,
+          note: `商品不良や提供遅れなど店側の落ち度がないか、最初の3分で事実のみを冷静に受け止める。`
+        },
+        {
+          cls: `is-step-warn`,
+          label: `ROUND 02｜警告・土俵分け`,
+          title: `トーンとファクトを即時分離`,
+          script: `「お話の内容は承りますが、大声での罵倒や机を叩く行為については、当社の規程上お受けできかねます」`,
+          note: `人格否定・机叩き・名札の凝視などが出た瞬間、声のトーンを落として態度への境界線を引く。`
+        },
+        {
+          cls: `is-step-exit`,
+          label: `ROUND 03｜撤退・引き継ぎ`,
+          title: `即座に離脱し責任者へ引き継ぐ`,
+          script: `「これ以上のご対応はいたしかねます。責任者に引き継ぎますので、私はここで失礼いたします」`,
+          note: `態度が改まらない場合、合図（スイッチ・インカム）を出して一次担当者は即座にその場を離れる。`
+        }
+      ],
+      call: [
+        {
+          cls: ``,
+          label: `ROUND 01｜最初の3分間（傾聴）`,
+          title: `番号と要望を簡潔に把握する`,
+          script: `「お待たせして申し訳ございません。ご注文番号と、ご希望の対応内容をお伺いできますでしょうか」`,
+          note: `自動録音・AI文字起こしを背景に稼働させ、メモ負担を減らしつつ客観事実を特定する。`
+        },
+        {
+          cls: `is-step-warn`,
+          label: `ROUND 02｜警告・土俵分け`,
+          title: `暴言の継続を明示的に制止`,
+          script: `「事実確認は進めますが、人格を否定するお言葉が続く場合、通話を継続できなくなります」`,
+          note: `「確認します」の繰り返しで火に油を注がず、対応可能な条件を静かに言語化する。`
+        },
+        {
+          cls: `is-step-exit`,
+          label: `ROUND 03｜撤退・引き継ぎ`,
+          title: `就業規則に基づき通話を終了`,
+          script: `「恐れ入りますが、先ほどお伝えした通りこれ以上の会話は困難ですので、通話を終了いたします」`,
+          note: `AIが生成した時系列ログをそのまま記録とし、オペレーターには15分のクールダウンを確保する。`
+        }
+      ],
+      care: [
+        {
+          cls: ``,
+          label: `ROUND 01｜事前合意と傾聴`,
+          title: `契約時のルールを前提に向き合う`,
+          script: `「お辛いお気持ちはわかります。今お困りの点について、落ち着いてお話を伺いますね」`,
+          note: `介護疲れや認知症の症状を背景に抱える家族・利用者の不安を、まずは安全距離を保って聞く。`
+        },
+        {
+          cls: `is-step-warn`,
+          label: `ROUND 02｜警告・安全確保`,
+          title: `「お預かり退避ルール」を想起させる`,
+          script: `「そのお言葉や威圧的なご様子では安全に介助ができません。一度手を止めさせていただきます」`,
+          note: `玄関口への退路を確保しつつ、契約書で交わした「中断・引き継ぎルール」の適用を伝える。`
+        },
+        {
+          cls: `is-step-exit`,
+          label: `ROUND 03｜即時退避`,
+          title: `敵前逃亡ではなくプロの安全手順`,
+          script: `「私の判断ではこれ以上お世話できませんので、事務所のケアマネジャーに引き継ぎますね」`,
+          note: `言い返さず荷物をまとめて外へ出て事務所へ連絡。事業所は退避したヘルパーを100%評価し守る。`
+        }
+      ],
+      b2b: [
+        {
+          cls: ``,
+          label: `ROUND 01｜要件の事実確認`,
+          title: `仕様・納期・価格の根拠を問う`,
+          script: `「ご要望の背景を正確に把握するため、変更範囲と納期条件を書面・メールでご提示いただけますか」`,
+          note: `口頭の威圧的圧力に乗らず、要求の妥当性を確認するため必ずテキスト記録へ誘導する。`
+        },
+        {
+          cls: `is-step-warn`,
+          label: `ROUND 02｜契約とコストの明示`,
+          title: `無償対応の限界を客観数値で示す`,
+          script: `「原価と工数の観点から無償での仕様変更は契約外となります。威圧的なご発言はお控えください」`,
+          note: `営業担当者の個人的な我慢で赤字を飲まず、取引先チェックシートの基準を元に線を引く。`
+        },
+        {
+          cls: `is-step-exit`,
+          label: `ROUND 03｜役員同席・契約条項発動`,
+          title: `担当者を外し組織間交渉へ移行`,
+          script: `「本件は現場判断の範囲を超えておりますため、当社役員を交えた正式協議へ切り替えさせていただきます」`,
+          note: `基本契約のハラスメント排除条項を後ろ盾に、現場担当者を交渉テーブルから外して組織で対峙する。`
+        }
+      ]
+    };
+
+    function selectScene(sceneKey) {
+      const btns = document.querySelectorAll('.sim-scene-btn');
+      btns.forEach(function(b) {
+        if (b.getAttribute('data-scene') === sceneKey) {
+          b.classList.add('is-active');
+        } else {
+          b.classList.remove('is-active');
+        }
+      });
+
+      const container = document.getElementById('sim-steps-container');
+      const steps = sceneData[sceneKey];
+      if (!container || !steps) return;
+
+      container.innerHTML = steps.map(function(s) {
+        return `
+          <div class="sim-step-card ${s.cls}">
+            <div class="sim-step-label">${s.label}</div>
+            <h4 class="sim-step-heading">${s.title}</h4>
+            <div class="sim-step-script">${s.script}</div>
+            <div class="sim-step-note">${s.note}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 4. Reader Next Step Role Reflection
+    const readerRoles = {
+      worker: {
+        question: `あなたが職場で理不尽な言動に直面したとき、「1人で抱え込まない仕組み」は整っていますか？`,
+        items: [
+          `「どこまで我慢すべきか」を自分1人で判断せず、すぐに責任者や事務所へ引き継ぐ合図が決まっている。`,
+          `暴言を「自分自身への否定」と切り離し、対応後に気持ちをリセットできる時間や相談相手がいる。`,
+          `心身を守るための離脱や退避が、評価を下げる「逃げ」ではなく正当な安全手順として認められている。`
+        ]
+      },
+      manager: {
+        question: `あなたの組織の対策は、「労基署向けの記録作り」ではなく、本当に現場の働き手を守る盾になっていますか？`,
+        items: [
+          `被害に遭った従業員に詳細な反省文・調書を書かせる運用を見直し、録音や客観ログで立証負担を減らしている。`,
+          `「笑顔で丁寧な対応」と「毅然とした拒絶」の矛盾を現場に丸投げせず、即座に管理職が代わる体制がある。`,
+          `BtoBの取引契約や下請け構造の中で、担当者が無理な無償対応を強いられていないか定期的に点検している。`
+        ]
+      },
+      consumer: {
+        question: `サービスの不具合や不誠実な対応に直面したとき、感情ではなく「事実」で相手を動かす準備はできていますか？`,
+        items: [
+          `不満を伝える際、現場のアルバイトや窓口担当者に大声を出すのではなく、事実・損害・希望対応を整理して伝えている。`,
+          `「お金を払っている客」という立場を一歩離れ、目の前の店員や介護士も同じ生活者であることを意識できている。`,
+          `不誠実な対応を繰り返す企業に対しては、SNSでの晒しや威圧ではなく、冷静な記録と「静かな不買」で意思を示している。`
+        ]
+      }
+    };
+
+    const checkedState = {
+      worker: [false, false, false],
+      manager: [false, false, false],
+      consumer: [false, false, false]
+    };
+
+    let currentRole = 'worker';
+
+    function selectReaderRole(roleKey) {
+      currentRole = roleKey;
+      const btns = document.querySelectorAll('.role-tab-btn');
+      btns.forEach(function(b) {
+        if (b.getAttribute('data-role') === roleKey) {
+          b.classList.add('is-active');
+        } else {
+          b.classList.remove('is-active');
+        }
+      });
+      renderRoleReflection();
+    }
+
+    function toggleReflectionCheck(idx) {
+      if (!checkedState[currentRole]) return;
+      checkedState[currentRole][idx] = !checkedState[currentRole][idx];
+      updateCheckProgress();
+    }
+
+    function updateCheckProgress() {
+      const progressEl = document.getElementById('reflection-progress-text');
+      if (!progressEl) return;
+      const list = checkedState[currentRole] || [];
+      const count = list.filter(Boolean).length;
+      if (count === 0) {
+        progressEl.textContent = `まずは当てはまる項目や、明日から意識したい項目をチェックしてみてください（${count} / ${list.length}）`;
+      } else if (count < list.length) {
+        progressEl.textContent = `確認済み：${count} / ${list.length} 項目 — 残りの項目も職場の話し合いや日々の行動のヒントにできます。`;
+      } else {
+        progressEl.textContent = `全 ${list.length} 項目を確認済み — 立場を越えて「人を守る線引き」を支える準備が整っています。`;
+      }
+    }
+
+    function renderRoleReflection() {
+      const bodyEl = document.getElementById('role-reflection-body');
+      const data = readerRoles[currentRole];
+      if (!bodyEl || !data) return;
+
+      const checks = checkedState[currentRole] || [false, false, false];
+      const itemsHtml = data.items.map(function(text, idx) {
+        const checkedAttr = checks[idx] ? 'checked' : '';
+        return `
+          <label class="check-label">
+            <input type="checkbox" ${checkedAttr} onchange="toggleReflectionCheck(${idx})">
+            <span>${text}</span>
+          </label>
+        `;
+      }).join('');
+
+      bodyEl.innerHTML = `
+        <h4 class="role-reflection-q">${data.question}</h4>
+        <div class="role-reflection-checks">${itemsHtml}</div>
+      `;
+      updateCheckProgress();
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      initHarassmentChart();
+      selectScene('retail');
+      selectReaderRole('worker');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,2206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="kiln">
+<title>手入れする贅沢。手放す自由。——「一生モノ」か「買い替え」かを巡る6人の対話</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Kiln palette & craft surface tokens */
+  --background: #f4f1ea;
+  --surface-container-low: #ebe6db;
+  --surface-container: #e3ddd0;
+  --surface-container-high: #d9d1c2;
+
+  /* Ink */
+  --on-surface: #1c1b18;
+  --on-surface-variant: #5e5a51;
+
+  /* Rules */
+  --outline: #1c1b18;
+  --outline-variant: #d2cbbd;
+
+  /* Accents */
+  --primary: #1c1b18;
+  --on-primary: #f4f1ea;
+  --primary-container: #ebe6db;
+  --on-primary-container: #1c1b18;
+  --secondary: #4a5d46;
+  --tertiary: #9e3b2b;
+  --error: #9e2a22;
+  --on-error: #f4f1ea;
+
+  /* Data & participant series */
+  --data-1: #4a5d46;
+  --data-2: #9e3b2b;
+  --data-3: #1c1b18;
+  --data-4: #8a6f48;
+  --data-5: #3d5260;
+  --data-6: #6b5344;
+  --data-context: #c7bfb0;
+
+  /* Fonts (Japanese-first pairing with Shippori Mincho & Geist Mono) */
+  --font-headline: 'Shippori Mincho', 'Noto Sans JP', serif;
+  --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+  --font-label: 'Geist Mono', 'Noto Sans JP', monospace;
+
+  /* Shape (2px hand-trimmed corners) */
+  --rounded: 0.125rem;
+  --rounded-lg: 0.125rem;
+  --rounded-full: 0.125rem;
+
+  /* Style effects */
+  --rule-sumi-left: 2px solid var(--outline);
+  --rule-moss-left: 3px solid var(--secondary);
+  --rule-cinnabar-left: 3px solid var(--tertiary);
+  --rule-sumi: 1px solid var(--outline);
+  --rule-linen: 1px solid var(--outline-variant);
+  --label-tracking: 0.14em;
+
+  /* 3. Shared tokens */
+  --positive: #4a5d46;
+  --warning: #8a6f48;
+  --focus: #1c1b18;
+
+  /* Narrative type scale */
+  --display-size: clamp(2.125rem, 1.35rem + 3vw, 3.5rem);
+  --headline-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.125rem);
+  --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--on-surface);
+  text-decoration: underline;
+  text-decoration-color: var(--outline-variant);
+  text-underline-offset: 4px;
+  transition: text-decoration-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+a:hover {
+  text-decoration-color: var(--on-surface);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+}
+.page-shell * { min-width: 0; }
+
+/* Header / Title Block */
+.masthead {
+  border-bottom: var(--rule-sumi);
+  padding-bottom: var(--space-xl);
+  margin-bottom: var(--space-xl);
+}
+
+.masthead-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-lg);
+}
+
+.masthead-copy {
+  max-width: 44rem;
+}
+
+.kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--secondary);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  margin: 0 0 var(--space-sm) 0;
+}
+
+.kicker-jp {
+  font-family: var(--font-body);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--secondary);
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.display-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--display-size);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: var(--on-surface);
+  margin: 0 0 var(--space-md) 0;
+}
+
+.subhead-moss {
+  font-family: var(--font-headline);
+  font-weight: 500;
+  font-size: var(--subhead-size);
+  line-height: 1.5;
+  color: var(--secondary);
+  margin: 0;
+  max-width: 40rem;
+}
+
+/* Kiln Defining Treatment 1: Vertical Cinnabar Seal Stamp */
+.seal-stamp {
+  border: 1px solid var(--tertiary);
+  color: var(--tertiary);
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  padding: var(--space-sm) var(--space-xs);
+  writing-mode: vertical-rl;
+  flex-shrink: 0;
+  user-select: none;
+  border-radius: var(--rounded);
+}
+
+.masthead-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md) var(--space-xl);
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: var(--rule-linen);
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+
+.meta-item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+
+.meta-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  color: var(--secondary);
+}
+
+/* Chapter Index Navigation */
+.toc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin: var(--space-lg) 0 var(--space-xl);
+  padding: var(--space-md) 0;
+  border-top: var(--rule-linen);
+  border-bottom: var(--rule-linen);
+}
+
+.toc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  min-height: 44px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--on-surface);
+  background: var(--surface-container-low);
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.toc-link:hover {
+  background: var(--surface-container);
+  border-color: var(--outline);
+}
+
+.toc-num {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--secondary);
+  letter-spacing: 0.08em;
+}
+
+/* Prologue & Editorial Framing */
+.editorial-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+  margin-bottom: var(--space-2xl);
+}
+
+.prose-col {
+  max-width: 65ch;
+}
+
+.prose-col p {
+  margin: 0 0 var(--space-md) 0;
+}
+
+.prose-col p:last-child {
+  margin-bottom: 0;
+}
+
+/* Kiln Defining Treatment 2: Washi-stone panel with 2px sumi left spine */
+.washi-card {
+  background: var(--surface-container-low);
+  border-left: var(--rule-sumi-left);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+}
+
+.washi-card-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  color: var(--secondary);
+  margin: 0 0 var(--space-xs) 0;
+}
+
+.washi-card-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.125rem;
+  color: var(--on-surface);
+  margin: 0 0 var(--space-sm) 0;
+}
+
+.washi-card p {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--on-surface-variant);
+  line-height: 1.65;
+}
+
+.stance-compare {
+  display: grid;
+  gap: var(--space-md);
+}
+
+/* Participants Roster & Interactive Trajectory Filter */
+.section-block {
+  padding-top: var(--space-2xl);
+  margin-top: var(--space-2xl);
+  border-top: var(--rule-linen);
+}
+
+.section-header {
+  margin-bottom: var(--space-lg);
+}
+
+.section-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--headline-size);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--on-surface);
+  margin: 0 0 var(--space-xs) 0;
+}
+
+.section-subtitle {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  color: var(--on-surface-variant);
+  margin: 0;
+  max-width: 62ch;
+}
+
+.roster-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.filter-note {
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: var(--rule-sumi);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+
+.btn:hover {
+  background: var(--surface-container);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+.btn-primary:hover {
+  background: var(--secondary);
+  border-color: var(--secondary);
+}
+
+.btn-sm {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  font-size: 0.8125rem;
+}
+
+.roster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.persona-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  width: 100%;
+  background: var(--surface-container-low);
+  border: var(--rule-linen);
+  border-left: var(--rule-sumi-left);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.persona-card:hover {
+  background: var(--surface-container);
+}
+
+.persona-card.is-selected {
+  background: var(--surface-container-high);
+  border-color: var(--outline);
+  border-left: 4px solid var(--tertiary);
+}
+
+.persona-top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.persona-monogram {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  color: var(--on-primary);
+  background: var(--primary);
+  border-radius: var(--rounded);
+  flex-shrink: 0;
+}
+
+.persona-monogram[data-speaker="yuki"] { background: var(--data-5); }
+.persona-monogram[data-speaker="sato"] { background: var(--data-4); }
+.persona-monogram[data-speaker="ayaka"] { background: var(--data-2); }
+.persona-monogram[data-speaker="kenta"] { background: var(--data-1); }
+.persona-monogram[data-speaker="yamada"] { background: var(--data-3); }
+.persona-monogram[data-speaker="nishida"] { background: var(--data-6); }
+
+.persona-name {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.125rem;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.persona-role {
+  font-size: 0.8125rem;
+  color: var(--secondary);
+  font-weight: 500;
+}
+
+.persona-bio {
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  line-height: 1.6;
+  margin: 0 0 var(--space-sm) 0;
+}
+
+.persona-action {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  color: var(--on-surface);
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.focus-banner {
+  margin-top: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--surface-container);
+  border-left: var(--rule-cinnabar-left);
+  border-radius: var(--rounded);
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.focus-banner.is-visible {
+  display: flex;
+}
+
+/* Moderator Question Box (論点提示) */
+.question-prompt {
+  background: var(--surface-container);
+  border-top: var(--rule-sumi);
+  border-bottom: var(--rule-sumi);
+  padding: var(--space-lg);
+  margin: var(--space-lg) 0 var(--space-xl);
+}
+
+.prompt-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xs);
+}
+
+.prompt-badge {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--on-primary);
+  background: var(--secondary);
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--rounded);
+}
+
+.prompt-speaker {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--secondary);
+}
+
+.prompt-text {
+  font-family: var(--font-headline);
+  font-weight: 500;
+  font-size: var(--subhead-size);
+  line-height: 1.55;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+/* Dialogue Thread & Speech Cards */
+.dialogue-stream {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.speech-card {
+  background: var(--surface-container-low);
+  border-left: var(--rule-sumi-left);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+  transition: opacity var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+
+.speech-card[data-speaker="yuki"] { border-left-color: var(--data-5); }
+.speech-card[data-speaker="sato"] { border-left-color: var(--data-4); }
+.speech-card[data-speaker="ayaka"] { border-left-color: var(--data-2); }
+.speech-card[data-speaker="kenta"] { border-left-color: var(--data-1); }
+.speech-card[data-speaker="yamada"] { border-left-color: var(--data-3); }
+.speech-card[data-speaker="nishida"] { border-left-color: var(--data-6); }
+
+.dialogue-stream.is-filtered .speech-card {
+  opacity: 0.45;
+}
+
+.dialogue-stream.is-filtered .speech-card.is-highlighted {
+  opacity: 1;
+  background: var(--surface-container);
+  border-left-width: 4px;
+}
+
+.speech-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--rule-linen);
+}
+
+.speech-author {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.speech-name {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.125rem;
+  color: var(--on-surface);
+}
+
+.speech-attr {
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+}
+
+.speech-tag {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--secondary);
+  background: var(--background);
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+  padding: 0.15rem 0.5rem;
+}
+
+.speech-body {
+  margin: 0;
+  max-width: 68ch;
+  font-size: var(--body-size);
+  line-height: 1.8;
+  color: var(--on-surface);
+}
+
+.speech-body strong {
+  font-weight: 600;
+  background: linear-gradient(transparent 68%, var(--surface-container-high) 68%);
+}
+
+/* Moderator Interlude */
+.moderator-bridge {
+  margin: var(--space-xl) 0 var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  border-left: 2px solid var(--outline-variant);
+  color: var(--on-surface-variant);
+  font-size: 0.9375rem;
+  max-width: 65ch;
+}
+
+.moderator-bridge-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--secondary);
+  margin-bottom: var(--space-xs);
+  display: block;
+}
+
+/* Pull Quote */
+.pull-quote {
+  margin: var(--space-xl) 0;
+  padding: var(--space-lg) var(--space-xl);
+  background: var(--background);
+  border-top: var(--rule-sumi);
+  border-bottom: var(--rule-sumi);
+}
+
+.pull-quote blockquote {
+  margin: 0 0 var(--space-sm) 0;
+  font-family: var(--font-headline);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
+  line-height: 1.55;
+  color: var(--on-surface);
+}
+
+.pull-quote cite {
+  font-style: normal;
+  font-size: 0.875rem;
+  color: var(--secondary);
+  font-weight: 500;
+}
+
+/* Interactive Anchor 1: 20-Year TCO Visual Comparison */
+.visual-anchor {
+  margin: var(--space-xl) 0;
+  background: var(--surface-container-low);
+  border: var(--rule-linen);
+  border-left: var(--rule-sumi-left);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+}
+
+.anchor-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.anchor-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.25rem;
+  margin: var(--space-xs) 0 0 0;
+}
+
+.scenario-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.scenario-btn {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  background: var(--background);
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--on-surface);
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.scenario-btn:hover {
+  background: var(--surface-container);
+  border-color: var(--outline);
+}
+
+.scenario-btn.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+.tco-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: center;
+  margin-top: var(--space-md);
+}
+
+.tco-bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.tco-row-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  margin-bottom: var(--space-xs);
+}
+
+.tco-track {
+  height: 14px;
+  background: var(--background);
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+  overflow: hidden;
+  display: flex;
+}
+
+.tco-fill-primary {
+  height: 100%;
+  background: var(--data-1);
+  transition: width var(--dur-long) var(--ease-out);
+}
+
+.tco-fill-secondary {
+  height: 100%;
+  background: var(--data-2);
+  transition: width var(--dur-long) var(--ease-out);
+}
+
+.tco-fill-tertiary {
+  height: 100%;
+  background: var(--data-4);
+  transition: width var(--dur-long) var(--ease-out);
+}
+
+.tco-summary-box {
+  background: var(--background);
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+}
+
+.tco-figure {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+  margin: var(--space-xs) 0;
+}
+
+.tco-caption {
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Visual Anchor 2: Two-Layer Model Diagram */
+.diagram-wrap {
+  margin: var(--space-xl) 0;
+  background: var(--surface-container-low);
+  border: var(--rule-linen);
+  border-left: var(--rule-sumi-left);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+}
+
+.diagram-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-md);
+}
+
+.layer-panel {
+  background: var(--background);
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+}
+
+.layer-panel.core-panel {
+  border-top: 3px solid var(--secondary);
+}
+
+.layer-panel.shell-panel {
+  border-top: 3px solid var(--data-4);
+}
+
+.layer-heading {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.25rem;
+  margin: var(--space-xs) 0 var(--space-sm) 0;
+}
+
+.layer-list {
+  margin: var(--space-sm) 0 0 0;
+  padding-left: 1.25rem;
+  font-size: 0.9375rem;
+  color: var(--on-surface-variant);
+}
+
+.layer-list li {
+  margin-bottom: var(--space-xs);
+}
+
+/* Summary / Insights & Action Plan */
+.insights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-md);
+  margin: var(--space-lg) 0 var(--space-xl);
+}
+
+.insight-tile {
+  background: var(--surface-container-low);
+  border-left: var(--rule-sumi-left);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+}
+
+.insight-num {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  color: var(--tertiary);
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+
+.insight-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.125rem;
+  margin: 0 0 var(--space-xs) 0;
+  color: var(--on-surface);
+}
+
+.insight-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--on-surface-variant);
+  line-height: 1.65;
+}
+
+/* Action Table (Kiln style: 1px sumi rule above/below header, linen between rows) */
+.action-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--space-lg) 0 var(--space-xl);
+  font-size: 0.9375rem;
+}
+
+.action-table th {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  color: var(--secondary);
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  border-top: var(--rule-sumi);
+  border-bottom: var(--rule-sumi);
+  font-weight: 500;
+}
+
+.action-table td {
+  padding: var(--space-md);
+  border-bottom: var(--rule-linen);
+  vertical-align: top;
+}
+
+.step-code {
+  font-family: var(--font-label);
+  font-size: 0.8125rem;
+  color: var(--secondary);
+  white-space: nowrap;
+}
+
+/* Remaining Questions */
+.open-questions-list {
+  display: grid;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.open-q-item {
+  padding: var(--space-md) var(--space-lg);
+  background: var(--surface-container-low);
+  border-left: 2px solid var(--outline-variant);
+  border-radius: var(--rounded);
+}
+
+.open-q-item h4 {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  margin: 0 0 var(--space-xs) 0;
+}
+
+.open-q-item p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--on-surface-variant);
+}
+
+/* Interactive Next-Step Tool: Core vs Shell Self-Check */
+.next-step-panel {
+  margin-top: var(--space-xl);
+  background: var(--surface-container-low);
+  border: var(--rule-sumi);
+  border-radius: var(--rounded);
+  padding: var(--space-xl);
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0 var(--space-lg);
+}
+
+.check-form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.field-group {
+  margin-bottom: var(--space-md);
+}
+
+.field-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--on-surface);
+  margin-bottom: var(--space-xs);
+}
+
+.text-input {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--background);
+  border: var(--rule-sumi);
+  border-radius: var(--rounded);
+  font-size: 0.9375rem;
+}
+
+.criteria-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.criteria-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--background);
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.criteria-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  accent-color: var(--secondary);
+  flex-shrink: 0;
+}
+
+.result-panel {
+  background: var(--background);
+  border-left: var(--rule-moss-left);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+}
+
+.result-panel.is-shell {
+  border-left-color: var(--warning);
+}
+
+.result-panel.is-reconsider {
+  border-left-color: var(--tertiary);
+}
+
+.result-kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--secondary);
+  margin: 0 0 var(--space-xs) 0;
+}
+
+.result-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.375rem;
+  margin: 0 0 var(--space-sm) 0;
+}
+
+.result-body {
+  font-size: 0.9375rem;
+  color: var(--on-surface-variant);
+  margin: 0 0 var(--space-md) 0;
+}
+
+.saved-shelf {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: var(--rule-linen);
+}
+
+.shelf-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  margin-top: var(--space-sm);
+}
+
+.shelf-box {
+  background: var(--background);
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+}
+
+.shelf-box h5 {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1rem;
+  margin: 0 0 var(--space-xs) 0;
+}
+
+.shelf-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+}
+
+.shelf-tag {
+  font-size: 0.8125rem;
+  padding: 0.2rem 0.5rem;
+  background: var(--surface-container-low);
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+}
+
+.reader-questions {
+  margin-top: var(--space-xl);
+  padding: var(--space-lg);
+  background: var(--surface-container);
+  border-left: var(--rule-sumi-left);
+  border-radius: var(--rounded);
+}
+
+.reader-questions ol {
+  margin: var(--space-sm) 0 0 0;
+  padding-left: 1.35rem;
+}
+
+.reader-questions li {
+  margin-bottom: var(--space-sm);
+  font-weight: 500;
+}
+
+.article-footer {
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-lg);
+  border-top: var(--rule-sumi);
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+/* Scroll reveal */
+.reveal-item {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+}
+
+@media (max-width: 780px) {
+  .editorial-lead,
+  .tco-grid,
+  .check-form-grid,
+  .shelf-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    padding: var(--space-lg) var(--space-md) var(--space-2xl);
+  }
+  .masthead-top {
+    flex-direction: column-reverse;
+    gap: var(--space-md);
+  }
+  .seal-stamp {
+    writing-mode: horizontal-tb;
+    padding: var(--space-xs) var(--space-sm);
+  }
+  .speech-card {
+    padding: var(--space-md);
+  }
+  .next-step-panel {
+    padding: var(--space-md);
+  }
+  .action-table th:nth-child(1),
+  .action-table td:nth-child(1) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page-shell">
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="masthead-top">
+      <div class="masthead-copy">
+        <p class="kicker">SPECIAL ROUNDTABLE <span class="kicker-jp">・暮らしと所有を巡る対話</span></p>
+        <h1 class="display-title">手入れする贅沢。手放す自由。</h1>
+        <p class="subhead-moss">「一生モノ」の重荷か、「使い捨て」の虚無か——立場も世代も異なる6人が辿り着いた、モノと自分の心地よい距離</p>
+      </div>
+      <div class="seal-stamp" aria-label="特集号印">特輯・所有論</div>
+    </div>
+
+    <div class="masthead-meta">
+      <div class="meta-item">
+        <span class="meta-label">DATE</span>
+        <span>2026年12月 収録</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">VOICES</span>
+        <span>職人・SE・主婦・トレンド担当・アナリスト・大学生（計6名）</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">EDITOR</span>
+        <span>聞き手・構成：編集部</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Index -->
+  <nav class="toc-bar" aria-label="記事目次">
+    <a class="toc-link" href="#roster"><span class="toc-num">00</span>参加者プロフィール</a>
+    <a class="toc-link" href="#theme-1"><span class="toc-num">01</span>最初の選択と損益分岐点</a>
+    <a class="toc-link" href="#theme-2"><span class="toc-num">02</span>職人の責任 vs 現代の自由</a>
+    <a class="toc-link" href="#theme-3"><span class="toc-num">03</span>所有に委ねた「自己像」の正体</a>
+    <a class="toc-link" href="#theme-4"><span class="toc-num">04</span>二層構造という納得解</a>
+    <a class="toc-link" href="#summary"><span class="toc-num">05</span>総括とネクストステップ</a>
+  </nav>
+
+  <!-- Editorial Prologue -->
+  <section class="editorial-lead" aria-label="導入">
+    <div class="prose-col">
+      <p>フライパン、冬のコート、革靴、家具、そして毎日手にする文房具やデジタル機器。暮らしに必要な道具を選ぶとき、私たちの前にはいつも二つの正反対の言葉が立ちはだかります。</p>
+      <p>ひとつは「高くても本物を買い、手入れや修理を重ねながら長く付き合う」という<strong>一生モノの美学</strong>。もうひとつは「安くて使い勝手のよいものを気兼ねなく使い倒し、ライフスタイルや流行の変化に合わせて身軽に買い替える」という<strong>軽やかなアップデートの合理性</strong>です。</p>
+      <p>「安物買いの銭失い」やゴミを増やす罪悪感から距離を置きたいと思えば一生モノに憧れる。けれど高価な道具は、傷つけられない緊張感や手入れの手間、引っ越しや好みが変わったときの重荷にもなります。本座談会では、暮らしのリアルが異なる6名の語り手とともに、私たちがモノ選びで本当に迷っている理由を4つの論点から掘り下げました。</p>
+    </div>
+
+    <aside class="stance-compare" aria-label="議論の出発点となる2つの立場">
+      <div class="washi-card">
+        <p class="washi-card-label">STANCE A</p>
+        <h2 class="washi-card-title">身軽なアップデート派</h2>
+        <p>手頃なものを気兼ねなく使い倒し、生活や気分の変化に合わせて潔く買い替える。手入れの負担や破損のプレッシャーを抱えず、最新の機能やデザインを試せる自由を重視。</p>
+      </div>
+      <div class="washi-card">
+        <p class="washi-card-label">STANCE B</p>
+        <h2 class="washi-card-title">一生モノ・愛着派</h2>
+        <p>初期投資が高くても上質な道具を選び、手入れと修理を重ねて10年、20年と付き合う。傷さえ人生の年輪として手に馴染ませることで、深い愛着と暮らしの豊かさを育む。</p>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Participants Roster -->
+  <section id="roster" class="section-block">
+    <div class="section-header">
+      <p class="kicker">PARTICIPANTS <span class="kicker-jp">・座談会の参加者</span></p>
+      <h2 class="section-title">異なる暮らしを生きる6人の視点</h2>
+      <p class="section-subtitle">カードを選ぶと、本文中のその人の発言が強調表示され、議論を通じて視点がどう変化したかを辿ることができます。</p>
+    </div>
+
+    <div class="roster-controls">
+      <span class="filter-note" id="roster-status">現在：全員の発言を通常表示中</span>
+      <button type="button" class="btn btn-sm" id="reset-filter-btn" onclick="selectSpeaker('all')">全員の声を表示に戻す</button>
+    </div>
+
+    <div class="roster-grid">
+      <button type="button" class="persona-card" data-card-speaker="yuki" onclick="selectSpeaker('yuki')">
+        <div>
+          <div class="persona-top">
+            <span class="persona-monogram" data-speaker="yuki" aria-hidden="true">ユ</span>
+            <div>
+              <h3 class="persona-name">ユウキ</h3>
+              <span class="persona-role">19歳・大学1年生／一人暮らし初心者</span>
+            </div>
+          </div>
+          <p class="persona-bio">静岡出身、文学部。実家を離れて初めて自分の道具を選ぶ立場になり、情報の多さと「失敗への恐怖」の間で揺れている。</p>
+        </div>
+        <span class="persona-action">この人の軌跡を強調する →</span>
+      </button>
+
+      <button type="button" class="persona-card" data-card-speaker="sato" onclick="selectSpeaker('sato')">
+        <div>
+          <div class="persona-top">
+            <span class="persona-monogram" data-speaker="sato" aria-hidden="true">佐</span>
+            <div>
+              <h3 class="persona-name">佐藤 恵美</h3>
+              <span class="persona-role">42歳・パート勤務／2児の母</span>
+            </div>
+          </div>
+          <p class="persona-bio">子育てと家事・家計のやりくりを担う生活者。無垢材の家具で挫折した経験から、家族が笑顔で過ごせる現実的なラインを模索。</p>
+        </div>
+        <span class="persona-action">この人の軌跡を強調する →</span>
+      </button>
+
+      <button type="button" class="persona-card" data-card-speaker="ayaka" onclick="selectSpeaker('ayaka')">
+        <div>
+          <div class="persona-top">
+            <span class="persona-monogram" data-speaker="ayaka" aria-hidden="true">ア</span>
+            <div>
+              <h3 class="persona-name">アヤカ</h3>
+              <span class="persona-role">24歳・アパレルEC SNS担当</span>
+            </div>
+          </div>
+          <p class="persona-bio">渋谷近辺在住。トレンドとフリマ循環を軽やかに楽しみ、「今の自分の気分」を上げる身軽な暮らしを支持する。</p>
+        </div>
+        <span class="persona-action">この人の軌跡を強調する →</span>
+      </button>
+
+      <button type="button" class="persona-card" data-card-speaker="kenta" onclick="selectSpeaker('kenta')">
+        <div>
+          <div class="persona-top">
+            <span class="persona-monogram" data-speaker="kenta" aria-hidden="true">ケ</span>
+            <div>
+              <h3 class="persona-name">ケンタ</h3>
+              <span class="persona-role">38歳・システムエンジニア</span>
+            </div>
+          </div>
+          <p class="persona-bio">郊外の戸建てに妻と5歳の息子と暮らす。価格だけでなく維持費・時間単価・認知リソースまで含めた総所有コスト（TCO）を重視。</p>
+        </div>
+        <span class="persona-action">この人の軌跡を強調する →</span>
+      </button>
+
+      <button type="button" class="persona-card" data-card-speaker="yamada" onclick="selectSpeaker('yamada')">
+        <div>
+          <div class="persona-top">
+            <span class="persona-monogram" data-speaker="yamada" aria-hidden="true">山</span>
+            <div>
+              <h3 class="persona-name">山田 剛</h3>
+              <span class="persona-role">58歳・町工場「山田製作所」二代目</span>
+            </div>
+          </div>
+          <p class="persona-bio">現場の腕と道具の手触りを何より信じる職人。使い捨て文化への憤りとともに、道具と身体を付き合わせる深い哲学を持つ。</p>
+        </div>
+        <span class="persona-action">この人の軌跡を強調する →</span>
+      </button>
+
+      <button type="button" class="persona-card" data-card-speaker="nishida" onclick="selectSpeaker('nishida')">
+        <div>
+          <div class="persona-top">
+            <span class="persona-monogram" data-speaker="nishida" aria-hidden="true">西</span>
+            <div>
+              <h3 class="persona-name">西田 涼子</h3>
+              <span class="persona-role">広告代理店・メディアアナリスト</span>
+            </div>
+          </div>
+          <p class="persona-bio">消費心理やマーケティングの構造を冷静に読み解く分析役。「なぜ私たちは一生モノに惹かれるのか」という構造的問いを投げかける。</p>
+        </div>
+        <span class="persona-action">この人の軌跡を強調する →</span>
+      </button>
+    </div>
+
+    <div class="focus-banner" id="focus-banner" aria-live="polite">
+      <div>
+        <strong id="focus-speaker-name"></strong>の視点を強調中：<span id="focus-speaker-arc"></span>
+      </div>
+      <button type="button" class="btn btn-sm" onclick="selectSpeaker('all')">強調を解除</button>
+    </div>
+  </section>
+
+  <!-- Theme 1 -->
+  <section id="theme-1" class="section-block">
+    <div class="section-header">
+      <p class="kicker">THEME 01 <span class="kicker-jp">・暮らしの入口で迷う理由</span></p>
+      <h2 class="section-title">新生活の道具選び——「身軽な買い替え」か「一生モノ」か</h2>
+    </div>
+
+    <div class="question-prompt">
+      <div class="prompt-meta">
+        <span class="prompt-badge">QUESTION 01</span>
+        <span class="prompt-speaker">聞き手（編集部）からの問いかけ</span>
+      </div>
+      <p class="prompt-text">生活に必要な道具や衣類を選ぶとき、最初の一歩として「手頃なものを身軽に買い替える」スタンスと、「高くても一生モノを手入れして使い続ける」スタンスのどちらが暮らしにフィットすると感じますか？ それぞれの生活実感やコストの考え方からお聞かせください。</p>
+    </div>
+
+    <div class="dialogue-stream" data-stream>
+      <article class="speech-card" data-speaker="yuki">
+        <header class="speech-header">
+          <div class="speech-author">
+            <span class="speech-name">ユウキ</span>
+            <span class="speech-attr">19歳・大学1年生</span>
+          </div>
+          <span class="speech-tag">新生活の葛藤</span>
+        </header>
+        <p class="speech-body">一人暮らしを始めてから、フライパンや冬物のコート、文房具を選ぶだけでものすごく迷ってしまうんです。SNSや雑誌を見ると『高くても一生モノを買えば絶対に後悔しない、職人の手仕事こそ本物だ』と書いてある一方で、別の記事では『ライフスタイルも好みも変わるんだから、安くて使い勝手のいいものを数年で買い替えるのが一番身軽で合理的』と勧められていて……。僕のバイト代だと、一生モノのフライパンや革靴を買うのは清水の舞台から飛び降りるような覚悟がいりますし、もし手入れをサボって焦げ付かせたりカビさせたらどうしようって怖くなります。でも、安い量販店のものを買ってすぐ壊してゴミにするのも、なんだか自分自身の生活まで安っぽく雑に扱っているような後ろめたさがあって……。初心者って、結局どちらのスタンスからモノと向き合うのが失敗しないんでしょうか？</p>
+      </article>
+
+      <article class="speech-card" data-speaker="sato">
+        <header class="speech-header">
+          <div class="speech-author">
+            <span class="speech-name">佐藤 恵美</span>
+            <span class="speech-attr">42歳・2児の母</span>
+          </div>
+          <span class="speech-tag">子育てと生活防衛</span>
+        </header>
+        <p class="speech-body">ユウキさんのその迷い、主婦として子育てをしてきた身からすると痛いほど分かりますよ！ でもね、現実の生活ってそんなに甘くないの。私も昔は奮発して一生モノの無垢材のダイニングテーブルや高級なお鍋を買ったことがあるんです。でも子どもが小さいうちはフォークで天板をガンガン叩いて傷だらけにするし、油性マジックで落書きはされるしで、毎日『やめて！ 高かったのよ！』って怒鳴ってばかりで、全然心が豊かにならなかったんです。結局、子ども服もおもちゃも家具も、汚れても壊れても笑顔で許せる手頃なものを買って、成長に合わせて身軽に処分して買い替える方が、家族全員の精神衛生上はずっと平和だったんですよね。ただ、安い靴を買って足が痛くなったり、ワンシーズンで毛玉だらけになって買い直すたびに『これ、結局お金も資源も損してないかしら？』ってモヤモヤするのも事実なんですけれどね。</p>
+      </article>
+
+      <article class="speech-card" data-speaker="ayaka">
+        <header class="speech-header">
+          <div class="speech-author">
+            <span class="speech-name">アヤカ</span>
+            <span class="speech-attr">24歳・アパレルEC SNS担当</span>
+          </div>
+          <span class="speech-tag">流動性とリセール</span>
+        </header>
+        <p class="speech-body">恵美さんの言う通り、絶対に身軽な買い替え派の方が人生楽しいって！ っていうか、『一生モノ』って言葉、ぶっちゃけ重すぎないですか？ 20年同じコート着るとか、私だったら絶対に飽きちゃいます。去年流行ったシルエットと今年の気分って全然違うし、季節やトレンドに合わせて可愛い新作をプチプラでサクッと買って、テンション上げて街を歩く方がずっと今を生きてる感じがするじゃないですか。それに今の時代って、メルカリとかのリセール市場がめちゃくちゃ発達してるから、綺麗に1〜2年着てフリマアプリで売れば、実質めちゃくちゃ安く最新のデザインを楽しめるんですよね。汚れるのをビクビク怖がって高いバッグをクローゼットにしまい込んでる先輩とか見ると、何のために買ったのか分かんないなって思っちゃいます。壊れたり汚れたらサヨナラして、身軽に次の自分にアップデートしていくのが今のリアルですよね。</p>
+      </article>
+
+      <article class="speech-card" data-speaker="kenta">
+        <header class="speech-header">
+          <div class="speech-author">
+            <span class="speech-name">ケンタ</span>
+            <span class="speech-attr">38歳・システムエンジニア</span>
+          </div>
+          <span class="speech-tag">総所有コスト（TCO）</span>
+        </header>
+        <p class="speech-body">アヤカさんの『実質安く楽しめる』という感覚は、一度数字で検証してみる必要がありますね。私はSEとして長期的な運用コスト（TCO：総所有コスト）を常に計算しますが、安易な買い替え派も盲信的な一生モノ派も、どちらも重大な見落としをしています。例えば<strong>10万円の高級革靴を一生モノとして20年履く場合</strong>、初期費用だけでなく、定期的な専用クリーム代、靴磨きの時間コスト、数年ごとのオールソール交換費用（1回1万5千円以上）が発生します。さらに足の形が変わったり好みが変われば、その投資は単なる不良資産化する。一方で、<strong>5千円の安い靴を毎年履き潰す場合</strong>、20年で10万円と同じですが、廃棄の手間や足腰への負担、選ぶ時間は毎回消費される。要するに、保管コストやメンテナンスにかける時間単価まで織り込んで損益分岐点を冷徹に見極めないと、どちらを選んでも損をすることになります。</p>
+      </article>
+
+      <article class="speech-card" data-speaker="yamada">
+        <header class="speech-header">
+          <div class="speech-author">
+            <span class="speech-name">山田 剛</span>
+            <span class="speech-attr">58歳・町工場二代目社長</span>
+          </div>
+          <span class="speech-tag">作り手の矜持と身体性</span>
+        </header>
+        <p class="speech-body">へっ、机の上の計算ばかりして帳面ヅラ合わせてる暇があったら、実際に道具に手を触れてみろってんだ！ 安物を買ってダメになったらポイポイ捨てるのが身軽だぁ？ 冗談じゃねえよ。そういう使い捨ての根性が、モノを作ってる職人の腕も心意気も買い叩いて、街の技術を潰してきたんだ。鉄のフライパンだってな、手入れさえすりゃ孫の代まで使えるし、油が馴染めばフッ素加工なんぞ比べ物にならねえくらい旨い肉が焼ける。傷がついたら直す、刃がこぼれたら研ぎ直す。そうやって手をかけて自分の身体の一部みたいに馴染ませていくからこそ、道具に愛着と魂が宿るんだよ。最初から捨てる気で買った安物に囲まれて暮らしてたら、人間の中身までペラッペラの安物になっちまうぞ。手入れする手間を『コスト』としか見られねえなら、最初からモノを持つ資格なんざねえな！</p>
+      </article>
+
+      <article class="speech-card" data-speaker="nishida">
+        <header class="speech-header">
+          <div class="speech-author">
+            <span class="speech-name">西田 涼子</span>
+            <span class="speech-attr">メディアアナリスト</span>
+          </div>
+          <span class="speech-tag">消費社会の構造分析</span>
+        </header>
+        <p class="speech-body">皆さん、日常の実感に基づく非常に興味深い論点を提示してくださいました。メディアアナリストの視点からこの構図を俯瞰すると、現代社会において『一生モノ』という概念そのものが、実は消費社会が生み出した最も巧妙なマーケティング言語であることが見えてきます。大量生産・大量消費への環境的罪悪感や、情報過多で選ぶことに疲弊した現代人に対して、『これを買えばもう探さなくていい』『一生愛せる本物である』という免罪符と精神的安住を与えているわけです。一方で、アヤカさんが仰る『身軽な買い替え』も、ファストファッションや使い捨てを煽るプラットフォーム資本主義のアルゴリズムに踊らされている側面は否めません。ユウキさんが迷われているのは、単なる商品スペックの優劣ではなく、消費を通じた『自己像の形成』と『生活防衛のリアリズム』が真っ向から衝突しているからなのです。</p>
+      </article>
+    </div>
+
+    <!-- Interactive Anchor 1: Kenta's 20-Year TCO Simulation -->
+    <div class="visual-anchor" aria-label="20年間の革靴TCO（総所有コスト）比較図解">
+      <div class="anchor-head">
+        <div>
+          <p class="washi-card-label">DATA ANCHOR 01 / ケンタの試算より</p>
+          <h3 class="anchor-title">20年間の「革靴1足」にかかる本当の負担</h3>
+        </div>
+        <div class="scenario-tabs" role="tablist" aria-label="比較シナリオの切り替え">
+          <button type="button" class="scenario-btn is-active" data-scenario="cheap" onclick="setTcoScenario('cheap')">5千円×毎年買い替え</button>
+          <button type="button" class="scenario-btn" data-scenario="blind" onclick="setTcoScenario('blind')">10万円・義務の一生モノ</button>
+          <button type="button" class="scenario-btn" data-scenario="fit" onclick="setTcoScenario('fit')">相棒として育てる場合</button>
+        </div>
+      </div>
+
+      <div class="tco-grid">
+        <div class="tco-bars">
+          <div>
+            <div class="tco-row-label">
+              <span>初期購入・買い替え累計費用（20年）</span>
+              <strong id="tco-val-purchase">100,000円</strong>
+            </div>
+            <div class="tco-track"><div class="tco-fill-primary" id="tco-bar-purchase" style="width: 62%;"></div></div>
+          </div>
+          <div>
+            <div class="tco-row-label">
+              <span>維持・修理コスト（クリーム・オールソール等）</span>
+              <strong id="tco-val-maint">0円</strong>
+            </div>
+            <div class="tco-track"><div class="tco-fill-secondary" id="tco-bar-maint" style="width: 0%;"></div></div>
+          </div>
+          <div>
+            <div class="tco-row-label">
+              <span>見えない時間・心理的負担（選ぶ手間・疲労・緊張感）</span>
+              <strong id="tco-val-friction">高い（毎年購入＋足腰負担）</strong>
+            </div>
+            <div class="tco-track"><div class="tco-fill-tertiary" id="tco-bar-friction" style="width: 82%;"></div></div>
+          </div>
+        </div>
+
+        <div class="tco-summary-box">
+          <p class="washi-card-label" id="tco-summary-tag">SCENARIO A</p>
+          <div class="tco-figure" id="tco-total-cost">実質総支出 10万円＋α</div>
+          <p class="tco-caption" id="tco-summary-desc">初期費用は小さいものの、20年間毎年買い替えれば累計10万円。毎回探す・選ぶ時間と廃棄ストレス、安価な靴底による身体疲労が見えないコストとして積み上がります。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="moderator-bridge">
+      <span class="moderator-bridge-title">編集部メモ：対立の輪郭が浮かび上がる</span>
+      <p>新生活の不安、子育ての現実、トレンドの自由、20年間の総コスト、職人の誇り、そしてマーケティングの構造。それぞれの生活の現場から論点が出揃ったところで、議論は互いの価値観への違和感へと踏み込んでいきます。</p>
+    </div>
+  </section>
+
+  <!-- Theme 2 -->
+  <section id="theme-2" class="section-block">
+    <div class="section-header">
+      <p class="kicker">THEME 02 <span class="kicker-jp">・価値観の正面衝突</span></p>
+      <h2 class="section-title">「責任からの逃避」か、「モノの奴隷化」か</h2>
+    </div>
+
+    <div class="question-prompt">
+      <div class="prompt-meta">
+        <span class="prompt-badge">QUESTION 02</span>
+        <span class="prompt-speaker">聞き手（編集部）からの問いかけ</span>
+      </div>
+      <p class="prompt-text">「道具を手入れすることは、自分の暮らしと向き合う責任である」という山田さんの立場と、「変化の速い現代では、重い一生モノを抱えないことこそ自由と防衛である」というアヤカさん・ケンタさんの立場。相手の考えに対してどうしても譲れない違和感や、現代の暮らしで起きている矛盾はどこにあるでしょうか？</p>
+    </div>
+
+    <div class="dialogue-stream" data-stream>
+      <article class="speech-card" data-speaker="yamada">
+        <header class="speech-header">
+          <div class="speech-author">
+            <span class="speech-name">山田 剛</span>
+            <span class="speech-attr">58歳・町工場二代目社長</span>
+          </div>
+          <span class="speech-tag">暮らしへの責任論</span>
+        </header>
+        <p class="speech-body">おいおい西田さんよ、マーケティングの罠だかなんだか知らねえが、理屈をこねくり回して職人の仕事を冷笑すんじゃねえ！ アヤカさんやケンタさん、あんたら言ってることは一見スマートだがよ、本質は『責任から逃げてる』だけじゃねえのか？ 道具を手入れするってのはな、自分の暮らしてる時間や空間と本気で向き合うってことなんだよ。包丁一本研げねえ、革靴一足磨けねえで、傷んだらポイ、飽きたらフリマでポイ。そうやって何でも他人に後始末を押し付けて生きているうちに、人間としての一番大事な腰の座り方まで抜け落ちちまうんだ。新品のピカピカを喜んでるうちはただの消費者だ。10年使い込んで、擦り切れた傷の奥に自分の歴史が刻まれて初めて、そのモノが本物の相棒になるんじゃねえか。安物を回して身軽ぶってる連中に、そういう手応えの重みなんざ一生分からねえよ！</p>
+      </article>
+
+      <article class="speech-card" data-speaker="ayaka">
+        <header class="speech-header">
+          <div class="speech-author">
+            <span class="speech-name">アヤカ</span>
+            <span class="speech-attr">24歳・アパレルEC SNS担当</span>
+          </div>
+          <span class="speech-tag">価値観の押し付けへの反発</span>
+        </header>
+        <p class="speech-body">山田さん、さすがにそれ言い過ぎだし全然納得いかないです！ 手入れしない人を『責任逃れ』とか『人間として軽薄』みたいに決めつけるの、完全に価値観の押し付けじゃないですか？ 時代はどんどん変わってるんですよ。昔みたいに同じ会社で定年まで働いて、同じ家に住み続ける時代じゃないのに、重たい一生モノを抱え込んで引っ越しのたびに高い運賃払って、カビや虫食いに怯えて保管するなんて、完全に『モノの奴隷』じゃないですか！ 私にとって洋服や小物は『自分を表現して今をご機嫌にするためのツール』であって、墓場まで持っていく遺品じゃないんです。トレンドに合わせて服を変えるから新しい自分に出会えるし、フリマで次の人に譲るのだって、今の時代のエコでスマートな循環です。20年前の使い古した重いコートをありがたがって着るより、軽くて暖かい最新の機能性素材を着る方が、どう考えたって毎日の幸福度は高いです！</p>
+      </article>
+
+      <article class="speech-card" data-speaker="kenta">
+        <header class="speech-header">
+          <div class="speech-author">
+            <span class="speech-name">ケンタ</span>
+            <span class="speech-attr">38歳・システムエンジニア</span>
+          </div>
+          <span class="speech-tag">認知リソースと埋没費用</span>
+        </header>
+        <p class="speech-body">アヤカさんの反論は現代の機能性や住環境のリアルを突いていますが、山田さんの精神論には論理的な破綻があります。山田さんは『手入れ＝美徳』と仰いますが、現代人の最も貴重な資源は<strong>『時間』と『認知リソース』</strong>です。平日は遅くまで働き、週末に靴磨きや刃物研ぎ、専用オイルの塗布に何時間も奪われる生活が、果たして万人に幸福をもたらすでしょうか？ もし靴磨きを楽しいと感じるならそれは『趣味の消費』であって、生活必需品の合理的な選択ではありません。さらに深刻なのは、一生モノを維持するために発生する<strong>『サンクコスト効果（埋没費用の罠）』</strong>です。高額を投資したからこそ『手放せない』『使わないのに捨てられない』という心理的ロックインが発生し、住空間を圧迫し続ける。合理的選択の観点から言えば、生活環境や身体の変化に即座に適応できる可変性こそが、真のリスクヘッジです。</p>
+      </article>
+
+      <article class="speech-card" data-speaker="sato">
+        <header class="speech-header">
+          <div class="speech-author">
+            <span class="speech-name">佐藤 恵美</span>
+            <span class="speech-attr">42歳・2児の母</span>
+          </div>
+          <span class="speech-tag">名もなき生活コストの告発</span>
+        </header>
+        <p class="speech-body">ケンタさん、認知リソースとかサンクコストっておっしゃるけれど、生活の現場ってそんなエクセルシートみたいに割り切れるものじゃないのよ！ アヤカさんみたいに『飽きたらフリマで売ればいい』って言うけれど、フリマアプリの出品作業、写真撮影、値引き交渉、梱包と発送にどれだけの時間と神経をすり減らすか知っているかしら？ 安くて手頃なものばかり選んでいると、結局はすぐに毛玉ができたり端がほつれたりして、しょっちゅう『また新しいものを探さなきゃ』ってスマホの検索画面にかじりつく羽目になるの。それこそ主婦にとっては膨大な時間の浪費だし、何より<strong>『家の中に愛着のないガラクタが増えていく感覚』</strong>って、ものすごく精神をすり減らすのよ。でも山田さんの言う通りに全部一生モノで揃えようとしたら、我が家の家計は一瞬で破綻するわ。どちらも極端すぎて、普通の生活者の居場所がないじゃない！</p>
+      </article>
+
+      <article class="speech-card" data-speaker="nishida">
+        <header class="speech-header">
+          <div class="speech-author">
+            <span class="speech-name">西田 涼子</span>
+            <span class="speech-attr">メディアアナリスト</span>
+          </div>
+          <span class="speech-tag">歴史性 vs 可変性</span>
+        </header>
+        <p class="speech-body">対立の構図が非常に鮮明になってきましたね。山田さんが守ろうとしているのは『身体性と歴史性の宿るクラフトマンシップの尊厳』であり、アヤカさんやケンタさんが主張しているのは『流動化する現代社会における可変性と心理的自由度』です。ここで私たちが直面している本質的な問いは、<strong>『私たちはモノに何を求めているのか』</strong>という点です。かつての成熟社会初期において、一生モノを持つことは『社会的信用の証』であり『成熟した大人の証明書』でした。しかし現代の不確実で移り変わりの激しい社会において、固定的な一生モノに過剰にコミットすることは、むしろ『自己の硬直化』や『執着の足かせ』になりかねない。逆に、身軽な買い替えを過剰に礼賛することは、あらゆる関係性を交換可能な消耗品として消費し尽くす虚無主義の罠を孕んでいます。</p>
+      </article>
+
+      <article class="speech-card" data-speaker="yuki">
+        <header class="speech-header">
+          <div class="speech-author">
+            <span class="speech-name">ユウキ</span>
+            <span class="speech-attr">19歳・大学1年生</span>
+          </div>
+          <span class="speech-tag">現代のジレンマ</span>
+        </header>
+        <p class="speech-body">皆さんのぶつかり合いを聞いていて、胸が苦しくなるくらいどっちの言い分も刺さります……。山田さんの言う『モノを手入れして自分の身体の一部にする喜び』にはものすごく憧れます。祖父が使い込んだ古い万年筆を譲り受けた時、背筋が伸びるような誇らしい気持ちになったのを覚えています。でも同時に、アヤカさんやケンタさんが言うように、一人暮らしの狭いワンルームで高価な家具や道具に囲まれると、『汚しちゃいけない』って部屋でくつろげなくなったり、引っ越しする時の重荷になるのもリアルに想像できます。佐藤さんがおっしゃった『愛着のないガラクタが増える虚しさ』も、『高すぎて息苦しくなるプレッシャー』も、どっちも僕の毎日の実感そのものです。僕たちは、モノを愛して豊かになりたいはずなのに、なぜモノを選ぶだけでこんなに自分を追い詰めちゃうんでしょうか……？</p>
+      </article>
+    </div>
+
+    <div class="pull-quote">
+      <blockquote>「僕たちは、モノを愛して豊かになりたいはずなのに、なぜモノを選ぶだけでこんなに自分を追い詰めちゃうんでしょうか……？」</blockquote>
+      <cite>—— ユウキ（19歳・大学生）</cite>
+    </div>
+  </section>
+
+  <!-- Theme 3 -->
+  <section id="theme-3" class="section-block">
+    <div class="section-header">
+      <p class="kicker">THEME 03 <span class="kicker-jp">・問いの掘り下げと転換点</span></p>
+      <h2 class="section-title">なぜ「所有」はこんなにも苦しいのか——手入れの再定義</h2>
+    </div>
+
+    <div class="question-prompt">
+      <div class="prompt-meta">
+        <span class="prompt-badge">QUESTION 03</span>
+        <span class="prompt-speaker">聞き手（編集部）からの問いかけ</span>
+      </div>
+      <p class="prompt-text">ユウキさんから「モノを選ぶだけで自分を追い詰めてしまう」という切実な問いが出されました。私たちが『一生モノ』に求めているのは、本当にモノの物理的な耐久性なのでしょうか。それとも別の何かを託しているのでしょうか？ 議論の前提を一度解体してみたいと思います。</p>
+    </div>
+
+    <div class="dialogue-stream" data-stream>
+      <article class="speech-card" data-speaker="nishida">
+        <header class="speech-header">
+          <div class="speech-author">
+            <span class="speech-name">西田 涼子</span>
+            <span class="speech-attr">メディアアナリスト</span>
+          </div>
+          <span class="speech-tag">アイデンティティの固定化</span>
+        </header>
+        <p class="speech-body">ユウキさんの『なぜモノを選ぶだけで自分を追い詰めてしまうのか』という叫びこそ、本質的な核心です。心理学や消費社会論の観点から深掘りすると、現代人がモノに苦しめられる根本原因は、私たちがモノに対して<strong>『アイデンティティの固定化』という過剰な役割</strong>を負わせている点にあります。『一生モノ』を求める心理の深層には、『移ろいやすく不確かな時代において、確固たる自分であり続けたい』という切実な防衛本能があります。しかし、人間の肉体も、感性も、ライフステージも、決して一生同じではありません。20代の自分に馴染んだモノが、40代、60代の自分にフィットするとは限らない。それなのに『一度買ったら死ぬまで愛さなければならない』という道徳的呪縛を自らに課すから息苦しくなる。モノは『人生の目的』ではなく、あくまで『今の自分を心地よく生かすための媒介』に過ぎないのです。</p>
+      </article>
+
+      <article class="speech-card" data-speaker="yamada">
+        <header class="speech-header">
+          <div class="speech-author">
+            <span class="speech-name">山田 剛</span>
+            <span class="speech-attr">58歳・町工場二代目社長</span>
+          </div>
+          <span class="speech-tag">身体のチューニング</span>
+        </header>
+        <p class="speech-body">……西田さんの言う通りかもしれねえな。さっきはカッカして偉そうなことを言っちまったが、実を言うと俺たち職人だって、道具を神棚に祀って拝んでるわけじゃねえんだよ。どれほど名工が打った高価な鑿（のみ）や鉋（かんな）だって、使い手の仕事や手の癖に合わなきゃ、ただの鉄の塊だ。削って削って、刃が短くなって寿命が来たら、感謝して新しい鋼に打ち直す。つまりな、職人がやってる『手入れ』ってのは、モノに執着することじゃねえんだ。<strong>『今の自分の手の感覚』と『材料の調子』を毎朝すり合わせるための、身体のチューニング</strong>なんだよ。だから道具を大事にするってのは、傷一つつかないように過保護に箱にしまっておくことじゃねえ。使い倒して、今の自分の呼吸とピッタリ合っているかどうかを確かめることだ。その感覚さえあれば、別に何十年も持たなくたっていいんだよ。</p>
+      </article>
+
+      <article class="speech-card" data-speaker="kenta">
+        <header class="speech-header">
+          <div class="speech-author">
+            <span class="speech-name">ケンタ</span>
+            <span class="speech-attr">38歳・システムエンジニア</span>
+          </div>
+          <span class="speech-tag">コストから主観的ROIへ</span>
+        </header>
+        <p class="speech-body">山田さんのその言葉には、エンジニアとしても深く納得させられます。私が今まで計算していたTCO（総所有コスト）の前提が、根本から覆されました。私は『道具を維持するためのメンテナンス時間』を単なる『金銭的・時間的コスト＝マイナス要素』として機械的に処理していました。しかし山田さんの仰る通り、手入れをする時間そのものが『精神の調律や自己対話』というリターンを生み出しているなら、それはもはや費用ではなく<strong>『投資』であり『体験の果実』</strong>です。逆に言えば、手入れをする行為自体が義務や苦痛になり、ただ減価償却の元を取るためだけに維持している高額品は、まさにサンクコストに縛られた最悪の不良資産です。つまり問われているのは、『モノが物理的に一生もつか』ではなく、『自分がその手入れの時間を愛せるか』という主体的適合性ですね。</p>
+      </article>
+
+      <article class="speech-card" data-speaker="sato">
+        <header class="speech-header">
+          <div class="speech-author">
+            <span class="speech-name">佐藤 恵美</span>
+            <span class="speech-attr">42歳・2児の母</span>
+          </div>
+          <span class="speech-tag">コアとシェルの線引き</span>
+        </header>
+        <p class="speech-body">山田さんとケンタさんのお話を聞いて、目の前の霧がスーッと晴れていくような気がしました！ そうか、私たちは『全部を一生モノにするか、それとも全部を使い捨てにするか』という極端な二者択一に自分で自分を縛り付けていただけなんですね。家庭の暮らしを冷静に見渡してみると、毎日の朝食で使うマグカップやお気に入りのエプロンみたいに、手洗いで大切に扱うこと自体が忙しい日常のホッとする癒やしになる<strong>『愛着のコア』</strong>がある一方で、子どもの上履きや成長期の服、急な来客用の消耗品みたいに、割り切って循環させるべき<strong>『身軽なシェル』</strong>もある。その二つをきっちり切り分けて、自分と家族の今の生活リズムに素直になればいいんだって思えました。全部に完璧な愛着を持とうとするから家事が破綻するし、全部を安物で済ませるから心が荒むのよね。自分のキャパシティに合った線引きこそが大切なんだわ。</p>
+      </article>
+
+      <article class="speech-card" data-speaker="ayaka">
+        <header class="speech-header">
+          <div class="speech-author">
+            <span class="speech-name">アヤカ</span>
+            <span class="speech-attr">24歳・アパレルEC SNS担当</span>
+          </div>
+          <span class="speech-tag">拘束からの解放</span>
+        </header>
+        <p class="speech-body">うわー、恵美さんそれめっちゃ分かります！ 私、自分がなんであんなに『一生モノ』に反発してたのか、その本当の理由がやっと分かりました。高価なブランド品を持つこと自体が嫌だったんじゃなくて、『これを買ったら一生浮気しちゃダメ、ずっと同じキャラでいなさい』って自分の可能性や自由を縛られるのが怖かったんだと思います。でも、トレンドで遊ぶ枠と、本当に大切にするお守りみたいな枠を分けるなら全然アリだし、むしろ最高じゃないですか！ 例えば、ベーシックなジュエリーや上質な腕時計は山田さんが言うみたいに手入れして自分の相棒にしつつ、季節のトップスや流行りの小物はプチプラで身軽に楽しむ。それって全然矛盾してないし、今の時代に一番合ってる賢い楽しみ方ですよね。手入れするのも、自分の気分が上がるなら『自分磨きの推し活』みたいな感覚でワクワク楽しめそうです！</p>
+      </article>
+
+      <article class="speech-card" data-speaker="yuki">
+        <header class="speech-header">
+          <div class="speech-author">
+            <span class="speech-name">ユウキ</span>
+            <span class="speech-attr">19歳・大学1年生</span>
+          </div>
+          <span class="speech-tag">自分の感覚への回帰</span>
+        </header>
+        <p class="speech-body">西田さんや山田さん、皆さんの言葉を聞いていて、胸のつかえがスッと取れました……。僕が一番怖かったのは、買い物で損することや失敗すること以上に、<strong>『自分の生活の軸が分からないこと』</strong>だったんだと気づきました。『一生モノを買わなきゃ一人前じゃない』という世間の空気や、『持たない暮らしが正義だ』という情報に振り回されて、自分がそのモノとどんな時間を過ごしたいのかを完全に置き去りにしていたんですね。山田さんの『手入れは今の自分の感覚を確かめる儀式』という言葉が深く刺さりました。高価かどうかや一生もつかどうかじゃなくて、日々の手入れを『面倒くさい』じゃなく『楽しい』と感じられるモノを、自分の身の丈に合わせて一つずつ見つけていけばいいんだって思えたら、なんだか新生活の買い物や暮らしがすごく楽しみになってきました……！</p>
+      </article>
+    </div>
+
+    <div class="moderator-bridge">
+      <span class="moderator-bridge-title">編集部メモ：二項対立が溶けた瞬間</span>
+      <p>職人が明かした「手入れは執着ではなく、身体感覚のチューニング」という本音、エンジニアによる「手入れ＝体験価値のリターン」という再定義、そして主婦の生活感覚から生まれた「コアとシェル」の境界線。対立していた6人の視点が、ひとつの現実的なモデルへと結びつき始めました。</p>
+    </div>
+  </section>
+
+  <!-- Theme 4 -->
+  <section id="theme-4" class="section-block">
+    <div class="section-header">
+      <p class="kicker">THEME 04 <span class="kicker-jp">・合意とこれからの所有美学</span></p>
+      <h2 class="section-title">「身体共鳴のコア」と「循環のシェル」をデザインする</h2>
+    </div>
+
+    <div class="question-prompt">
+      <div class="prompt-meta">
+        <span class="prompt-badge">QUESTION 04</span>
+        <span class="prompt-speaker">聞き手（編集部）からの問いかけ</span>
+      </div>
+      <p class="prompt-text">ここまでの対話を通じて、「全部を一生モノにする」のでも「全部を使い捨てる」のでもない新しい道筋が見えてきました。最後に、それぞれの専門性や暮らしの立場から、読者が明日の買い物から実践できる「これからのモノとの付き合い方」を言葉にしていただけますか。</p>
+    </div>
+
+    <div class="dialogue-stream" data-stream>
+      <article class="speech-card" data-speaker="yamada">
+        <header class="speech-header">
+          <div class="speech-author">
+            <span class="speech-name">山田 剛</span>
+            <span class="speech-attr">58歳・町工場二代目社長</span>
+          </div>
+          <span class="speech-tag">一生モノは結果論</span>
+        </header>
+        <p class="speech-body">へっ、みんな話が分かってきたじゃねえか。要するにな、モノってのは『一生持たなきゃいけない重荷』でもなけりゃ、『使い捨てて踏み台にするゴミ』でもねえんだよ。毎日の暮らしの中で、自分の手で油を引いたり、布で拭いたり、刃を研いだりすることが、ちっとも苦にならねえどころか『ふう、今日もいい一日だった』って深呼吸できるようなモノ。そういう身体に馴染む道具が手元に一つか二つありゃ、暮らしの根っこがドシッと据わるんだ。それ以外の、時代の移り変わりや日々の雑事に必要なモンは、アヤカさんや恵美さんの言う通り、風通しよく手軽なヤツを使って、役目が終わったら感謝して次の循環に回せばいい。<strong>一生モノってのは最初から店で買うモンじゃねえ。お前さんが毎日手をかけて使い倒した結果、気がついたら『一生モノになってた』ってのが本当の姿なんだよ。</strong></p>
+      </article>
+
+      <article class="speech-card" data-speaker="kenta">
+        <header class="speech-header">
+          <div class="speech-author">
+            <span class="speech-name">ケンタ</span>
+            <span class="speech-attr">38歳・システムエンジニア</span>
+          </div>
+          <span class="speech-tag">身体共鳴型TCOモデル</span>
+        </header>
+        <p class="speech-body">山田さんの総括、完璧な結論ですね。私たちが到達した最適解は<strong>『身体共鳴型TCOモデル』</strong>と呼ぶべきものです。つまり、モノの取得判断において重要なのは、単なるカタログ価格や物理的耐用年数ではなく、『メンテナンスにかける時間と労力が、自分にとって精神的回復（リターン）として機能するか否か』という主観的な投資収益率です。日々の手入れが苦痛なら、どれほど高級品でも即座に負荷が増大し生活を圧迫する。だからこそ、自分の身体や五感が直接触れ、手入れが喜びになる領域だけを『高密度投資ゾーン（コア）』とし、それ以外の生活インフラは『身軽な可変ゾーン（シェル）』として最新の技術や手頃な製品で柔軟に循環させる。この二層構造を意識的に設計することが、現代における最も合理的で損失のない所有戦略です。</p>
+      </article>
+
+      <article class="speech-card" data-speaker="nishida">
+        <header class="speech-header">
+          <div class="speech-author">
+            <span class="speech-name">西田 涼子</span>
+            <span class="speech-attr">メディアアナリスト</span>
+          </div>
+          <span class="speech-tag">関係性のデザイン</span>
+        </header>
+        <p class="speech-body">消費社会論としても画期的な視点の転換ですね。私たちは『一生モノの呪縛』という固定観念からも、『使い捨てのニヒリズム』という消費の罠からも、同時に抜け出す合意に達しました。提示されたのは、<strong>所有を『固定的な契約』ではなく『動的な関係性のデザイン』として捉え直す生き方</strong>です。モノを最初から一生抱え込む約束として買うのではなく、『今の自分の身体と対話しながら丁寧に付き合う約束』として迎える。そして、自分のライフステージや環境が変わった時には、罪悪感を抱くことなく、リセール市場や地域循環を通じて次の使い手に美しく手渡していく。この『身体的共鳴』と『循環的流動』のしなやかな往復運動こそが、成熟した現代人の生活美学と言えます。</p>
+      </article>
+
+      <article class="speech-card" data-speaker="sato">
+        <header class="speech-header">
+          <div class="speech-author">
+            <span class="speech-name">佐藤 恵美</span>
+            <span class="speech-attr">42歳・2児の母</span>
+          </div>
+          <span class="speech-tag">機嫌のいい家をつくる</span>
+        </header>
+        <p class="speech-body">母親としても、これほど心強くて救われる結論はありません！ これからは、お店で買い物をするときに『一生モノだから買わなきゃ』とか『安いからこれで妥協しよう』って迷うのをやめます。『これは今の私の生活で、ちゃんと愛して手をかけてあげられるか？』と自分に問いかけて、手入れする余裕があるものだけを大切に迎え入れたいと思います。そして、子どもの成長に合わせてどんどんサイズアウトしていくものや、忙しい時期を乗り切るための便利家電や消耗品は、後ろめたさを感じずに手頃なものをフル活用して、最後はフリマや近所にお譲りして気持ちよく循環させる。そうやって暮らしの中で無理のないメリハリをつけることで、家計もしっかり守れるし、何より家族みんなが笑顔で心地よく暮らせる『機嫌のいい家』が作れるんだって、すごく自信が湧いてきました！</p>
+      </article>
+
+      <article class="speech-card" data-speaker="ayaka">
+        <header class="speech-header">
+          <div class="speech-author">
+            <span class="speech-name">アヤカ</span>
+            <span class="speech-attr">24歳・アパレルEC SNS担当</span>
+          </div>
+          <span class="speech-tag">胸を張れるバトンタッチ</span>
+        </header>
+        <p class="speech-body">本当に最高です！ もう『一生モノを持たないと大人じゃない』みたいなプレッシャーにビクビクしなくていいんだって思ったら、めちゃくちゃ心が軽くなりました。これからは、流行の可愛い服や新しいガジェットを試す身軽なワクワク感も全力で楽しみつつ、山田さんや恵美さんが教えてくれたみたいに、毎日つけるシルバーのリングや本革の財布は、自分でオイルを塗ったり磨いたりして、大切に育ててみようと思います。大事にお手入れして使ってきたモノなら、もし何年か後に好みが変わって次の人に譲ることになっても、<strong>『大切に使ってきたからよろしくね』って胸を張ってバトンタッチできる</strong>し、それってすごく素敵なことですよね。新しい自分に出会うためのアップデートと、一つのモノを愛する温もりって、こんなふうに両立できるんだって知れて感動しました！</p>
+      </article>
+
+      <article class="speech-card" data-speaker="yuki">
+        <header class="speech-header">
+          <div class="speech-author">
+            <span class="speech-name">ユウキ</span>
+            <span class="speech-attr">19歳・大学1年生</span>
+          </div>
+          <span class="speech-tag">小さな相棒からの一歩</span>
+        </header>
+        <p class="speech-body">皆さん、本当にありがとうございました……！ 最初に相談した時は、世間の情報に振り回されて『失敗したらどうしよう』と足がすくんでばかりいた僕ですが、自分の部屋とこれからの暮らしにどう向き合えばいいのか、確かな光が見えました。まずは背伸びして高価な一生モノを買い漁るんじゃなくて、新生活で毎日使う<strong>小さな鉄のフライパンを一つ買って、山田さんに教えてもらったみたいに油を馴染ませて、じっくり育ててみよう</strong>と思います。その手入れの時間を『自分の暮らしの呼吸』として愛せるようになったら、少しずつ相棒を増やしていきたいです。そして、今の自分に必要な他の日用品は身軽に選んで、今の大学生としての時間も思いっきり楽しみたいと思います。モノ選びって、自分の生き方を自分で決めることだったんですね。勇気を出して一歩を踏み出してみます！</p>
+      </article>
+    </div>
+
+    <!-- Visual Anchor 2: Two-Layer Structure Schematic -->
+    <div class="diagram-wrap" aria-label="愛着のコアと循環のシェル二層構造図解">
+      <p class="washi-card-label">CONSENSUS MODEL / 6人が辿り着いた合意モデル</p>
+      <h3 class="anchor-title">暮らしを整える「二層構造」と身体共鳴型TCO</h3>
+      <p class="section-subtitle">すべてを一生モノにせず、すべてを使い捨てにもしない。「手入れの時間が自分の調律になるか」という基準で、持ち物を2つの層に設計し分けます。</p>
+
+      <div class="diagram-grid">
+        <div class="layer-panel core-panel">
+          <p class="washi-card-label">INNER LAYER : CORE</p>
+          <h4 class="layer-heading">愛着のコア（高密度投資ゾーン）</h4>
+          <p class="insight-desc">手肌や五感に直接触れ、日々の手入れ（拭く・研ぐ・磨く）そのものが「精神の調律」や深い安らぎというリターンになる少数精鋭の相棒。</p>
+          <ul class="layer-list">
+            <li>例：鉄のフライパン1枚、毎朝のマグカップ、包丁、履き馴染む革靴、肌身離さぬ財布・指輪</li>
+            <li>選び方：価格や肩書きではなく「手入れしている自分を好きになれそうか」で決める</li>
+            <li>付き合い方：最初から一生を誓わず、使い込んだ結果として相棒に育てる</li>
+          </ul>
+        </div>
+
+        <div class="layer-panel shell-panel">
+          <p class="washi-card-label">OUTER LAYER : SHELL</p>
+          <h4 class="layer-heading">循環のシェル（身軽な可変ゾーン）</h4>
+          <p class="insight-desc">成長・引っ越し・トレンド・技術進化に合わせて変化する生活インフラ。無理に所有に縛られず、役割を終えたら罪悪感なく次へ循環させる領域。</p>
+          <ul class="layer-list">
+            <li>例：成長期の子ども服や学用品、季節のトレンド服、最新の時短家電、デジタル端末</li>
+            <li>選び方：機能性・身軽さ・出口（リセールや処分のしやすさ）を最初から織り込む</li>
+            <li>付き合い方：1〜2年など期限を意識し、丁寧に扱って次の使い手へバトンタッチする</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Summary & Next Steps -->
+  <section id="summary" class="section-block">
+    <div class="section-header">
+      <p class="kicker">SUMMARY &amp; NEXT STEP <span class="kicker-jp">・議論の総括と読者への問い</span></p>
+      <h2 class="section-title">座談会から見えた4つの結論と、明日からの4ステップ</h2>
+      <p class="section-subtitle">白熱した対話の末に浮かび上がったのは、「高いか安いか」「長くもつか短いか」というモノのスペックではなく、「そのモノと過ごす時間や手入れを自分が愛せるか」という主体的基準でした。</p>
+    </div>
+
+    <div class="insights-grid">
+      <div class="insight-tile">
+        <span class="insight-num">INSIGHT 01</span>
+        <h3 class="insight-title">一生モノの脱神話化と結果論化</h3>
+        <p class="insight-desc">「一生モノ」とは店頭で大金を払って買う保証書ではなく、日々の手入れを通じて身体に馴染ませた結果「気がつけば一生モノになっていた」という時間の集積。最初から一生を誓う必要はありません。</p>
+      </div>
+
+      <div class="insight-tile">
+        <span class="insight-num">INSIGHT 02</span>
+        <h3 class="insight-title">身体共鳴型TCO（主観的ROI）</h3>
+        <p class="insight-desc">手入れの手間が「心地よい呼吸や調律」になるなら、それはコストではなく投資です。逆に手入れが苦痛な高級品は、生活を圧迫する最大のリスク資産になります。</p>
+      </div>
+
+      <div class="insight-tile">
+        <span class="insight-num">INSIGHT 03</span>
+        <h3 class="insight-title">コアとシェルの二層構造</h3>
+        <p class="insight-desc">五感に触れる少数の「コア」は手入れを楽しみ、変化の速い生活用品「シェル」は身軽に循環させる。二極端を離れ、生活のキャパシティに合った境界線を引きます。</p>
+      </div>
+
+      <div class="insight-tile">
+        <span class="insight-num">INSIGHT 04</span>
+        <h3 class="insight-title">所有から「バトンタッチ」へ</h3>
+        <p class="insight-desc">モノを手放すことは裏切りではなく健全な新陳代謝。普段から丁寧に扱っていたからこそ、ライフステージが変わった時に胸を張って次の使い手へ譲ることができます。</p>
+      </div>
+    </div>
+
+    <h3 class="section-title" style="font-size: var(--subhead-size); margin-bottom: var(--space-sm);">暮らしを見直す具体的な4ステップ</h3>
+    <table class="action-table">
+      <thead>
+        <tr>
+          <th>STEP</th>
+          <th>実践アクション</th>
+          <th>判断の目安</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="step-code">STEP 01</td>
+          <td><strong>身体接触度による棚卸し</strong></td>
+          <td>自宅の持ち物を「毎日触れて心が落ち着くモノ（コア候補）」と「単に機能を満たすモノ（シェル）」に分類してみる。</td>
+        </tr>
+        <tr>
+          <td class="step-code">STEP 02</td>
+          <td><strong>手入れの心地よさテスト</strong></td>
+          <td>高価なモノを買う前に「布拭き、ブラッシング、研ぎなどの手入れをしている自分の姿を見て、心が安らぐか」を自問する。面倒なら見送る。</td>
+        </tr>
+        <tr>
+          <td class="step-code">STEP 03</td>
+          <td><strong>コアは1カテゴリー1点から</strong></td>
+          <td>一気に完璧に揃えようとせず、まずは鉄フライパン1枚、マグカップ1個など、自分の手で育てられる相棒を1つだけ迎え入れる。</td>
+        </tr>
+        <tr>
+          <td class="step-code">STEP 04</td>
+          <td><strong>シェルの出口戦略の明文化</strong></td>
+          <td>シェルに属する品は「1〜2年使ったらリセールや譲渡で手放す」と最初から期限を決め、保管コストと選ぶ疲労を最小化する。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Remaining Structural Questions -->
+    <div style="margin-top: var(--space-xl);">
+      <h3 class="section-title" style="font-size: var(--subhead-size);">今回の議論に残された3つの社会的な問い</h3>
+      <p class="section-subtitle">個人のモノとの向き合い方が見えた一方で、個人の工夫だけでは解決しきれない構造的な課題も浮かび上がりました。</p>
+      <div class="open-questions-list">
+        <div class="open-q-item">
+          <h4>1. 修理・リペアインフラの地域的衰退</h4>
+          <p>個人がモノを直しながら使いたいと願っても、街の靴修理店、金物屋、仕立て直し店など、手を差し伸べてくれる職人インフラが減少している現状にどう向き合うべきか。</p>
+        </div>
+        <div class="open-q-item">
+          <h4>2. リセール市場の過熱と投機化</h4>
+          <p>「循環」が肯定される一方で、限定品や名品の買い占め・高額転売が横行し、本当に愛着を持って使いたい人の手に届きにくくなる不公正をどう是正するか。</p>
+        </div>
+        <div class="open-q-item">
+          <h4>3. デジタルプロダクトにおける「一生モノ」の不在</h4>
+          <p>OSのサポート終了やバッテリー劣化により、筐体がどれほど頑丈でも数年で陳腐化してしまうスマートフォンやPCと、人間はどのような距離感で付き合うべきか。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Reflection & Next Step -->
+    <div class="next-step-panel" id="self-check">
+      <p class="kicker">NEXT STEP FOR READERS <span class="kicker-jp">・読者のための仕分けワーク</span></p>
+      <h3 class="section-title" style="font-size: var(--headline-size); margin-bottom: var(--space-xs);">あなたの身の回りの「あのモノ」は、コアですか？ シェルですか？</h3>
+      <p class="section-subtitle">気になるアイテムを選ぶか名前を入力して、座談会で生まれた3つの基準にチェックを入れてみてください。今のあなたの暮らしに合った付き合い方が判定されます。</p>
+
+      <div class="preset-row" aria-label="よく迷うアイテムの例">
+        <button type="button" class="btn btn-sm" onclick="loadCheckPreset('毎日使う鉄のフライパン', true, true, true)">鉄のフライパン</button>
+        <button type="button" class="btn btn-sm" onclick="loadCheckPreset('毎朝のマグカップ', true, true, true)">毎朝のマグカップ</button>
+        <button type="button" class="btn btn-sm" onclick="loadCheckPreset('今シーズンの流行コート', false, false, false)">流行のコート</button>
+        <button type="button" class="btn btn-sm" onclick="loadCheckPreset('子どものサイズアウトする靴', false, false, false)">子どもの靴</button>
+        <button type="button" class="btn btn-sm" onclick="loadCheckPreset('仕事用の高価な革靴', true, false, true)">仕事用の革靴</button>
+        <button type="button" class="btn btn-sm" onclick="loadCheckPreset('スマートフォン', true, false, false)">スマートフォン</button>
+      </div>
+
+      <div class="check-form-grid">
+        <div>
+          <div class="field-group">
+            <label class="field-label" for="item-name-input">検討したいアイテム名</label>
+            <input type="text" id="item-name-input" class="text-input" value="毎日使う鉄のフライパン" oninput="evaluateItem()">
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">3つの判断基準（当てはまるものにチェック）</span>
+            <div class="criteria-list">
+              <label class="criteria-item" for="crit-touch">
+                <input type="checkbox" id="crit-touch" checked onchange="evaluateItem()">
+                <span><strong>身体・五感との接点：</strong>ほぼ毎日、自分の手肌や口元に直接触れ、使うたびに心地よさを感じる</span>
+              </label>
+              <label class="criteria-item" for="crit-care">
+                <input type="checkbox" id="crit-care" checked onchange="evaluateItem()">
+                <span><strong>手入れの心地よさテスト：</strong>油を馴染ませる・拭く・磨く姿を想像したとき、面倒より「落ち着き・楽しみ」が勝る</span>
+              </label>
+              <label class="criteria-item" for="crit-fit">
+                <input type="checkbox" id="crit-fit" checked onchange="evaluateItem()">
+                <span><strong>変化への耐性：</strong>3〜5年後、引っ越しやライフステージの変化があっても役割が変わりにくい</span>
+              </label>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary" onclick="addToShelf()">この仕分けを下の棚にメモする</button>
+        </div>
+
+        <div>
+          <div class="result-panel" id="check-result-panel" aria-live="polite">
+            <p class="result-kicker" id="result-kicker">判定結果：愛着のコア候補</p>
+            <h4 class="result-title" id="result-title">「毎日使う鉄のフライパン」は、育てて付き合う相棒に</h4>
+            <p class="result-body" id="result-body">身体に近く、手入れの時間そのものが日々の呼吸を整えるリターンになりやすいアイテムです。最初から「一生使うぞ」と肩肘を張らず、まずは1点迎えて、今の自分のペースで油や手触りを育ててみましょう。</p>
+            <p class="washi-card-label" style="margin-bottom: 0;" id="result-advice">推奨アクション：まずは1カテゴリー1アイテムから試す</p>
+          </div>
+
+          <div class="saved-shelf">
+            <p class="washi-card-label">YOUR TWO-LAYER SHELF / あなたの仮仕分け棚</p>
+            <div class="shelf-columns">
+              <div class="shelf-box">
+                <h5>愛着のコア（育てる棚）</h5>
+                <div class="shelf-tags" id="shelf-core-tags">
+                  <span class="shelf-tag">毎朝のマグカップ</span>
+                </div>
+              </div>
+              <div class="shelf-box">
+                <h5>循環のシェル（回す棚）</h5>
+                <div class="shelf-tags" id="shelf-shell-tags">
+                  <span class="shelf-tag">流行のコート</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Reflective Questions for the Reader -->
+      <div class="reader-questions">
+        <p class="washi-card-label" style="margin-bottom: var(--space-xs);">QUESTIONS TO TAKE WITH YOU</p>
+        <h4 class="washi-card-title" style="margin-bottom: var(--space-xs);">最後に、あなた自身へ3つの問いかけ</h4>
+        <ol>
+          <li>いま自宅にある持ち物の中で、「手入れをしている時間そのものが好きだ」と思えるモノはいくつありますか？</li>
+          <li>反対に、「高かったから」「もったいないから」という理由だけで場所を取り続けている“義務の一生モノ”はありませんか？</li>
+          <li>次に何かひとつ買い替えるとき、まずは「コア（1つだけ育てる相棒）」と「シェル（期限を決めて手放す道具）」のどちらとして迎えますか？</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <footer class="article-footer">
+    <span>特別座談会：「一生モノ」か「買い替え」か——モノと暮らしのちょうどいい関係</span>
+    <span>構成・編集：編集部</span>
+  </footer>
+
+</div>
+
+<script>
+// Speaker trajectory summaries (backtick template literals per defensive JS rules)
+const speakerTrajectories = {
+  yuki: {
+    name: `ユウキ（19歳・大学生）`,
+    arc: `情報に怯えて選べない状態から、「小さな鉄フライパン1つを自分の呼吸として育ててみる」という等身大の一歩へ。`
+  },
+  sato: {
+    name: `佐藤 恵美（42歳・2児の母）`,
+    arc: `高級テーブルでの挫折と安物買いの消耗から、「愛着のコア」と「身軽なシェル」を切り分ける生活の知恵へ。`
+  },
+  ayaka: {
+    name: `アヤカ（24歳・アパレルEC）`,
+    arc: `「キャラを固定される恐れ」による一生モノ拒絶から、流行の更新と「胸を張れるバトンタッチ」の両立へ。`
+  },
+  kenta: {
+    name: `ケンタ（38歳・エンジニア）`,
+    arc: `手入れを単なる時間コストとみなす計算から、精神の調律をリターンに含む「身体共鳴型TCO」の定義へ。`
+  },
+  yamada: {
+    name: `山田 剛（58歳・職人）`,
+    arc: `使い捨てへの怒りから、「手入れとは執着ではなく毎朝の身体のチューニングであり、一生モノは結果論」という本音へ。`
+  },
+  nishida: {
+    name: `西田 涼子（メディアアナリスト）`,
+    arc: `消費社会の構造批判から、所有を「固定的な契約」でなく「動的な関係性のデザイン」と捉え直す視点へ。`
+  }
+};
+
+function selectSpeaker(speakerId) {
+  const cards = document.querySelectorAll('.persona-card');
+  const streams = document.querySelectorAll('[data-stream]');
+  const speechCards = document.querySelectorAll('.speech-card');
+  const statusEl = document.getElementById('roster-status');
+  const bannerEl = document.getElementById('focus-banner');
+  const bannerNameEl = document.getElementById('focus-speaker-name');
+  const bannerArcEl = document.getElementById('focus-speaker-arc');
+
+  // Toggle off if clicking the already selected speaker
+  const currentSelected = document.querySelector('.persona-card.is-selected');
+  if (speakerId !== 'all' && currentSelected && currentSelected.getAttribute('data-card-speaker') === speakerId) {
+    speakerId = 'all';
+  }
+
+  cards.forEach(function(card) {
+    if (card.getAttribute('data-card-speaker') === speakerId) {
+      card.classList.add('is-selected');
+    } else {
+      card.classList.remove('is-selected');
+    }
+  });
+
+  if (speakerId === 'all') {
+    streams.forEach(function(stream) { stream.classList.remove('is-filtered'); });
+    speechCards.forEach(function(sc) { sc.classList.remove('is-highlighted'); });
+    if (statusEl) statusEl.textContent = `現在：全員の発言を通常表示中`;
+    if (bannerEl) bannerEl.classList.remove('is-visible');
+    return;
+  }
+
+  streams.forEach(function(stream) { stream.classList.add('is-filtered'); });
+  speechCards.forEach(function(sc) {
+    if (sc.getAttribute('data-speaker') === speakerId) {
+      sc.classList.add('is-highlighted');
+    } else {
+      sc.classList.remove('is-highlighted');
+    }
+  });
+
+  const info = speakerTrajectories[speakerId];
+  if (info) {
+    if (statusEl) statusEl.textContent = `強調中：${info.name}の軌跡`;
+    if (bannerNameEl) bannerNameEl.textContent = info.name;
+    if (bannerArcEl) bannerArcEl.textContent = info.arc;
+    if (bannerEl) bannerEl.classList.add('is-visible');
+  }
+}
+
+// 20-year TCO scenario data grounded in Kenta's discussion numbers
+const tcoScenarios = {
+  cheap: {
+    tag: `SCENARIO A / 毎年買い替え`,
+    purchaseLabel: `100,000円（5千円 × 20年）`,
+    purchaseWidth: `55%`,
+    maintLabel: `0円`,
+    maintWidth: `0%`,
+    frictionLabel: `高い（毎年の選定・廃棄＋足腰負担）`,
+    frictionWidth: `85%`,
+    totalCost: `実質支出 10万円＋見えない消耗`,
+    desc: `初期費用は最小限ですが、20年間毎年買い替えれば累計10万円。毎回探す時間、廃棄の手間、安価な靴底による身体疲労が見えないコストとして積み上がります。`
+  },
+  blind: {
+    tag: `SCENARIO B / 義務感の一生モノ`,
+    purchaseLabel: `100,000円（初期投資）`,
+    purchaseWidth: `55%`,
+    maintLabel: `60,000円以上（修理1.5万円×数回＋用品）`,
+    maintWidth: `40%`,
+    frictionLabel: `非常に高い（義務の手入れ＋死蔵リスク）`,
+    frictionWidth: `92%`,
+    totalCost: `累計 16万円超＋サンクコストの罠`,
+    desc: `初期10万円に加え、数回のオールソール交換（1回1万5千円以上）や専用クリーム代がかかります。手入れが苦痛になると履かなくなり、高いだけの不良資産に陥ります。`
+  },
+  fit: {
+    tag: `SCENARIO C / 身体共鳴型フィット`,
+    purchaseLabel: `100,000円（身体に合う1足）`,
+    purchaseWidth: `55%`,
+    maintLabel: `60,000円（修理・ケアを投資として享受）`,
+    maintWidth: `40%`,
+    frictionLabel: `低い（手入れ＝精神の調律リターン）`,
+    frictionWidth: `18%`,
+    totalCost: `支出は同じ16万円でも、満足度が最大`,
+    desc: `金銭支出はシナリオBと同じでも、靴磨きの時間そのものが「自分の呼吸を整える心地よい儀式」として機能するため、時間コストがプラスの体験価値に反転します。`
+  }
+};
+
+function setTcoScenario(key) {
+  const data = tcoScenarios[key];
+  if (!data) return;
+
+  const btns = document.querySelectorAll('.scenario-btn');
+  btns.forEach(function(btn) {
+    if (btn.getAttribute('data-scenario') === key) {
+      btn.classList.add('is-active');
+    } else {
+      btn.classList.remove('is-active');
+    }
+  });
+
+  const elPurchaseVal = document.getElementById('tco-val-purchase');
+  const elPurchaseBar = document.getElementById('tco-bar-purchase');
+  const elMaintVal = document.getElementById('tco-val-maint');
+  const elMaintBar = document.getElementById('tco-bar-maint');
+  const elFrictionVal = document.getElementById('tco-val-friction');
+  const elFrictionBar = document.getElementById('tco-bar-friction');
+  const elTag = document.getElementById('tco-summary-tag');
+  const elTotal = document.getElementById('tco-total-cost');
+  const elDesc = document.getElementById('tco-summary-desc');
+
+  if (elPurchaseVal) elPurchaseVal.textContent = data.purchaseLabel;
+  if (elPurchaseBar) elPurchaseBar.style.width = data.purchaseWidth;
+  if (elMaintVal) elMaintVal.textContent = data.maintLabel;
+  if (elMaintBar) elMaintBar.style.width = data.maintWidth;
+  if (elFrictionVal) elFrictionVal.textContent = data.frictionLabel;
+  if (elFrictionBar) elFrictionBar.style.width = data.frictionWidth;
+  if (elTag) elTag.textContent = data.tag;
+  if (elTotal) elTotal.textContent = data.totalCost;
+  if (elDesc) elDesc.textContent = data.desc;
+}
+
+// Self-check classifier logic
+let lastClassification = `core`;
+
+function loadCheckPreset(name, touch, care, fit) {
+  const nameInput = document.getElementById('item-name-input');
+  const critTouch = document.getElementById('crit-touch');
+  const critCare = document.getElementById('crit-care');
+  const critFit = document.getElementById('crit-fit');
+
+  if (nameInput) nameInput.value = name;
+  if (critTouch) critTouch.checked = touch;
+  if (critCare) critCare.checked = care;
+  if (critFit) critFit.checked = fit;
+
+  evaluateItem();
+}
+
+function evaluateItem() {
+  const nameInput = document.getElementById('item-name-input');
+  const critTouch = document.getElementById('crit-touch');
+  const critCare = document.getElementById('crit-care');
+  const critFit = document.getElementById('crit-fit');
+
+  const panel = document.getElementById('check-result-panel');
+  const kicker = document.getElementById('result-kicker');
+  const title = document.getElementById('result-title');
+  const body = document.getElementById('result-body');
+  const advice = document.getElementById('result-advice');
+
+  if (!panel || !kicker || !title || !body || !advice) return;
+
+  const rawName = nameInput ? nameInput.value.trim() : ``;
+  const itemName = rawName.length > 0 ? rawName : `このアイテム`;
+  const hasTouch = critTouch ? critTouch.checked : false;
+  const hasCare = critCare ? critCare.checked : false;
+  const hasFit = critFit ? critFit.checked : false;
+
+  panel.classList.remove('is-shell', 'is-reconsider');
+
+  if (hasCare && hasTouch) {
+    lastClassification = `core`;
+    kicker.textContent = `判定結果：愛着のコア候補`;
+    title.textContent = `「${itemName}」は、育てて付き合う相棒に`;
+    body.textContent = `身体に近く、手入れの時間そのものが日々の呼吸を整えるリターンになりやすいアイテムです。最初から「一生使うぞ」と肩肘を張らず、今の自分のペースで手触りを育ててみましょう。`;
+    advice.textContent = `推奨アクション：まずは1カテゴリー1アイテムから迎え入れる`;
+  } else if (hasTouch && !hasCare && hasFit) {
+    lastClassification = `reconsider`;
+    panel.classList.add('is-reconsider');
+    kicker.textContent = `判定結果：買い方・素材の見直し推奨`;
+    title.textContent = `「${itemName}」を無理に高級品にしない方が安心`;
+    body.textContent = `毎日触れるものですが、手入れに心の安らぎを感じにくい場合、高価な「一生モノ」を買うと維持の義務感が重荷になります。メンテナンスが楽な現代素材を選ぶか、手軽な循環枠として割り切るのが賢明です。`;
+    advice.textContent = `推奨アクション：手入れが負担なら「見送る」か「扱いやすい素材」へ`;
+  } else {
+    lastClassification = `shell`;
+    panel.classList.add('is-shell');
+    kicker.textContent = `判定結果：循環のシェル候補`;
+    title.textContent = `「${itemName}」は、罪悪感なく身軽に回す枠へ`;
+    body.textContent = `ライフステージや技術の進化、気分の移り変わりに合わせて柔軟に入れ替えるべき領域です。最初から「1〜2年で次の人へ譲る、あるいは入れ替える」と出口を決めておくと、保管の負担や選ぶ疲れが消えます。`;
+    advice.textContent = `推奨アクション：使用期限と出口（リセール・譲渡）を決めておく`;
+  }
+}
+
+function addToShelf() {
+  const nameInput = document.getElementById('item-name-input');
+  const coreContainer = document.getElementById('shelf-core-tags');
+  const shellContainer = document.getElementById('shelf-shell-tags');
+  if (!nameInput || !coreContainer || !shellContainer) return;
+
+  const rawName = nameInput.value.trim();
+  if (!rawName) return;
+
+  const targetContainer = lastClassification === `core` ? coreContainer : shellContainer;
+
+  // Avoid duplicate tag text in same shelf
+  const existing = targetContainer.querySelectorAll('.shelf-tag');
+  for (let i = 0; i < existing.length; i++) {
+    if (existing[i].textContent === rawName) return;
+  }
+
+  const tag = document.createElement('span');
+  tag.className = `shelf-tag`;
+  tag.textContent = rawName;
+  targetContainer.appendChild(tag);
+}
+</script>
+</body>
+</html>
