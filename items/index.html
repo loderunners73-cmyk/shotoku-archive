@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>暮らしのアイテム比較ラボ｜公式議論アーカイブ</title>
+  <meta name="description" content="注目の商品や暮らしのアイテムを、スペック・レビュー傾向・競合比較をもとに多種多様な視点から情報共有＆比較検証する専用アーカイブ（制作・運営：ニャービス）。">
+  <style>
+    :root {
+      --bg: #f4f8f5;
+      --surface: #ffffff;
+      --surface-soft: #e6f0ea;
+      --border: #cfe0d6;
+      --text: #1c2e26;
+      --text-muted: #50665b;
+      --accent: #2f6b53;
+      --accent-dark: #1f4f3c;
+      --teal: #3b829e;
+      --teal-dark: #2c657c;
+      --warm: #d97736;
+      --warm-dark: #b95f23;
+      --shadow: 0 8px 24px rgba(28, 46, 38, 0.08);
+      --radius: 14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .site-header {
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+
+    .site-header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .brand__icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      background: var(--surface-soft);
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-link:hover {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    .nav-link--accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .nav-link--accent:hover {
+      background: var(--accent-dark);
+      color: #fff;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 2.2rem 0 2.4rem;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.85rem;
+    }
+
+    .back-link:hover {
+      color: var(--accent-dark);
+      text-decoration: underline;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-banner {
+      width: 100%;
+      aspect-ratio: 16 / 4.6;
+      min-height: 170px;
+      max-height: 290px;
+      object-fit: cover;
+      object-position: center 50%;
+      display: block;
+      background: linear-gradient(135deg, #1b4332 0%, #2f6b53 55%, #4a8f72 100%);
+    }
+
+    .hero-banner--graphic {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.2rem 1.8rem;
+      background:
+        radial-gradient(circle at 18% 25%, rgba(255, 255, 255, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 84% 78%, rgba(217, 119, 54, 0.22) 0%, transparent 48%),
+        linear-gradient(135deg, #173a2c 0%, #275c47 52%, #3a7d63 100%);
+      color: #fff;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-banner--graphic::after {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    .hero-graphic-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-graphic-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    .hero-graphic-heading {
+      font-size: clamp(1.45rem, 3vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      line-height: 1.25;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .hero-graphic-sub {
+      font-size: clamp(0.84rem, 1.3vw, 0.98rem);
+      color: rgba(255, 255, 255, 0.9);
+      letter-spacing: 0.03em;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(1.5rem, 2.5vw, 2.15rem);
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .hero-content {
+      padding: 1.8rem 2rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      background: var(--surface-soft);
+      color: var(--accent-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-lead {
+      margin: 0;
+      color: var(--text-muted);
+      max-width: 72ch;
+      font-size: 0.98rem;
+    }
+
+    .hero-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.1rem 0 0.2rem;
+    }
+
+    .hero-point {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      background: #f0f7f3;
+      border: 1px solid var(--border);
+      padding: 0.22rem 0.7rem;
+      border-radius: 8px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 0.2rem;
+    }
+
+    /* Section */
+    .section {
+      padding: 0.6rem 0 3.6rem;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.35rem;
+      color: var(--text);
+    }
+
+    .section-sub {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Topic Grid */
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr));
+      gap: 1.5rem;
+    }
+
+    .topic-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .topic-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(28, 46, 38, 0.12);
+    }
+
+    .topic-card__thumb {
+      display: block;
+      aspect-ratio: 16 / 9;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+
+    .topic-card__thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s;
+    }
+
+    .topic-card:hover .topic-card__thumb img {
+      transform: scale(1.03);
+    }
+
+    .topic-card__body {
+      padding: 1.2rem 1.25rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .topic-card__date {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .topic-card__title {
+      margin: 0 0 0.65rem;
+      font-size: 1.08rem;
+      line-height: 1.48;
+      color: var(--text);
+    }
+
+    .topic-card__title a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .topic-card__summary {
+      margin: 0 0 1.15rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.68;
+      flex: 1;
+    }
+
+    .topic-card__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      margin-top: auto;
+    }
+
+    .card-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .card-btn--primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .card-btn--primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .card-btn--yt {
+      background: var(--surface-soft);
+      color: var(--accent-dark);
+      border: 1px solid var(--border);
+    }
+
+    .card-btn--yt:hover {
+      background: var(--warm);
+      color: #fff;
+      border-color: var(--warm);
+    }
+
+    .more-wrap {
+      margin-top: 2rem;
+      text-align: center;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 2.6rem 1.8rem;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .empty-state__title {
+      margin: 0 0 0.6rem;
+      font-size: 1.12rem;
+      color: var(--text);
+    }
+
+    .empty-state__text {
+      margin: 0 auto 1.4rem;
+      max-width: 58ch;
+      font-size: 0.93rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.68rem 1.3rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: transform 0.15s, background 0.2s, color 0.2s;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn--primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn--primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn--secondary {
+      background: var(--surface);
+      color: var(--accent-dark);
+      border: 1.5px solid var(--accent);
+    }
+
+    .btn--secondary:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--surface-soft);
+      border-top: 1px solid var(--border);
+      padding: 1.8rem 0;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .site-footer__inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-dark);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .hero-content { padding: 1.4rem 1.3rem 1.6rem; }
+      .hero-banner--graphic { padding: 1.8rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="./index.html">
+        <!-- ITEMS_BRAND_ICON --><img class="brand__icon" src="../images/icon.jpg" alt="暮らしのアイテム比較ラボ アイコン"><!-- /ITEMS_BRAND_ICON -->
+        <span>暮らしのアイテム比較ラボ</span>
+      </a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a class="nav-link" href="../index.html">総合トップ</a>
+        <a class="nav-link" href="./topics/topic_index.html">比較アーカイブ一覧</a>
+        <a class="nav-link" href="../radio/index.html">知恵と二択のAIラジオ</a>
+        <a class="nav-link" href="../news/index.html">ニュース深掘りアーカイブ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <a class="back-link" href="../index.html">← 総合トップへ戻る</a>
+        <div class="hero-card">
+          <!-- ITEMS_HERO_BANNER -->
+          <div class="hero-banner hero-banner--graphic" role="img" aria-label="暮らしのアイテム比較ラボ バナー">
+            <div class="hero-graphic-inner">
+              <span class="hero-graphic-eyebrow">LIFESTYLE ITEM LAB</span>
+              <span class="hero-graphic-heading">暮らしのアイテム比較ラボ</span>
+              <span class="hero-graphic-sub">多視点の情報共有と競合比較で、後悔しないモノ選び</span>
+            </div>
+          </div>
+          <!-- /ITEMS_HERO_BANNER -->
+          <div class="hero-content">
+            <span class="hero-badge">商品分析・競合比較専用ページ</span>
+            <h1 class="hero-title">暮らしのアイテム比較ラボ</h1>
+            <p class="hero-lead">
+              話題の家電・日用品・ガジェットなど「買う前にちょっと迷うアイテム」を、公式スペック・実売価格・購入者レビュー傾向・競合比較をもとに6つの異なる視点から情報共有＆徹底検証する専用アーカイブです。相手の価値観を否定せず「自分の基準に置き換えるとどう見えるか」を重ね合わせ、あなたに合う選び方をお届けします。
+            </p>
+            <div class="hero-points">
+              <span class="hero-point">スペック＆実売・維持費を整理</span>
+              <span class="hero-point">★4〜5と★1〜2の本音レビュー検証</span>
+              <span class="hero-point">類似・競合モデルとの徹底比較</span>
+              <span class="hero-point">タイプ別の選び方・購入前チェック</span>
+            </div>
+            <div class="hero-actions">
+              <a class="btn btn--primary" href="./topics/topic_index.html">比較アーカイブ一覧を見る</a>
+              <a class="btn btn--secondary" href="../index.html">総合ポータルへ戻る</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="items-list-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="items-list-heading">最新のアイテム比較アーカイブ</h2>
+          <p class="section-sub"><!-- ITEMS_SECTION_SUB -->公開準備中<!-- /ITEMS_SECTION_SUB --></p>
+        </div>
+
+        <div class="topic-grid">
+          <div class="empty-state">
+            <h3 class="empty-state__title">現在、最初のアイテム比較レポートを準備しています</h3>
+            <p class="empty-state__text">
+              注目商品のスペック・レビュー傾向・競合比較レポートが公開され次第、こちらに順次掲載されます。日常の二択やニュース深掘りもあわせてお楽しみください。
+            </p>
+            <a class="btn btn--secondary" href="../radio/index.html">知恵と二択のAIラジオを見る →</a>
+          </div>
+        </div>
+
+        <!-- ITEMS_MORE_WRAP --><!-- /ITEMS_MORE_WRAP -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>© 2026 暮らしのアイテム比較ラボ / 制作・運営：ニャービス</div>
+      <div class="footer-links">
+        <a href="../index.html">総合トップ</a>
+        <a href="./topics/topic_index.html">比較アーカイブ一覧</a>
+        <a href="../radio/index.html">知恵と二択のAIラジオ</a>
+        <a href="../news/index.html">ニュース深掘りアーカイブ</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
