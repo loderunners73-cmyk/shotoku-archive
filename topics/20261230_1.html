@@ -1,0 +1,2714 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="briefing">
+<title>都心駅近 vs 郊外広々 — 本当に後悔しない「暮らしの設計図」</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Briefing core palette + architectural amber-gold accent */
+  --background: #faf9f5;
+  --surface-container-low: #ffffff;
+  --surface-container: #f1efe8;
+  --surface-container-high: #e6e2d6;
+
+  --on-surface: #17181a;
+  --on-surface-variant: #56585c;
+
+  --outline: #17181a;
+  --outline-variant: #dedad0;
+
+  --primary: #17181a;
+  --on-primary: #faf9f5;
+  --primary-container: #e8a838;
+  --on-primary-container: #17181a;
+  --secondary: #1f4e5f;
+  --tertiary: #785008;
+  --error: #b42318;
+  --on-error: #ffffff;
+
+  /* Accent tints for participant differentiation & soft badges */
+  --tint-amber: #f7ecd4;
+  --tint-petrol: #e8eff2;
+  --tint-pine: #e7f0eb;
+  --tint-clay: #f5eae6;
+  --tint-stone: #ece9e0;
+  --border-control: #c8c4b8;
+
+  /* Data series */
+  --data-1: #1f4e5f;
+  --data-2: #e8a838;
+  --data-3: #2b6e52;
+  --data-4: #b84a39;
+  --data-context: #c4bfb2;
+
+  /* Typography */
+  --font-headline: 'Noto Serif JP', 'Source Serif 4', serif;
+  --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+  --font-label: 'Geist Mono', 'Noto Sans JP', monospace;
+
+  /* Shape */
+  --rounded: 0.25rem;
+  --rounded-lg: 0.375rem;
+  --rounded-full: 0.25rem;
+
+  /* Style effects */
+  --section-rule: 1.5px solid var(--outline);
+  --card-border: 1px solid var(--outline-variant);
+  --subtle-rule: 1px solid var(--outline-variant);
+  --badge-radius: 2px;
+  --heading-tracking: -0.02em;
+  --label-tracking: 0.08em;
+
+  /* 2. Shared semantic & focus tokens */
+  --positive: #2b6e52;
+  --warning: #785008;
+  --focus: #1f4e5f;
+
+  /* Narrative type scale */
+  --display-size: clamp(2.125rem, 1.35rem + 3.2vw, 3.5rem);
+  --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.125rem);
+  --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+  --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 5.5rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; margin: 0; padding: 0; }
+header { position: static !important; }
+
+body {
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+}
+.page-shell * { min-width: 0; }
+
+/* Dossier section bars */
+.dossier-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-bottom: var(--section-rule);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.dossier-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.dossier-pill {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--badge-radius);
+  line-height: 1.2;
+}
+
+.dossier-pill-jp {
+  letter-spacing: 0.02em;
+  text-transform: none;
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+
+.dossier-meta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  letter-spacing: 0.04em;
+}
+
+/* Header & Title Block */
+.hero-header {
+  margin-bottom: var(--space-2xl);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--display-size);
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.15;
+  color: var(--on-surface);
+  margin: 0 0 var(--space-md) 0;
+}
+
+.title-accent {
+  color: var(--secondary);
+  display: block;
+  font-size: clamp(1.375rem, 1rem + 1.4vw, 2rem);
+  font-weight: 600;
+  margin-top: var(--space-xs);
+}
+
+.standfirst {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  line-height: 1.55;
+  color: var(--secondary);
+  margin: 0 0 var(--space-lg) 0;
+  max-width: 58ch;
+}
+
+.editorial-intro {
+  background: var(--surface-container);
+  border-top: var(--section-rule);
+  padding: var(--space-md) var(--space-lg);
+  font-size: var(--body-size);
+  color: var(--on-surface);
+}
+
+.editorial-intro-label {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--label-size);
+  color: var(--tertiary);
+  margin-bottom: var(--space-xs);
+}
+
+.editorial-intro p {
+  margin: 0;
+  max-width: 65ch;
+}
+
+.hero-diagram-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+}
+
+.diagram-caption {
+  margin-top: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: var(--subtle-rule);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  line-height: 1.5;
+}
+
+/* Quick Navigation Bar */
+.chapter-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding: var(--space-md) 0;
+  border-top: var(--subtle-rule);
+  border-bottom: var(--subtle-rule);
+  margin-bottom: var(--space-2xl);
+}
+
+.chapter-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  color: var(--on-surface);
+  text-decoration: none;
+  font-size: var(--label-size);
+  font-weight: 600;
+  min-height: 44px;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.chapter-link:hover {
+  background: var(--surface-container);
+  border-color: var(--outline);
+}
+
+.chapter-num {
+  font-family: var(--font-label);
+  color: var(--secondary);
+  font-weight: 600;
+}
+
+/* Premise Binary Comparison */
+.binary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+  margin-bottom: var(--space-2xl);
+}
+
+.figure-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+
+.premise-card-a {
+  border-top: 3px solid var(--data-1);
+}
+
+.premise-card-b {
+  border-top: 3px solid var(--data-3);
+}
+
+.premise-tag {
+  display: inline-block;
+  font-size: var(--label-size);
+  font-weight: 700;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--badge-radius);
+  margin-bottom: var(--space-sm);
+}
+
+.tag-a {
+  background: var(--tint-petrol);
+  color: var(--secondary);
+}
+
+.tag-b {
+  background: var(--tint-pine);
+  color: var(--data-3);
+}
+
+.premise-title {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 600;
+  margin: 0 0 var(--space-sm) 0;
+  line-height: 1.35;
+}
+
+.premise-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--on-surface-variant);
+}
+
+.premise-list li + li {
+  margin-top: var(--space-xs);
+}
+
+/* Participants Roster */
+.section-block {
+  margin-bottom: var(--space-3xl);
+}
+
+.section-heading {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--headline-size);
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.25;
+  margin: 0 0 var(--space-sm) 0;
+  color: var(--on-surface);
+}
+
+.section-lead {
+  font-size: var(--body-size);
+  color: var(--on-surface-variant);
+  max-width: 65ch;
+  margin: 0 0 var(--space-lg) 0;
+}
+
+.roster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.persona-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.persona-top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.persona-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--rounded);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.av-ohashi { background: var(--tint-petrol); color: var(--secondary); border: 1px solid var(--data-1); }
+.av-kuze { background: var(--tint-pine); color: var(--data-3); border: 1px solid var(--data-3); }
+.av-omae { background: var(--tint-amber); color: var(--tertiary); border: 1px solid var(--data-2); }
+.av-sato { background: var(--tint-clay); color: var(--data-4); border: 1px solid var(--data-4); }
+.av-takada { background: var(--surface-container); color: var(--on-surface); border: 1px solid var(--outline); }
+.av-yuki { background: var(--tint-stone); color: var(--on-surface-variant); border: 1px solid var(--border-control); }
+
+.persona-name {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  margin: 0;
+}
+
+.persona-role {
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--secondary);
+}
+
+.persona-desc {
+  margin: var(--space-xs) 0 0 0;
+  font-size: 0.9375rem;
+  color: var(--on-surface-variant);
+  line-height: 1.6;
+}
+
+/* Speaker Focus Filter Bar */
+.focus-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  background: var(--surface-container);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-sm) var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.focus-toolbar-label {
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface);
+  margin-right: var(--space-xs);
+}
+
+.filter-btn {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded);
+  border: 1px solid var(--border-control);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-size: var(--label-size);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.filter-btn:hover {
+  background: var(--surface-container-high);
+}
+
+.filter-btn[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+/* Moderator Question Box (論点提示) */
+.moderator-prompt {
+  background: var(--surface-container);
+  border-left: 4px solid var(--secondary);
+  border-top: var(--card-border);
+  border-right: var(--card-border);
+  border-bottom: var(--card-border);
+  border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+  padding: var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+
+.moderator-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--secondary);
+  margin-bottom: var(--space-xs);
+}
+
+.moderator-question {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--on-surface);
+  margin: 0 0 var(--space-sm) 0;
+}
+
+.moderator-context {
+  margin: 0;
+  color: var(--on-surface-variant);
+  max-width: 65ch;
+  font-size: 0.96875rem;
+}
+
+/* Speech Cards (Roundtable Flow) */
+.dialogue-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.speech-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  transition: opacity var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+}
+
+.speech-card.is-dimmed {
+  opacity: 0.34;
+}
+
+.speech-card.is-highlighted {
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 1px var(--secondary);
+}
+
+.speech-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+  border-bottom: var(--subtle-rule);
+}
+
+.speech-author {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.speech-name {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  color: var(--on-surface);
+}
+
+.speech-role-sub {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  font-weight: 500;
+}
+
+.speech-stance {
+  font-size: var(--label-size);
+  font-weight: 700;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--badge-radius);
+  background: var(--tint-stone);
+  color: var(--on-surface);
+}
+
+.stance-urban { background: var(--tint-petrol); color: var(--secondary); }
+.stance-space { background: var(--tint-pine); color: var(--data-3); }
+.stance-finance { background: var(--tint-amber); color: var(--tertiary); }
+.stance-life { background: var(--tint-clay); color: var(--data-4); }
+.stance-minimal { background: var(--surface-container); color: var(--on-surface); }
+.stance-beginner { background: var(--tint-stone); color: var(--on-surface-variant); }
+
+.speech-thesis {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  color: var(--secondary);
+  margin: 0 0 var(--space-sm) 0;
+  line-height: 1.5;
+}
+
+.speech-quote {
+  margin: 0;
+  padding: 0;
+  max-width: 66ch;
+  color: var(--on-surface);
+  line-height: 1.8;
+}
+
+.speech-quote p {
+  margin: 0 0 var(--space-sm) 0;
+}
+
+.speech-quote p:last-child {
+  margin-bottom: 0;
+}
+
+.speech-reply-note {
+  display: inline-block;
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--tertiary);
+  background: var(--tint-amber);
+  padding: 2px var(--space-sm);
+  border-radius: var(--badge-radius);
+  margin-bottom: var(--space-sm);
+}
+
+/* Editorial Synthesis / Turning Point Box */
+.synthesis-box {
+  margin-top: var(--space-xl);
+  background: var(--surface-container);
+  border-top: var(--section-rule);
+  border-bottom: var(--section-rule);
+  padding: var(--space-lg);
+}
+
+.synthesis-label {
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--tertiary);
+  margin-bottom: var(--space-xs);
+  display: block;
+}
+
+.synthesis-title {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 700;
+  margin: 0 0 var(--space-sm) 0;
+}
+
+.synthesis-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.synthesis-item {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+}
+
+.synthesis-item .index-num {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  color: var(--secondary);
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+
+.synthesis-item strong {
+  display: block;
+  font-size: 0.96875rem;
+  margin-bottom: var(--space-xs);
+}
+
+.synthesis-item p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  line-height: 1.55;
+}
+
+/* Interactive Module 1: True Cost & Time Simulator */
+.interactive-panel {
+  margin-top: var(--space-xl);
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-top: 3px solid var(--primary-container);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+
+.panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: var(--subtle-rule);
+  margin-bottom: var(--space-lg);
+}
+
+.panel-title {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 700;
+  margin: var(--space-xs) 0 0 0;
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.preset-btn {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded);
+  border: 1px solid var(--border-control);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-size: var(--label-size);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.preset-btn:hover {
+  background: var(--surface-container-high);
+}
+
+.preset-btn.active {
+  background: var(--secondary);
+  color: var(--on-primary);
+  border-color: var(--secondary);
+}
+
+.sim-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.sim-column {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+}
+
+.sim-col-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  margin: 0 0 var(--space-md) 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.control-group {
+  margin-bottom: var(--space-md);
+}
+
+.control-group:last-child {
+  margin-bottom: 0;
+}
+
+.control-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xs);
+}
+
+.control-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--on-surface);
+}
+
+.control-val {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"] {
+  width: 100%;
+  height: 44px;
+  accent-color: var(--secondary);
+  cursor: pointer;
+}
+
+.sim-results {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: var(--section-rule);
+}
+
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.kpi-tile {
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  border: var(--card-border);
+}
+
+.kpi-label {
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface-variant);
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+
+.kpi-value {
+  font-family: var(--font-headline);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--on-surface);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.kpi-note {
+  font-size: var(--label-size);
+  color: var(--secondary);
+  margin-top: var(--space-xs);
+  font-weight: 600;
+}
+
+.bar-compare-wrap {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+}
+
+.bar-row {
+  margin-bottom: var(--space-md);
+}
+
+.bar-row:last-child {
+  margin-bottom: 0;
+}
+
+.bar-row-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: var(--space-xs);
+}
+
+.bar-track {
+  height: 24px;
+  background: var(--surface-container);
+  border-radius: var(--badge-radius);
+  overflow: hidden;
+  display: flex;
+}
+
+.seg-rent { background: var(--data-1); transition: width var(--dur-short) var(--ease-out); }
+.seg-commute { background: var(--data-2); transition: width var(--dur-short) var(--ease-out); }
+.seg-car { background: var(--data-4); transition: width var(--dur-short) var(--ease-out); }
+.seg-lifestyle { background: var(--data-3); transition: width var(--dur-short) var(--ease-out); }
+
+.bar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.legend-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--badge-radius);
+  display: inline-block;
+}
+
+/* Spatial Diagram Card in Session 3 */
+.diagram-card {
+  margin-top: var(--space-xl);
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+
+/* Interactive Module 2: Function Allocation & 4-Step Action Protocol */
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.step-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.step-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.step-badge {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--badge-radius);
+}
+
+.step-owner {
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--secondary);
+}
+
+.step-title {
+  font-family: var(--font-headline);
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.step-body {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--on-surface-variant);
+  line-height: 1.65;
+}
+
+.step-check-btn {
+  margin-top: auto;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded);
+  border: 1px solid var(--border-control);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-size: var(--label-size);
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.step-check-btn:hover {
+  background: var(--surface-container-high);
+}
+
+.step-check-btn[aria-pressed="true"] {
+  background: var(--tint-pine);
+  border-color: var(--data-3);
+  color: var(--data-3);
+}
+
+/* Function Sorting Matrix */
+.allocator-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.alloc-item {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.alloc-name {
+  font-weight: 700;
+  font-size: 0.96875rem;
+}
+
+.alloc-hint {
+  font-size: 0.84375rem;
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+
+.alloc-toggle-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-xs);
+  margin-top: auto;
+}
+
+.alloc-btn {
+  min-height: 44px;
+  padding: var(--space-xs);
+  border-radius: var(--rounded);
+  border: 1px solid var(--border-control);
+  background: var(--surface-container-low);
+  color: var(--on-surface-variant);
+  font-size: var(--label-size);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+
+.alloc-btn:hover {
+  background: var(--surface-container);
+}
+
+.alloc-btn.active-home {
+  background: var(--data-3);
+  color: var(--on-primary);
+  border-color: var(--data-3);
+}
+
+.alloc-btn.active-city {
+  background: var(--secondary);
+  color: var(--on-primary);
+  border-color: var(--secondary);
+}
+
+.alloc-summary {
+  margin-top: var(--space-lg);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--surface-container);
+  border-left: 4px solid var(--primary-container);
+  border-radius: 0 var(--rounded) var(--rounded) 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.alloc-profile-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--on-surface);
+  margin: 0 0 var(--space-xs) 0;
+}
+
+.alloc-profile-desc {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--on-surface-variant);
+  max-width: 60ch;
+}
+
+.reset-btn {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded);
+  border: 1px solid var(--border-control);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-size: var(--label-size);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reset-btn:hover {
+  background: var(--surface-container-high);
+}
+
+/* Final Summary & Next Step Questions */
+.insights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+  margin-bottom: var(--space-2xl);
+}
+
+.insight-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+
+.insight-num {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  color: var(--secondary);
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+
+.insight-title {
+  font-family: var(--font-headline);
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin: 0 0 var(--space-sm) 0;
+  line-height: 1.4;
+}
+
+.insight-body {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--on-surface-variant);
+  line-height: 1.65;
+}
+
+.next-questions-box {
+  background: var(--surface-container);
+  border-top: var(--section-rule);
+  border-bottom: var(--section-rule);
+  padding: var(--space-xl) var(--space-lg);
+}
+
+.next-q-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+.next-q-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+}
+
+.next-q-card h4 {
+  font-family: var(--font-headline);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  margin: 0 0 var(--space-xs) 0;
+  color: var(--secondary);
+}
+
+.next-q-card p {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--on-surface);
+  line-height: 1.65;
+}
+
+.future-themes {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-md);
+  border-top: var(--subtle-rule);
+  font-size: 0.9rem;
+  color: var(--on-surface-variant);
+}
+
+.future-themes ul {
+  margin: var(--space-sm) 0 0 0;
+  padding-left: 1.25rem;
+}
+
+.future-themes li + li {
+  margin-top: var(--space-xs);
+}
+
+/* Footer */
+.article-footer {
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-lg);
+  border-top: var(--section-rule);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .hero-grid,
+  .binary-grid,
+  .sim-layout,
+  .insights-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    padding: var(--space-md) var(--space-md) var(--space-2xl);
+  }
+  .speech-card,
+  .figure-card,
+  .interactive-panel,
+  .moderator-prompt {
+    padding: var(--space-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page-shell">
+
+  <!-- MASTHEAD & HERO -->
+  <header class="hero-header">
+    <div class="dossier-bar">
+      <div class="dossier-left">
+        <span class="dossier-pill dossier-pill-jp">特集座談会</span>
+        <span class="dossier-meta">HOUSING &amp; URBANISM DIGEST · 6 PERSPECTIVES · 4 SESSIONS</span>
+      </div>
+      <span class="dossier-meta">2026-12-30 EDITION</span>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <h1 class="title">
+          都心駅近 vs 郊外広々
+          <span class="title-accent">本当に後悔しない「暮らしの設計図」</span>
+        </h1>
+        <p class="standfirst">
+          「部屋の広さ」と「駅からの分数」だけで住まいを選ぶと、なぜ苦しくなるのか。都市工学、空間建築、金融、子育て、ミニマリズム、一人暮らし——立場の異なる6人が妥協なき二択を解体し、暮らしを再設計した記録。
+        </p>
+
+        <div class="editorial-intro">
+          <span class="editorial-intro-label">編集部より｜本座談会の論点</span>
+          <p>
+            仕事や物価、暮らし方が大きく変わるなか、「どこに、どんな広さの家に住むか」は人生の満足度と家計を左右する最大の問いです。今回はあえて「いいとこ取りの中間案」を置かず、極端な二択から本音の議論を始めました。聞き手として、6人の対立と発見のプロセスをそのままお届けします。
+          </p>
+        </div>
+      </div>
+
+      <figure class="hero-diagram-card">
+        <svg viewBox="0 0 420 270" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="都心コンパクトと郊外ゆとりの空間・インフラ構造図">
+          <rect x="0" y="0" width="420" height="270" fill="var(--background)"/>
+          <!-- Grid hairlines -->
+          <line x1="210" y1="16" x2="210" y2="254" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+          <line x1="16" y1="224" x2="404" y2="224" stroke="var(--outline)" stroke-width="1.5"/>
+
+          <!-- Left: Urban Compact -->
+          <text x="24" y="34" fill="var(--secondary)" font-size="11" font-weight="700" font-family="var(--font-body)">A. 都心・駅近コンパクト</text>
+          <!-- Station / Transit Base -->
+          <rect x="28" y="196" width="156" height="28" fill="var(--tint-petrol)" stroke="var(--secondary)" stroke-width="1.2"/>
+          <text x="106" y="214" text-anchor="middle" fill="var(--secondary)" font-size="10" font-weight="600" font-family="var(--font-body)">鉄道・医療・商業インフラ直結</text>
+          <!-- Compact Vertical Building -->
+          <rect x="64" y="76" width="84" height="120" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+          <rect x="78" y="92" width="22" height="24" fill="var(--tint-amber)" stroke="var(--tertiary)" stroke-width="1"/>
+          <rect x="112" y="92" width="22" height="24" fill="var(--tint-petrol)" stroke="var(--secondary)" stroke-width="1"/>
+          <rect x="78" y="130" width="22" height="24" fill="var(--tint-petrol)" stroke="var(--secondary)" stroke-width="1"/>
+          <rect x="112" y="130" width="22" height="24" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1"/>
+          <!-- Park / External nodes -->
+          <circle cx="42" cy="158" r="14" fill="var(--tint-pine)" stroke="var(--data-3)" stroke-width="1.2"/>
+          <text x="42" y="162" text-anchor="middle" fill="var(--data-3)" font-size="9" font-weight="700" font-family="var(--font-body)">公園</text>
+          <circle cx="170" cy="126" r="14" fill="var(--tint-amber)" stroke="var(--tertiary)" stroke-width="1.2"/>
+          <text x="170" y="130" text-anchor="middle" fill="var(--tertiary)" font-size="9" font-weight="700" font-family="var(--font-body)">街</text>
+          <text x="106" y="246" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10" font-family="var(--font-body)">時間創出・流動性・高単価</text>
+
+          <!-- Right: Suburban Spacious -->
+          <text x="230" y="34" fill="var(--data-3)" font-size="11" font-weight="700" font-family="var(--font-body)">B. 郊外・地方の広々空間</text>
+          <!-- Wide House -->
+          <polygon points="246,136 318,92 390,136" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+          <rect x="254" y="136" width="128" height="88" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+          <!-- Spacious interior -->
+          <rect x="268" y="152" width="44" height="36" fill="var(--tint-pine)" stroke="var(--data-3)" stroke-width="1"/>
+          <rect x="324" y="152" width="44" height="36" fill="var(--tint-amber)" stroke="var(--tertiary)" stroke-width="1"/>
+          <!-- Car & Garden -->
+          <rect x="228" y="200" width="38" height="18" rx="3" fill="var(--tint-clay)" stroke="var(--data-4)" stroke-width="1.2"/>
+          <text x="247" y="213" text-anchor="middle" fill="var(--data-4)" font-size="9" font-weight="700" font-family="var(--font-body)">車</text>
+          <line x1="254" y1="68" x2="382" y2="68" stroke="var(--data-3)" stroke-width="1.2"/>
+          <line x1="254" y1="63" x2="254" y2="73" stroke="var(--data-3)" stroke-width="1.2"/>
+          <line x1="382" y1="63" x2="382" y2="73" stroke="var(--data-3)" stroke-width="1.2"/>
+          <text x="318" y="62" text-anchor="middle" fill="var(--data-3)" font-size="9.5" font-weight="700" font-family="var(--font-body)">室内の余白・採光・庭</text>
+          <text x="318" y="246" text-anchor="middle" fill="var(--on-surface-variant)" font-size="10" font-family="var(--font-body)">身体感覚の回復・移動負担</text>
+        </svg>
+        <figcaption class="diagram-caption">
+          図1｜「駅からの距離・専有面積」という平面的な比較の裏には、都市インフラの密度・移動時間・身体感覚・資産の流動性という4つの構造的トレードオフが潜んでいる。
+        </figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <!-- QUICK NAVIGATION -->
+  <nav class="chapter-nav" aria-label="記事目次">
+    <a class="chapter-link" href="#roster"><span class="chapter-num">00</span>登壇者紹介</a>
+    <a class="chapter-link" href="#session-1"><span class="chapter-num">01</span>住まいの本質とは何か</a>
+    <a class="chapter-link" href="#session-2"><span class="chapter-num">02</span>時間・お金 vs 心のゆとり</a>
+    <a class="chapter-link" href="#session-3"><span class="chapter-num">03</span>二択を破る発想転換</a>
+    <a class="chapter-link" href="#session-4"><span class="chapter-num">04</span>後悔しない4ステップ</a>
+    <a class="chapter-link" href="#summary"><span class="chapter-num">05</span>総括と次の問い</a>
+  </nav>
+
+  <!-- BINARY PREMISE CARDS -->
+  <section aria-label="議論の出発点となった二択">
+    <div class="binary-grid">
+      <div class="figure-card premise-card-a">
+        <span class="premise-tag tag-a">選択肢 A</span>
+        <h2 class="premise-title">都心の駅近・コンパクトな暮らし</h2>
+        <ul class="premise-list">
+          <li>部屋は狭く、家賃や物件価格の平米単価は高いが、通勤・買い物・医療への移動時間を大幅に短縮できる。</li>
+          <li>車を持たずに生活が完結しやすく、浮いた時間と体力を仕事・趣味・休養に充てられる。</li>
+          <li>賃貸・購入ともに流動性が高く、ライフステージの変化に合わせて身軽に動きやすい。</li>
+        </ul>
+      </div>
+      <div class="figure-card premise-card-b">
+        <span class="premise-tag tag-b">選択肢 B</span>
+        <h2 class="premise-title">郊外・地方の広くてゆとりある暮らし</h2>
+        <ul class="premise-list">
+          <li>駅からの距離や通勤時間、車の維持費といった負担は増えるが、同じ予算でも圧倒的に広い空間・日当たり・収納や庭を手に入れられる。</li>
+          <li>人混みや隣戸の騒音から離れ、自宅の中で過ごす時間そのものの心地よさや落ち着きを大切にできる。</li>
+          <li>子育てや在宅ワーク、趣味の作業など、家族それぞれの空間的ゆとりを確保しやすい。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTICIPANTS ROSTER -->
+  <section id="roster" class="section-block">
+    <div class="dossier-bar">
+      <div class="dossier-left">
+        <span class="dossier-pill">PARTICIPANTS</span>
+        <span class="dossier-meta">ROUNDTABLE MEMBERS · 6 PERSPECTIVES</span>
+      </div>
+    </div>
+    <h2 class="section-heading">議論に参加した6人の視点</h2>
+    <p class="section-lead">
+      都市のインフラ、建築空間、金融データ、子育て世帯の日常、ミニマリズム、そして一人暮らしを始めたばかりの若者。それぞれの立場から「住まいの正解」を問い直します。
+    </p>
+
+    <div class="roster-grid">
+      <article class="persona-card">
+        <div class="persona-top">
+          <div class="persona-avatar av-ohashi" aria-hidden="true">大</div>
+          <div>
+            <h3 class="persona-name">大橋 賢吾</h3>
+            <span class="persona-role">都市工学・インフラ設計者</span>
+          </div>
+        </div>
+        <p class="persona-desc">道路・上下水道・防災など都市の「骨格」を100年単位で設計する専門家。人口減少下の維持管理コストと災害復旧の現実を重視する。</p>
+      </article>
+
+      <article class="persona-card">
+        <div class="persona-top">
+          <div class="persona-avatar av-kuze" aria-hidden="true">久</div>
+          <div>
+            <h3 class="persona-name">久世 慎吾</h3>
+            <span class="persona-role">古民家再生・空間建築家</span>
+          </div>
+        </div>
+        <p class="persona-desc">築100年の古民家や狭小住宅の再生を手掛ける建築家。数値スペックよりも、光・風・視線の抜けといった「身体感覚の居心地」を大切にする。</p>
+      </article>
+
+      <article class="persona-card">
+        <div class="persona-top">
+          <div class="persona-avatar av-omae" aria-hidden="true">智</div>
+          <div>
+            <h3 class="persona-name">大前 智也</h3>
+            <span class="persona-role">金融アナリスト</span>
+          </div>
+        </div>
+        <p class="persona-desc">統計と経済原則から家計を分析する専門家。通勤時間の機会損失、車の生涯維持費、不動産の流動性（換金性）など見えないコストを可視化する。</p>
+      </article>
+
+      <article class="persona-card">
+        <div class="persona-top">
+          <div class="persona-avatar av-sato" aria-hidden="true">佐</div>
+          <div>
+            <h3 class="persona-name">佐藤 恵美</h3>
+            <span class="persona-role">パート勤務・2児の母</span>
+          </div>
+        </div>
+        <p class="persona-desc">42歳、スーパーで働きながら2人の子どもを育てる生活者。日々の買い物、洗濯、子どもの居場所、家計のリアルなやりくりから発言する。</p>
+      </article>
+
+      <article class="persona-card">
+        <div class="persona-top">
+          <div class="persona-avatar av-takada" aria-hidden="true">高</div>
+          <div>
+            <h3 class="persona-name">高田 誠</h3>
+            <span class="persona-role">ミニマリズムの実践者</span>
+          </div>
+        </div>
+        <p class="persona-desc">「それは本当に自分の人生に必要か」を基準に暮らしを整える実践者。所有が増えることによる管理の手間や思考のノイズに敏感。</p>
+      </article>
+
+      <article class="persona-card">
+        <div class="persona-top">
+          <div class="persona-avatar av-yuki" aria-hidden="true">ユ</div>
+          <div>
+            <h3 class="persona-name">ユウキ</h3>
+            <span class="persona-role">大学1年生・一人暮らし初心者</span>
+          </div>
+        </div>
+        <p class="persona-desc">静岡県から上京して狭いワンルームで新生活を始めた19歳。狭い部屋での息苦しさと、将来の選択で失敗したくない不安を率直に語る。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- SPEAKER FOCUS TOOLBAR -->
+  <div class="focus-toolbar" role="region" aria-label="発言者ハイライト切替">
+    <span class="focus-toolbar-label">特定の参加者の発言をハイライト：</span>
+    <button type="button" class="filter-btn" data-speaker="all" aria-pressed="true" onclick="filterSpeaker('all')">全員を表示</button>
+    <button type="button" class="filter-btn" data-speaker="ohashi" aria-pressed="false" onclick="filterSpeaker('ohashi')">大橋 賢吾</button>
+    <button type="button" class="filter-btn" data-speaker="kuze" aria-pressed="false" onclick="filterSpeaker('kuze')">久世 慎吾</button>
+    <button type="button" class="filter-btn" data-speaker="omae" aria-pressed="false" onclick="filterSpeaker('omae')">大前 智也</button>
+    <button type="button" class="filter-btn" data-speaker="sato" aria-pressed="false" onclick="filterSpeaker('sato')">佐藤 恵美</button>
+    <button type="button" class="filter-btn" data-speaker="takada" aria-pressed="false" onclick="filterSpeaker('takada')">高田 誠</button>
+    <button type="button" class="filter-btn" data-speaker="yuki" aria-pressed="false" onclick="filterSpeaker('yuki')">ユウキ</button>
+  </div>
+
+  <!-- SESSION 1 -->
+  <section id="session-1" class="section-block">
+    <div class="dossier-bar">
+      <div class="dossier-left">
+        <span class="dossier-pill">SESSION 01</span>
+        <span class="dossier-meta">FUNDAMENTAL QUESTION · 住まいとは何を買う行為か</span>
+      </div>
+    </div>
+    <h2 class="section-heading">第1章｜そもそも「住まい」にお金を払うとは、何を買うことなのか？</h2>
+
+    <div class="moderator-prompt">
+      <span class="moderator-kicker">編集部からの問いかけ（論点提示）</span>
+      <p class="moderator-question">
+        「広い・狭い」「駅から近い・遠い」といった不動産の条件を比べる前に、まず一歩引いて考えてみたいと思います。私たちが住まいに毎月お金を払うとき、本質的には『何』を手に入れているのでしょうか。
+      </p>
+      <p class="moderator-context">
+        単なる気分の好みで語ると議論が噛み合わなくなります。まずはそれぞれの専門や生活実感の原点から、「住まいの本質」を言語化してもらいました。
+      </p>
+    </div>
+
+    <div class="dialogue-stack">
+      <article class="speech-card" data-speaker="ohashi">
+        <div class="speech-header">
+          <div class="speech-author">
+            <div class="persona-avatar av-ohashi" aria-hidden="true">大</div>
+            <div>
+              <div class="speech-name">大橋 賢吾</div>
+              <div class="speech-role-sub">都市工学・インフラ設計者</div>
+            </div>
+          </div>
+          <span class="speech-stance stance-urban">都市インフラへの接続権</span>
+        </div>
+        <p class="speech-thesis">「住まいを選ぶとは、どの社会インフラの骨格に暮らしを預けるかを決める契約です」</p>
+        <blockquote class="speech-quote">
+          <p>まず前提を整理しましょう。「都心か郊外か」を気分の好みで語ると議論が散らかります。都市工学の原点から見れば、住まいを選ぶとは「どのレベルの社会インフラに接続するか」を決める契約にほかなりません。</p>
+          <p>駅徒歩数分の都心部は、鉄道・上下水道・電力・医療・商業という都市の骨格が超高密度に集積したエリアです。人口減少が進むこれからの数十年を見据えたとき、インフラの維持管理コストや災害時のライフライン復旧速度において、集約された都心には圧倒的な構造的優位性があります。一方、無秩序に広がった郊外は、住民一人あたりの道路や水道管の維持負担が将来的に重くのしかかります。</p>
+          <p>もちろん、都心にも過密による直下型地震時の延焼リスクや避難所不足という弱点はある。だからこそ最初に問うべきは「広いか狭いか」ではなく、「自分の暮らしをどのインフラの骨格に預けるのか」という地盤の設計なのです。</p>
+        </blockquote>
+      </article>
+
+      <article class="speech-card" data-speaker="kuze">
+        <div class="speech-header">
+          <div class="speech-author">
+            <div class="persona-avatar av-kuze" aria-hidden="true">久</div>
+            <div>
+              <div class="speech-name">久世 慎吾</div>
+              <div class="speech-role-sub">古民家再生・空間建築家</div>
+            </div>
+          </div>
+          <span class="speech-stance stance-space">五感を回復させる器</span>
+        </div>
+        <p class="speech-thesis">「心地よさの正体は広さそのものではなく、光・風・音の距離という身体感覚の余白にある」</p>
+        <blockquote class="speech-quote">
+          <p>大橋さんのインフラ論は確かですが、僕はもう少し人間の身体に近いところから考えてみたいんです。そもそも住まいとは、毎日自分の身体を休め、五感を回復させる「器」ですよね。現代の住まい選びは、駅徒歩何分とか専有面積何平米とか、不動産広告のスペック表ばかりに目を奪われすぎているように思います。</p>
+          <p>僕が古民家や狭小住宅を再生していて痛感するのは、人が感じる心地よさの正体は「広さ」そのものではなく、朝に光がどう差し込むか、窓を開けたときに風が抜けるか、隣の生活音とどれだけ距離を取れるかという「身体感覚の余白」だということです。</p>
+          <p>郊外や地方の広い家が惹きつけるのは、単に荷物をたくさん置けるからじゃない。天井の高さや庭先の土、季節の匂いといった、効率一辺倒の都心マンションが削ぎ落としてしまった「呼吸の深さ」がそこにあるからなんですよ。住まいの本質は、移動の効率ではなく、帰ってきた瞬間に肩の力が抜けるかどうかにあります。</p>
+        </blockquote>
+      </article>
+
+      <article class="speech-card" data-speaker="omae">
+        <div class="speech-header">
+          <div class="speech-author">
+            <div class="persona-avatar av-omae" aria-hidden="true">智</div>
+            <div>
+              <div class="speech-name">大前 智也</div>
+              <div class="speech-role-sub">金融アナリスト</div>
+            </div>
+          </div>
+          <span class="speech-stance stance-finance">時間資産と固定費の配分</span>
+        </div>
+        <p class="speech-thesis">「お金と時間をどう交換するかの投資判断。郊外には『車と通勤時間』という隠れコストがある」</p>
+        <blockquote class="speech-quote">
+          <p>感情やイメージで住まいを選ぶのは極めて危険です。まずは経済原則と数字で整理しましょう。住まい選びとは、家計というポートフォリオの中で最大の固定費をどう配分するか、そして「お金」と「時間」をどう交換するかという投資判断です。</p>
+          <p>都心の駅近は確かに平米単価が高い。しかし、たとえば往復2時間の通勤が往復30分になれば、1日1.5時間、年間でおよそ350〜400時間の自由時間が生まれます。これを時給換算すれば、見かけの家賃差はかなり縮まります。</p>
+          <p>さらに見落とされがちなのが、郊外・地方の「隠れコスト」です。車が1台必要になれば、車両代・駐車場・保険・車検・ガソリン代で生涯数千万円単位のキャッシュが出ていく。また、購入する場合の流動性（売りやすさ・貸しやすさ）も、人口が減る社会では駅近エリアと郊外で残酷なほど二極化します。表面的な家賃や物件価格の安さだけで「郊外はお得」と判断するのは、データの読み落としと言わざるを得ません。</p>
+        </blockquote>
+      </article>
+
+      <article class="speech-card" data-speaker="sato">
+        <div class="speech-header">
+          <div class="speech-author">
+            <div class="persona-avatar av-sato" aria-hidden="true">佐</div>
+            <div>
+              <div class="speech-name">佐藤 恵美</div>
+              <div class="speech-role-sub">パート勤務・2児の母</div>
+            </div>
+          </div>
+          <span class="speech-stance stance-life">毎日を回す生活の現場</span>
+        </div>
+        <p class="speech-thesis">「数字の上で合理的でも、狭い部屋で毎日息を潜めて子育てをするのは現実的じゃないんです」</p>
+        <blockquote class="speech-quote">
+          <p>うーん、先生方のお話はどれもなるほどと思うんですけど、ちょっと待ってくださいね。私みたいにスーパーでパートしながら子ども二人を育てている親からすると、住まいって「毎日を回すための現場」なんですよ。</p>
+          <p>大前さんは通勤時間をお金に換算しておっしゃいましたけど、都心の駅近なんて、家族4人で住める広さを探したら家賃もローンも目が飛び出るくらいお高いんでしょう？ 現実的に手が届くのって、洗濯物を干すのも一苦労で、子どもがちょっと走っただけで階下に気を使うような狭い間取りになっちゃいますよね。</p>
+          <p>私、毎日スーパーで牛乳やお米を抱えて帰って、部活の泥だらけのユニフォームを洗って、子どもたちの勉強スペースも確保しなきゃいけないんです。それに郊外の広い家なら、親がちょっと目を離しても近所の人が見ていてくれたり、防災の備蓄を置く場所だって作れたりするでしょう？ 数字の上で合理的でも、毎日息を潜めて暮らすのは、母としてはやっぱり心配なんですよね。</p>
+        </blockquote>
+      </article>
+
+      <article class="speech-card" data-speaker="takada">
+        <div class="speech-header">
+          <div class="speech-author">
+            <div class="persona-avatar av-takada" aria-hidden="true">高</div>
+            <div>
+              <div class="speech-name">高田 誠</div>
+              <div class="speech-role-sub">ミニマリズムの実践者</div>
+            </div>
+          </div>
+          <span class="speech-stance stance-minimal">管理ノイズを削ぐ器</span>
+        </div>
+        <p class="speech-thesis">「本当に欲しいのは『広い床面積』ですか？ それとも『心の静けさ』ですか？」</p>
+        <blockquote class="speech-quote">
+          <p>少し前提を問い直させてください。皆さんは「広い家＝ゆとり」と無意識に結びつけていますが、本当にそうでしょうか。僕がこれまで多くの暮らしを見てきて感じるのは、部屋の広さというのは、往々にして「使わないモノを保管しておくための倉庫代」になっているという事実です。</p>
+          <p>広ければ広いほど、掃除する床面積が増え、冷暖房の効率が落ち、修繕箇所が増え、「まだスペースがあるから」とモノが増えていく。つまり、広さはゆとりであると同時に、管理という名のノイズを増やす装置でもあります。</p>
+          <p>本当に自分の人生に必要な空間は、実は驚くほど小さいのかもしれません。都心の駅近でコンパクトに暮らすとは、狭い部屋に我慢して閉じこもることではなく、「不要な所有を手放し、管理の手間から解放されて身軽になること」です。そもそも、あなたが欲しいのは「広い床面積」なのか、それとも「心の静けさ」なのか。そこを切り分けて考える必要があります。</p>
+        </blockquote>
+      </article>
+
+      <article class="speech-card" data-speaker="yuki">
+        <div class="speech-header">
+          <div class="speech-author">
+            <div class="persona-avatar av-yuki" aria-hidden="true">ユ</div>
+            <div>
+              <div class="speech-name">ユウキ</div>
+              <div class="speech-role-sub">大学1年生・一人暮らし初心者</div>
+            </div>
+          </div>
+          <span class="speech-stance stance-beginner">初心者のリアルな迷い</span>
+        </div>
+        <p class="speech-thesis">「便利さを取るか、心のゆとりを取るか。どちらかを選んだら片方は諦めるしかないのでしょうか」</p>
+        <blockquote class="speech-quote">
+          <p>あの、皆さんのお話を聞いていて、なんだか頭がいっぱいになってきちゃいました……。僕、この春に静岡の実家から出てきて、初めて一人暮らしを始めたんですけど、今の部屋がすごく狭いワンルームなんです。大学やバイト先には近くて便利なんですけど、雨の日とかに部屋にずっといると、壁が迫ってくる感じがして、ちょっと息が詰まりそうになるんですよね。</p>
+          <p>だから久世さんの「帰って肩の力が抜けるか」っていう言葉にすごくハッとしました。でも、大前さんや大橋さんの話を聞くと、将来就職して郊外に引っ越したら、通勤でヘトヘトになるし、車のお金もかかるし、いざという時に損をするんじゃないかって怖くもなってしまって……。</p>
+          <p>僕みたいな初心者からすると、結局「便利さを取るか、心のゆとりを取るか」って、どっちかを選んだらもう片方は諦めるしかないんでしょうか？ 失敗しないための基準って、そもそもどこにあるんですかね？</p>
+        </blockquote>
+      </article>
+    </div>
+
+    <div class="synthesis-box">
+      <span class="synthesis-label">編集部の整理｜第1章で見えた「住まいの4資源」</span>
+      <h3 class="synthesis-title">議論の正体は「床面積と駅分数」ではなく、4つの資源配分だった</h3>
+      <div class="synthesis-grid">
+        <div class="synthesis-item">
+          <span class="index-num">RESOURCE 01</span>
+          <strong>時間（移動コスト）</strong>
+          <p>毎日の往復移動が人生から切り売りする年間数百時間の自由時間。</p>
+        </div>
+        <div class="synthesis-item">
+          <span class="index-num">RESOURCE 02</span>
+          <strong>空間（身体感覚の余白）</strong>
+          <p>光・風・音の距離、家族が気兼ねなく息をつける心の回復力。</p>
+        </div>
+        <div class="synthesis-item">
+          <span class="index-num">RESOURCE 03</span>
+          <strong>インフラと防災・地域</strong>
+          <p>水道・交通・医療の維持力と、災害時の復旧速度や地域の支え合い。</p>
+        </div>
+        <div class="synthesis-item">
+          <span class="index-num">RESOURCE 04</span>
+          <strong>キャッシュフローと可変性</strong>
+          <p>住居費＋車維持費の総額と、ライフステージ変化時に動ける身軽さ。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SESSION 2 -->
+  <section id="session-2" class="section-block">
+    <div class="dossier-bar">
+      <div class="dossier-left">
+        <span class="dossier-pill">SESSION 02</span>
+        <span class="dossier-meta">CORE CONFLICT · 譲れない現実の衝突</span>
+      </div>
+    </div>
+    <h2 class="section-heading">第2章｜「心のゆとり」か、「時間と老後の防衛」か——真っ向からぶつかる本音</h2>
+
+    <div class="moderator-prompt">
+      <span class="moderator-kicker">編集部からの問いかけ（論点提示）</span>
+      <p class="moderator-question">
+        それぞれの立場が見えたところで、あえて厳しい現実を突き合わせます。都心派が懸念する「郊外の将来リスク」と、郊外派が訴える「都心狭小住居での日々のすり減り」。長期的に暮らしを削るのは、一体どちらの選択なのでしょうか。
+      </p>
+      <p class="moderator-context">
+        互いの主張の「一番痛い急所」に踏み込んだことで、理想論では隠しきれない二択の残酷さが浮き彫りになりました。
+      </p>
+    </div>
+
+    <div class="dialogue-stack">
+      <article class="speech-card" data-speaker="omae">
+        <div class="speech-header">
+          <div class="speech-author">
+            <div class="persona-avatar av-omae" aria-hidden="true">智</div>
+            <div>
+              <div class="speech-name">大前 智也</div>
+              <div class="speech-role-sub">金融アナリスト</div>
+            </div>
+          </div>
+          <span class="speech-stance stance-finance">長期リスクと流動性</span>
+        </div>
+        <span class="speech-reply-note">佐藤さんへの問いかけ</span>
+        <p class="speech-thesis">「広いリビングを買ったのに平日は誰もいない。20年後の『負動産』リスクをどう計算しますか」</p>
+        <blockquote class="speech-quote">
+          <p>佐藤さんの「子どもが伸び伸び育つ広い家」というお気持ちは理解します。しかし、感情的な理想論で長期リスクから目を逸らすのは非常に危険です。冷静に計算してみてください。</p>
+          <p>郊外で通勤が片道1時間半かかれば、親は朝早く出て夜遅く帰ることになり、結局「子どもと過ごす時間」そのものが削られます。広いリビングを買ったのに、平日は誰もそこにいないという本末転倒が起きているのです。</p>
+          <p>さらに深刻なのは20年後、子どもが独立したあとです。郊外の広い家は維持費と固定資産税と修繕費だけがかさみ、売りたくても買い手がつかない「負動産」になる確率が高い。車が運転できなくなった老後に、スーパーも病院も遠い郊外に取り残されるリスクをどう計算していますか？ 都心の駅近は確かに初期ハードルが高いですが、いつでも貸せていつでも売れる「換金性」という最強の保険がついている。人生の後半戦で詰まないためには、駅近が優位というのがデータの示す現実です。</p>
+        </blockquote>
+      </article>
+
+      <article class="speech-card" data-speaker="sato">
+        <div class="speech-header">
+          <div class="speech-author">
+            <div class="persona-avatar av-sato" aria-hidden="true">佐</div>
+            <div>
+              <div class="speech-name">佐藤 恵美</div>
+              <div class="speech-role-sub">パート勤務・2児の母</div>
+            </div>
+          </div>
+          <span class="speech-stance stance-life">生活現場からの反論</span>
+        </div>
+        <span class="speech-reply-note">大前さん・高田さんへの反論</span>
+        <p class="speech-thesis">「親の神経がボロボロになって家庭がギスギスしたら、老後の資産価値が残ったって何の意味もない」</p>
+        <blockquote class="speech-quote">
+          <p>ちょっと待ってください、大前さん！ 「20年後に負動産になる」とか「換金性」とか、おっしゃることはごもっともですけど、じゃあ今現在、都心の駅近に手が届かない普通の家庭はどうすればいいんですか？ うちみたいなごく普通の共働き家庭が無理して都心の駅近に住もうとしたら、ローンや家賃が家計を圧迫して、子どもの習い事も塾も削らなきゃいけなくなるんですよ。</p>
+          <p>それにね、狭い部屋で家族4人がずっと顔を突き合わせて暮らしてみてほしいんです。子どもが思春期になって自分の部屋もない、親もリモートワークや家事の合間に一息つく場所すらない。壁の向こうのお隣さんに「うるさい」って苦情が来ないか毎日ビクビクして、それで親の神経がボロボロになって家庭がギスギスしたら、老後の資産価値が残ったって何の意味もないじゃないですか！</p>
+          <p>高田さんは「広さは倉庫代」っておっしゃいましたけど、子どもの成長に合わせて増える学用品も季節の布団も防災の水も、全部「ノイズ」扱いされても困るんです！</p>
+        </blockquote>
+      </article>
+
+      <article class="speech-card" data-speaker="kuze">
+        <div class="speech-header">
+          <div class="speech-author">
+            <div class="persona-avatar av-kuze" aria-hidden="true">久</div>
+            <div>
+              <div class="speech-name">久世 慎吾</div>
+              <div class="speech-role-sub">古民家再生・空間建築家</div>
+            </div>
+          </div>
+          <span class="speech-stance stance-space">建築美学からの批判</span>
+        </div>
+        <span class="speech-reply-note">大前さんへの問いかけ</span>
+        <p class="speech-thesis">「『住む人の心がすり減る見えない損失』は、いったいどの勘定科目に入れるんですか？」</p>
+        <blockquote class="speech-quote">
+          <p>佐藤さんの怒りは、建築の現場にいる僕から見ても完全に正当です。大前さんの「換金性」という物差しこそが、今の日本の住まいを貧しくしている元凶なんですよ。売りやすさ、貸しやすさ、つまり「誰にでもウケる無難な規格品」を追い求めた結果、都心には日差しも風通しも画一的な、ただの「高価な寝床」ばかりが量産されました。</p>
+          <p>人間は効率よく充電して出社するためのバッテリーじゃないんです。窓の外に木々の揺れが見えて、季節の匂いが部屋に入ってきて、少し歪んだ廊下を子どもが駆け回る――そういう「非効率な余白」が、人の創造性や回復力を静かに支えているんです。</p>
+          <p>高田さんの言うようにモノを減らせば済む話ではありません。モノがゼロでも、天井が低く圧迫感のある部屋に閉じ込められれば、人の思考は確実に萎縮します。大前さん、あなたは「資産が減るリスク」ばかり語りますが、「住む人の心がすり減る見えない損失」は、いったいどの勘定科目に入れるんですか？</p>
+        </blockquote>
+      </article>
+
+      <article class="speech-card" data-speaker="ohashi">
+        <div class="speech-header">
+          <div class="speech-author">
+            <div class="persona-avatar av-ohashi" aria-hidden="true">大</div>
+            <div>
+              <div class="speech-name">大橋 賢吾</div>
+              <div class="speech-role-sub">都市工学・インフラ設計者</div>
+            </div>
+          </div>
+          <span class="speech-stance stance-urban">インフラ持続性の現実</span>
+        </div>
+        <span class="speech-reply-note">久世さんへの応答</span>
+        <p class="speech-thesis">「災害で水も電気も数週間止まるリスクを、美意識だけで引き受けられますか？」</p>
+        <blockquote class="speech-quote">
+          <p>久世さん、空間の美学は尊重しますが、都市の骨格を設計する立場から言わせてもらえば、その「郊外のゆとり」は、高度成長期に作ったインフラの遺産を食いつぶすことで成り立ってきた側面があります。</p>
+          <p>これから先、日本の多くの郊外住宅地では人口密度が下がり続けます。すると何が起きるか。バス路線は廃止され、近所のスーパーは撤退し、老朽化した水道管の更新費用は自治体だけでは賄えなくなる。大地震や豪雨災害が起きたとき、真っ先に復旧されるのは人口と経済機能が集中した都市の幹線エリアです。</p>
+          <p>山際や郊外の戸建てが孤立し、水も電気も数週間止まるリスクを、美意識だけで引き受けられますか？ 「都会の狭い部屋は息が詰まる」と言うが、それは都市の公園や公共空間を使いこなせていないだけではないか。持続可能なインフラの傘の下に集まって暮らすことこそが、個人の防災と社会の存続を両立させる現実解なのです。</p>
+        </blockquote>
+      </article>
+
+      <article class="speech-card" data-speaker="takada">
+        <div class="speech-header">
+          <div class="speech-author">
+            <div class="persona-avatar av-takada" aria-hidden="true">高</div>
+            <div>
+              <div class="speech-name">高田 誠</div>
+              <div class="speech-role-sub">ミニマリズムの実践者</div>
+            </div>
+          </div>
+          <span class="speech-stance stance-minimal">前提への違和感</span>
+        </div>
+        <p class="speech-thesis">「都心派も郊外派も『一つの家の中に人生のすべてを詰め込む呪い』に縛られているのでは」</p>
+        <blockquote class="speech-quote">
+          <p>皆さんの対立を聞いていて、ある違和感に気づきました。都心派も郊外派も、実は同じ一つの呪いに縛られています。それは「一つの家の中に、人生のすべての機能と未来の安心を丸ごと詰め込もうとしている」という呪いです。</p>
+          <p>佐藤さんは「学用品も布団も勉強部屋も備蓄も全部家の中に必要だ」とおっしゃる。久世さんは「家の中に光も風も木々の揺れも必要だ」とおっしゃる。一方で大前さんは「家そのものを一生の資産防衛の要塞にしろ」と言う。</p>
+          <p>でも、本当にそうでしょうか？ もし都心の狭い部屋に「全部」を詰め込もうとすれば、佐藤さんの言う通り確実に破綻します。逆に郊外の広い家に「全部」を詰め込めば、大橋さんや大前さんの言う通り、維持コストと移動と老後の孤立で身動きが取れなくなる。どちらも「家＝すべてを自前で抱え込む城」だと思い込んでいるから、苦しくなっているのではないですか？</p>
+        </blockquote>
+      </article>
+
+      <article class="speech-card" data-speaker="yuki">
+        <div class="speech-header">
+          <div class="speech-author">
+            <div class="persona-avatar av-yuki" aria-hidden="true">ユ</div>
+            <div>
+              <div class="speech-name">ユウキ</div>
+              <div class="speech-role-sub">大学1年生・一人暮らし初心者</div>
+            </div>
+          </div>
+          <span class="speech-stance stance-beginner">二択の整理</span>
+        </div>
+        <p class="speech-thesis">「都心は『お金と心』を削り、郊外は『時間と老後』を削る……それ以外のやり方はあるんですか？」</p>
+        <blockquote class="speech-quote">
+          <p>なんか、どっちを選んでも厳しい現実が待っている気がしてきました……。整理すると、都心の駅近を選ぶと「お金と心のゆとり」が削られて毎日息苦しくなるし、郊外の広い家を選ぶと「毎日の時間と、老後の足や資産」が削られて将来詰むかもしれないってことですよね？</p>
+          <p>僕、まだ19歳で、結婚とか老後とか正直ピンとこないんですけど、今のワンルームでさえ夜になるとちょっと寂しくて狭いなあって思うのに、これから先ずっと「狭いけど安全」か「広いけど危険」かの二択しか選べないとしたら、すごく息苦しいです。</p>
+          <p>あの、高田さんが今おっしゃった「全部を家の中に詰め込もうとしている」っていうの、ちょっと引っかかったんですけど……それって、狭い部屋でも息が詰まらないやり方とか、遠い場所でも詰まないやり方が、別にあるってことなんですかね？</p>
+        </blockquote>
+      </article>
+    </div>
+
+    <!-- INTERACTIVE MODULE 1: TRUE MONTHLY COST & FREE TIME SIMULATOR -->
+    <div class="interactive-panel" aria-label="真の月額コストと時間の試算ツール">
+      <div class="panel-header">
+        <div>
+          <span class="dossier-pill dossier-pill-jp">試算シミュレーター</span>
+          <h3 class="panel-title">見かけの家賃に騙されない「真の月額コスト＆自由時間」比較</h3>
+        </div>
+        <div class="preset-row" role="group" aria-label="世帯モデル切替">
+          <button type="button" class="preset-btn active" id="preset-single" onclick="applyCostPreset('single')">単身モデル</button>
+          <button type="button" class="preset-btn" id="preset-family" onclick="applyCostPreset('family')">子育て4人世帯</button>
+          <button type="button" class="preset-btn" id="preset-remote" onclick="applyCostPreset('remote')">週3在宅ハイブリッド</button>
+        </div>
+      </div>
+
+      <p class="section-lead" style="margin-bottom: var(--space-md);">
+        大前さんが指摘した「車の維持費（月4〜6万円目安）」や「往復通勤時間の差（年間350〜400時間）」、佐藤さんが懸念する「ファミリー物件の家賃差」をご自身の条件で動かして確かめられます。
+      </p>
+
+      <div class="sim-layout">
+        <div class="sim-column">
+          <h4 class="sim-col-title">
+            <span>A. 都心・駅近コンパクト</span>
+            <span class="premise-tag tag-a" style="margin-bottom:0;">時間重視</span>
+          </h4>
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="u-rent">住居費（家賃・ローン＋管理費）</label>
+              <span class="control-val" id="u-rent-val">13.0万円/月</span>
+            </div>
+            <input type="range" id="u-rent" min="6" max="30" step="0.5" value="13" oninput="updateCostSim()">
+          </div>
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="u-commute">片道通勤・通学時間</label>
+              <span class="control-val" id="u-commute-val">15分</span>
+            </div>
+            <input type="range" id="u-commute" min="5" max="45" step="5" value="15" oninput="updateCostSim()">
+          </div>
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="u-car">カーシェア・移動費（定期除く）</label>
+              <span class="control-val" id="u-car-val">1.0万円/月</span>
+            </div>
+            <input type="range" id="u-car" min="0" max="4" step="0.5" value="1" oninput="updateCostSim()">
+          </div>
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="u-ext">外食・カフェ（街の拡張費）</label>
+              <span class="control-val" id="u-ext-val">1.5万円/月</span>
+            </div>
+            <input type="range" id="u-ext" min="0" max="6" step="0.5" value="1.5" oninput="updateCostSim()">
+          </div>
+        </div>
+
+        <div class="sim-column">
+          <h4 class="sim-col-title">
+            <span>B. 郊外・広々ゆとり</span>
+            <span class="premise-tag tag-b" style="margin-bottom:0;">空間重視</span>
+          </h4>
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="s-rent">住居費（家賃・ローン＋修繕積立）</label>
+              <span class="control-val" id="s-rent-val">8.5万円/月</span>
+            </div>
+            <input type="range" id="s-rent" min="4" max="22" step="0.5" value="8.5" oninput="updateCostSim()">
+          </div>
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="s-commute">片道通勤・通学時間</label>
+              <span class="control-val" id="s-commute-val">60分</span>
+            </div>
+            <input type="range" id="s-commute" min="20" max="100" step="5" value="60" oninput="updateCostSim()">
+          </div>
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="s-car">マイカー維持費（車両償却・保険・駐車場等）</label>
+              <span class="control-val" id="s-car-val">4.5万円/月</span>
+            </div>
+            <input type="range" id="s-car" min="0" max="8" step="0.5" value="4.5" oninput="updateCostSim()">
+          </div>
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="s-transit">定期代増分・宅配/外食調整</label>
+              <span class="control-val" id="s-transit-val">1.5万円/月</span>
+            </div>
+            <input type="range" id="s-transit" min="0" max="5" step="0.5" value="1.5" oninput="updateCostSim()">
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-results">
+        <div class="kpi-strip">
+          <div class="kpi-tile">
+            <span class="kpi-label">見かけの住居費の差（A − B）</span>
+            <div class="kpi-value" id="kpi-nominal-diff">+4.5万円/月</div>
+            <div class="kpi-note">不動産サイトに載る数字の差</div>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">真の月額コスト差（A − B）</span>
+            <div class="kpi-value" id="kpi-real-diff">+1.0万円/月</div>
+            <div class="kpi-note" id="kpi-real-note">車と外食・移動を含めた実質差</div>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">年間で生まれる自由時間の差</span>
+            <div class="kpi-value" id="kpi-time-diff">+360時間/年</div>
+            <div class="kpi-note" id="kpi-time-note">24時間換算で約15日分のゆとり</div>
+          </div>
+        </div>
+
+        <div class="bar-compare-wrap">
+          <div class="bar-row">
+            <div class="bar-row-head">
+              <span>A. 都心・駅近 真の月額トータル</span>
+              <span id="bar-a-total" style="font-family: var(--font-label);">15.5万円 / 月</span>
+            </div>
+            <div class="bar-track" aria-hidden="true">
+              <div class="seg-rent" id="bar-a-rent" style="width: 55%;"></div>
+              <div class="seg-car" id="bar-a-car" style="width: 5%;"></div>
+              <div class="seg-lifestyle" id="bar-a-ext" style="width: 7%;"></div>
+            </div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-row-head">
+              <span>B. 郊外・広々 真の月額トータル</span>
+              <span id="bar-b-total" style="font-family: var(--font-label);">14.5万円 / 月</span>
+            </div>
+            <div class="bar-track" aria-hidden="true">
+              <div class="seg-rent" id="bar-b-rent" style="width: 36%;"></div>
+              <div class="seg-car" id="bar-b-car" style="width: 19%;"></div>
+              <div class="seg-commute" id="bar-b-transit" style="width: 7%;"></div>
+            </div>
+          </div>
+          <div class="bar-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background: var(--data-1);"></span>住居費</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: var(--data-4);"></span>車・移動維持費</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: var(--data-3);"></span>街の拡張費（カフェ等）</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: var(--data-2);"></span>交通・宅配増減</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SESSION 3 -->
+  <section id="session-3" class="section-block">
+    <div class="dossier-bar">
+      <div class="dossier-left">
+        <span class="dossier-pill">SESSION 03</span>
+        <span class="dossier-meta">BREAKTHROUGH · 二択の呪いを解く発想転換</span>
+      </div>
+    </div>
+    <h2 class="section-heading">第3章｜「平米数と駅分数」の物差しを捨てる——二択を超える4つの視点</h2>
+
+    <div class="moderator-prompt">
+      <span class="moderator-kicker">編集部からの問いかけ（論点提示）</span>
+      <p class="moderator-question">
+        高田さんが投げかけた「一つの家の中に人生の全機能を詰め込もうとする呪い」。もしその前提を外し、不動産サイトの「専有面積」や「駅徒歩分数」という物差しを一度手放したとしたら、どんな新しい暮らしの設計が可能になるでしょうか。
+      </p>
+      <p class="moderator-context">
+        単なる「中間の駅に住む」という妥協ではなく、空間・都市・時間軸の捉え方を根底から変えるアイデアが次々と連鎖しました。
+      </p>
+    </div>
+
+    <div class="dialogue-stack">
+      <article class="speech-card" data-speaker="takada">
+        <div class="speech-header">
+          <div class="speech-author">
+            <div class="persona-avatar av-takada" aria-hidden="true">高</div>
+            <div>
+              <div class="speech-name">高田 誠</div>
+              <div class="speech-role-sub">ミニマリズムの実践者</div>
+            </div>
+          </div>
+          <span class="speech-stance stance-minimal">発想転換①｜街を離れにする</span>
+        </div>
+        <p class="speech-thesis">「自宅は最小のベースキャンプに割り切り、街全体を維持費ゼロの『離れ』として使い倒す」</p>
+        <blockquote class="speech-quote">
+          <p>ユウキさんの疑問に答えましょう。僕が提案したいのは、<strong>「自宅を『最小の寝室兼ベースキャンプ』に割り切り、残りの部屋はすべて『街』から借りる」</strong>という発想の転換です。</p>
+          <p>たとえば、自宅に書斎を作るから家賃が跳ね上がる。なら書斎は徒歩3分の図書館やカフェに預ければいい。大きなダイニングや庭を作るから郊外へ追いやられる。なら庭は大きな公園、風呂の開放感は近所の銭湯、季節の荷物や思い出の品はトランクルームや宅配保管に預ければいい。</p>
+          <p>都心の駅近を選ぶ真の価値は、狭い部屋に住むことではなく、<strong>「街全体のインフラを、維持費ゼロの自分の『離れ（別館）』として使い倒す権利」</strong>を買うことなんです。自宅から2つ3つの機能を街へ追い出すだけで、同じ予算でも驚くほど身軽に、しかも息苦しさなく暮らせます。所有する床面積を減らし、アクセスできる空間面積を増やす。これが最初の突破口です。</p>
+        </blockquote>
+      </article>
+
+      <article class="speech-card" data-speaker="kuze">
+        <div class="speech-header">
+          <div class="speech-author">
+            <div class="persona-avatar av-kuze" aria-hidden="true">久</div>
+            <div>
+              <div class="speech-name">久世 慎吾</div>
+              <div class="speech-role-sub">古民家再生・空間建築家</div>
+            </div>
+          </div>
+          <span class="speech-stance stance-space">発想転換②｜視線の抜け（借景）</span>
+        </div>
+        <p class="speech-thesis">「人が部屋を狭いと感じるのは、床面積ではなく『視線が3メートル先の壁で止まるから』です」</p>
+        <blockquote class="speech-quote">
+          <p>高田さんの「街を離れにする」という発想、建築の視点からさらに一段ひっくり返せますよ。僕が狭小住宅を設計するときに使う一番の工夫は、<strong>「借景（しゃっけい）」</strong>です。人が部屋を狭いと感じるのは、床の面積が足りないからじゃない。「視線が3メートル先の白い壁でぶつかるから」なんです。</p>
+          <p>だから僕が物件を選ぶなら、都心のど真ん中で高層ビルに囲まれた60平米より、少し古くても大きな公園や川、あるいは寺社の緑に面した40平米を選びます。窓の向こうに視線が50メートル抜けるだけで、人間の脳はその空間を実際の2倍以上に広く感じるんですよ。しかも、その庭の草むしりも剪定も自治体や近所がやってくれる。まさに「維持費ゼロの巨大な庭」を自分の部屋に取り込むわけです。</p>
+          <p>逆に郊外や地方を選ぶなら、新築の画一的な建売じゃなく、駅や病院に近い旧市街の古い家や空き家を、自分の暮らしに合わせて小さく直す。制約こそが設計図なんです。面積の数字で選ぶのをやめた瞬間、選択肢は一気に跳ね上がります。</p>
+        </blockquote>
+      </article>
+
+      <article class="speech-card" data-speaker="ohashi">
+        <div class="speech-header">
+          <div class="speech-author">
+            <div class="persona-avatar av-ohashi" aria-hidden="true">大</div>
+            <div>
+              <div class="speech-name">大橋 賢吾</div>
+              <div class="speech-role-sub">都市工学・インフラ設計者</div>
+            </div>
+          </div>
+          <span class="speech-stance stance-urban">発想転換③｜準都心ハブ</span>
+        </div>
+        <p class="speech-thesis">「極端な二択ではなく、30年後もインフラが維持される『準都心ハブ』の駅徒歩10分圏を狙う」</p>
+        <blockquote class="speech-quote">
+          <p>面白い。久世さんの「旧市街の再活用」と高田さんの「街の外部化」は、実は都市工学が目指す<strong>「コンパクト・サブセンター（多極ネットワーク型都市）」</strong>の思想と見事に一致します。</p>
+          <p>多くの人が「都心（超高額・極狭）」か「郊外の端（車必須・インフラ脆弱）」かの極端な二択に陥るが、実は一番コストパフォーマンスと防災性が高いのは、地方中核都市や大都市圏の<strong>「準都心ハブ」の駅徒歩10分圏内</strong>です。ここは鉄道・医療・学校・商業という都市の骨格がしっかり維持されるため、30年後もインフラが撤退しにくい。それでいて、都心ほどの過密や家賃高騰はなく、久世さんの言う公園や川沿いの「視線の抜ける空間」も手に入る。</p>
+          <p>さらに働き方が柔軟な人なら、平日は都心の超コンパクトな機能拠点、週末や長期休みは地方の自然拠点を使う「時間軸での分離」も現実的です。一つの場所に100点を求めず、「インフラの骨格が強い中規模拠点」を狙い撃つのが、100年先を見据えた最も賢い戦略です。</p>
+        </blockquote>
+      </article>
+
+      <article class="speech-card" data-speaker="sato">
+        <div class="speech-header">
+          <div class="speech-author">
+            <div class="persona-avatar av-sato" aria-hidden="true">佐</div>
+            <div>
+              <div class="speech-name">佐藤 恵美</div>
+              <div class="speech-role-sub">パート勤務・2児の母</div>
+            </div>
+          </div>
+          <span class="speech-stance stance-life">発想転換④｜期間限定移住</span>
+        </div>
+        <p class="speech-thesis">「『マイホームを買ったら一生そこ』をやめて、子育て期7〜10年限定の住み替え前提にすればいい！」</p>
+        <blockquote class="speech-quote">
+          <p>わあ、ちょっと目からウロコが落ちました！ 私、ずっと「マイホームを買ったら一生そこに住み続けなきゃいけない」って思い込んでたんですよね。でも大橋さんや久世さんの話を聞いて思ったんですけど、子育てって実は<strong>「一番スペースが必要な時期」って10年ちょっとだけ</strong>なんですよね！</p>
+          <p>子どもが小学校から高校を出るまでの7〜10年だけ、大きな公園のそばとか、準都心の少し広めの賃貸や中古で伸び伸び暮らして、子どもが巣立ったら夫婦二人で駅近のコンパクトな部屋に戻る――そういう<strong>「期間限定の引っ越し前提」</strong>で考えればいいんじゃないかしら！？</p>
+          <p>それなら大前さんが心配していた「老後に郊外で孤立する問題」も起きないし、子どもが小さい間の「狭い部屋で神経がすり減る問題」も解決できますよね！ しかも久世さんの言う「窓から公園が見える部屋」なら、広い庭の手入れもしなくて済むし、スーパーも近ければ毎日の買い出しも楽ちん！ これなら私でも現実的だと思えます！</p>
+        </blockquote>
+      </article>
+
+      <article class="speech-card" data-speaker="omae">
+        <div class="speech-header">
+          <div class="speech-author">
+            <div class="persona-avatar av-omae" aria-hidden="true">智</div>
+            <div>
+              <div class="speech-name">大前 智也</div>
+              <div class="speech-role-sub">金融アナリスト</div>
+            </div>
+          </div>
+          <span class="speech-stance stance-finance">流動性の確保と試乗</span>
+        </div>
+        <p class="speech-thesis">「数万円の短期滞在（テストドライブ）で、数千万円の失敗を防ぐ投資判断を」</p>
+        <blockquote class="speech-quote">
+          <p>佐藤さんの「ライフステージごとの期間限定モデル」は、金融工学的に見ても極めて合理的です。人生で最大の財務リスクは、<strong>「35年という超長期の住宅ローンで、変化する人生をたった一つの物件に固定してしまうこと（流動性の喪失）」</strong>にあります。</p>
+          <p>子育て期の10年だけ広さを「借りる（賃貸）」、あるいは購入するにしても「10年後に貸せる・売れる準都心ハブの物件」に限定して、ライフステージの変化に合わせて住居をポートフォリオのようにリバランスする。</p>
+          <p>さらに言えば、移住や購入で一番失敗が多いのは「試乗せずに高級車を買う」ような一発勝負です。今は1〜2週間単位のマンスリーや短期滞在で、候補の街の「平日夜と雨の日」をテストドライブできる。数万円のテスト費用で数千万円の失敗を防げるなら、これほど期待値の高い投資はありません。感情の満足と財務の安全は、「一生モノの固定」を手放すことで初めて両立するのです。</p>
+        </blockquote>
+      </article>
+
+      <article class="speech-card" data-speaker="yuki">
+        <div class="speech-header">
+          <div class="speech-author">
+            <div class="persona-avatar av-yuki" aria-hidden="true">ユ</div>
+            <div>
+              <div class="speech-name">ユウキ</div>
+              <div class="speech-role-sub">大学1年生・一人暮らし初心者</div>
+            </div>
+          </div>
+          <span class="speech-stance stance-beginner">気づきと次の疑問</span>
+        </div>
+        <p class="speech-thesis">「カフェや映画館は我慢じゃなくて『街を自分の部屋にしてる』と思えば贅沢な暮らし方ですね」</p>
+        <blockquote class="speech-quote">
+          <p>うわぁ……なんか、さっきまでの息苦しさがすーっと消えていく感じがします！ 「一生住む完璧な家」を1回で当てなきゃいけないと思ってたから怖かったんですね。高田さんの「図書館やカフェを自分の書斎にする」っていうの、僕もう半分やってるかもしれないです！ 部屋が狭いから、休日は近所のカフェで本を読んだり映画館に行ったりしてるんですけど、あれって我慢じゃなくて「街を自分の部屋にしてる」って思えばすごく贅沢な暮らし方ですよね。</p>
+          <p>あと、久世さんの「窓から視線が抜ける部屋なら狭くても広く感じる」っていうのも、次に引っ越すとき絶対にチェックしたいです！ ただ、僕みたいな初心者だと、いざ不動産サイトを開くとまた家賃とか駅徒歩の数字ばっかり見ちゃいそうで……。明日からでも迷わず選べるように、皆さんの知恵を順番に並べた「失敗しない選び方の手順」みたいなのって作れませんかね？</p>
+        </blockquote>
+      </article>
+    </div>
+
+    <figure class="diagram-card">
+      <svg viewBox="0 0 760 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="街を離れにする暮らしのモジュール概念図">
+        <rect x="0" y="0" width="760" height="220" fill="var(--background)"/>
+        <!-- Left box: Full-Spec Isolated -->
+        <text x="20" y="28" fill="var(--on-surface-variant)" font-size="11" font-weight="700" font-family="var(--font-body)">従来の発想｜家の中にすべてを詰め込む（高額化・遠距離化）</text>
+        <rect x="20" y="44" width="290" height="156" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+        <rect x="36" y="60" width="122" height="54" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+        <text x="97" y="91" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-body)">寝室・リビング</text>
+        <rect x="172" y="60" width="122" height="54" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+        <text x="233" y="91" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-body)">書斎・仕事部屋</text>
+        <rect x="36" y="128" width="122" height="54" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+        <text x="97" y="159" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-body)">大型収納・倉庫</text>
+        <rect x="172" y="128" width="122" height="54" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+        <text x="233" y="159" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-body)">庭・駐車場</text>
+
+        <!-- Arrow -->
+        <line x1="330" y1="122" x2="386" y2="122" stroke="var(--secondary)" stroke-width="2"/>
+        <polygon points="386,116 398,122 386,128" fill="var(--secondary)"/>
+
+        <!-- Right box: Basecamp + City Extensions -->
+        <text x="414" y="28" fill="var(--secondary)" font-size="11" font-weight="700" font-family="var(--font-body)">新しい設計｜「最小の器＋借景」と「街の離れ」の接続</text>
+        <!-- Core Home -->
+        <rect x="414" y="68" width="136" height="112" rx="4" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2"/>
+        <text x="482" y="106" text-anchor="middle" fill="var(--secondary)" font-size="12" font-weight="700" font-family="var(--font-body)">自宅ベースキャンプ</text>
+        <text x="482" y="128" text-anchor="middle" fill="var(--on-surface)" font-size="10.5" font-family="var(--font-body)">譲れない身体感覚1点</text>
+        <text x="482" y="146" text-anchor="middle" fill="var(--data-3)" font-size="10.5" font-weight="600" font-family="var(--font-body)">＋ 窓からの借景（視線）</text>
+
+        <!-- Connecting lines to City Modules -->
+        <line x1="550" y1="90" x2="588" y2="68" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <line x1="550" y1="124" x2="588" y2="124" stroke="var(--data-3)" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <line x1="550" y1="158" x2="588" y2="180" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+        <rect x="588" y="48" width="152" height="38" rx="3" fill="var(--tint-amber)" stroke="var(--tertiary)" stroke-width="1.2"/>
+        <text x="664" y="71" text-anchor="middle" fill="var(--tertiary)" font-size="11" font-weight="700" font-family="var(--font-body)">書斎 → カフェ・図書館</text>
+
+        <rect x="588" y="105" width="152" height="38" rx="3" fill="var(--tint-pine)" stroke="var(--data-3)" stroke-width="1.2"/>
+        <text x="664" y="128" text-anchor="middle" fill="var(--data-3)" font-size="11" font-weight="700" font-family="var(--font-body)">庭 → 公園・河川敷</text>
+
+        <rect x="588" y="162" width="152" height="38" rx="3" fill="var(--tint-petrol)" stroke="var(--secondary)" stroke-width="1.2"/>
+        <text x="664" y="185" text-anchor="middle" fill="var(--secondary)" font-size="11" font-weight="700" font-family="var(--font-body)">移動 → 駅ハブ・カーシェア</text>
+      </svg>
+      <figcaption class="diagram-caption">
+        図2｜「自宅の中にすべてを持つ」設計から、「自宅は呼吸が深くなる最小限の拠点とし、機能を街に預ける」設計への転換。所有面積を減らし、アクセスできる生活圏を最大化する。
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- SESSION 4 -->
+  <section id="session-4" class="section-block">
+    <div class="dossier-bar">
+      <div class="dossier-left">
+        <span class="dossier-pill">SESSION 04</span>
+        <span class="dossier-meta">ACTION PROTOCOL · 後悔しない住まい選び・4ステップ</span>
+      </div>
+    </div>
+    <h2 class="section-heading">第4章｜明日から使える「後悔しない住まい選び」4ステップ実践プロトコル</h2>
+
+    <div class="moderator-prompt">
+      <span class="moderator-kicker">編集部からの問いかけ（論点提示）</span>
+      <p class="moderator-question">
+        ユウキさんの「いざ不動産サイトを開くと、また家賃や駅徒歩の数字に飲み込まれそう」という不安は、誰もが抱く実感です。議論で生まれた知恵を、明日から誰でも迷わず実践できる「具体的な行動手順」に落とし込むとしたら、どんな順番で何を確かめるべきでしょうか。
+      </p>
+      <p class="moderator-context">
+        金融・ミニマリズム・空間建築・都市工学・生活者の5つの実務メソッドが、重複なく4つのステップとして組み上がりました。
+      </p>
+    </div>
+
+    <div class="dialogue-stack">
+      <article class="speech-card" data-speaker="omae">
+        <div class="speech-header">
+          <div class="speech-author">
+            <div class="persona-avatar av-omae" aria-hidden="true">智</div>
+            <div>
+              <div class="speech-name">大前 智也</div>
+              <div class="speech-role-sub">金融アナリスト</div>
+            </div>
+          </div>
+          <span class="speech-stance stance-finance">STEP 1 &amp; 4｜数字と出口</span>
+        </div>
+        <p class="speech-thesis">「真の月額コストを紙1枚に出し、『5年後の出口（撤退ライン）』を契約前に1行で書く」</p>
+        <blockquote class="speech-quote">
+          <p>不動産検索サイトを開く前に、まず紙を1枚用意し、候補エリアごとに<strong>「真の月額コスト」</strong>を算出してください。家賃やローン返済額だけでなく、「定期代・交通費」「車の維持費（車両償却・駐車場・保険・車検・ガソリンを月割にすると普通車で月4〜6万円は下らない）」「通勤増に伴う外食・時短コスト」をすべて合算するのです。これだけで「見かけの安い郊外」の錯覚は消えます。</p>
+          <p>次に、契約前の絶対条件として<strong>「5年後の出口（撤退ライン）」を1行で書き出すこと</strong>。賃貸なら「2年後の更新時に見直す家賃比率と通勤上限」、購入なら「5年後に手放す場合に想定される賃料・売却価格」を周辺相場で確認しておく。この2つの数字が揃って初めて、住まい選びはギャンブルから堅実な設計へと変わります。</p>
+        </blockquote>
+      </article>
+
+      <article class="speech-card" data-speaker="takada">
+        <div class="speech-header">
+          <div class="speech-author">
+            <div class="persona-avatar av-takada" aria-hidden="true">高</div>
+            <div>
+              <div class="speech-name">高田 誠</div>
+              <div class="speech-role-sub">ミニマリズムの実践者</div>
+            </div>
+          </div>
+          <span class="speech-stance stance-minimal">STEP 2｜機能仕分け</span>
+        </div>
+        <p class="speech-thesis">「1週間の時間×空間メモを取り、家に置く1機能と『街に預ける2機能』を先に決める」</p>
+        <blockquote class="speech-quote">
+          <p>物件の広さを決める前の<strong>「機能仕分けワーク」</strong>を提案します。1週間だけ、今の自分が家で本当に使っている場所と時間をメモしてみてください。おそらく、1日の大半はベッドとデスク、あるいはダイニングの畳2〜3枚分で過ごしていることに気づくはずです。</p>
+          <p>その上で、紙に「自宅の中に絶対に置きたい機能」を1つだけ書き、逆に<strong>「街に預けて手放す機能」を2つ</strong>決めてください。たとえば「書斎はカフェと図書館に預ける」「庭は近所の大きな公園に預ける」「年に数回しか使わない道具や車はシェアで借りる」。この仕分けを先に終わらせておけば、「念のため広い部屋を」という漠然とした不安で余計な倉庫代を払い続けることはなくなります。</p>
+        </blockquote>
+      </article>
+
+      <article class="speech-card" data-speaker="kuze">
+        <div class="speech-header">
+          <div class="speech-author">
+            <div class="persona-avatar av-kuze" aria-hidden="true">久</div>
+            <div>
+              <div class="speech-name">久世 慎吾</div>
+              <div class="speech-role-sub">古民家再生・空間建築家</div>
+            </div>
+          </div>
+          <span class="speech-stance stance-space">STEP 3-A｜身体感覚</span>
+        </div>
+        <p class="speech-thesis">「内見時はスマホをしまい、窓の前で『視線の抜け・昼間の光と風・音の距離』を確かめる」</p>
+        <blockquote class="speech-quote">
+          <p>内見のときの<strong>「身体感覚チェック」</strong>です。間取り図の平米数や築年数は、一度頭から外してください。部屋に入ったら、まずスマホをポケットにしまい、窓の前に立って3つのことだけを確かめてほしいんです。</p>
+          <p>一つ、<strong>「視線が何メートル先まで抜けるか」</strong>（隣の壁で止まるか、空や木々が見えるか）。二つ、<strong>「昼間の電気を消した状態で、部屋に心地よい光と風の通り道があるか」</strong>。三つ、<strong>「窓を閉めたときと開けたときの『音の距離』が自分の神経に合うか」</strong>。僕はいつも「図面ではなく、自分の呼吸の深さで決めなさい」と言っています。たとえ少し狭くても、窓の先に空が抜けていて朝の光が気持ちいい部屋は、毎日あなたを静かに回復させてくれます。</p>
+        </blockquote>
+      </article>
+
+      <article class="speech-card" data-speaker="ohashi">
+        <div class="speech-header">
+          <div class="speech-author">
+            <div class="persona-avatar av-ohashi" aria-hidden="true">大</div>
+            <div>
+              <div class="speech-name">大橋 賢吾</div>
+              <div class="speech-role-sub">都市工学・インフラ設計者</div>
+            </div>
+          </div>
+          <span class="speech-stance stance-urban">STEP 3-B｜都市の骨格</span>
+        </div>
+        <p class="speech-thesis">「ハザードマップと徒歩15分圏の4点セット（買い物・薬局・医療・公園）を確認する」</p>
+        <blockquote class="speech-quote">
+          <p>10年先・30年先を見据えた<strong>「都市の骨格チェック」</strong>です。どのエリアを選ぶにせよ、契約前に必ず自治体のハザードマップ（洪水浸水・土砂災害・液状化・津波）と地盤データを確認してください。</p>
+          <p>さらに、その街が将来もインフラを維持できるかを見極める簡単な指標があります。<strong>「最寄り駅・バス停の便数がここ数年で減っていないか」「徒歩10〜15分圏内にスーパー・ドラッグストア・総合病院（またはクリニック）・公園の4点が揃っているか」</strong>を確認することです。都心か郊外かで悩んだときは、この4点が揃う「準都心ハブ」を候補に加えるだけで、安全性と暮らしやすさのバランスが劇的に向上します。</p>
+        </blockquote>
+      </article>
+
+      <article class="speech-card" data-speaker="sato">
+        <div class="speech-header">
+          <div class="speech-author">
+            <div class="persona-avatar av-sato" aria-hidden="true">佐</div>
+            <div>
+              <div class="speech-name">佐藤 恵美</div>
+              <div class="speech-role-sub">パート勤務・2児の母</div>
+            </div>
+          </div>
+          <span class="speech-stance stance-life">STEP 3-C &amp; 4｜テスト歩き</span>
+        </div>
+        <p class="speech-thesis">「『平日夜21時』と『雨の日』にスーパー寄りで歩くテストと、5〜7年ごとの家族会議」</p>
+        <blockquote class="speech-quote">
+          <p>私からは、生活者として絶対に外せない<strong>「平日夜21時と雨の日のテスト歩き」</strong>をおすすめします！ 内見ってどうしても晴れた休日の昼間に行きがちなんですけど、暮らしの本番は「仕事で疲れて帰る平日の夜」と「荷物が多い雨の日」なんですよ。候補の駅に平日の夜9時に降りて、スーパーでお惣菜や牛乳を買うつもりで物件まで歩いてみてください。街灯は暗すぎないか、坂道はきつくないか、帰り道にほっとできる明かりがあるか――これ、1回歩くだけで「ここで毎日暮らせるかどうか」が驚くほどはっきり分かります。</p>
+          <p>あと、家族がいるなら<strong>「5〜7年ごとに暮らしを見直す家族会議」</strong>を最初から約束しておくこと！ 「一生ここ」って肩に力を入れず、子どもの成長に合わせて「次はもう少し駅近にしようか」って笑いながら住み替えられるほうが、ずっと気楽で幸せだと思いますよ。</p>
+        </blockquote>
+      </article>
+
+      <article class="speech-card" data-speaker="yuki">
+        <div class="speech-header">
+          <div class="speech-author">
+            <div class="persona-avatar av-yuki" aria-hidden="true">ユ</div>
+            <div>
+              <div class="speech-name">ユウキ</div>
+              <div class="speech-role-sub">大学1年生・一人暮らし初心者</div>
+            </div>
+          </div>
+          <span class="speech-stance stance-beginner">腑に落ちた実感</span>
+        </div>
+        <p class="speech-thesis">「正解を当てるクイズではなく、自分の暮らしに合う配分を手順通りに組み立てる作業だったんですね」</p>
+        <blockquote class="speech-quote">
+          <p>ありがとうございます……！ なんだか、霧が一気に晴れたみたいです。最初に僕が悩んでいた「都心か郊外か」って、実は「どっちが正解か」を当てるクイズじゃなくて、<strong>「自分の暮らしに合う配分を、手順通りに組み立てる作業」</strong>だったんですね。</p>
+          <p>①家賃と交通費と車を合わせた『真の月額コスト』を出して、②家で譲れない1つと街に預ける2つを決めて、③晴れた昼間だけじゃなく『平日夜21時と雨の日』に歩いて、窓からの視線の抜けとハザードマップを確かめて、④『5年後に見直せる出口』を残しておく――。これなら、僕みたいな初心者でも不動産サイトの数字に振り回されずに選べそうです！ まずは今週末、自分の「1週間の時間と空間メモ」をつけながら、近所の公園とカフェを「自分の庭と書斎」だと思って散歩してみます。</p>
+        </blockquote>
+      </article>
+    </div>
+
+    <!-- INTERACTIVE MODULE 2: 4-STEP CHECKLIST & FUNCTION ALLOCATION WORKSHEET -->
+    <div class="interactive-panel" aria-label="4ステップ実践ワークシート">
+      <div class="panel-header">
+        <div>
+          <span class="dossier-pill dossier-pill-jp">実践ワークシート</span>
+          <h3 class="panel-title">あなたの暮らしを仕分ける「機能配分＆4ステップ」チェック</h3>
+        </div>
+        <button type="button" class="reset-btn" id="btn-reset-worksheet" onclick="resetWorksheet(this)">設定を初期状態に戻す</button>
+      </div>
+
+      <h4 style="font-family: var(--font-headline); font-size: 1.0625rem; margin: 0 0 var(--space-xs) 0;">1. 「自宅に置く機能」と「街に預ける機能」を仕分ける（高田・久世メソッド）</h4>
+      <p style="margin: 0 0 var(--space-sm) 0; font-size: 0.9rem; color: var(--on-surface-variant);">
+        あなたの暮らしで「自宅内に必ず欲しいもの」と「近所の街から借りられるもの」を選んでみてください。選択内容は自動で保存されます。
+      </p>
+
+      <div class="allocator-grid" id="allocator-grid">
+        <div class="alloc-item">
+          <div class="alloc-name">集中できる書斎・仕事場</div>
+          <p class="alloc-hint">在宅勤務や勉強の拠点。図書館やカフェで代替できるか？</p>
+          <div class="alloc-toggle-row">
+            <button type="button" class="alloc-btn" id="alloc-study-home" onclick="setAlloc('study','home')">自宅に置く</button>
+            <button type="button" class="alloc-btn" id="alloc-study-city" onclick="setAlloc('study','city')">街に預ける</button>
+          </div>
+        </div>
+
+        <div class="alloc-item">
+          <div class="alloc-name">緑・空・くつろぎの庭</div>
+          <p class="alloc-hint">季節感や子どもの遊び場。公園や借景で代替できるか？</p>
+          <div class="alloc-toggle-row">
+            <button type="button" class="alloc-btn" id="alloc-garden-home" onclick="setAlloc('garden','home')">自宅に置く</button>
+            <button type="button" class="alloc-btn" id="alloc-garden-city" onclick="setAlloc('garden','city')">街に預ける</button>
+          </div>
+        </div>
+
+        <div class="alloc-item">
+          <div class="alloc-name">自動車・買い出しの足</div>
+          <p class="alloc-hint">まとめ買いや送迎。カーシェアや宅配で代替できるか？</p>
+          <div class="alloc-toggle-row">
+            <button type="button" class="alloc-btn" id="alloc-car-home" onclick="setAlloc('car','home')">自宅に置く</button>
+            <button type="button" class="alloc-btn" id="alloc-car-city" onclick="setAlloc('car','city')">街に預ける</button>
+          </div>
+        </div>
+
+        <div class="alloc-item">
+          <div class="alloc-name">季節用品・趣味の大型収納</div>
+          <p class="alloc-hint">年に数回しか使わない道具。トランクルームや循環で代替できるか？</p>
+          <div class="alloc-toggle-row">
+            <button type="button" class="alloc-btn" id="alloc-storage-home" onclick="setAlloc('storage','home')">自宅に置く</button>
+            <button type="button" class="alloc-btn" id="alloc-storage-city" onclick="setAlloc('storage','city')">街に預ける</button>
+          </div>
+        </div>
+
+        <div class="alloc-item">
+          <div class="alloc-name">音を出せる・走り回れる余白</div>
+          <p class="alloc-hint">楽器、子どもの室内遊び、防音性など「音の距離」の優先度。</p>
+          <div class="alloc-toggle-row">
+            <button type="button" class="alloc-btn" id="alloc-sound-home" onclick="setAlloc('sound','home')">自宅に置く</button>
+            <button type="button" class="alloc-btn" id="alloc-sound-city" onclick="setAlloc('sound','city')">街に預ける</button>
+          </div>
+        </div>
+
+        <div class="alloc-item">
+          <div class="alloc-name">大きな風呂・リラックス空間</div>
+          <p class="alloc-hint">広い浴室やサウナ。徒歩圏内の銭湯や温浴施設で代替できるか？</p>
+          <div class="alloc-toggle-row">
+            <button type="button" class="alloc-btn" id="alloc-bath-home" onclick="setAlloc('bath','home')">自宅に置く</button>
+            <button type="button" class="alloc-btn" id="alloc-bath-city" onclick="setAlloc('bath','city')">街に預ける</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="alloc-summary" role="status" aria-live="polite">
+        <div>
+          <h4 class="alloc-profile-title" id="alloc-profile-title">バランス診断：まずは項目を選んでみましょう</h4>
+          <p class="alloc-profile-desc" id="alloc-profile-desc">自宅内に必要な機能と街に預ける機能の比率から、相性の良い住まい方（都心コンパクト／準都心ハブ／郊外ゆとり）の目安を表示します。</p>
+        </div>
+        <div class="kpi-tile" style="min-width: 190px; background: var(--surface-container-low);">
+          <span class="kpi-label">現在の仕分け比率</span>
+          <div class="kpi-value" id="alloc-ratio" style="font-size: 1.25rem;">自宅 0 / 街 0</div>
+        </div>
+      </div>
+
+      <h4 style="font-family: var(--font-headline); font-size: 1.0625rem; margin: var(--space-xl) 0 var(--space-sm) 0;">2. 物件探しの4ステップ・実行チェックリスト</h4>
+      <div class="action-grid">
+        <div class="step-card">
+          <div class="step-head">
+            <span class="step-badge">STEP 01</span>
+            <span class="step-owner">大前メソッド</span>
+          </div>
+          <h5 class="step-title">1週間の時間×空間メモ＆真の月額コスト算出</h5>
+          <p class="step-body">今の家で長くいる場所と移動時間を1週間メモし、住居費・交通費・車維持費・外食増減を合算した「真の月額」を紙1枚に出す。</p>
+          <button type="button" class="step-check-btn" id="step-btn-1" aria-pressed="false" onclick="toggleStep(1)">
+            <span>実践チェック</span>
+            <span id="step-status-1">未実施</span>
+          </button>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head">
+            <span class="step-badge">STEP 02</span>
+            <span class="step-owner">久世・高田メソッド</span>
+          </div>
+          <h5 class="step-title">譲れない身体感覚1点＆街に預ける2機能</h5>
+          <p class="step-body">「朝の光」「窓から空が見える」「夜の静けさ」から身体が喜ぶ条件を1つだけ決め、書斎や庭など街に預ける機能を2つ決める。</p>
+          <button type="button" class="step-check-btn" id="step-btn-2" aria-pressed="false" onclick="toggleStep(2)">
+            <span>実践チェック</span>
+            <span id="step-status-2">未実施</span>
+          </button>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head">
+            <span class="step-badge">STEP 03</span>
+            <span class="step-owner">大橋・佐藤メソッド</span>
+          </div>
+          <h5 class="step-title">平日夜21時＆雨の日のテスト歩き・防災確認</h5>
+          <p class="step-body">晴れた昼間だけでなく夜21時と雨の日にスーパー寄りで歩く。ハザードマップ・徒歩15分圏の4点セット（買い物・薬局・医療・公園）を確認。</p>
+          <button type="button" class="step-check-btn" id="step-btn-3" aria-pressed="false" onclick="toggleStep(3)">
+            <span>実践チェック</span>
+            <span id="step-status-3">未実施</span>
+          </button>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head">
+            <span class="step-badge">STEP 04</span>
+            <span class="step-owner">大前・佐藤ルール</span>
+          </div>
+          <h5 class="step-title">「5年後の出口（撤退ライン）」を1行で書く</h5>
+          <p class="step-body">賃貸なら更新時の見直し基準、購入なら5年後の想定賃料・売却相場を確認。「いつでもやり直せる」と数値で確信してから契約する。</p>
+          <button type="button" class="step-check-btn" id="step-btn-4" aria-pressed="false" onclick="toggleStep(4)">
+            <span>実践チェック</span>
+            <span id="step-status-4">未実施</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUMMARY & NEXT STEP QUESTIONS -->
+  <section id="summary" class="section-block">
+    <div class="dossier-bar">
+      <div class="dossier-left">
+        <span class="dossier-pill">SUMMARY &amp; NEXT STEP</span>
+        <span class="dossier-meta">EDITORIAL SYNTHESIS · 議論の総括と読者への問い</span>
+      </div>
+    </div>
+    <h2 class="section-heading">総括｜妥協なき二択から見えた、4つの確かな到達点</h2>
+    <p class="section-lead">
+      都心駅近か、郊外広々か。あえて折衷案を置かずに始めた6人の議論は、最終的に「自分の人生に合わせて暮らしを組み立て直す」という能動的な設計図へと辿り着きました。
+    </p>
+
+    <div class="insights-grid">
+      <article class="insight-card">
+        <span class="insight-num">INSIGHT 01</span>
+        <h3 class="insight-title">「家賃・物件価格」だけで比較すると必ず見誤る</h3>
+        <p class="insight-body">
+          トータル生活コストは「住居費＋移動費＋車維持費＋時間価値」の合計で測る必要があります。郊外の価格の安さは車と通勤時間で相殺されやすく、都心の高さは移動の身軽さと資産流動性を含んだ価格です。
+        </p>
+      </article>
+
+      <article class="insight-card">
+        <span class="insight-num">INSIGHT 02</span>
+        <h3 class="insight-title">人が感じる広さは「床面積」ではなく「視線の抜け・光・音」</h3>
+        <p class="insight-body">
+          狭い駅近でも公園や川沿いに面した借景物件は圧倒的に広く感じ、逆に広くても日当たりや生活動線、隣戸との音の距離が悪い家は心身を疲弊させます。
+        </p>
+      </article>
+
+      <article class="insight-card">
+        <span class="insight-num">INSIGHT 03</span>
+        <h3 class="insight-title">「一生住む1軒」を最初に決めようとするから呪いになる</h3>
+        <p class="insight-body">
+          単身期・子育て期・老後で最適な住まいは変わります。「永住前提」を一度手放し、5〜7年単位で住み替えや見直しができる可変性（撤退ライン）を持つことが最大の安全装置になります。
+        </p>
+      </article>
+
+      <article class="insight-card">
+        <span class="insight-num">INSIGHT 04</span>
+        <h3 class="insight-title">「家の中に持つ機能」と「街から借りる機能」を仕分ける</h3>
+        <p class="insight-body">
+          図書館・カフェ・公園・銭湯・カーシェアを「自宅の拡張部屋」と見なせる人は都心コンパクトが圧倒的に向き、自宅内で音・庭・収納・家族の距離を完結させたい人は郊外・地方のゆとりが向きます。
+        </p>
+      </article>
+    </div>
+
+    <div class="next-questions-box">
+      <span class="dossier-pill dossier-pill-jp">NEXT STEP｜読者への問いかけ</span>
+      <h3 class="section-heading" style="margin-top: var(--space-sm);">今週末、あなた自身の「暮らしの設計図」を考えるために</h3>
+      <p style="margin: 0; max-width: 65ch; color: var(--on-surface-variant);">
+        住まいの最適解は、年齢や家族構成、働き方によって一人ひとり異なります。記事を閉じたあと、ぜひ次の3つの問いをご自身の暮らしに当てはめてみてください。
+      </p>
+
+      <div class="next-q-list">
+        <div class="next-q-card">
+          <h4>問い 01｜今の部屋で「本当に息が抜ける時間」はどこですか？</h4>
+          <p>家の中で一番長く過ごしている畳数と、朝の光や窓の向こうの景色を振り返ってみてください。あなたが本当に欲しいのは「床の広さ」でしょうか、それとも「視線の抜けや静けさ」でしょうか。</p>
+        </div>
+        <div class="next-q-card">
+          <h4>問い 02｜明日から「街に預けられる機能」はどれですか？</h4>
+          <p>いま自宅に置いている（あるいは次の家に欲しいと思っている）スペースのうち、徒歩10分圏内の公園・図書館・カフェ・カーシェアに預けられるものが2つあるとしたら、選べる街はどう変わるでしょうか。</p>
+        </div>
+        <div class="next-q-card">
+          <h4>問い 03｜「5〜7年限定」だとしたら、どこに住んでみたいですか？</h4>
+          <p>もし「一生住み続けなければならない」という前提を外せるなら、今のライフステージのあなたやご家族にとって、一番機嫌よく毎日を回せる街と部屋はどこでしょうか。</p>
+        </div>
+      </div>
+
+      <div class="future-themes">
+        <strong>本座談会の先に残された社会的な問い：</strong>
+        <ul>
+          <li><strong>老後の「賃貸入居」と持ち家リスクのジレンマ</strong>：現役世代に合理的な住み替え戦略を採るとき、高齢期の入居審査の壁をどう乗り越えるか。</li>
+          <li><strong>出社回帰と職住近接の再定義</strong>：出社必須の職種とフルリモートの職種で「選べる住まいの自由度」がどう二極化するか。</li>
+          <li><strong>持続可能な郊外・地方の見極め方</strong>：人口減少社会において、20年後も医療・上下水道・公共交通が維持されるエリアを市民はどう見抜くべきか。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="article-footer">
+    <span>出典：住まい選び思考実験ディスカッション記録（2026年12月30日実施）をもとに構成・編集</span>
+    <span>HOUSING &amp; URBANISM DIGEST — 読者向け構成記事</span>
+  </footer>
+
+</div>
+
+<api-shim></api-shim>
+<script>
+const SIM_PRESETS = {
+  single: { uRent: 13.0, uCommute: 15, uCar: 1.0, uExt: 1.5, sRent: 8.5, sCommute: 60, sCar: 4.5, sTransit: 1.5 },
+  family: { uRent: 22.0, uCommute: 20, uCar: 1.5, uExt: 2.0, sRent: 12.5, sCommute: 65, sCar: 5.5, sTransit: 2.0 },
+  remote: { uRent: 15.0, uCommute: 15, uCar: 1.0, uExt: 2.0, sRent: 10.0, sCommute: 55, sCar: 4.0, sTransit: 1.0 }
+};
+
+let appState = {
+  speakerFilter: `all`,
+  preset: `single`,
+  allocations: {
+    study: null,
+    garden: null,
+    car: null,
+    storage: null,
+    sound: null,
+    bath: null
+  },
+  stepsDone: {
+    1: false,
+    2: false,
+    3: false,
+    4: false
+  }
+};
+
+function filterSpeaker(speaker) {
+  appState.speakerFilter = speaker;
+  const buttons = document.querySelectorAll('.filter-btn');
+  buttons.forEach(function(btn) {
+    const isSelected = btn.getAttribute('data-speaker') === speaker;
+    btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+  });
+
+  const cards = document.querySelectorAll('.speech-card');
+  cards.forEach(function(card) {
+    const cardSpeaker = card.getAttribute('data-speaker');
+    if (speaker === 'all') {
+      card.classList.remove('is-dimmed');
+      card.classList.remove('is-highlighted');
+    } else if (cardSpeaker === speaker) {
+      card.classList.remove('is-dimmed');
+      card.classList.add('is-highlighted');
+    } else {
+      card.classList.add('is-dimmed');
+      card.classList.remove('is-highlighted');
+    }
+  });
+  persistState();
+}
+
+function applyCostPreset(presetKey) {
+  const p = SIM_PRESETS[presetKey];
+  if (!p) return;
+  appState.preset = presetKey;
+
+  const ids = [
+    ['u-rent', p.uRent],
+    ['u-commute', p.uCommute],
+    ['u-car', p.uCar],
+    ['u-ext', p.uExt],
+    ['s-rent', p.sRent],
+    ['s-commute', p.sCommute],
+    ['s-car', p.sCar],
+    ['s-transit', p.sTransit]
+  ];
+  ids.forEach(function(pair) {
+    const el = document.getElementById(pair[0]);
+    if (el) el.value = String(pair[1]);
+  });
+
+  ['single', 'family', 'remote'].forEach(function(k) {
+    const btn = document.getElementById('preset-' + k);
+    if (btn) {
+      if (k === presetKey) btn.classList.add('active');
+      else btn.classList.remove('active');
+    }
+  });
+
+  updateCostSim();
+  persistState();
+}
+
+function readNum(id, fallback) {
+  const el = document.getElementById(id);
+  if (!el) return fallback;
+  const v = parseFloat(el.value);
+  return Number.isFinite(v) ? v : fallback;
+}
+
+function setText(id, text) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = text;
+}
+
+function updateCostSim() {
+  const uRent = readNum('u-rent', 13);
+  const uCommute = readNum('u-commute', 15);
+  const uCar = readNum('u-car', 1);
+  const uExt = readNum('u-ext', 1.5);
+
+  const sRent = readNum('s-rent', 8.5);
+  const sCommute = readNum('s-commute', 60);
+  const sCar = readNum('s-car', 4.5);
+  const sTransit = readNum('s-transit', 1.5);
+
+  setText('u-rent-val', uRent.toFixed(1) + `万円/月`);
+  setText('u-commute-val', Math.round(uCommute) + `分`);
+  setText('u-car-val', uCar.toFixed(1) + `万円/月`);
+  setText('u-ext-val', uExt.toFixed(1) + `万円/月`);
+
+  setText('s-rent-val', sRent.toFixed(1) + `万円/月`);
+  setText('s-commute-val', Math.round(sCommute) + `分`);
+  setText('s-car-val', sCar.toFixed(1) + `万円/月`);
+  setText('s-transit-val', sTransit.toFixed(1) + `万円/月`);
+
+  const uTotal = uRent + uCar + uExt;
+  const sTotal = sRent + sCar + sTransit;
+
+  const nominalDiff = uRent - sRent;
+  const realDiff = uTotal - sTotal;
+
+  const signNom = nominalDiff >= 0 ? `+` : ``;
+  const signReal = realDiff >= 0 ? `+` : ``;
+  setText('kpi-nominal-diff', signNom + nominalDiff.toFixed(1) + `万円/月`);
+  setText('kpi-real-diff', signReal + realDiff.toFixed(1) + `万円/月`);
+
+  const absReal = Math.abs(realDiff).toFixed(1);
+  if (realDiff > 0.2) {
+    setText('kpi-real-note', `都心は実質月${absReal}万円高い（10年で約${Math.round(realDiff * 120)}万円差）`);
+  } else if (realDiff < -0.2) {
+    setText('kpi-real-note', `実質コストは郊外のほうが月${absReal}万円割高に逆転`);
+  } else {
+    setText('kpi-real-note', `住居費以外のコストを含めると実質ほぼ同額`);
+  }
+
+  // Annual commute time difference (round trip * ~240 workdays/year)
+  const workDays = appState.preset === 'remote' ? 140 : 240;
+  const dailySavedMin = (sCommute - uCommute) * 2;
+  const annualHours = Math.round((dailySavedMin * workDays) / 60);
+  const signHours = annualHours >= 0 ? `+` : ``;
+  setText('kpi-time-diff', signHours + annualHours + `時間/年`);
+  const daysEq = Math.abs(annualHours / 24).toFixed(1);
+  if (annualHours >= 0) {
+    setText('kpi-time-note', `24時間換算で約${daysEq}日分の自由時間が都心側で増加（年${workDays}日出勤想定）`);
+  } else {
+    setText('kpi-time-note', `郊外側の移動時間が短く、年約${daysEq}日分の余裕`);
+  }
+
+  setText('bar-a-total', uTotal.toFixed(1) + `万円 / 月`);
+  setText('bar-b-total', sTotal.toFixed(1) + `万円 / 月`);
+
+  const maxScale = Math.max(uTotal, sTotal, 28);
+  const setWidth = function(id, val) {
+    const el = document.getElementById(id);
+    if (el) el.style.width = Math.max(0, (val / maxScale) * 100).toFixed(1) + `%`;
+  };
+  setWidth('bar-a-rent', uRent);
+  setWidth('bar-a-car', uCar);
+  setWidth('bar-a-ext', uExt);
+
+  setWidth('bar-b-rent', sRent);
+  setWidth('bar-b-car', sCar);
+  setWidth('bar-b-transit', sTransit);
+}
+
+function setAlloc(key, choice) {
+  appState.allocations[key] = choice;
+  renderAllocations();
+  persistState();
+}
+
+function renderAllocations() {
+  const keys = ['study', 'garden', 'car', 'storage', 'sound', 'bath'];
+  let homeCount = 0;
+  let cityCount = 0;
+
+  keys.forEach(function(k) {
+    const val = appState.allocations[k];
+    const btnHome = document.getElementById('alloc-' + k + '-home');
+    const btnCity = document.getElementById('alloc-' + k + '-city');
+    if (btnHome) {
+      btnHome.classList.toggle('active-home', val === 'home');
+    }
+    if (btnCity) {
+      btnCity.classList.toggle('active-city', val === 'city');
+    }
+    if (val === 'home') homeCount += 1;
+    if (val === 'city') cityCount += 1;
+  });
+
+  setText('alloc-ratio', `自宅 ${homeCount} / 街 ${cityCount}`);
+
+  if (homeCount === 0 && cityCount === 0) {
+    setText('alloc-profile-title', `バランス診断：まずは項目を選んでみましょう`);
+    setText('alloc-profile-desc', `自宅内に必要な機能と街に預ける機能の比率から、相性の良い住まい方（都心コンパクト／準都心ハブ／郊外ゆとり）の目安を表示します。`);
+  } else if (cityCount >= 4) {
+    setText('alloc-profile-title', `診断目安：都心駅近・街拡張（コンパクト）向き`);
+    setText('alloc-profile-desc', `街の施設を「自宅の離れ」として使いこなせるタイプです。駅徒歩数分のコンパクト物件でも、久世さんの言う「窓からの借景」を選べば高い満足度が得られます。`);
+  } else if (homeCount >= 4) {
+    setText('alloc-profile-title', `診断目安：郊外・地方の広々（自己完結）向き`);
+    setText('alloc-profile-desc', `音や収納、車、庭などを自宅内で完結させたいタイプです。大橋さんの「駅10〜15分圏・4点セット」や佐藤さんの「7〜10年限定モデル」と組み合わせると安心です。`);
+  } else {
+    setText('alloc-profile-title', `診断目安：準都心ハブ（バランス設計）向き`);
+    setText('alloc-profile-desc', `自宅に置きたい機能と街に預けたい機能が半々です。インフラが維持されやすく過密すぎない「準都心ハブ」の駅10分圏内が最もフィットしやすい配分です。`);
+  }
+}
+
+function toggleStep(stepNum) {
+  appState.stepsDone[stepNum] = !appState.stepsDone[stepNum];
+  renderSteps();
+  persistState();
+}
+
+function renderSteps() {
+  [1, 2, 3, 4].forEach(function(n) {
+    const done = Boolean(appState.stepsDone[n]);
+    const btn = document.getElementById('step-btn-' + n);
+    const status = document.getElementById('step-status-' + n);
+    if (btn) btn.setAttribute('aria-pressed', done ? 'true' : 'false');
+    if (status) status.textContent = done ? `確認済み` : `未実施`;
+  });
+}
+
+function resetWorksheet(btn) {
+  if (btn && btn.dataset.armed !== 'true') {
+    btn.dataset.armed = 'true';
+    btn.textContent = `もう一度押すとリセットされます`;
+    return;
+  }
+  if (btn) {
+    btn.dataset.armed = 'false';
+    btn.textContent = `設定を初期状態に戻す`;
+  }
+  appState.allocations = { study: null, garden: null, car: null, storage: null, sound: null, bath: null };
+  appState.stepsDone = { 1: false, 2: false, 3: false, 4: false };
+  renderAllocations();
+  renderSteps();
+  persistState();
+}
+
+async function persistState() {
+  if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+  try {
+    await window.notebookAppApi.setAppState(appState);
+  } catch (e) {
+    // Graceful no-op outside host
+  }
+}
+
+async function initApp() {
+  updateCostSim();
+  renderAllocations();
+  renderSteps();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === 'object') {
+        if (saved.speakerFilter) filterSpeaker(saved.speakerFilter);
+        if (saved.preset) applyCostPreset(saved.preset);
+        if (saved.allocations) {
+          appState.allocations = Object.assign({}, appState.allocations, saved.allocations);
+          renderAllocations();
+        }
+        if (saved.stepsDone) {
+          appState.stepsDone = Object.assign({}, appState.stepsDone, saved.stepsDone);
+          renderSteps();
+        }
+      }
+    } catch (e) {
+      // Fallback to default state
+    }
+    if (typeof window.notebookAppApi.notifyAppReady === 'function') {
+      window.notebookAppApi.notifyAppReady();
+    }
+  }
+}
+
+document.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>
