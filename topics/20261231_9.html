@@ -1,0 +1,2017 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>好感度と本音が「見える人生」と「見えない人生」、どちらを選ぶか──6人の視点が辿り着いた結論</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln palette: unbleached linen and river clay */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Semantic & subtle tinted washes harmonized with Kiln */
+      --positive: #4a5d46;
+      --warning: #8a6f48;
+      --focus: #1c1b18;
+      --surface-moss-tint: #e3e7de;
+      --surface-cinnabar-tint: #efe3de;
+      --surface-ochre-tint: #ece4d5;
+
+      /* Fonts */
+      --font-headline: 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans JP', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 2px solid var(--secondary);
+      --rule-cinnabar-left: 2px solid var(--tertiary);
+      --rule-ochre-left: 2px solid var(--data-4);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.8vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.18rem + 1.3vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.3125rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header & Monograph Opening */
+    .article-header {
+      border-bottom: var(--rule-sumi);
+      padding-bottom: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .header-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      margin-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      align-items: center;
+    }
+    .meta-tag {
+      border: var(--rule-linen);
+      background: var(--surface-container-low);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      color: var(--secondary);
+      letter-spacing: 0.04em;
+      text-transform: none;
+    }
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0;
+      max-width: 60ch;
+    }
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      line-height: 1.2;
+      border-radius: var(--rounded);
+      user-select: none;
+    }
+
+    /* Premise & Key Figures */
+    .premise-band {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .washi-card--moss {
+      border-left: var(--rule-moss-left);
+    }
+    .washi-card--cinnabar {
+      border-left: var(--rule-cinnabar-left);
+    }
+    .washi-card--ochre {
+      border-left: var(--rule-ochre-left);
+    }
+    .card-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      margin: 0 0 var(--space-xs);
+    }
+    .card-kicker--jp {
+      letter-spacing: 0.04em;
+      text-transform: none;
+    }
+    .premise-prose {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    .options-compare {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .option-box {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .option-box--a {
+      border-left: var(--rule-cinnabar-left);
+    }
+    .option-box--b {
+      border-left: var(--rule-moss-left);
+    }
+    .option-label {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .option-desc {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+
+    /* Key KPI summary row */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .kpi-note {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 500;
+      margin: 0;
+    }
+
+    /* Editorial TOC & Jump nav */
+    .toc-strip {
+      border-top: var(--rule-linen);
+      border-bottom: var(--rule-linen);
+      padding: var(--space-md) 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      align-items: center;
+    }
+    .toc-heading {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .toc-btn {
+      background: transparent;
+      border: var(--rule-linen);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .toc-btn:hover {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+
+    /* Section typography */
+    .round-section {
+      border-top: var(--rule-linen);
+      padding-top: var(--space-2xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-sub {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    /* Moderator / Interviewer Question Block */
+    .moderator-prompt {
+      background: var(--surface-container);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      max-width: 72ch;
+    }
+    .moderator-role {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .moderator-text {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      line-height: 1.8;
+    }
+
+    /* Panelist Cast Grid & Spotlight Filter */
+    .cast-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .cast-toolbar-label {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .filter-btn {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .filter-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .cast-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .cast-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      transition: opacity var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .cast-card.is-dimmed {
+      opacity: 0.42;
+    }
+    .cast-card.is-focused {
+      background: var(--surface-ochre-tint);
+      border-left-color: var(--tertiary);
+    }
+    .cast-name-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .cast-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.1875rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .cast-role {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+    .cast-bio {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+    .cast-arc {
+      margin-top: var(--space-xs);
+      padding-top: var(--space-xs);
+      border-top: var(--rule-linen);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    /* Speaker Speech Cards */
+    .speeches-stack {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .speech-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      transition: opacity var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .speech-card[data-stance="A"] {
+      border-left-color: var(--tertiary);
+    }
+    .speech-card[data-stance="B"] {
+      border-left-color: var(--secondary);
+    }
+    .speech-card[data-stance="M"] {
+      border-left-color: var(--data-4);
+    }
+    .speech-card.is-dimmed {
+      opacity: 0.35;
+    }
+    .speech-card.is-focused {
+      background: var(--surface-ochre-tint);
+      outline: 1px solid var(--outline);
+    }
+    .speech-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-sm);
+    }
+    .speaker-id {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-xs) var(--space-sm);
+    }
+    .speaker-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+    }
+    .speaker-title {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .stance-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+    }
+    .stance-tag--a {
+      background: var(--surface-cinnabar-tint);
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+    .stance-tag--b {
+      background: var(--surface-moss-tint);
+      color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .stance-tag--m {
+      background: var(--surface-ochre-tint);
+      color: var(--data-4);
+      border-color: var(--data-4);
+    }
+    .speech-quote {
+      margin: 0;
+      font-size: var(--body-size);
+      line-height: 1.82;
+      color: var(--on-surface);
+      max-width: 68ch;
+    }
+    .speech-point {
+      margin: var(--space-xs) 0 0;
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Editorial Visual Vignettes & Interactive Anchors */
+    .visual-anchor {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .anchor-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .anchor-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+      margin: 0;
+    }
+    .svg-frame {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+    }
+
+    /* Interactive Context-Gap Simulator (Theme 3) */
+    .sim-box {
+      background: var(--surface-container-low);
+      border-left: var(--rule-cinnabar-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-md);
+    }
+    .sim-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .sim-btn {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .sim-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .sim-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .sim-panel {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .sim-panel--alert {
+      border-left: var(--rule-cinnabar-left);
+    }
+    .sim-panel--calm {
+      border-left: var(--rule-moss-left);
+    }
+    .sim-hud-badge {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      background: var(--surface-cinnabar-tint);
+      color: var(--tertiary);
+      border: 1px solid var(--tertiary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .sim-context-badge {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      background: var(--surface-moss-tint);
+      color: var(--secondary);
+      border: 1px solid var(--secondary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    /* Trajectory Map (Theme 4) */
+    .trajectory-wrap {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .trajectory-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .traj-detail-card {
+      background: var(--background);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .traj-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .traj-legend-btn {
+      background: var(--background);
+      border: var(--rule-linen);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .traj-legend-btn:hover {
+      border-color: var(--outline);
+    }
+    .traj-legend-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .traj-swatch {
+      width: 10px;
+      height: 10px;
+      display: inline-block;
+      border-radius: var(--rounded);
+    }
+
+    /* Synthesis & Next Steps */
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .insight-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .insight-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--tertiary);
+      letter-spacing: var(--label-tracking);
+    }
+    .insight-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.1875rem;
+      line-height: 1.4;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .insight-body {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.7;
+    }
+
+    /* Action Table */
+    .action-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface-container-low);
+    }
+    .action-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      text-align: left;
+      padding: var(--space-md);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+    }
+    .action-table td {
+      padding: var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+      font-size: 0.9375rem;
+      line-height: 1.65;
+    }
+
+    /* Next Steps Interactive Inquiry */
+    .poll-box {
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .poll-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .poll-btn {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .poll-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .poll-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .poll-feedback {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      color: var(--on-surface);
+    }
+
+    .inquiry-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .inquiry-item {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .inquiry-toggle {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      line-height: 1.5;
+    }
+    .inquiry-answer {
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+      margin-top: var(--space-sm);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.75;
+    }
+    .inquiry-answer[hidden] {
+      display: none;
+    }
+
+    .article-footer {
+      border-top: var(--rule-sumi);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Container queries for component adaptation */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .anchor-split,
+      .trajectory-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Mobile page-level layout */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .article-header {
+        grid-template-columns: 1fr;
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+        padding: var(--space-xs) var(--space-sm);
+      }
+      .premise-band,
+      .anchor-split,
+      .trajectory-layout {
+        grid-template-columns: 1fr;
+      }
+      .speech-card,
+      .moderator-prompt,
+      .visual-anchor,
+      .sim-box,
+      .trajectory-wrap {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- Opening Header -->
+    <header class="article-header">
+      <div>
+        <div class="header-meta">
+          <span>ROUNDTABLE FEATURE · 座談会特集</span>
+          <span class="meta-tag">対人心理・日常・コミュニケーション</span>
+          <span class="meta-tag">読了目安 約10分</span>
+        </div>
+        <h1 class="display-title">好感度と本音が「見える人生」と「見えない人生」、どちらを選ぶか</h1>
+        <p class="subhead-moss">──「建前」は嘘か、それとも互いを守る優しさか。6つの視点が辿り着いた結論</p>
+      </div>
+      <div class="seal-stamp" aria-label="特集号 二〇二六">特集記録 二〇二六</div>
+    </header>
+
+    <!-- Premise & Two Choices -->
+    <section class="premise-band" aria-label="議論の前提">
+      <div class="washi-card">
+        <p class="card-kicker card-kicker--jp">前提となる思考実験</p>
+        <p class="premise-prose">
+          もし、対面の会話や日常のやり取りの中で、相手が自分に抱いている好感度（0〜100の数値）や「今、本当は退屈している」「実は無理をしている」といった本音の感情が、リアルタイムで頭上に浮かんで見えるとしたら、あなたはそれを選びますか。ただし条件は完全対等。相手の本音が見えるのと同時に、自分の本音や好感度も相手に丸見えになり、一度選んだら一生変更することはできません。
+        </p>
+      </div>
+      <div class="options-compare">
+        <div class="option-box option-box--a">
+          <p class="option-label">選択肢 A：好感度・本音が見える人生</p>
+          <p class="option-desc">お世辞や探り合い、すれ違いのストレスから解放され、本当に相性の良い人や信頼できる仲間だけを最初から見極められる。</p>
+        </div>
+        <div class="option-box option-box--b">
+          <p class="option-label">選択肢 B：今のまま見えない人生</p>
+          <p class="option-desc">建前や社交辞令という「クッション」で日常の人間関係を穏やかに保ち、自分の心の内を隠す自由と、時間とともに印象が変わる余地を残せる。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Summary Figures -->
+    <section class="kpi-strip" aria-label="座談会の概要指標">
+      <div class="kpi-tile">
+        <p class="card-kicker">PANELISTS / 登壇者</p>
+        <p class="kpi-value">6名</p>
+        <p class="kpi-note">効率合理主義、介護現場、セキュリティ、伝統芸能、社会心理学、19歳の視点</p>
+      </div>
+      <div class="kpi-tile">
+        <p class="card-kicker">THEMES / 議論の柱</p>
+        <p class="kpi-value">4つの論点</p>
+        <p class="kpi-note">探り合いコストから、感情の揺らぎ、そして実践解へ</p>
+      </div>
+      <div class="kpi-tile">
+        <p class="card-kicker">CONSENSUS / 最終結論</p>
+        <p class="kpi-value">全員一致で B</p>
+        <p class="kpi-note">ただし「小出しの自己開示」によるすれ違い解消を前提とする</p>
+      </div>
+    </section>
+
+    <!-- Navigation Strip -->
+    <nav class="toc-strip" aria-label="記事内の移動">
+      <span class="toc-heading">INDEX</span>
+      <div class="toc-links">
+        <button type="button" class="toc-btn" onclick="jumpToSection('cast-section')">登壇者紹介</button>
+        <button type="button" class="toc-btn" onclick="jumpToSection('theme-1')">論点1：探り合いかプライバシーか</button>
+        <button type="button" class="toc-btn" onclick="jumpToSection('theme-2')">論点2：早期ケアか防衛的排除か</button>
+        <button type="button" class="toc-btn" onclick="jumpToSection('theme-3')">論点3：揺らぎの数値化と誤読</button>
+        <button type="button" class="toc-btn" onclick="jumpToSection('theme-4')">論点4：最終合意と実践解</button>
+        <button type="button" class="toc-btn" onclick="jumpToSection('synthesis-section')">総括と問いかけ</button>
+      </div>
+    </nav>
+
+    <!-- Cast Section + Interactive Highlighter -->
+    <section id="cast-section" class="round-section" aria-labelledby="cast-heading">
+      <div class="section-header">
+        <span class="section-kicker">PARTICIPANTS · 登壇者プロフィール</span>
+        <h2 id="cast-heading" class="section-title">立場も世代も異なる6人が、ひとつの問いに向き合う</h2>
+        <p class="section-sub">下のボタンから特定の登壇者を選ぶと、記事全体の発言とスタンスの変化を追跡できます。</p>
+      </div>
+
+      <div class="cast-toolbar">
+        <p class="cast-toolbar-label">発言者をハイライトして軌跡を追う：</p>
+        <div class="filter-pills" role="group" aria-label="発言者フィルター">
+          <button type="button" class="filter-btn" data-speaker="all" aria-pressed="true" onclick="highlightSpeaker('all')">全員を表示</button>
+          <button type="button" class="filter-btn" data-speaker="hayami" aria-pressed="false" onclick="highlightSpeaker('hayami')">速水 健一</button>
+          <button type="button" class="filter-btn" data-speaker="yuki" aria-pressed="false" onclick="highlightSpeaker('yuki')">ユウキ</button>
+          <button type="button" class="filter-btn" data-speaker="matsunaga" aria-pressed="false" onclick="highlightSpeaker('matsunaga')">松永 澄江</button>
+          <button type="button" class="filter-btn" data-speaker="jack" aria-pressed="false" onclick="highlightSpeaker('jack')">ジャック・リー</button>
+          <button type="button" class="filter-btn" data-speaker="kiraku" aria-pressed="false" onclick="highlightSpeaker('kiraku')">扇亭 喜楽</button>
+          <button type="button" class="filter-btn" data-speaker="yumi" aria-pressed="false" onclick="highlightSpeaker('yumi')">ユミ・タナカ</button>
+        </div>
+      </div>
+
+      <div class="cast-grid">
+        <article class="cast-card" data-speaker-card="hayami">
+          <div class="cast-name-row">
+            <h3 class="cast-name">速水 健一</h3>
+            <span class="cast-role">ライフハック・ガジェット愛好家</span>
+          </div>
+          <p class="cast-bio">時間対効果（タイパ）の最大化を信条とし、日々の面倒な駆け引きや曖昧な調整を合理化することに価値を見出す推進派。</p>
+          <div class="cast-arc">軌跡：A（効率化） → B（UIリスクを認め転向）</div>
+        </article>
+
+        <article class="cast-card" data-speaker-card="yuki">
+          <div class="cast-name-row">
+            <h3 class="cast-name">ユウキ</h3>
+            <span class="cast-role">大学1年生・19歳</span>
+          </div>
+          <p class="cast-bio">この春から一人暮らしを始めた文学部生。周囲から嫌われていないか気にしがちで、「知りたい気持ち」と「知られる怖さ」の間で揺れる。</p>
+          <div class="cast-arc">軌跡：迷い（Aへの憧れと恐怖） → B（余白の納得）</div>
+        </article>
+
+        <article class="cast-card" data-speaker-card="matsunaga">
+          <div class="cast-name-row">
+            <h3 class="cast-name">松永 澄江</h3>
+            <span class="cast-role">ベテラン訪問介護士</span>
+          </div>
+          <p class="cast-bio">在宅介護と看取りの現場に25年立ち続けてきた現場のプロ。家族の愛憎と疲労が交錯する生身の生活を知るリアリスト。</p>
+          <div class="cast-arc">軌跡：一貫してB（見せない尊厳と優しさ）</div>
+        </article>
+
+        <article class="cast-card" data-speaker-card="jack">
+          <div class="cast-name-row">
+            <h3 class="cast-name">ジャック・リー</h3>
+            <span class="cast-role">サイバーセキュリティ専門家</span>
+          </div>
+          <p class="cast-bio">元ホワイトハットハッカー。感情のリアルタイム表示を「心の暗号化放棄と脆弱性」として捉え、悪用と誤作動のリスクを検証する。</p>
+          <div class="cast-arc">軌跡：一貫してB（心の暗号化と鍵の選択）</div>
+        </article>
+
+        <article class="cast-card" data-speaker-card="kiraku">
+          <div class="cast-name-row">
+            <h3 class="cast-name">扇亭 喜楽</h3>
+            <span class="cast-role">真打の落語家</span>
+          </div>
+          <p class="cast-bio">寄席や古典落語の長屋の人情を引き合いに、理屈では割り切れない人間の滑稽さと、お世辞や建前という潤滑油の知恵を語る。</p>
+          <div class="cast-arc">軌跡：B寄り（Bの孤独も問い直し統合へ）</div>
+        </article>
+
+        <article class="cast-card" data-speaker-card="yumi">
+          <div class="cast-name-row">
+            <h3 class="cast-name">ユミ・タナカ</h3>
+            <span class="cast-role">社会心理学者</span>
+          </div>
+          <p class="cast-bio">元カウンセラー・臨床心理士。SNS時代の「空気」や承認欲求、拒絶感受性のメカニズムから人間の対人認知を冷静に読み解く。</p>
+          <div class="cast-arc">軌跡：中立の傾聴 → B（想像力と対話の重視）</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- THEME 1 -->
+    <section id="theme-1" class="round-section" aria-labelledby="theme-1-heading">
+      <div class="section-header">
+        <span class="section-kicker">ROUND 01 · 論点1</span>
+        <h2 id="theme-1-heading" class="section-title">「探り合いコスト」の解消か、「心のプライバシー」の保護か</h2>
+        <p class="section-sub">本音の可視化は人生の効率化か、それとも人間関係の防衛線を壊す無防備な露出か</p>
+      </div>
+
+      <div class="moderator-prompt">
+        <p class="moderator-role">聞き手・編集部からの問いかけ</p>
+        <p class="moderator-text">
+          まずは、この二択を目の前に突きつけられた最初の率直な立場から伺います。相手の頭上に0〜100の好感度とリアルタイムの本音が表示される世界は、お世辞や空気の読み合いという消耗を減らしてくれる福音なのでしょうか。それとも、日常生活に耐え難い破綻をもたらすのでしょうか。生活者や専門家の実感からご意見を聞かせてください。
+        </p>
+      </div>
+
+      <div class="visual-anchor card-wrapper">
+        <div class="anchor-split">
+          <svg class="svg-frame" viewBox="0 0 480 210" aria-hidden="true">
+            <rect x="0" y="0" width="480" height="210" fill="var(--background)"></rect>
+            <!-- Left side: Visible A -->
+            <line x1="240" y1="16" x2="240" y2="194" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"></line>
+            <text x="24" y="34" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)" letter-spacing="1.5">OPTION A / 可視化の世界</text>
+            <rect x="28" y="54" width="180" height="36" rx="2" fill="var(--surface-cinnabar-tint)" stroke="var(--tertiary)" stroke-width="1"></rect>
+            <text x="38" y="76" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)">好感度 48 | 実は帰りたい</text>
+            <line x1="118" y1="90" x2="118" y2="112" stroke="var(--tertiary)" stroke-width="1"></line>
+            <circle cx="96" cy="134" r="14" fill="none" stroke="var(--on-surface)" stroke-width="1.5"></circle>
+            <path d="M74 182 C74 158 118 158 118 182" fill="none" stroke="var(--on-surface)" stroke-width="1.5"></path>
+            <circle cx="152" cy="134" r="14" fill="none" stroke="var(--on-surface)" stroke-width="1.5"></circle>
+            <path d="M130 182 C130 158 174 158 174 182" fill="none" stroke="var(--on-surface)" stroke-width="1.5"></path>
+            <text x="24" y="198" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">探り合いはゼロ。だが生ログが露出する</text>
+
+            <!-- Right side: Invisible B -->
+            <text x="262" y="34" font-family="var(--font-label)" font-size="11" fill="var(--secondary)" letter-spacing="1.5">OPTION B / 見えない世界</text>
+            <rect x="266" y="54" width="184" height="36" rx="2" fill="var(--surface-moss-tint)" stroke="var(--secondary)" stroke-width="1"></rect>
+            <text x="278" y="76" font-family="var(--font-body)" font-size="11" fill="var(--secondary)">「今日はありがとう」の建前</text>
+            <path d="M266 102 Q358 114 450 102" fill="none" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="3 3"></path>
+            <circle cx="328" cy="134" r="14" fill="none" stroke="var(--on-surface)" stroke-width="1.5"></circle>
+            <path d="M306 182 C306 158 350 158 350 182" fill="none" stroke="var(--on-surface)" stroke-width="1.5"></path>
+            <circle cx="388" cy="134" r="14" fill="none" stroke="var(--on-surface)" stroke-width="1.5"></circle>
+            <path d="M366 182 C366 158 410 158 410 182" fill="none" stroke="var(--on-surface)" stroke-width="1.5"></path>
+            <text x="262" y="198" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">緩衝材に守られる。だが本音は読めない</text>
+          </svg>
+          <div>
+            <p class="card-kicker card-kicker--jp">論点1の構図：雑踏のコストと緩衝材</p>
+            <p class="anchor-caption">
+              駅前の雑踏ですれ違う無数の人々のように、日常の人間関係では「相手が自分をどう思っているか」を推測するコストが常に発生します。選択肢Aはそのコストを完全にゼロにする一方、誰もが心に持つ一瞬のノイズまでも周囲へ晒す構造になります。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="speeches-stack">
+        <article class="speech-card" data-speaker="hayami" data-stance="A">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-name">速水 健一</span>
+              <span class="speaker-title">ライフハック・ガジェット愛好家</span>
+            </div>
+            <span class="stance-tag stance-tag--a">A派：探り合いゼロの効率化</span>
+          </div>
+          <p class="speech-quote">
+            「これ、間違いなくA一択ですよ。現代人のコミュニケーションにおける最大のボトルネックは『相手がどう思っているか推測する探り合いコスト』ですからね。お世辞とか社交辞令とか、あれ全部タイムパフォーマンスを下げるだけのノイズなんですよ。頭上に好感度0〜100と『今退屈している』みたいなリアルタイムステータスが出れば、合わない人間と無理に付き合う無駄なミーティングも飲み会も一発で削減できる。相性のいい相手とだけ最短ルートで信頼構築できるんだから、人生のROI（投資対効果）が劇的に跳ね上がりますよ。自分の本音が丸見えになるのも、最初から嘘をつかなければいいだけの話。非効率な駆け引きをゼロにする究極のライフハックですね」
+          </p>
+          <p class="speech-point">着眼点：お世辞・社交辞令という「ノイズ」を排除し、誠実で最短の信頼構築を目指す合理主義。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="yuki" data-stance="M">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-name">ユウキ</span>
+              <span class="speaker-title">大学1年生・19歳</span>
+            </div>
+            <span class="stance-tag stance-tag--m">迷い：楽さと恐怖の板挟み</span>
+          </div>
+          <p class="speech-quote">
+            「あの、すみません……速水さんの『探り合いがなくなる』っていうのは、すごく楽そうだなって思いました。僕も大学に入ったばかりで、友達とかバイト先の人から嫌われてないか、いつも気にして疲れちゃうので……。でも、自分の頭の上にも『今ちょっと気まずい』とか『実は帰りたい』とか全部出ちゃうんですよね……？ もし相手の数字が急に下がったのを見たら、僕なんかその場で頭が真っ白になって固まっちゃいそうで……。それに、僕が緊張してぎこちなくなってるのを『好感度が低い』って勘違いされたらどうしようって思うと、なんだか外に出るのが怖くなりませんか……？」
+          </p>
+          <p class="speech-point">着眼点：知りたい安堵感と、「緊張やぎこちなさ」が低評価に直結して見られる恐怖。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="matsunaga" data-stance="B">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-name">松永 澄江</span>
+              <span class="speaker-title">ベテラン訪問介護士</span>
+            </div>
+            <span class="stance-tag stance-tag--b">B派：見せないことで守る尊厳</span>
+          </div>
+          <p class="speech-quote">
+            「速水さん、あんた『無駄を省く』とか簡単に言うけどね、あたしは絶対Bだよ。介護の現場を25年見てきて思うけど、家族だってね、夜中の3時にオムツ替えたり何度も同じ話に付き合ったりしてりゃ、『あー、もうしんどい』『早く終わってくれないかな』って一瞬よぎることくらいあるのよ。それ自体は人間だもの当たり前なんだよ。でもね、それを口に出さずに飲み込んで『大丈夫だよ』って笑うから、お互いの尊厳が保たれるんじゃないの。もし親や介護者の頭の上に『今、実は無理をしている』『面倒くさい』なんて文字がプカプカ浮かんでごらんよ。見られた側も、見せた側も、立ち直れないくらい傷ついて家庭が壊れちまうよ」
+          </p>
+          <p class="speech-point">着眼点：一瞬の疲労を口に出さず飲み込むことでしか守れない、介護現場の尊厳と家族関係。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="jack" data-stance="B">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-name">ジャック・リー</span>
+              <span class="speaker-title">サイバーセキュリティ専門家</span>
+            </div>
+            <span class="stance-tag stance-tag--b">B派：心の暗号化と悪用防止</span>
+          </div>
+          <p class="speech-quote">
+            「甘いな、速水。お前の言ってるのは、自宅のドアも金庫もパスワードも全部外して『嘘をつかなければ安全だ』って言い張るのと一緒だ。人間関係のゼロトラスト（無条件に信用しない安全設計）を完全に放棄してるんだよ。頭上にリアルタイムで好感度と感情を出力するなんざ、自分の脳内の生データを無防備にブロードキャストしてるようなもんだぜ。悪意のある奴から見れば、これほど美味しい攻撃対象はない。相手の好感度が上がる言動をテストして数値をハッキングする詐欺師や操作屋が必ず湧くぞ。結局、一番の脆弱性は人間なんだよ。自分の心のプライバシーを暗号化できないB以外ありえねえ」
+          </p>
+          <p class="speech-point">着眼点：好感度の数値を逆手に取って相手を操る「好感度ハッキング」の危険性。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="kiraku" data-stance="B">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-name">扇亭 喜楽</span>
+              <span class="speaker-title">真打の落語家</span>
+            </div>
+            <span class="stance-tag stance-tag--b">B派：お世辞という名の潤滑油</span>
+          </div>
+          <p class="speech-quote">
+            「おやおや、ご立派な横文字やら物騒な話が飛び交ってますがね、あっしは松永さんの話に『うまいっ！』と座布団を三枚差し上げたいんでさぁ。だいたいね、長屋の八っつぁんだって大家さんに『いつもお世話になってます』とお世辞を言うからこそ、家賃をちょっと待ってもらえるんでしょ？ それを『お世辞はノイズだ』なんて野暮なことを言って、八っつぁんの頭の上に『大家のケチ、早く帰れ』なんて提灯みたいにぶら下がってたら、その日のうちに店立てを食らっちまいますよ。人間ってやつはね、本音と建前っていう二枚看板を器用に使い分けてこそ、世間という狭い長屋で肩を寄せ合って生きられるんでさぁ」
+          </p>
+          <p class="speech-point">着眼点：狭い社会の中で互いに角を立てずに生き抜くための、江戸の「二枚看板」の知恵。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="yumi" data-stance="M">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-name">ユミ・タナカ</span>
+              <span class="speaker-title">社会心理学者</span>
+            </div>
+            <span class="stance-tag stance-tag--m">中立分析：スコア化と現代の息苦しさ</span>
+          </div>
+          <p class="speech-quote">
+            「皆さんの実感を伺っていて、とても興味深い視点が浮かび上がってきますね。ユウキさんがおっしゃった『数字が下がるのを見る恐怖』や、ジャックさんが指摘された『数値を操作する動き』は、社会心理学でいう自己呈示や承認欲求の歪みと深く関わっています。もし日常の対面場面すべてに0〜100のスコアがついたら、人は『相手と心を通わせること』ではなく『減点されないように振る舞うこと』に認知資源を奪われてしまうかもしれません。ただ一方で、速水さんが感じているような『空気を読みすぎて消耗する現代の息苦しさ』も確かに存在しますよね。私たちは本当に『見えない優しさ』だけで今の息苦しさを乗り越えられるのか、少し立ち止まって考えてみたいですね」
+          </p>
+          <p class="speech-point">着眼点：減点回避の心理的負担を指摘しつつ、B側の課題である「空気を読む息苦しさ」も提起。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- THEME 2 -->
+    <section id="theme-2" class="round-section" aria-labelledby="theme-2-heading">
+      <div class="section-header">
+        <span class="section-kicker">ROUND 02 · 論点2</span>
+        <h2 id="theme-2-heading" class="section-title">可視化は「早期ケア」をもたらすか、「防衛と排除」を加速させるか</h2>
+        <p class="section-sub">無理のサインを察知できる理想か、低い評価を見た瞬間に起きる人間関係の遮断か</p>
+      </div>
+
+      <div class="moderator-prompt">
+        <p class="moderator-role">聞き手・編集部からの問いかけ</p>
+        <p class="moderator-text">
+          議論は「見せないことで守られる尊厳や秩序」を重視する意見が多くなりましたが、ここで双方の主張をさらに掘り下げてみます。本音が可視化されることで「言葉にできない限界やSOS」に早く気づき、相手をケアできる可能性はないのでしょうか。逆に、今の「見えない世界」が抱える建前社会ならではの孤独や問題先送りには、どう向き合うべきでしょうか。
+        </p>
+      </div>
+
+      <div class="speeches-stack">
+        <article class="speech-card" data-speaker="hayami" data-stance="A">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-name">速水 健一</span>
+              <span class="speaker-title">ライフハック・ガジェット愛好家</span>
+            </div>
+            <span class="stance-tag stance-tag--a">A派反論：限界サインの早期察知</span>
+          </div>
+          <p class="speech-quote">
+            「皆さん、ネガティブなケースばかり想定しすぎですよ！ 松永さんの介護の例だって逆じゃないですか？ 『実は無理をしている』というシグナルが本人の口からは言い出せないからこそ、ある日突然限界を超えて倒れたり、深刻なトラブルになったりするんでしょう。リアルタイムで『今、限界に近い』『実は退屈している』と可視化されれば、手遅れになる前に『ちょっと休もうか』『話題を変えよう』って即座にリカバリーできるんですよ。建前というクッションは、結局のところ問題の先送りでしかない。ユウキさんのように気を遣いすぎて疲弊する人こそ、曖昧な空気を読むコストから解放されるメリットが一番大きいはずですよ」
+          </p>
+          <p class="speech-point">着眼点：口に出せない疲労や限界を見える化し、手遅れになる前にケアする積極的メリット。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="matsunaga" data-stance="B">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-name">松永 澄江</span>
+              <span class="speaker-title">ベテラン訪問介護士</span>
+            </div>
+            <span class="stance-tag stance-tag--b">B派反駁：見せないことで守る誇り</span>
+          </div>
+          <p class="speech-quote">
+            「あんたねえ、それが『綺麗事』だって言ってんのよ！ 家族が『実は限界です』って頭の上に文字を出したところで、介護されてる側の親が『じゃあ自分でトイレ行くから休んでいいよ』なんて言えるわけないじゃない。むしろ『ああ、あたしは家族にこんな思いをさせてるんだ、お荷物なんだ』って自分を責めて、余計に心を閉ざすだけだよ。人間にはね、『見せないことで守ってる相手への優しさ』と『見せないことで保ってる自分の誇り』があるのよ。なんでもかんでも丸裸にして『ほらケアしましょう』なんて、人間の心の皮膚を剥ぐようなもんじゃないか！」
+          </p>
+          <p class="speech-point">着眼点：相手の負担を知ることで生まれる罪悪感と、「心の皮膚」としての建前の保護機能。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="jack" data-stance="B">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-name">ジャック・リー</span>
+              <span class="speaker-title">サイバーセキュリティ専門家</span>
+            </div>
+            <span class="stance-tag stance-tag--b">B派検証：防衛本能による遮断の連鎖</span>
+          </div>
+          <p class="speech-quote">
+            「松永の言う通りだ、速水。お前の言う『即座にリカバリー』なんざ、システムが理想通りに動いた時の机上の空論だよ。実際の人間はな、相手の頭上に『好感度20』『今退屈している』なんて表示が出た瞬間、優しくケアするんじゃなくて防衛本能が作動するんだよ。『こいつ俺を嫌ってるな、なら俺もこいつを排除してやる』ってな。攻撃検知システムが誤作動して、片っ端から遮断（ブロック）し始めるようなもんだ。しかもお世辞が効かなくなるってことは、社会を回してる最小限の合意すら壊れるってことだぞ。お前が求めてるのは効率化じゃなくて、相互不信のディストピアだ」
+          </p>
+          <p class="speech-point">着眼点：低評価を見た側の報復的・先制的な排除行動が引き起こす「相互不信の連鎖」。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="yumi" data-stance="B">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-name">ユミ・タナカ</span>
+              <span class="speaker-title">社会心理学者</span>
+            </div>
+            <span class="stance-tag stance-tag--b">心理学的裏付け：拒絶感受性の暴走</span>
+          </div>
+          <p class="speech-quote">
+            「ジャックさんのご指摘は、心理学でいう『拒絶感受性』の観点からも非常に鋭いですね。今のSNS社会でも、『いいね』の数や既読スルーというごく一部の数値・反応だけで、心が深く傷ついたり自己肯定感を失ったりする方が後を絶ちません。それが対面での会話中、四六時中0〜100のスコアとして視界に突きつけられれば、人は相手がどう反応するかを恐れるあまり、そもそも新しい人と関わること自体を避ける『防衛的引きこもり』に陥りやすくなります。優しさやケアどころか、人の心は今以上に萎縮してしまう可能性が高いと感じますね」
+          </p>
+          <p class="speech-point">着眼点：常時スコア化による「防衛的引きこもり」と、自己肯定感のさらなる萎縮。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="kiraku" data-stance="M">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-name">扇亭 喜楽</span>
+              <span class="speaker-title">真打の落語家</span>
+            </div>
+            <span class="stance-tag stance-tag--m">問い直し：建前社会が抱える孤独</span>
+          </div>
+          <p class="speech-quote">
+            「いやぁ、お三方の言うことはごもっともなんだけどねぇ。あっしはふと思うんでさぁ。じゃあ今の『見えないBの世の中』はそんなに極楽なのかい？ ってね。江戸の昔も今も、建前と笑顔でニコニコお辞儀し合ってる裏で、『本当は誰にもわかってもらえない』って一人で抱え込んで、ふっと消えちまう人がいるのも事実でさぁ。速水さんの言うことも、あながち全部が野暮ってわけじゃない。お世辞の鎧を脱ぎ捨てて『実はお前さん、俺のこと嫌いじゃなかったんだな』ってわかったら、救われる夜だってあるかもしれねえ。そこんところが、なんとも悩ましいんでさぁ」
+          </p>
+          <p class="speech-point">着眼点：「見えない世界」にも確かに存在する、建前ゆえの孤独やすれ違いへの眼差し。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="yuki" data-stance="M">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-name">ユウキ</span>
+              <span class="speaker-title">大学1年生・19歳</span>
+            </div>
+            <span class="stance-tag stance-tag--m">核心の問い：疲れと嫌悪の区別</span>
+          </div>
+          <p class="speech-quote">
+            「あ……扇亭さんの話を聞いてて、少し頭が整理できてきた気がします。僕も、もし友達がニコニコしながら頭の上で『好感度85』って出してくれてたら、すごく安心できるなって思うんです。でも、僕が知りたかったのって『相手が自分を嫌いかどうか』じゃなくて、さっき松永さんがおっしゃった『ただ疲れてるだけなのか、それとも僕を嫌いになったのか』の違いなのかもしれません……。もし『好感度が低い＝悪いこと』じゃなくて、『今は疲れてるだけなんだな』って受け取れるなら、少しは楽にならないでしょうか……？ それとも、数字が見えちゃうとやっぱり無理なんでしょうか……？」
+          </p>
+          <p class="speech-point">着眼点：議論を次の段階へ進めた問い──「一時的な機嫌・疲労」と「長期的な信頼」は切り分けられるか？</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- THEME 3 -->
+    <section id="theme-3" class="round-section" aria-labelledby="theme-3-heading">
+      <div class="section-header">
+        <span class="section-kicker">ROUND 03 · 論点3</span>
+        <h2 id="theme-3-heading" class="section-title">刻一刻と揺れ動く感情を「数値とラベル」で固定できるのか</h2>
+        <p class="section-sub">文脈を欠いたリアルタイム表示が引き起こす誤読と、「知らぬが仏」の意外な正体</p>
+      </div>
+
+      <div class="moderator-prompt">
+        <p class="moderator-role">聞き手・編集部からの問いかけ</p>
+        <p class="moderator-text">
+          ユウキさんが投げかけた「相手がただ疲れているだけなのか、自分を嫌いになったのかを区別できるか」という問いが、議論の核心を突きました。人の心は一日の中でも絶えず揺れ動きます。その流動的な感情を「0〜100の数値」と「短いラベル」でリアルタイムに固定表示したとき、私たちは本当に相手を理解できるのでしょうか。
+        </p>
+      </div>
+
+      <!-- Interactive Context-Gap Simulator -->
+      <div class="sim-box" aria-label="コンテキスト欠落シミュレーター">
+        <div class="sim-controls">
+          <div>
+            <p class="card-kicker card-kicker--jp">思考実験を体験する：頭上の生ログ vs 実際の文脈</p>
+            <p style="margin:0; font-size:0.9375rem; color:var(--on-surface-variant);">議論で挙げられた3つの日常場面を切り替えて、「文脈の欠落」が何を引き起こすか確かめてみてください。</p>
+          </div>
+          <div class="sim-tabs" role="group" aria-label="場面の切り替え">
+            <button type="button" class="sim-btn" data-scene="stomach" aria-pressed="true" onclick="selectScene('stomach')">場面1：腹痛をこらえる会話</button>
+            <button type="button" class="sim-btn" data-scene="care" aria-pressed="false" onclick="selectScene('care')">場面2：夜中の在宅介護</button>
+            <button type="button" class="sim-btn" data-scene="nervous" aria-pressed="false" onclick="selectScene('nervous')">場面3：初対面の緊張</button>
+          </div>
+        </div>
+
+        <div class="sim-grid">
+          <div class="sim-panel sim-panel--alert">
+            <p class="card-kicker">OPTION A / 頭上に浮かぶリアルタイム表示</p>
+            <div><span id="sim-hud-text" class="sim-hud-badge">好感度 42 ｜ 今、早く帰りたい</span></div>
+            <p id="sim-misread" style="margin:0; font-size:0.9375rem; line-height:1.7;">
+              相手から見える画面には背景情報がないため、「俺と話すのが退屈だから早く帰りたがっている」としか解釈できない。見た側は防衛本能から距離を置き、関係が冷え込む。
+            </p>
+          </div>
+
+          <div class="sim-panel sim-panel--calm">
+            <p class="card-kicker">REAL CONTEXT / 隠された背景と「余白」</p>
+            <div><span id="sim-truth-text" class="sim-context-badge">実は急な腹痛を我慢して笑顔を作っている</span></div>
+            <p id="sim-reality" style="margin:0; font-size:0.9375rem; line-height:1.7;">
+              好感度自体が高い相手であっても、一時的な体調不良で「早く帰りたい」とよぎることはある。数値が出ないBの世界では、後で「実はお腹が痛かった」と明かすことで信頼が深まる余地が残る。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="speeches-stack">
+        <article class="speech-card" data-speaker="yumi" data-stance="B">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-name">ユミ・タナカ</span>
+              <span class="speaker-title">社会心理学者</span>
+            </div>
+            <span class="stance-tag stance-tag--b">本質分析：グレーゾーンへの耐性</span>
+          </div>
+          <p class="speech-quote">
+            「ユウキさんの今の問いは、この議論のまさに核心を突いていますね。問題の本質は『相手の本音を知りたいか』以上に、私たち人間は、相手が今どう思っているか分からない『曖昧なグレーゾーン』に耐えられるのか、という点にあるのかもしれません。人の心は本来、寝不足や空腹、その日の天気だけでも揺らぐ不安定なものです。それなのに頭上に数値や文字が出ると、脳は『今機嫌が悪い』という一時的な状態ではなく、『私に対する恒久的な評価』だと誤認してしまいがちです。不安を消すために可視化を求めても、揺れ動く感情そのものを誤読してしまえば、かえって不安は増幅してしまうんですよね」
+          </p>
+          <p class="speech-point">着眼点：一時的な機嫌の揺らぎを「恒久的な評価」と誤認してしまう人間の認知バイアス。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="jack" data-stance="B">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-name">ジャック・リー</span>
+              <span class="speaker-title">サイバーセキュリティ専門家</span>
+            </div>
+            <span class="stance-tag stance-tag--b">構造的欠陥：コンテキスト欠落のUI</span>
+          </div>
+          <p class="speech-quote">
+            「その通りだ。システム設計の観点から言わせてもらえば、人間の複雑な感情や背景を『0〜100の単一の数値』と『数文字の感情ラベル』に圧縮してリアルタイム出力するなんざ、コンテキスト（文脈）を完全に欠落させたバグだらけのUIだよ。たとえば相手が腹痛を我慢してて『早く帰りたい』と出た時、お前の画面には『俺といるのが退屈だから早く帰りたい』としか解釈できない生ログが流れるわけだ。ログだけ見て背景のメタデータが抜け落ちてりゃ、人間関係なんて誤検知の嵐で全滅するに決まってるだろ」
+          </p>
+          <p class="speech-point">着眼点：背景（メタデータ）が抜け落ちた感情ログが引き起こす、致命的な誤検知の嵐。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="hayami" data-stance="M">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-name">速水 健一</span>
+              <span class="speaker-title">ライフハック・ガジェット愛好家</span>
+            </div>
+            <span class="stance-tag stance-tag--m">転換点：UIの欠陥を認める</span>
+          </div>
+          <p class="speech-quote">
+            「うーん……確かに『文脈の欠落した数値1本と短文ラベル』というのはUIとして粗すぎる、というのは認めざるを得ませんね。誤検知リスクが高すぎるのはシステムとして致命的だ。ただ、それでも私が引っかかるのは、B案の『見えない世界』で放置されている、見えない悪意やSOSのコストなんですよ。たとえば職場での理不尽なハラスメントや、誰にも気づかれずに孤立していく人の苦痛は、本音が見えないからこそ表に出ず、手遅れになる。UIにバグがあるとしても、その『見えないまま放置される痛み』にどう対処するのかという課題は残りますよね」
+          </p>
+          <p class="speech-point">着眼点：可視化UIの致命的リスクを認めつつ、Bの世界に残る「見えないSOS」という課題を提示。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="matsunaga" data-stance="B">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-name">松永 澄江</span>
+              <span class="speaker-title">ベテラン訪問介護士</span>
+            </div>
+            <span class="stance-tag stance-tag--b">生活の真実：愛と苛立ちは同居する</span>
+          </div>
+          <p class="speech-quote">
+            「速水さんの言う『SOSを見逃したくない』って気持ちはね、現場にいるあたしだって痛いほどわかるよ。でもね、人間ってのは1日の中でも『この人が大好きで大切だ』って気持ちと『ああ、もう今日は勘弁して！』って気持ちがコロコロ入れ替わる生き物なのよ。長年連れ添った夫婦だって、親と子だって、みんなそうなの。もしその一瞬の揺れを毎回リアルタイムで文字にされたら、『ああ、やっぱりこの人はあたしのことが嫌なんだ』って思い込んで、誰も誰かのそばに居続けられなくなっちまうよ。一生変えられない二択なら、そんな残酷な機械はつけない方がいい」
+          </p>
+          <p class="speech-point">着眼点：「大好き」と「勘弁して」が1日に何度も揺れ動く人間関係のリアル。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="kiraku" data-stance="B">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-name">扇亭 喜楽</span>
+              <span class="speaker-title">真打の落語家</span>
+            </div>
+            <span class="stance-tag stance-tag--b">言葉の真意：「知らぬが仏」の余白</span>
+          </div>
+          <p class="speech-quote">
+            「まったくでさぁ。昔から日本には『知らぬが仏』って言葉がありますがね、あれはただ『知らなくてラッキー』って意味じゃないんでさぁ。相手のちょっとした腹立ちや心の揺れを知らないままにしておくことで、互いを許し合える余白を残すっていう、長屋の暮らしの知恵なんですよ。初対面で好感度が低い相手だって、半年も一緒に仕事してりゃ『こいつ、口は悪いが根はいい奴だな』って数字がひっくり返ることなんてザラにある。最初から数字をぶら下げてたら、その『時間をかけて分かり合える余地』まで全部ぶち壊しちまいますぜ」
+          </p>
+          <p class="speech-point">着眼点：「知らぬが仏」とは、相手が一時的な不機嫌から立ち直るのを待ち、許し合うための余白。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="yuki" data-stance="B">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-name">ユウキ</span>
+              <span class="speaker-title">大学1年生・19歳</span>
+            </div>
+            <span class="stance-tag stance-tag--b">認識の転換：余白が関係を守る</span>
+          </div>
+          <p class="speech-quote">
+            「あ……なるほど、すごく納得しました。僕、さっきまで『好感度が低い数字を見たら嫌われてるって確定しちゃう』って思い込んでたんですけど、そもそも人の気持ちって一時的な機嫌とか体調でも変わるし、時間をかけて変わるものでもあるんですね……。たしかに『今は機嫌が悪いだけかも』って思える余白がないまま、一瞬の感情が文字で固定されて見えちゃったら、僕きっと自分から人を遠ざけちゃいます……。でも、もし見えない方を選ぶとしたら、速水さんが言ってた『SOSに気づけない』とか『すれ違い』はどうすればいいんでしょうか……？」
+          </p>
+          <p class="speech-point">着眼点：可視化のリスクを腑に落とした上で、Bの世界における実践的解決策を問う。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- THEME 4 -->
+    <section id="theme-4" class="round-section" aria-labelledby="theme-4-heading">
+      <div class="section-header">
+        <span class="section-kicker">ROUND 04 · 論点4</span>
+        <h2 id="theme-4-heading" class="section-title">最終結論と、見えない世界で信頼を育む実践解</h2>
+        <p class="section-sub">6人全員が「B」を選んだ上で辿り着いた、小出しの自己開示と「心の鍵」という知恵</p>
+      </div>
+
+      <div class="moderator-prompt">
+        <p class="moderator-role">聞き手・編集部からの問いかけ</p>
+        <p class="moderator-text">
+          これまでの議論を経て、可視化がもたらす誤読や防衛反応の構造が見えてきました。最後に、生涯変更できない二択としてAとBのどちらを選ぶのか。そして、見えない世界を選んだときに避けられない「すれ違いや孤立」を減らすために、私たちは日常で何を実践すべきでしょうか。お一人ずつ、最終的な結論を伺います。
+        </p>
+      </div>
+
+      <!-- Interactive Trajectory Chart -->
+      <div class="trajectory-wrap card-wrapper">
+        <div>
+          <p class="card-kicker card-kicker--jp">議論の軌跡マップ：6人の立ち位置はどう動いたか</p>
+          <p style="margin:0; font-size:0.9375rem; color:var(--on-surface-variant);">
+            登壇者の名前をクリックすると、論点1から論点4にかけてのスタンス変容と転換点をハイライト表示します。
+          </p>
+        </div>
+
+        <div class="traj-legend" role="group" aria-label="軌跡マップの登壇者選択">
+          <button type="button" class="traj-legend-btn" data-traj="hayami" aria-pressed="true" onclick="selectTrajectory('hayami')">
+            <span class="traj-swatch" style="background: var(--tertiary);"></span>速水 健一
+          </button>
+          <button type="button" class="traj-legend-btn" data-traj="yuki" aria-pressed="false" onclick="selectTrajectory('yuki')">
+            <span class="traj-swatch" style="background: var(--data-4);"></span>ユウキ
+          </button>
+          <button type="button" class="traj-legend-btn" data-traj="yumi" aria-pressed="false" onclick="selectTrajectory('yumi')">
+            <span class="traj-swatch" style="background: var(--secondary);"></span>ユミ・タナカ
+          </button>
+          <button type="button" class="traj-legend-btn" data-traj="kiraku" aria-pressed="false" onclick="selectTrajectory('kiraku')">
+            <span class="traj-swatch" style="background: var(--on-surface);"></span>扇亭 喜楽
+          </button>
+          <button type="button" class="traj-legend-btn" data-traj="matsunaga" aria-pressed="false" onclick="selectTrajectory('matsunaga')">
+            <span class="traj-swatch" style="background: var(--secondary);"></span>松永 澄江
+          </button>
+          <button type="button" class="traj-legend-btn" data-traj="jack" aria-pressed="false" onclick="selectTrajectory('jack')">
+            <span class="traj-swatch" style="background: var(--on-surface);"></span>ジャック・リー
+          </button>
+        </div>
+
+        <div class="trajectory-layout">
+          <svg id="trajectory-svg" class="svg-frame" viewBox="0 0 540 260" aria-label="論点1から論点4へのスタンス変容グラフ">
+            <rect x="0" y="0" width="540" height="260" fill="var(--background)"></rect>
+            <!-- Horizontal gridlines -->
+            <line x1="70" y1="45" x2="505" y2="45" stroke="var(--outline-variant)" stroke-width="1"></line>
+            <line x1="70" y1="130" x2="505" y2="130" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"></line>
+            <line x1="70" y1="210" x2="505" y2="210" stroke="var(--outline)" stroke-width="1"></line>
+
+            <!-- Y axis labels -->
+            <text x="12" y="49" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)">A 推進</text>
+            <text x="12" y="134" font-family="var(--font-label)" font-size="11" fill="var(--data-4)">迷い・中立</text>
+            <text x="12" y="214" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">B 選択</text>
+
+            <!-- X axis labels -->
+            <text x="95" y="242" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">論点1</text>
+            <text x="225" y="242" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">論点2</text>
+            <text x="355" y="242" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">論点3</text>
+            <text x="485" y="242" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">論点4（結論）</text>
+
+            <!-- Trajectory polylines -->
+            <polyline id="line-matsunaga" points="95,204 225,206 355,208 485,206" fill="none" stroke="var(--data-context)" stroke-width="1.5"></polyline>
+            <polyline id="line-jack" points="95,212 225,212 355,212 485,210" fill="none" stroke="var(--data-context)" stroke-width="1.5"></polyline>
+            <polyline id="line-kiraku" points="95,196 225,152 355,204 485,204" fill="none" stroke="var(--data-context)" stroke-width="1.5"></polyline>
+            <polyline id="line-yumi" points="95,134 225,176 355,196 485,202" fill="none" stroke="var(--data-context)" stroke-width="1.5"></polyline>
+            <polyline id="line-yuki" points="95,112 225,126 355,192 485,200" fill="none" stroke="var(--data-context)" stroke-width="1.5"></polyline>
+            <polyline id="line-hayami" points="95,45 225,45 355,116 485,198" fill="none" stroke="var(--tertiary)" stroke-width="2.5"></polyline>
+
+            <!-- Highlight nodes -->
+            <g id="traj-nodes"></g>
+          </svg>
+
+          <div class="traj-detail-card" aria-live="polite">
+            <p class="card-kicker" id="traj-kicker">TRAJECTORY / 速水 健一</p>
+            <h3 id="traj-name" style="font-family:var(--font-headline); font-size:1.25rem; margin:0;">速水 健一（効率合理主義の視点）</h3>
+            <p id="traj-summary" style="margin:0; font-size:0.9375rem; line-height:1.7; color:var(--on-surface);">
+              論点1〜2では「探り合いコストの削減」と「限界の早期察知」を掲げAを強力に推進。しかし論点3で「文脈を欠落させた1次元スコアは誤検知リスクが致命的である」と認め、論点4では「言語による状態の自己申告（本音プロトコル）」を推してBへ合意した。
+            </p>
+            <p id="traj-quote-snippet" style="margin:0; padding-top:var(--space-xs); border-top:var(--rule-linen); font-size:0.875rem; color:var(--secondary); font-weight:500;">
+              到達点：「自分から状態を共有する方が、ずっと精度が高く低リスクなライフハックになる」
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="speeches-stack">
+        <article class="speech-card" data-speaker="kiraku" data-stance="B">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-name">扇亭 喜楽</span>
+              <span class="speaker-title">真打の落語家</span>
+            </div>
+            <span class="stance-tag stance-tag--b">最終結論：B（声掛け合う粋）</span>
+          </div>
+          <p class="speech-quote">
+            「さて、お歴々の話を聞いていると、なんだかんだ言ってAを推してた速水さんも、Bを推してたあっしらも、根っこにある願いは同じなんでさぁ。『お世辞や嘘で消耗せず、誰かとちゃんと心地よく繋がりたい』ってね。ただ、頭の上に電光掲示板をぶら下げて一生暮らすのは、ちょっと野暮がすぎるし人間が壊れちまう。やっぱりあっしは、ちょっと不器用でも互いに『余白』を残して許し合えるBの世界に一票でさぁ。その上で、長屋のお隣さんみたいに『最近どうだい？』って声掛け合うひと手間を惜しまねえのが、粋ってもんでしょうよ」
+          </p>
+          <p class="speech-point">最終提案：互いの余白を残した上で、「最近どうだい？」と声を掛け合うひと手間を大切にする。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="matsunaga" data-stance="B">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-name">松永 澄江</span>
+              <span class="speaker-title">ベテラン訪問介護士</span>
+            </div>
+            <span class="stance-tag stance-tag--b">最終結論：B（小出しの言葉）</span>
+          </div>
+          <p class="speech-quote">
+            「喜楽さんの言う通りだね。あたしも一生どちらか選べと言われたら迷わずBだよ。人は見せない優しさと、時間をかけて許し合う余白がないと生きられない。でもね、速水さんが言ってくれた『見えないSOSを見逃したくない』って視点も忘れちゃいけないね。心の中が読めないからこそ、『あたし今ちょっと疲れてるから、今日は口数が少ないかも』みたいに、自分で言葉にして小出しに伝え合う工夫が大事なんだよ。全部丸見えにしなくたって、そうやって少しずつ手を取り合えば十分やっていけるさ」
+          </p>
+          <p class="speech-point">最終提案：心が読めないからこそ、自分のコンディションを言葉にして小出しに伝え合う。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="hayami" data-stance="B">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-name">速水 健一</span>
+              <span class="speaker-title">ライフハック・ガジェット愛好家</span>
+            </div>
+            <span class="stance-tag stance-tag--b">最終結論：B（言語による状態明示）</span>
+          </div>
+          <p class="speech-quote">
+            「納得しました。コンテキストを欠いたリアルタイム可視化はシステムリスクが高すぎて、長期的な人間関係のROIをむしろ破壊しますね。最終結論としては私もBに同意します。その上で、Bの世界における探り合いコストとSOS見落としを最小化する最適解は、松永さんがおっしゃった『言語による状態の明示』、つまり心理的安全性のある本音ルールの意図的な運用ですね。好感度スコアの自動表示に頼るのではなく、『今は疲れているから15分だけ休みたい』と自分からステータスを共有する方が、ずっと精度が高く低リスクなライフハックになります」
+          </p>
+          <p class="speech-point">最終提案：自動表示に頼らず、自分の状態を自分の言葉で共有する方が低リスクで高精度。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="jack" data-stance="B">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-name">ジャック・リー</span>
+              <span class="speaker-title">サイバーセキュリティ専門家</span>
+            </div>
+            <span class="stance-tag stance-tag--b">最終結論：B（信頼できる相手に鍵を渡す）</span>
+          </div>
+          <p class="speech-quote">
+            「ようやくまともな結論に落ち着いたな。俺も当然Bだ。ただし『心の中が読めない』ってのは、決して相手を完全に遮断しろって意味じゃねえ。自分の心は普段しっかり暗号化して守りつつ、時間をかけて検証して『こいつなら大丈夫だ』と確信できた相手にだけ、自分の手で復号鍵を渡す——つまり、信頼できる相手にだけ少しずつ本音を打ち明けるんだ。誰にでもアクセス権限を与えるAのフルオープンより、Bの世界で『誰に鍵を渡すか自分で選べる自由』を持つ方が、セキュリティ的にも人生的にもずっと堅牢なんだよ」
+          </p>
+          <p class="speech-point">最終提案：「誰に鍵を渡すか自分で選べる自由」を持ち、確信できた相手にだけ本音を開く。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="yumi" data-stance="B">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-name">ユミ・タナカ</span>
+              <span class="speaker-title">社会心理学者</span>
+            </div>
+            <span class="stance-tag stance-tag--b">最終結論：B（想像力と理解の旅）</span>
+          </div>
+          <p class="speech-quote">
+            「皆さんの言葉が、一つの美しい答えに重なりましたね。私たちの心が見えないということは、決して欠陥ではなく、『相手が今どう感じているのだろう』と思いを馳せる想像力と優しさの源泉なのだと思います。最初から数字で答えが分かってしまえば、その人を時間をかけて理解しようとする旅そのものが消えてしまいますから。Bの見えない世界を選んだ上で、私たちが少しずつ自分の状態や気持ちを言葉にして差し出し合う——その不完全で手間のかかるやり取りの積み重ねこそが、本当の意味での信頼関係を作っていくのかもしれませんね」
+          </p>
+          <p class="speech-point">最終提案：見えないからこそ働く想像力と、少しずつ言葉を差し出し合う積み重ねが信頼を育む。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="yuki" data-stance="B">
+          <div class="speech-header">
+            <div class="speaker-id">
+              <span class="speaker-name">ユウキ</span>
+              <span class="speaker-title">大学1年生・19歳</span>
+            </div>
+            <span class="stance-tag stance-tag--b">最終結論：B（小さな自己開示から）</span>
+          </div>
+          <p class="speech-quote">
+            「ありがとうございます……！ なんだか、ずっとモヤモヤしてた不安がスッと晴れた気がします。僕、相手の心が読めたら失敗しなくて済むのかなって最初は思ってたんですけど、分からないからこそ『大丈夫ですか？』って声をかけられたり、時間をかけて仲良くなれたりするんですね。それに、ジャックさんがおっしゃった『信頼できる人にだけ自分で鍵を渡す』っていうのも、すごく素敵だなと思いました。僕も自信を持ってBを選びます！ 明日から大学の友達にも、自分の気持ちをちょっとだけ言葉にして伝えてみようと思います！」
+          </p>
+          <p class="speech-point">最終提案：失敗を避けるために心を読むのではなく、わからないからこそ声を掛け合い、少しずつ伝えてみる。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Synthesis & Next Steps -->
+    <section id="synthesis-section" class="round-section" aria-labelledby="synthesis-heading">
+      <div class="section-header">
+        <span class="section-kicker">SYNTHESIS · 議論の総括</span>
+        <h2 id="synthesis-heading" class="section-title">「建前」は優しさだった──4つの発見と実践のヒント</h2>
+        <p class="section-sub">異なる6つの視点の交差から浮かび上がった本質と、明日からの人間関係に活かせるアクション</p>
+      </div>
+
+      <div class="insights-grid">
+        <article class="insight-card">
+          <span class="insight-num">INSIGHT 01</span>
+          <h3 class="insight-title">瞬間的な感情と持続的な信頼は別物である</h3>
+          <p class="insight-body">
+            人は疲れている時や余裕がない時、どれほど大切な相手に対しても一瞬ネガティブな感情を抱くことがあります。その揺れを常時可視化すれば、文脈のないまま長期的な信頼関係まで破壊されてしまいます。
+          </p>
+        </article>
+
+        <article class="insight-card">
+          <span class="insight-num">INSIGHT 02</span>
+          <h3 class="insight-title">「建前」は互いを守る緩衝材と許しの余白</h3>
+          <p class="insight-body">
+            すべてを露わにしないことで、相手が一時的な不機嫌から立ち直る時間や、時間をかけて印象が変わっていく余地が保たれます。「知らぬが仏」とは、相手を許すための知恵でもあります。
+          </p>
+        </article>
+
+        <article class="insight-card">
+          <span class="insight-num">INSIGHT 03</span>
+          <h3 class="insight-title">完全な透明性は操作と防衛的排除を生む</h3>
+          <p class="insight-body">
+            数値が見える環境では、心を通わせるためではなく数値を上げるための振る舞いや、低い数値を見た側の先制的な距離置きが横行し、かえって心の萎縮を招きます。
+          </p>
+        </article>
+
+        <article class="insight-card">
+          <span class="insight-num">INSIGHT 04</span>
+          <h3 class="insight-title">見えないからこそ「想像力」と「鍵」が生きる</h3>
+          <p class="insight-body">
+            心が読めない前提があるからこそ、「大丈夫？」と気遣う優しさが生まれ、信頼できる相手にだけ自ら心の鍵を渡す（小出しに本音を打ち明ける）行為に深い重みが宿ります。
+          </p>
+        </article>
+      </div>
+
+      <div>
+        <p class="card-kicker card-kicker--jp" style="margin-bottom: var(--space-sm);">見えない世界で「すれ違い」を減らす3つの実践アクション</p>
+        <table class="action-table">
+          <thead>
+            <tr>
+              <th scope="col">ステップ</th>
+              <th scope="col">行動の指針</th>
+              <th scope="col">日常での具体的な活かし方</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-family:var(--font-label); font-weight:500;">01</td>
+              <td><strong>コンディションと信頼を切り分ける</strong></td>
+              <td>相手のそっけない態度を見ても「嫌われた」と即断せず、「今は疲れているか余裕がないだけかもしれない」と一度余白を置いて受け止める。</td>
+            </tr>
+            <tr>
+              <td style="font-family:var(--font-label); font-weight:500;">02</td>
+              <td><strong>状態の自己開示を小出しにする</strong></td>
+              <td>「今少し眠いだけで機嫌が悪いわけではない」「今日は少し余裕がない」など、自分の状態を軽く言葉にして先出しし、相手の探り合いコストを下げる。</td>
+            </tr>
+            <tr>
+              <td style="font-family:var(--font-label); font-weight:500;">03</td>
+              <td><strong>空気ではなく言葉で確認する</strong></td>
+              <td>数値や察し合いに頼るのではなく、「最近どう？」「無理していない？」と身近な人から言葉による確認のルールを実践する。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Reader Stance & Next Step Questions -->
+      <div class="poll-box" aria-label="読者への問いかけと次のステップ">
+        <div>
+          <p class="card-kicker">NEXT STEP · あなたへの問いかけ</p>
+          <h3 style="font-family:var(--font-headline); font-size:1.3125rem; margin:var(--space-xs) 0;">6人の議論を踏まえて、あなたはどちらの人生を選びますか？</h3>
+          <p style="margin:0; font-size:0.9375rem; color:var(--on-surface-variant);">
+            選択ボタンを押すと、その視点からさらに考えを深めるための編集部のメモが開きます。
+          </p>
+        </div>
+
+        <div class="poll-options" role="group" aria-label="読者の選択">
+          <button type="button" class="poll-btn" data-choice="B" aria-pressed="false" onclick="chooseStance('B')">B：見えない人生を選ぶ</button>
+          <button type="button" class="poll-btn" data-choice="A" aria-pressed="false" onclick="chooseStance('A')">A：見える人生を選びたい</button>
+          <button type="button" class="poll-btn" data-choice="C" aria-pressed="false" onclick="chooseStance('C')">条件付きなら考えてみたい</button>
+        </div>
+
+        <div id="poll-response" class="poll-feedback" aria-live="polite">
+          上のいずれかを選ぶと、議論から導かれた思考の補助線が表示されます。
+        </div>
+      </div>
+
+      <div class="inquiry-list" aria-label="次に考えたい3つの問い">
+        <p class="card-kicker card-kicker--jp" style="margin: 0;">さらに考えを深めるための「次なる探究の問い」</p>
+
+        <div class="inquiry-item">
+          <button type="button" class="inquiry-toggle" aria-expanded="false" aria-controls="inq-1" onclick="toggleInquiry('inq-1', this)">
+            <span>問い1：もし家族や恋人など「ごく限られた相手」とだけ、合意の上で一時的に本音を共有できるとしたら？</span>
+            <span aria-hidden="true" style="font-family:var(--font-label); font-size:0.875rem; color:var(--secondary);">開く +</span>
+          </button>
+          <div id="inq-1" class="inquiry-answer" hidden>
+            今回の条件は「全員対等・生涯変更不可」でしたが、もし親しい間柄で「今夜だけはお互い無理をしていないか確認しよう」と合意し、スイッチを切れる仕組みであればどうでしょうか。それでも一瞬の揺らぎを誤読するリスクは残るのか、あるいは関係を守る助けになるのか、境界線を考える余地が残されています。
+          </div>
+        </div>
+
+        <div class="inquiry-item">
+          <button type="button" class="inquiry-toggle" aria-expanded="false" aria-controls="inq-2" onclick="toggleInquiry('inq-2', this)">
+            <span>問い2：言葉で訴えにくい乳幼児や認知症のケアにおいて、「苦痛や快・不快」の可視化はどこまで許されるか？</span>
+            <span aria-hidden="true" style="font-family:var(--font-label); font-size:0.875rem; color:var(--secondary);">開く +</span>
+          </button>
+          <div id="inq-2" class="inquiry-answer" hidden>
+            「好感度」という対人評価の数値化は人間関係を壊すとしても、痛みの度合いや不快感といった身体・感覚レベルのシグナルを、本人の尊厳を傷つけずに周囲が察知できる仕組みであれば、介護や保育の現場で異なる意味を持つかもしれません。評価の可視化と、苦痛の共有は分けて議論する必要があります。
+          </div>
+        </div>
+
+        <div class="inquiry-item">
+          <button type="button" class="inquiry-toggle" aria-expanded="false" aria-controls="inq-3" onclick="toggleInquiry('inq-3', this)">
+            <span>問い3：今日あるいは明日、あなたは身近な誰かに「小さな心の鍵」をひとつ渡してみますか？</span>
+            <span aria-hidden="true" style="font-family:var(--font-label); font-size:0.875rem; color:var(--secondary);">開く +</span>
+          </button>
+          <div id="inq-3" class="inquiry-answer" hidden>
+            「すべてを晒す」必要はありません。「実は今日ちょっと緊張している」「今は疲れているから静かに聞いてほしい」といった、ごく小さな自分の状態の言語化を一つだけ差し出してみることで、相手との間の探り合いコストがどれだけ軽くなるか、身近な関係から試すことができます。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="article-footer">
+      <span>座談会アーカイブ記録：好感度と本音が見える人生 vs 見えない人生（2026年12月収録）</span>
+      <span>編集・構成：編集部（議論記録およびテーマ別整理をもとに構成）</span>
+    </footer>
+
+  </main>
+
+  <script>
+    const SCENES = {
+      stomach: {
+        hud: `好感度 42 ｜ 今、早く帰りたい`,
+        misread: `相手から見える画面には背景情報がないため、「俺と話すのが退屈だから早く帰りたがっている」としか解釈できない。見た側は防衛本能から距離を置き、関係が冷え込む。`,
+        truth: `実は急な腹痛を我慢して笑顔を作っている`,
+        reality: `好感度自体が高い相手であっても、一時的な体調不良で「早く帰りたい」とよぎることはある。数値が出ないBの世界では、後で「実はお腹が痛かった」と明かすことで信頼が深まる余地が残る。`
+      },
+      care: {
+        hud: `今、実は無理をしている ｜ もう勘弁して`,
+        misread: `深夜の介護中にふとよぎった疲労の文字を見た親は、「自分が家族にとって重荷になっている」と深く傷つき、必要な助けすら求められず心を閉ざしてしまう。`,
+        truth: `25年の愛情はあるが、夜中3時の寝不足で一時的に消耗しているだけ`,
+        reality: `一瞬の疲労を口に出さず飲み込んで「大丈夫」と笑うことで、介護する側とされる側の双方の尊厳が守られる。その上で昼間に「今日は少し疲れている」と言葉で伝え合う工夫が生きる。`
+      },
+      nervous: {
+        hud: `好感度 45 ｜ 今ちょっと気まずい`,
+        misread: `初対面や慣れないバイト先でのぎこちなさがそのまま低い数値として表示され、「この人は自分といるのが嫌なんだ」と相手に誤解され、仲良くなる機会が最初から絶たれる。`,
+        truth: `嫌いなのではなく、仲良くなりたくて緊張している`,
+        reality: `「時間をかけて分かり合える余地」が残るBの世界では、最初のぎこちなさを乗り越えて半年後に「最初は緊張してたんだね」と笑い合える関係へと育っていく。`
+      }
+    };
+
+    const TRAJECTORIES = {
+      hayami: {
+        kicker: `TRAJECTORY / 速水 健一`,
+        name: `速水 健一（ライフハック・ガジェット愛好家）`,
+        summary: `論点1〜2では「探り合いコストの削減」と「限界の早期察知」を掲げAを強力に推進。しかし論点3で「文脈を欠落させた1次元スコアは誤検知リスクが致命的である」と認め、論点4では「言語による状態の自己申告（本音ルール）」を推してBへ合意した。`,
+        quote: `到達点：「自分から状態を共有する方が、ずっと精度が高く低リスクなライフハックになる」`,
+        color: `var(--tertiary)`
+      },
+      yuki: {
+        kicker: `TRAJECTORY / ユウキ`,
+        name: `ユウキ（大学1年生・19歳）`,
+        summary: `当初は「嫌われていないか確かめたい」という憧れと「緊張を誤解される恐怖」の間で迷っていたが、論点2〜3で「一時的な機嫌と信頼は別物」と気づき、論点4では自信を持ってBを選び、小出しに気持ちを伝える決意をした。`,
+        quote: `到達点：「分からないからこそ『大丈夫ですか？』と声をかけられ、時間をかけて仲良くなれる」`,
+        color: `var(--data-4)`
+      },
+      yumi: {
+        kicker: `TRAJECTORY / ユミ・タナカ`,
+        name: `ユミ・タナカ（社会心理学者）`,
+        summary: `序盤はA側の「空気を読む息苦しさ」にも寄り添いつつ、スコア化が招く認知資源の消耗や「拒絶感受性」「防衛的引きこもり」を指摘。最終的に、見えないことは「想像力と理解の旅」の源泉であると総括した。`,
+        quote: `到達点：「少しずつ気持ちや状態を言葉にして差し出し合う積み重ねが、本当の信頼を作る」`,
+        color: `var(--secondary)`
+      },
+      kiraku: {
+        kicker: `TRAJECTORY / 扇亭 喜楽`,
+        name: `扇亭 喜楽（真打の落語家）`,
+        summary: `長屋の例えでお世辞や建前の価値を示しつつ、論点2ではB側の「誰にも分かってもらえない孤独」にも言及して議論を深めた。論点3で「知らぬが仏＝許し合う余白」を語り、最後は「声掛け合う粋」へと統合した。`,
+        quote: `到達点：「長屋のお隣さんみたいに『最近どうだい？』と声掛け合うひと手間を惜しまねえのが粋」`,
+        color: `var(--on-surface)`
+      },
+      matsunaga: {
+        kicker: `TRAJECTORY / 松永 澄江`,
+        name: `松永 澄江（ベテラン訪問介護士）`,
+        summary: `在宅介護25年の経験から一貫してBを主張。「一瞬の苛立ちを飲み込んで守る尊厳」と「1日の中で揺れ動く感情」を突きつけ、最後は速水の課題意識を受け止めて「今疲れていると小出しに言葉にする工夫」を提案した。`,
+        quote: `到達点：「全部丸見えにしなくたって、言葉にして小出しに伝え合えば十分やっていける」`,
+        color: `var(--secondary)`
+      },
+      jack: {
+        kicker: `TRAJECTORY / ジャック・リー`,
+        name: `ジャック・リー（サイバーセキュリティ専門家）`,
+        summary: `心の可視化を「無防備なデータ送信と攻撃対象の露出」と批判。低評価を見た瞬間の報復・排除や、文脈欠落UIによる誤検知を断じた上で、Bを「信頼できる相手にだけ復号鍵を渡す設計」と定義した。`,
+        quote: `到達点：「誰に鍵を渡すか自分で選べる自由を持つ方が、人生的にもずっと堅牢だ」`,
+        color: `var(--on-surface)`
+      }
+    };
+
+    const POLL_RESPONSES = {
+      B: `【B：見えない人生を選んだあなたへ】6人の登壇者と同じ着地点です。ただ、議論の中で指摘された通り「見えない世界」にも、建前ゆえの孤独やすれ違いという弱点があります。今日から誰かとの間で「今は少し疲れているだけ」といった小さな状態の共有を試してみると、余白を残したまま誤解を減らすことができます。`,
+      A: `【A：見える人生を選びたいあなたへ】速水さんが最初に掲げた「探り合いや空気の読み合いで消耗したくない」という切実な願いは、現代においてとても自然な感覚です。もし現実の人生では本音が頭上に浮かばないとしたら、代わりに「今の自分の状態や希望を、先回りして率直に言葉にしてみる」ことで、探り合いコストの多くを自分の手で減らせるかもしれません。`,
+      C: `【条件付きなら考えてみたいあなたへ】まさにこの議論が最後に残した「次なる探究の問い」と同じ視点です。生涯変更不可・全員丸見えではなく、「合意した相手とだけ」「体調やSOSのサインだけ」を共有できるとしたら何が起きるのか──下の「さらに考えを深めるための問い」もぜひ開いてみてください。`
+    };
+
+    const TRAJ_COORDS = {
+      hayami: [[95, 45], [225, 45], [355, 116], [485, 198]],
+      yuki: [[95, 112], [225, 126], [355, 192], [485, 200]],
+      yumi: [[95, 134], [225, 176], [355, 196], [485, 202]],
+      kiraku: [[95, 196], [225, 152], [355, 204], [485, 204]],
+      matsunaga: [[95, 204], [225, 206], [355, 208], [485, 206]],
+      jack: [[95, 212], [225, 212], [355, 212], [485, 210]]
+    };
+
+    function jumpToSection(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function highlightSpeaker(speakerKey) {
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(function (btn) {
+        const isMatch = btn.getAttribute('data-speaker') === speakerKey;
+        btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+      });
+
+      const cards = document.querySelectorAll('.cast-card');
+      cards.forEach(function (card) {
+        const cardSpeaker = card.getAttribute('data-speaker-card');
+        card.classList.remove('is-dimmed', 'is-focused');
+        if (speakerKey !== 'all') {
+          if (cardSpeaker === speakerKey) {
+            card.classList.add('is-focused');
+          } else {
+            card.classList.add('is-dimmed');
+          }
+        }
+      });
+
+      const speeches = document.querySelectorAll('.speech-card');
+      speeches.forEach(function (speech) {
+        const sp = speech.getAttribute('data-speaker');
+        speech.classList.remove('is-dimmed', 'is-focused');
+        if (speakerKey !== 'all') {
+          if (sp === speakerKey) {
+            speech.classList.add('is-focused');
+          } else {
+            speech.classList.add('is-dimmed');
+          }
+        }
+      });
+    }
+
+    function selectScene(sceneKey) {
+      const data = SCENES[sceneKey];
+      if (!data) return;
+
+      const btns = document.querySelectorAll('.sim-btn');
+      btns.forEach(function (btn) {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-scene') === sceneKey ? 'true' : 'false');
+      });
+
+      const hudEl = document.getElementById('sim-hud-text');
+      const misreadEl = document.getElementById('sim-misread');
+      const truthEl = document.getElementById('sim-truth-text');
+      const realityEl = document.getElementById('sim-reality');
+
+      if (hudEl) hudEl.textContent = data.hud;
+      if (misreadEl) misreadEl.textContent = data.misread;
+      if (truthEl) truthEl.textContent = data.truth;
+      if (realityEl) realityEl.textContent = data.reality;
+    }
+
+    function selectTrajectory(speakerKey) {
+      const info = TRAJECTORIES[speakerKey];
+      if (!info) return;
+
+      const btns = document.querySelectorAll('.traj-legend-btn');
+      btns.forEach(function (btn) {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-traj') === speakerKey ? 'true' : 'false');
+      });
+
+      Object.keys(TRAJ_COORDS).forEach(function (key) {
+        const line = document.getElementById('line-' + key);
+        if (!line) return;
+        if (key === speakerKey) {
+          line.setAttribute('stroke', info.color);
+          line.setAttribute('stroke-width', '2.5');
+        } else {
+          line.setAttribute('stroke', 'var(--data-context)');
+          line.setAttribute('stroke-width', '1.5');
+        }
+      });
+
+      const nodesGroup = document.getElementById('traj-nodes');
+      if (nodesGroup) {
+        const pts = TRAJ_COORDS[speakerKey];
+        let circlesHtml = ``;
+        pts.forEach(function (pt) {
+          circlesHtml += `<circle cx="${pt[0]}" cy="${pt[1]}" r="4.5" fill="var(--background)" stroke="${info.color}" stroke-width="2"></circle>`;
+        });
+        nodesGroup.innerHTML = circlesHtml;
+      }
+
+      const kickerEl = document.getElementById('traj-kicker');
+      const nameEl = document.getElementById('traj-name');
+      const summaryEl = document.getElementById('traj-summary');
+      const quoteEl = document.getElementById('traj-quote-snippet');
+
+      if (kickerEl) kickerEl.textContent = info.kicker;
+      if (nameEl) nameEl.textContent = info.name;
+      if (summaryEl) summaryEl.textContent = info.summary;
+      if (quoteEl) quoteEl.textContent = info.quote;
+    }
+
+    function chooseStance(choice) {
+      const btns = document.querySelectorAll('.poll-btn');
+      btns.forEach(function (btn) {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-choice') === choice ? 'true' : 'false');
+      });
+      const respEl = document.getElementById('poll-response');
+      if (respEl && POLL_RESPONSES[choice]) {
+        respEl.textContent = POLL_RESPONSES[choice];
+      }
+    }
+
+    function toggleInquiry(panelId, btnEl) {
+      const panel = document.getElementById(panelId);
+      if (!panel || !btnEl) return;
+      const isExpanded = btnEl.getAttribute('aria-expanded') === 'true';
+      btnEl.setAttribute('aria-expanded', isExpanded ? 'false' : 'true');
+      panel.hidden = isExpanded;
+      const indicator = btnEl.querySelector('span[aria-hidden="true"]');
+      if (indicator) {
+        indicator.textContent = isExpanded ? '開く +' : '閉じる −';
+      }
+    }
+
+    // Initialize trajectory nodes on load
+    document.addEventListener('DOMContentLoaded', function () {
+      selectTrajectory('hayami');
+    });
+  </script>
+</body>
+</html>

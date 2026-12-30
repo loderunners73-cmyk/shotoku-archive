@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>3年ごと無料引っ越し vs 同じ地元に一生定住 ──「根っこ」と「翼」をめぐる特別座談会</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln style tokens */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      --font-headline: 'Shippori Mincho', 'Noto Sans JP', serif;
+      --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans JP', monospace;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 2px solid var(--secondary);
+      --rule-cinnabar-left: 2px solid var(--tertiary);
+      --rule-ochre-left: 2px solid var(--data-4);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* 2. Shared foundation tokens */
+      --positive: #4a5d46;
+      --warning: #8a6f48;
+      --focus: #1c1b18;
+
+      --display-size: clamp(2rem, 1.35rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page layout */
+    .article-shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+    }
+
+    .article-shell * {
+      min-width: 0;
+    }
+
+    /* Masthead / Title block */
+    .title-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .label-ascii {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+    }
+
+    .label-jp {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+    }
+
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      line-height: 1.2;
+      user-select: none;
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-style: normal;
+      font-size: var(--display-size);
+      line-height: 1.22;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-style: normal;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0;
+    }
+
+    .editorial-lede {
+      margin-top: var(--space-lg);
+      max-width: 66ch;
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      line-height: 1.85;
+    }
+
+    .editorial-lede p {
+      margin: 0 0 var(--space-md);
+    }
+
+    .editorial-lede p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Quick chapter jump strip (static, clean horizontal list) */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      padding: var(--space-md) 0;
+      border-bottom: var(--rule-linen);
+      margin-bottom: var(--space-xl);
+    }
+
+    .toc-link {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      border-bottom: 1px solid transparent;
+      transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .toc-link:hover {
+      color: var(--on-surface);
+      border-bottom-color: var(--outline);
+    }
+
+    .toc-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+    }
+
+    /* Sections */
+    .editorial-section {
+      padding: var(--space-2xl) 0;
+      border-bottom: var(--rule-linen);
+    }
+
+    .editorial-section:last-of-type {
+      border-bottom: var(--rule-sumi);
+    }
+
+    .section-header {
+      margin-bottom: var(--space-xl);
+      max-width: 68ch;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-style: normal;
+      font-size: var(--headline-size);
+      line-height: 1.32;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-standfirst {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: 1.0625rem;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+      line-height: 1.55;
+    }
+
+    /* Washi cards */
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .washi-card--moss {
+      border-left: var(--rule-moss-left);
+    }
+
+    .washi-card--cinnabar {
+      border-left: var(--rule-cinnabar-left);
+    }
+
+    .washi-card--ochre {
+      border-left: var(--rule-ochre-left);
+    }
+
+    /* Premise options grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    .option-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .option-card--a { border-left-color: var(--data-4); }
+    .option-card--b { border-left-color: var(--secondary); }
+    .option-card--c { border-left-color: var(--tertiary); }
+
+    .option-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    .option-card--a .option-tag { color: var(--data-4); }
+    .option-card--c .option-tag { color: var(--tertiary); }
+
+    .option-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.1875rem;
+      line-height: 1.4;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .option-desc {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.75;
+      color: var(--on-surface-variant);
+    }
+
+    /* Participant directory */
+    .participants-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .participant-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .participant-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .participant-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .participant-leaning {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      padding: 0.15rem var(--space-sm);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--secondary);
+      letter-spacing: 0.03em;
+    }
+
+    .participant-leaning--a { color: var(--data-4); }
+    .participant-leaning--b { color: var(--secondary); }
+    .participant-leaning--swing { color: var(--tertiary); }
+
+    .participant-role {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .participant-bio {
+      font-size: 0.875rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 0;
+    }
+
+    /* Interactive Conceptual Model */
+    .model-panel {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+
+    .model-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-linen);
+    }
+
+    .model-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface);
+    }
+
+    .mode-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .btn-kiln {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-kiln:hover {
+      background: var(--surface-container-high);
+    }
+
+    .btn-kiln[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-kiln--primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-kiln--primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .model-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .svg-stage {
+      width: 100%;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .model-caption-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .model-caption-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .model-caption-text {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.75;
+      color: var(--on-surface);
+    }
+
+    .model-legend {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .legend-swatch {
+      width: 16px;
+      height: 3px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .swatch-moss { background: var(--data-1); }
+    .swatch-cinnabar { background: var(--data-2); }
+    .swatch-ochre { background: var(--data-4); }
+
+    /* Speaker Focus Filter Bar */
+    .filter-bar {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .filter-bar-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .filter-status {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .filter-btn {
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Moderator Prompt Block (問いかけ・論点提示) */
+    .prompt-block {
+      background: var(--surface-container);
+      border-left: var(--rule-cinnabar-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    .prompt-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .prompt-badge {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.15rem var(--space-sm);
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      border-radius: var(--rounded);
+      letter-spacing: 0.04em;
+    }
+
+    .prompt-speaker {
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .prompt-question {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .prompt-context {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.75;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+    }
+
+    /* Dialogue stream */
+    .dialogue-stream {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .utterance-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      transition: opacity var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .utterance-card[data-leaning="a"] {
+      border-left-color: var(--data-4);
+    }
+
+    .utterance-card[data-leaning="b"] {
+      border-left-color: var(--secondary);
+    }
+
+    .utterance-card[data-leaning="swing"] {
+      border-left-color: var(--tertiary);
+    }
+
+    .utterance-card.is-dimmed {
+      opacity: 0.32;
+    }
+
+    .utterance-card.is-highlighted {
+      background: var(--surface-container);
+    }
+
+    .utterance-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      border-bottom: var(--rule-linen);
+    }
+
+    .utterance-author {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .speaker-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+    }
+
+    .speaker-role {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .stance-chip {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      padding: 0.125rem var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--secondary);
+    }
+
+    .utterance-card[data-leaning="a"] .stance-chip { color: var(--data-4); }
+    .utterance-card[data-leaning="swing"] .stance-chip { color: var(--tertiary); }
+
+    .utterance-quote {
+      margin: 0;
+      font-size: var(--body-size);
+      line-height: 1.85;
+      color: var(--on-surface);
+      max-width: 68ch;
+    }
+
+    .utterance-quote strong {
+      font-weight: 600;
+      color: var(--on-surface);
+      background: linear-gradient(transparent 62%, var(--surface-container-high) 62%);
+    }
+
+    /* Turning point editorial note */
+    .editorial-aside {
+      margin-top: var(--space-xl);
+      padding: var(--space-md) var(--space-lg);
+      border-top: var(--rule-linen);
+      border-bottom: var(--rule-linen);
+      background: transparent;
+      max-width: 68ch;
+    }
+
+    .aside-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    .aside-text {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.75;
+      color: var(--on-surface-variant);
+    }
+
+    /* Summary & Insights */
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin: var(--space-xl) 0;
+    }
+
+    .insight-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+
+    .insight-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--secondary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .insight-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      line-height: 1.45;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .insight-body {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.75;
+      color: var(--on-surface-variant);
+    }
+
+    /* Kiln Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: var(--space-xl) 0;
+    }
+
+    .kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+
+    .kiln-table th {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      color: var(--secondary);
+      padding: var(--space-md) var(--space-sm);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      vertical-align: bottom;
+    }
+
+    .kiln-table td {
+      padding: var(--space-md) var(--space-sm);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+      line-height: 1.65;
+      color: var(--on-surface);
+    }
+
+    .kiln-table td:first-child {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Roadmap Steps */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .step-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+
+    .step-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .step-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .step-desc {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.75;
+      color: var(--on-surface-variant);
+    }
+
+    /* Interactive Reflection Tool */
+    .reflection-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--rule-cinnabar-left);
+      border-radius: var(--rounded);
+      padding: var(--space-xl) var(--space-lg);
+    }
+
+    .reflection-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+
+    .checklist-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+    }
+
+    .check-item:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin: 0.2rem 0 0;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-text {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .check-main {
+      font-weight: 500;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+
+    .check-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    .choice-poll {
+      margin-top: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--rule-linen);
+    }
+
+    .poll-label {
+      display: block;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .poll-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .reflection-result {
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .result-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    .result-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.375rem;
+      line-height: 1.4;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .result-body {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.8;
+      color: var(--on-surface);
+    }
+
+    .result-action {
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      font-size: 0.875rem;
+      line-height: 1.7;
+      color: var(--on-surface);
+    }
+
+    .open-question-box {
+      margin-top: var(--space-xl);
+      padding-top: var(--space-lg);
+      border-top: var(--rule-linen);
+    }
+
+    /* Footer */
+    .article-footer {
+      padding-top: var(--space-xl);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Scroll reveal */
+    .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    @media (max-width: 780px) {
+      .model-grid,
+      .reflection-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .article-shell {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      }
+
+      .title-block {
+        grid-template-columns: 1fr;
+      }
+
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+        padding: var(--space-xs) var(--space-sm);
+      }
+
+      .utterance-card,
+      .prompt-block,
+      .model-panel,
+      .reflection-box {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="article-shell">
+    <!-- Title Block -->
+    <header class="title-block">
+      <div>
+        <div class="kicker-row">
+          <span class="label-ascii">ROUNDTABLE FEATURE / 2026.12.14</span>
+          <span class="label-jp">特別座談会・暮らしと居場所の記録</span>
+        </div>
+        <h1 class="display-title">3年ごと無料引っ越し vs 同じ地元に一生定住</h1>
+        <p class="subhead-moss">── どこへ行っても「お客様」で終わるか、「ただいま」の安心に留まるか。6人の議論が辿り着いた『根っこと翼』</p>
+        <div class="editorial-lede">
+          <p>もし明日、「日本中・世界中の好きな街へ、3年ごとに家賃も引っ越し代もゼロで住み替えられる」という夢のような制度が提案されたら、あなたは飛びつくだろうか。条件はただ一つ、同じ街に3年以上は留まれないこと。対する選択肢は、これまで通り自腹で家賃やローンを払いながら、馴染みの商店街やご近所づきあいの続く地元に一生根を下ろす暮らしだ。</p>
+          <p>本特集では、住まい・地域・生活スタイルの異なる6名の語り手を迎え、4つのテーマに沿って徹底的に議論を交わした。一見「お得さと身軽さ」対「人情と安心感」の二択に見えるこの問いは、話を深めるほどに「人間にとって本当の居場所とは何か」という根源的なテーマを浮かび上がらせていく。</p>
+        </div>
+      </div>
+      <div class="seal-stamp" aria-hidden="true">住居論・特別座談会</div>
+    </header>
+
+    <!-- Navigation Strip -->
+    <nav class="toc-strip" aria-label="座談会の構成">
+      <a class="toc-link" href="#premise"><span class="toc-index">00</span>前提と登壇者</a>
+      <a class="toc-link" href="#theme-1"><span class="toc-index">01</span>家賃ゼロと10年の愛着</a>
+      <a class="toc-link" href="#theme-2"><span class="toc-index">02</span>防災・老後としがらみ</a>
+      <a class="toc-link" href="#theme-3"><span class="toc-index">03</span>「お客様」と「閉塞感」</a>
+      <a class="toc-link" href="#theme-4"><span class="toc-index">04</span>「根っこ」と「翼」の両立</a>
+      <a class="toc-link" href="#summary"><span class="toc-index">05</span>総括と次の問いかけ</a>
+    </nav>
+
+    <!-- Section 0: Premise & Participants -->
+    <section id="premise" class="editorial-section">
+      <div class="section-header">
+        <span class="section-kicker">PREMISE &amp; SPEAKERS</span>
+        <h2 class="section-title">議論の前提と、立場の異なる6人の語り手</h2>
+        <p class="section-standfirst">収入条件はフルリモートワーク等で変わらないと仮定したとき、人は何を手放し、何を守ろうとするのか。</p>
+      </div>
+
+      <div class="options-grid">
+        <article class="option-card option-card--a">
+          <span class="option-tag">OPTION A / 移動と鮮度</span>
+          <h3 class="option-title">3年ごとに無料で新しい街へ住み替える</h3>
+          <p class="option-desc">初期費用・家賃・荷造りの手間が一生ゼロ。住宅ローンや老朽化の不安から解放され、海辺や古都、都心など好きな街を3年おきに味わえる軽やかな生き方。ただし同じ街には留まれない。</p>
+        </article>
+        <article class="option-card option-card--b">
+          <span class="option-tag">OPTION B / 定住と蓄積</span>
+          <h3 class="option-title">自腹でも同じ地元の街に一生根を下ろす</h3>
+          <p class="option-desc">「おかえり」と声をかけてくれる馴染みの店主、四季の祭り、災害時に助け合える近所の顔見知り、年月とともに身体に馴染む家。住居費と引き換えに守られる、かけがえのない蓄積。</p>
+        </article>
+        <article class="option-card option-card--c">
+          <span class="option-tag">OPTION C / 折衷の視点</span>
+          <h3 class="option-title">時期に応じて「移る・留まる」を自分で選ぶ</h3>
+          <p class="option-desc">若いうちは数年おきに移動し、家族ができたり年齢を重ねたりしたら気に入った街に落ち着く──そんな柔軟な切り替えが許されない「片方への固定」自体に窮屈さを感じる立場。</p>
+        </article>
+      </div>
+
+      <div class="participants-grid">
+        <div class="participant-card">
+          <div class="participant-head">
+            <h3 class="participant-name">鈴木 恵美</h3>
+            <span class="participant-leaning participant-leaning--a">移動・体験への憧れ</span>
+          </div>
+          <p class="participant-role">旅番組が好きな主婦</p>
+          <p class="participant-bio">計画通りの旅行よりも、予期せぬ出会いやハプニングに心惹かれる生活者。期限があるからこそ濃くなるご縁を信じる。</p>
+        </div>
+        <div class="participant-card">
+          <div class="participant-head">
+            <h3 class="participant-name">高橋 ゆうと</h3>
+            <span class="participant-leaning participant-leaning--swing">好奇心と不安の間</span>
+          </div>
+          <p class="participant-role">情報科学を学ぶ大学1年生（18歳）</p>
+          <p class="participant-bio">上京して一人暮らしの家賃に悩む現役学生。オープンワールドのような全国移動に憧れつつ、老後や地元の絆も気にかかる。</p>
+        </div>
+        <div class="participant-card">
+          <div class="participant-head">
+            <h3 class="participant-name">高田 誠</h3>
+            <span class="participant-leaning participant-leaning--a">所有しない自由</span>
+          </div>
+          <p class="participant-role">ミニマリストの実践者</p>
+          <p class="participant-bio">「本当に自分の人生に必要か」を基準に、持ち家や固定資産、地元のしがらみが生むノイズからの解放を主張する。</p>
+        </div>
+        <div class="participant-card">
+          <div class="participant-head">
+            <h3 class="participant-name">島田 文治</h3>
+            <span class="participant-leaning participant-leaning--b">人情と手触り</span>
+          </div>
+          <p class="participant-role">ローカル志向のアナログ派</p>
+          <p class="participant-bio">個人商店や商店街の「顔の見える関係」を愛する。効率やお得感では買えない、10年単位で育つ安心感を重んじる。</p>
+        </div>
+        <div class="participant-card">
+          <div class="participant-head">
+            <h3 class="participant-name">久世 慎吾</h3>
+            <span class="participant-leaning participant-leaning--b">空間の経年美</span>
+          </div>
+          <p class="participant-role">古民家再生・空間建築家</p>
+          <p class="participant-bio">築100年の古民家再生を手掛ける。柱の傷や光・風のクセを住み手が味わいながら「器」を育てる時間に着目する。</p>
+        </div>
+        <div class="participant-card">
+          <div class="participant-head">
+            <h3 class="participant-name">木村 美咲</h3>
+            <span class="participant-leaning participant-leaning--b">地域の持続可能性</span>
+          </div>
+          <p class="participant-role">地方創生に関わる市役所職員</p>
+          <p class="participant-bio">防災・医療・介護・移住窓口のリアルを知る立場から、短期滞在と長期定住それぞれの構造的課題を問いかける。</p>
+        </div>
+      </div>
+
+      <!-- Interactive Conceptual Diagram -->
+      <div class="model-panel" aria-labelledby="model-heading">
+        <div class="model-header">
+          <div>
+            <span class="section-kicker">CONCEPTUAL MODEL</span>
+            <h3 id="model-heading" class="model-title">時間の経過とともに「信頼」と「鮮度」はどう変わるか</h3>
+          </div>
+          <div class="mode-buttons" role="group" aria-label="比較モデルの切り替え">
+            <button type="button" class="btn-kiln" id="mode-btn-a" aria-pressed="false" onclick="setModelMode('a')">A：3年リセット型</button>
+            <button type="button" class="btn-kiln" id="mode-btn-b" aria-pressed="false" onclick="setModelMode('b')">B：一生定住型</button>
+            <button type="button" class="btn-kiln" id="mode-btn-c" aria-pressed="true" onclick="setModelMode('c')">結論：根っこ＋翼型</button>
+          </div>
+        </div>
+
+        <div class="model-grid">
+          <div class="svg-stage">
+            <svg viewBox="0 0 600 280" role="img" aria-labelledby="svg-title svg-desc">
+              <title id="svg-title">居住年数による地域の信頼・暮らしの鮮度の変化概念図</title>
+              <desc id="svg-desc">横軸を居住年数（0年から30年）、縦軸を概念的な蓄積度合いとし、3年リセット型・一生定住型・根っこ＋翼型の違いを示した図。</desc>
+              <!-- Horizontal gridlines -->
+              <line x1="56" y1="50" x2="572" y2="50" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="56" y1="110" x2="572" y2="110" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="56" y1="170" x2="572" y2="170" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+              <!-- Baseline axes -->
+              <line x1="56" y1="230" x2="572" y2="230" stroke="var(--outline)" stroke-width="1.2" />
+              <line x1="56" y1="28" x2="56" y2="230" stroke="var(--outline)" stroke-width="1.2" />
+
+              <!-- 3-year markers -->
+              <line x1="120" y1="230" x2="120" y2="236" stroke="var(--outline)" stroke-width="1" />
+              <line x1="184" y1="230" x2="184" y2="236" stroke="var(--outline)" stroke-width="1" />
+              <line x1="312" y1="230" x2="312" y2="236" stroke="var(--outline)" stroke-width="1" />
+              <line x1="550" y1="230" x2="550" y2="236" stroke="var(--outline)" stroke-width="1" />
+
+              <!-- Axis text -->
+              <text x="56" y="254" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-label)">0年</text>
+              <text x="111" y="254" fill="var(--tertiary)" font-size="11" font-family="var(--font-label)">3年</text>
+              <text x="175" y="254" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-label)">6年</text>
+              <text x="300" y="254" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-label)">10〜15年</text>
+              <text x="530" y="254" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-label)">30年</text>
+              <text x="50" y="22" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-body)">蓄積・刺激（概念）</text>
+
+              <!-- Threshold highlight for 3-year reset -->
+              <line x1="120" y1="36" x2="120" y2="230" stroke="var(--outline-variant)" stroke-width="1" />
+              <text x="126" y="46" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-body)">信頼が芽生え始める境目</text>
+
+              <!-- Group A: 3-year sawtooth (novelty high, trust resets) -->
+              <g id="svg-group-a" opacity="0.22">
+                <!-- Novelty sawtooth (ochre) -->
+                <polyline fill="none" stroke="var(--data-4)" stroke-width="2"
+                  points="56,64 116,138 120,64 180,138 184,64 244,138 248,64 308,138 312,64 372,138 376,64 436,138 440,64 500,138 504,64 564,138" />
+                <!-- Local trust resetting at 3y (cinnabar) -->
+                <polyline fill="none" stroke="var(--data-2)" stroke-width="2"
+                  points="56,225 116,178 120,225 180,178 184,225 244,178 248,225 308,178 312,225 372,178 376,225 436,178 440,225 500,178 504,225 564,178" />
+                <text x="392" y="78" fill="var(--data-4)" font-size="11" font-weight="600" font-family="var(--font-body)">街の鮮度（毎回リセット）</text>
+                <text x="382" y="198" fill="var(--data-2)" font-size="11" font-weight="600" font-family="var(--font-body)">地域の信頼（深まる直前で途切れる）</text>
+              </g>
+
+              <!-- Group B: Lifelong settling (trust grows deep, novelty flattens) -->
+              <g id="svg-group-b" opacity="0.22">
+                <!-- Deepening trust & spatial patina (moss) -->
+                <path fill="none" stroke="var(--data-1)" stroke-width="2.5"
+                  d="M56,224 C140,185 210,115 312,80 C410,55 490,46 564,42" />
+                <!-- Declining novelty / risk of stagnation (ochre) -->
+                <path fill="none" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="5 4"
+                  d="M56,74 C130,115 220,168 312,188 C410,202 490,208 564,212" />
+                <text x="355" y="54" fill="var(--data-1)" font-size="11" font-weight="600" font-family="var(--font-body)">信頼・家の愛着・防災力</text>
+                <text x="360" y="192" fill="var(--data-4)" font-size="11" font-weight="600" font-family="var(--font-body)">新鮮な刺激（マンネリ・閉塞の恐れ）</text>
+              </g>
+
+              <!-- Group C: Roots + Wings synthesis -->
+              <g id="svg-group-c" opacity="1">
+                <!-- Deepening home base trust (moss) -->
+                <path fill="none" stroke="var(--data-1)" stroke-width="2.5"
+                  d="M56,224 C140,185 210,115 312,80 C410,55 490,46 564,42" />
+                <!-- Periodic wings / short stays refreshing stimulation (cinnabar) -->
+                <path fill="none" stroke="var(--data-2)" stroke-width="2"
+                  d="M56,95 Q110,138 145,148 L160,88 Q215,132 250,145 L265,86 Q320,130 355,142 L370,84 Q430,128 465,140 L480,82 Q525,112 564,126" />
+                <text x="352" y="54" fill="var(--data-1)" font-size="11" font-weight="600" font-family="var(--font-body)">本拠地の「根っこ」（信頼と安心）</text>
+                <text x="278" y="122" fill="var(--data-2)" font-size="11" font-weight="600" font-family="var(--font-body)">定期的な「翼」（プチ滞在・外の風）</text>
+              </g>
+            </svg>
+          </div>
+          <div class="model-caption-box">
+            <h4 id="model-caption-title" class="model-caption-title">結論モデル：本拠地の「根っこ」× 外に出る「翼」</h4>
+            <p id="model-caption-text" class="model-caption-text">本拠地で10年・20年と地域の信頼や住まいの愛着を育てながら、年に数週間〜1ヶ月ほど別の街で「暮らすように過ごす」ことで、鮮度と新しい知恵を日常へ持ち帰る。議論が辿り着いた折衷案です。</p>
+            <div class="model-legend">
+              <div class="legend-item"><span class="legend-swatch swatch-moss"></span><span>地域の信頼・家の味わい・互助の蓄積</span></div>
+              <div class="legend-item"><span class="legend-swatch swatch-ochre"></span><span>日常の鮮度・新しい街からの刺激</span></div>
+              <div class="legend-item"><span class="legend-swatch swatch-cinnabar"></span><span>3年リセット境界／外部との定期的な接点</span></div>
+              <div class="legend-item"><span>※ 本図は座談会の論点を構造化した概念モデルです。</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Speaker Filter Bar -->
+    <div class="filter-bar" aria-label="発言者ごとの強調フィルター">
+      <div class="filter-bar-top">
+        <span class="label-jp">発言者を追う（クリックすると、議論全体を通してその人の発言が際立ちます）</span>
+        <span id="filter-status" class="filter-status" aria-live="polite">現在：全員の発言を表示中</span>
+      </div>
+      <div class="filter-pills" role="group" aria-label="登壇者フィルター">
+        <button type="button" class="filter-btn" aria-pressed="true" data-speaker="all" onclick="filterSpeaker('all', this)">全員（6名）</button>
+        <button type="button" class="filter-btn" aria-pressed="false" data-speaker="suzuki" onclick="filterSpeaker('suzuki', this)">鈴木 恵美（主婦）</button>
+        <button type="button" class="filter-btn" aria-pressed="false" data-speaker="takahashi" onclick="filterSpeaker('takahashi', this)">高橋 ゆうと（学生）</button>
+        <button type="button" class="filter-btn" aria-pressed="false" data-speaker="takada" onclick="filterSpeaker('takada', this)">高田 誠（ミニマリスト）</button>
+        <button type="button" class="filter-btn" aria-pressed="false" data-speaker="shimada" onclick="filterSpeaker('shimada', this)">島田 文治（アナログ派）</button>
+        <button type="button" class="filter-btn" aria-pressed="false" data-speaker="kuze" onclick="filterSpeaker('kuze', this)">久世 慎吾（建築家）</button>
+        <button type="button" class="filter-btn" aria-pressed="false" data-speaker="kimura" onclick="filterSpeaker('kimura', this)">木村 美咲（市役所）</button>
+      </div>
+    </div>
+
+    <!-- Theme 1 -->
+    <section id="theme-1" class="editorial-section">
+      <div class="section-header">
+        <span class="section-kicker">THEME 01 / 経済的解放と時間の蓄積</span>
+        <h2 class="section-title">家賃ゼロの身軽さか、10年かけて育つ居場所か</h2>
+        <p class="section-standfirst">まずは生活者の率直な魅力と、建築・地域・行政の現場が感じる「3年という期限」の違和感から議論が始まった。</p>
+      </div>
+
+      <div class="prompt-block">
+        <div class="prompt-meta">
+          <span class="prompt-badge">問いかけ 01</span>
+          <span class="prompt-speaker">進行・編集部より</span>
+        </div>
+        <h3 class="prompt-question">初期費用も家賃も引っ越し手間も一生ゼロで、3年ごとに理想の新しい街へ移り住めるとしたら、あなたは「同じ地元に一生根を下ろす暮らし」を手放せるでしょうか。</h3>
+        <p class="prompt-context">経済的負担や住宅ローンからの完全な解放と、毎回新鮮な街並みを味わえる暮らしは大きな魅力を持ちます。その一方で、3年ごとにリセットされる生活は「時間が生み出す価値」とどう向き合うことになるのでしょうか。</p>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="utterance-card" data-speaker="suzuki" data-leaning="a">
+          <div class="utterance-header">
+            <div class="utterance-author">
+              <span class="speaker-name">鈴木 恵美</span>
+              <span class="speaker-role">旅番組が好きな主婦</span>
+            </div>
+            <span class="stance-chip">選択肢A推し</span>
+          </div>
+          <p class="utterance-quote">わあ、3年ごとに日本中や世界中の住んでみたい街へ、家賃も引っ越し代もゼロで移り住めるなんて、もう夢のようなお話ですね！ いつも旅番組を観ながら「こんな海辺の町や古い温泉街に、1週間じゃなく数年単位で暮らしてみたいな」って憧れていたんです。<strong>3年あれば、その街の四季を一通り味わえますし、地元の人とも挨拶できるくらいには馴染めますよね。</strong>しかも、いつも綺麗で好条件のお部屋に住めて、家の修繕やローンの心配もいらないなんて最高じゃないですか！ 計画通りじゃない予期せぬ出会いやハプニングこそ人生の醍醐味だと思うので、私はもうワクワクが止まりません。</p>
+        </article>
+
+        <article class="utterance-card" data-speaker="takahashi" data-leaning="swing">
+          <div class="utterance-header">
+            <div class="utterance-author">
+              <span class="speaker-name">高橋 ゆうと</span>
+              <span class="speaker-role">好奇心旺盛な大学生（18歳）</span>
+            </div>
+            <span class="stance-chip">Aに惹かれつつ疑問</span>
+          </div>
+          <p class="utterance-quote">マジっすか！？ 家賃も初期費用も引っ越し作業も全部タダって、ヤバすぎませんか！？ 俺いま大学生で、一人暮らしの家賃とか更新料だけでバイト代がゴリゴリ削られてるんで、選択肢A一択レベルで惹かれます！ 最初の3年は東京のど真ん中、次の3年は沖縄の海の近く、その次は京都とか海外とか……人生がオープンワールドのRPGみたいでエモいっすよね！ フルリモートで仕事も同じなら収入減らないし、マジで最高じゃないすか？ ……<strong>あ、でもちょっと待ってください。同じ街に留まれないってことは、せっかく仲良くなった友達とか行きつけのラーメン屋とも、3年で強制お別れってことっすよね？</strong> そこだけちょっと気になりますね。</p>
+        </article>
+
+        <article class="utterance-card" data-speaker="takada" data-leaning="a">
+          <div class="utterance-header">
+            <div class="utterance-author">
+              <span class="speaker-name">高田 誠</span>
+              <span class="speaker-role">ミニマリストの実践者</span>
+            </div>
+            <span class="stance-chip">選択肢A（所有からの解放）</span>
+          </div>
+          <p class="utterance-quote">私は迷わず選択肢Aを選びます。多くの人は「自分の家」や「決まった地元」を持つことで安心を得ようとしますが、<strong>実際には所有した瞬間に、住宅ローン、固定資産税、老朽化のメンテナンス、さらには煩わしいご近所のしがらみという膨大なノイズを抱え込むことになります。</strong>3年ごとに荷物をまとめて移動する強制力があれば、人生に本当に必要なモノと人間関係だけが自然と残り、余計な執着が削ぎ落とされます。「どこにでも行ける」という身軽さは、どんな固定資産よりも大きな自由です。持たないことで得られる心の余白を、もっと評価すべきではないでしょうか。</p>
+        </article>
+
+        <article class="utterance-card" data-speaker="shimada" data-leaning="b">
+          <div class="utterance-header">
+            <div class="utterance-author">
+              <span class="speaker-name">島田 文治</span>
+              <span class="speaker-role">ローカル志向のアナログ派</span>
+            </div>
+            <span class="stance-chip">選択肢B（地元の手触り）</span>
+          </div>
+          <p class="utterance-quote">お三方の話を聞いてると、なんだかとっても楽しそうで眩しいよ。でもね、3年ごとに街を移るってのは、裏を返せば<strong>「人生で一度も本当の意味での『ただいま』が言える場所を持たない」</strong>ってことなんだよ。俺が通ってる近所の魚屋の大将なんかさ、俺が10年通って初めて「島田さん、今日はいいサバ入ったから奥から出しとくよ」って声をかけてくれるようになったんだ。地域の夏祭りの準備を手伝って、汗かいて、町内のじいちゃんばあちゃんの顔を覚えてさ。そういう「時間をかけないと育たない手触りのある安心感」は、3年でリセットされる旅暮らしじゃあ絶対に手に入らないよ。便利でお得な暮らしと引き換えに、一番大事な根っこを失っちまわないかね。</p>
+        </article>
+
+        <article class="utterance-card" data-speaker="kuze" data-leaning="b">
+          <div class="utterance-header">
+            <div class="utterance-author">
+              <span class="speaker-name">久世 慎吾</span>
+              <span class="speaker-role">古民家再生・空間建築家</span>
+            </div>
+            <span class="stance-chip">選択肢B（住みこなす空間）</span>
+          </div>
+          <p class="utterance-quote">島田さんの「根っこ」という感覚、建築の立場からも非常によく分かります。選択肢Aは「3年ごとに清潔で好条件の部屋」を与えてくれますが、言い換えればそれは「3年間だけの仮住まいのホテル」を転々とするのと同じです。僕は築100年の古民家再生に関わっていますが、<strong>本当の『居心地』というのは、最初のピカピカの設計図だけで完成するものではありません。住み手が季節ごとの光や風のクセを知り、柱にできた小さな傷や床の擦れを味わいながら、何年もかけて空間を自分の身体に馴染ませていくことで、初めて家は「安らげる器」に育つんです。</strong>常に新品の空間ばかり渡り歩いていては、住むほどに深まる空間の味わいを一生知らずに終わってしまうと思いませんか？</p>
+        </article>
+
+        <article class="utterance-card" data-speaker="kimura" data-leaning="b">
+          <div class="utterance-header">
+            <div class="utterance-author">
+              <span class="speaker-name">木村 美咲</span>
+              <span class="speaker-role">市役所職員（地方創生担当）</span>
+            </div>
+            <span class="stance-chip">選択肢B（暮らしの安全網）</span>
+          </div>
+          <p class="utterance-quote">皆さんの素敵なお話のあとに少し現実的な視点で申し訳ないのですが、市役所の現場にいる私としては「住民が3年で必ずいなくなる前提」にはとても強い危機感を覚えます。うちの町でも転勤族の方は多いのですが、やはり3年で異動されるとなると、地域の自治会や消防団、子育ての見守り活動にはなかなか深く関わりづらいのが現実です。<strong>もし全員がそんな暮らし方を選んだら、地震や台風の災害が起きたとき「隣の家に足の悪いお年寄りが一人で住んでいる」と気づいて助けに行ける人が誰一人いなくなります。</strong>それに、お子さんができたら3年ごとの転校、自分が年老いて体力が落ちたときも3年ごとに知らない病院を探し直す……。若くて元気なうちは良くても、人生の後半で本当に耐えられるのかが心配です。</p>
+        </article>
+      </div>
+
+      <aside class="editorial-aside">
+        <span class="aside-label">論点の整理</span>
+        <p class="aside-text">最初のやり取りから、単なる「家賃が得か損か」ではない対立軸が浮かび上がった。移動派（鈴木・高田・高橋）が掲げる「所有のノイズからの解放と新鮮な体験」に対し、定住派（島田・久世・木村）は「10年単位の信頼」「空間の熟成」「災害や老後の安全網」を突きつけた。</p>
+      </aside>
+    </section>
+
+    <!-- Theme 2 -->
+    <section id="theme-2" class="editorial-section">
+      <div class="section-header">
+        <span class="section-kicker">THEME 02 / リセットの脆弱性と定住の閉塞感</span>
+        <h2 class="section-title">災害・老後のリアルか、逃げられない地元の呪縛か</h2>
+        <p class="section-standfirst">理想論から生活の現場へ。3年ごとの強制転居が抱えるシビアな現実と、同じ場所に縛られ続けることで生じる息苦しさが正面からぶつかる。</p>
+      </div>
+
+      <div class="prompt-block">
+        <div class="prompt-meta">
+          <span class="prompt-badge">問いかけ 02</span>
+          <span class="prompt-speaker">進行・編集部より</span>
+        </div>
+        <h3 class="prompt-question">「3年ごとにリセットされる人生」の脆弱さと、「同じ地元に一生留まり続ける人生」の閉塞感。現実の暮らしに引き寄せて考えたとき、より重たい代償を伴うのはどちらでしょうか。</h3>
+        <p class="prompt-context">人生の後半を迎えたときの医療・介護や災害時の助け合い、あるいは近隣トラブルや持ち家の維持費といった逃げられない負担。双方の影の部分を直視すると、どんな問題が見えてきますか。</p>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="utterance-card" data-speaker="kimura" data-leaning="b">
+          <div class="utterance-header">
+            <div class="utterance-author">
+              <span class="speaker-name">木村 美咲</span>
+              <span class="speaker-role">市役所職員（地方創生担当）</span>
+            </div>
+            <span class="stance-chip">防災・老後リスクの指摘</span>
+          </div>
+          <p class="utterance-quote">鈴木さんや高橋さんのワクワクするお気持ちはよく分かりますし、20代の頃なら私も憧れたと思います。でも、行政の現場で見ている現実はかなりシビアです。たとえば大きな台風や地震で停電した夜、本当に頼りになるのは遠くの友人ではなく「すぐ隣に住んでいて、普段から挨拶を交わしている人」なんです。それに、<strong>3年ごとの強制転居ということは、70歳になっても80歳になっても、3年おきに新しいかかりつけ医を探し、介護サービスの手続きを一からやり直し、新しい駅からの帰り道を覚え直さなければなりません。</strong>若くて体力がある時期の「楽しい移動」が、人生の後半では「居場所を奪われ続ける過酷な漂流」に変わってしまうリスクを、どうお考えでしょうか？</p>
+        </article>
+
+        <article class="utterance-card" data-speaker="kuze" data-leaning="b">
+          <div class="utterance-header">
+            <div class="utterance-author">
+              <span class="speaker-name">久世 慎吾</span>
+              <span class="speaker-role">古民家再生・空間建築家</span>
+            </div>
+            <span class="stance-chip">育てる責任と愛着</span>
+          </div>
+          <p class="utterance-quote">木村さんのご指摘に加えて、空間と街並みの観点からも言わせてください。3年で必ず出ていくと決まっている空間に対して、人は「自分の手で手をかけて育てる」という愛着を持ちにくいんです。<strong>庭木を1本植えても、3年後にはもう実がなるのを見られません。壁の漆喰を塗り直したり、季節に合わせて建具を調整したりする手間も、「どうせ3年で出るから」と放棄してしまう。</strong>街も同じで、短期滞在者ばかりの街は、誰も街の将来に責任を持たない消費だけの場所になってしまいます。一生住むという制約があるからこそ、人は不便な間取りや地域の課題にも工夫して向き合い、かけがえのない自分の空間を育てられるんですよ。</p>
+        </article>
+
+        <article class="utterance-card" data-speaker="takada" data-leaning="a">
+          <div class="utterance-header">
+            <div class="utterance-author">
+              <span class="speaker-name">高田 誠</span>
+              <span class="speaker-role">ミニマリストの実践者</span>
+            </div>
+            <span class="stance-chip">定住の呪縛への反論</span>
+          </div>
+          <p class="utterance-quote">お二人は「定住＝安心・責任」という前提で話されていますが、それは定住のポジティブな側面だけを切り取った見方ではないでしょうか。現実には、同じ土地・同じ家に一生縛られることで起きている悲劇も無数にあります。たとえば、<strong>お隣との人間関係が悪化しても、持ち家や地元のしがらみがあるから逃げられない。古くなった家の維持費や修繕費、増え続ける不用品の山に押し潰されながら、「せっかく建てた家だから」と思考停止で我慢し続ける。</strong>3年ごとにリセットできる仕組みは、そうした「逃げられないストレス」や「所有の呪縛」から人を解放します。老後の医療や防災も、特定の近隣住民への依存ではなく、制度やテクノロジーで解決すべき課題です。</p>
+        </article>
+
+        <article class="utterance-card" data-speaker="suzuki" data-leaning="a">
+          <div class="utterance-header">
+            <div class="utterance-author">
+              <span class="speaker-name">鈴木 恵美</span>
+              <span class="speaker-role">旅番組が好きな主婦</span>
+            </div>
+            <span class="stance-chip">期限が育む濃密さ</span>
+          </div>
+          <p class="utterance-quote">高田さんの仰る「逃げられないストレスがない」って、すごく現実的な救いがありますよね！ それに木村さん、今の時代は3年ごとに別の街へ引っ越しても、本当に気の合う人とはSNSや連絡先でずっと繋がっていられますし、次の街から前の街へ遊びに行くことだってできますよ。<strong>むしろ3年しかいられないと分かっているからこそ、「この街で出会えた人との時間を大切にしよう」って、一日一日が濃くなる気がするんです。</strong>同じ街にずっといると、つい「いつでも会えるから」って後回しにしてしまうことも多いじゃないですか。期限があるからこそ生まれる温かい出会いだって、私は本物だと思いますよ！</p>
+        </article>
+
+        <article class="utterance-card" data-speaker="shimada" data-leaning="b">
+          <div class="utterance-header">
+            <div class="utterance-author">
+              <span class="speaker-name">島田 文治</span>
+              <span class="speaker-role">ローカル志向のアナログ派</span>
+            </div>
+            <span class="stance-chip">しがらみの裏側</span>
+          </div>
+          <p class="utterance-quote">いやあ、鈴木さん、そりゃあ「綺麗な思い出」にはなるんだろうけどさ……。スマホで繋がってる関係と、同じ町内でゴミ出しのときにすれ違って「昨日ちょっと咳き込んでたけど大丈夫かい？」って声かけ合う関係は、やっぱり別物なんだよ。俺の知ってる商店街でもね、昔はみんな喧嘩もしながら同じ町内で暮らしてたから、誰かの親が倒れたらすぐに隣の店のおかみさんが味噌汁持って駆けつけてくれたんだ。<strong>高田さんは「近所のしがらみから逃げられる」って言うけど、しがらみってのは面倒くさい反面、いざというときに自分を受け止めてくれるセーフティネットの裏返しなんだよ。</strong>3年ごとに綺麗なとこだけつまみ食いしてたら、最後に誰にも本当の意味で頼れない寂しさが残るんじゃないかな。</p>
+        </article>
+
+        <article class="utterance-card" data-speaker="takahashi" data-leaning="swing">
+          <div class="utterance-header">
+            <div class="utterance-author">
+              <span class="speaker-name">高橋 ゆうと</span>
+              <span class="speaker-role">好奇心旺盛な大学生（18歳）</span>
+            </div>
+            <span class="stance-chip">世代による葛藤</span>
+          </div>
+          <p class="utterance-quote">うわー、どっちの意見も刺さりすぎて頭がパンクしそうっす……。俺、地方の地元から大学で上京してきたんですけど、正直、地元にいた頃は「ずっと同じメンバー、同じ景色の中で一生終わるのってちょっと怖いな」って思ってたんですよね。外の世界に出たことで視野が広がった感覚はマジであるんです。でも一方で、島田さんや木村さんの話を聞いてると、俺のおばあちゃんとかが近所の人たちに助けられて暮らしてるのを見てるんで、「3年ごとに強制お引っ越し」をおじいちゃんになっても続けるのは確かにハードモードすぎるよな……って気づきました。<strong>なんで「若いうちだけ3年ごとで、落ち着きたくなったら定住」みたいに選べないんすかね！？</strong></p>
+        </article>
+      </div>
+
+      <aside class="editorial-aside">
+        <span class="aside-label">議論の転換点</span>
+        <p class="aside-text">島田の「しがらみはセーフティネットの裏返し」という言葉と、高田の「持ち家や人間関係から逃げられない苦痛」の衝突を受け、高橋から「人生の時期によって求める暮らし方は変わるはずだ」という素朴かつ本質的な疑問が投げかけられた。</p>
+      </aside>
+    </section>
+
+    <!-- Theme 3 -->
+    <section id="theme-3" class="editorial-section">
+      <div class="section-header">
+        <span class="section-kicker">THEME 03 / 当事者性と主体性</span>
+        <h2 class="section-title">どこへ行っても「お客様」か、変化を恐れる「定住者」か</h2>
+        <p class="section-standfirst">議論は利便性やコストの比較を超え、「人間が『ここにいていい』と思える居場所の条件」へと深まっていく。</p>
+      </div>
+
+      <div class="prompt-block">
+        <div class="prompt-meta">
+          <span class="prompt-badge">問いかけ 03</span>
+          <span class="prompt-speaker">進行・編集部より</span>
+        </div>
+        <h3 class="prompt-question">3年ごとに去る人生で失われる「当事者としての居場所」と、同じ土地に固定される人生で失われる「新しい世界への変化」。人の心にとって、より深刻な欠落はどちらにあるのでしょうか。</h3>
+        <p class="prompt-context">快適な住空間を次々と味わうことが「お客さん」としての消費にとどまってしまうのか、それとも一箇所に根を張ることこそが思考の硬直を生むのか。両者の本質的なジレンマを掘り下げます。</p>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="utterance-card" data-speaker="shimada" data-leaning="b">
+          <div class="utterance-header">
+            <div class="utterance-author">
+              <span class="speaker-name">島田 文治</span>
+              <span class="speaker-role">ローカル志向のアナログ派</span>
+            </div>
+            <span class="stance-chip">「お客様」の虚しさ</span>
+          </div>
+          <p class="utterance-quote">高橋くんの言う「若いうちは外を見たい」って気持ちは本当によく分かるよ。ただね、俺が一番引っかかってるのは、<strong>3年ごとに街を移り続ける人生って、どこへ行ってもずっと「お客様」のまま終わっちまうんじゃないかってことなんだ。</strong>町内の溝掃除や、役員の持ち回り、商店街のちょっと面倒な頼まれごと……そういう「3年では回ってこない、ちょっと厄介な役割」を引き受けて、文句も言い合いながら汗かいたときに初めて、その街が自分の「地元」になるんだよ。面倒を避けて綺麗な3年間だけを何度も繰り返してたら、人生の終わりに振り返ったとき「俺はどの街の風景にも本当に混ざっていなかったな」って虚しさが残る気がするんだよね。</p>
+        </article>
+
+        <article class="utterance-card" data-speaker="kuze" data-leaning="b">
+          <div class="utterance-header">
+            <div class="utterance-author">
+              <span class="speaker-name">久世 慎吾</span>
+              <span class="speaker-role">古民家再生・空間建築家</span>
+            </div>
+            <span class="stance-chip">作り変える手応え</span>
+          </div>
+          <p class="utterance-quote">島田さんの「お客様で終わる」という表現は、空間デザインの本質とも完全に重なります。たとえば古民家の柱や土間は、住み手が手入れをしなければただ朽ちていきますが、逆に「ここを自分の終の棲家にする」と決めて手を入れた瞬間、家は住み手の生き様を映す鏡に変わるんです。<strong>3年ごとに与えられる完璧な新築や好条件の部屋は、確かに快適ですが「自分で作り変える余地」がありません。</strong>既製品の快適さを消費し続ける暮らしは、どこか人生の当事者性を奪っていくように感じられます。不便さや老朽化という制約を引き受け、自分の手で繕いながら住みこなす手応えこそが、人間に「ここに生きていていいんだ」という深い安らぎを与えるのではないでしょうか。</p>
+        </article>
+
+        <article class="utterance-card" data-speaker="takada" data-leaning="a">
+          <div class="utterance-header">
+            <div class="utterance-author">
+              <span class="speaker-name">高田 誠</span>
+              <span class="speaker-role">ミニマリストの実践者</span>
+            </div>
+            <span class="stance-chip">同調圧力と主体性</span>
+          </div>
+          <p class="utterance-quote">お二人が仰る「当事者として根付く価値」は否定しません。しかし、あえて根本的な問いを返します。なぜ、同じ場所に一生留まり続けると、多くのコミュニティが排他的になり、新しい考え方や異質な人間を受け入れにくくなるのでしょうか？ <strong>一生動けない環境では、人は「波風を立てないこと」を最優先にし、同調圧力の中で本音を押し殺して生きるようになります。</strong>また、自分が育ってきた街の常識だけを世界のすべてだと思い込み、変化への恐怖から新しい挑戦ができなくなるケースも少なくありません。「根を張ること」は安心を生む反面、思考や行動を固定化するリスクと表裏一体です。移動し続けることは、自分が「観客」になるのではなく、常に自分の頭で考え、環境を選び直す主体性を保つ行為でもあります。</p>
+        </article>
+
+        <article class="utterance-card" data-speaker="suzuki" data-leaning="swing">
+          <div class="utterance-header">
+            <div class="utterance-author">
+              <span class="speaker-name">鈴木 恵美</span>
+              <span class="speaker-role">旅番組が好きな主婦</span>
+            </div>
+            <span class="stance-chip">外の空気を知る優しさ</span>
+          </div>
+          <p class="utterance-quote">高田さんの「環境を選び直す主体性」っていう言葉、ハッとさせられますね。私もね、島田さんの仰る「お客様になっちゃうかも」っていうお話には胸がチクリとしたんです。確かに、3年で出ていくと分かっていたら、町内会の役員を自分から引き受けるのは難しいかもしれませんよね。でも逆に、<strong>同じ街に一生閉じ込められて「他の街の暮らしを一度も知らないまま」年を取るのも、私には少し寂しく思えるんです。外の街の空気を知ったことがある人の方が、地元の良さにも気づけるし、新しく来た人にも優しくなれるんじゃないかしら。</strong>3年という枠を言い訳にして「お客様」でいるか、3年の中でも自分なりに地域に溶け込もうとするかは、住む側の姿勢次第な気もします。</p>
+        </article>
+
+        <article class="utterance-card" data-speaker="kimura" data-leaning="swing">
+          <div class="utterance-header">
+            <div class="utterance-author">
+              <span class="speaker-name">木村 美咲</span>
+              <span class="speaker-role">市役所職員（地方創生担当）</span>
+            </div>
+            <span class="stance-chip">「固定ルール」の弊害</span>
+          </div>
+          <p class="utterance-quote">実は、市役所の移住・定住窓口で私たちが一番悩んでいるのも、まさに今の「一生組」と「短期滞在組」のすれ違いなんです。島田さんの仰る通り、昔から住んでいる地元の方は「どうせすぐ出ていく人に地域の決め事を任せられない」と警戒しがちですし、一方で移住してきた方は「新しい風を入れたいのに、地元の閉鎖的なルールが息苦しい」と感じて離れてしまう。つまり、<strong>「一生動けない定住」は地域を閉鎖的にしやすく、「3年で必ず消える移動」は地域への責任を薄めてしまうんです。</strong>どちらも極端に固定してしまうからこそ、お互いの弱点ばかりが増幅されてしまう構造が見えてきますよね。</p>
+        </article>
+
+        <article class="utterance-card" data-speaker="takahashi" data-leaning="swing">
+          <div class="utterance-header">
+            <div class="utterance-author">
+              <span class="speaker-name">高橋 ゆうと</span>
+              <span class="speaker-role">好奇心旺盛な大学生（18歳）</span>
+            </div>
+            <span class="stance-chip">両立への問い</span>
+          </div>
+          <p class="utterance-quote">なるほど……！ 木村さんの話を聞いて、なんでこの二択がこんなにモヤモヤするのか分かった気がします。要するに、選択肢A（3年リセット）だと「どこに行っても根っこが生えないし、老後が不安」で、選択肢B（一生定住）だと「視野が狭くなったり、息苦しくても逃げられない」んですよね。<strong>20代の俺はAの自由さが魅力的だけど、50代・60代になった俺はBの安心感や馴染みの店が絶対に欲しくなると思うんすよ！</strong> 逆に、地元にずっといる人も、たまに別の街の風に当たれたらもっと元気になるはずですよね？ どうやったら「安心できる根っこ」と「新しい街へ動ける身軽さ」を両方持てるんでしょう？</p>
+        </article>
+      </div>
+
+      <aside class="editorial-aside">
+        <span class="aside-label">深層の発見</span>
+        <p class="aside-text">問題は「移動が良いか定住が良いか」の二択ではなく、<strong>「どちらか一方に一生固定するルール」</strong>そのものにあった。自治体窓口で起きているすれ違いも、短期と長期を分断する構造から生まれていることが共有された。</p>
+      </aside>
+    </section>
+
+    <!-- Theme 4 -->
+    <section id="theme-4" class="editorial-section">
+      <div class="section-header">
+        <span class="section-kicker">THEME 04 / 二元論を超える暮らし方</span>
+        <h2 class="section-title">「根っこ」と「翼」を両立する第3の住まい方</h2>
+        <p class="section-standfirst">移動派と定住派の双方が歩み寄り、現実の暮らしの中で「安心の拠点」と「自由な刺激」をどう編み直せるかが語られた。</p>
+      </div>
+
+      <div class="prompt-block">
+        <div class="prompt-meta">
+          <span class="prompt-badge">問いかけ 04</span>
+          <span class="prompt-speaker">進行・編集部より</span>
+        </div>
+        <h3 class="prompt-question">「一生同じ地元」と「3年ごとの完全リセット」の二択を超えて、私たちが安心と鮮度の両方を手に入れるための現実的な住まい方とは、どのような形でしょうか。</h3>
+        <p class="prompt-context">ここまでの議論で見えてきた「帰れる拠点の安心」と「外部の風による更新」。それぞれの立場から、今日からの暮らしに取り入れられる新しいバランスを描いてみてください。</p>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="utterance-card" data-speaker="kimura" data-leaning="swing">
+          <div class="utterance-header">
+            <div class="utterance-author">
+              <span class="speaker-name">木村 美咲</span>
+              <span class="speaker-role">市役所職員（地方創生担当）</span>
+            </div>
+            <span class="stance-chip">本拠地＋関係人口</span>
+          </div>
+          <p class="utterance-quote">ここまでの議論を整理すると、私たちが本当に求めているのは「一生縛られる定住」でも「3年で消え続ける移動」でもないんですよね。今、地方創生の現場でも大事にされているのが<strong>「関係人口」</strong>という考え方です。<strong>自分の暮らしの軸足や信頼関係を育てる「本拠地」を一つ持ちながら、年に数週間だけ別の街で暮らしてみたり、気に入った第二の地域と継続的に関わったりする。</strong>そうすれば、本拠地のコミュニティでは防災や日々の安心感を守りつつ、外の地域の刺激や新しい出会いも受け取ることができますし、迎える側の町も閉鎖的にならずに済むんです。自分の人生のタイミングに合わせて「留まる」と「動く」を自分で選べる状態こそ、一番健全ではないでしょうか。</p>
+        </article>
+
+        <article class="utterance-card" data-speaker="kuze" data-leaning="b">
+          <div class="utterance-header">
+            <div class="utterance-author">
+              <span class="speaker-name">久世 慎吾</span>
+              <span class="speaker-role">古民家再生・空間建築家</span>
+            </div>
+            <span class="stance-chip">器から枝を伸ばす</span>
+          </div>
+          <p class="utterance-quote">木村さんの「本拠地を持ちながら外と関わる」という視点は、空間づくりの観点からも非常に美しいバランスだと思います。時間をかけて手入れし、自分の身体に馴染ませていく「帰る場所としての器」が一つあれば、人間は精神的な土台が安定します。<strong>その安心な土台があるからこそ、年に一度や人生の節目で別の街の風や異なる建築空間に触れたとき、それを単なる「消費」ではなく、自分の本拠地の暮らしを豊かにする「学び」として持ち帰ることができるんです。</strong>一箇所に閉じこもるのではなく、根を下ろした場所から外へ枝を伸ばすような住まい方が理想的ですね。</p>
+        </article>
+
+        <article class="utterance-card" data-speaker="shimada" data-leaning="b">
+          <div class="utterance-header">
+            <div class="utterance-author">
+              <span class="speaker-name">島田 文治</span>
+              <span class="speaker-role">ローカル志向のアナログ派</span>
+            </div>
+            <span class="stance-chip">外の知恵を運ぶ地元人</span>
+          </div>
+          <p class="utterance-quote">うん、それなら俺も大賛成だよ！ 自分の地元で馴染みの店主と笑い合って、いざというとき助け合える「根っこ」をしっかり持っていれば、たまに2週間や1ヶ月、遠くの知らない街へ出かけてそこの暮らしを味わうのだって楽しいに決まってる。それにさ、<strong>普段別の街を見てきた人間が地元に戻ってくると、「うちの町のこの商店街も、もっとこうしたら面白くなるんじゃないか」って新しい知恵を運んでくれることもあるんだよね。</strong>ずっと同じとこに閉じこもって凝り固まるんじゃなくて、ちゃんと帰ってくる場所があるからこそ、外の風も面白がれるんだよな。</p>
+        </article>
+
+        <article class="utterance-card" data-speaker="takada" data-leaning="a">
+          <div class="utterance-header">
+            <div class="utterance-author">
+              <span class="speaker-name">高田 誠</span>
+              <span class="speaker-role">ミニマリストの実践者</span>
+            </div>
+            <span class="stance-chip">身軽さを保った定住</span>
+          </div>
+          <p class="utterance-quote">定住すること自体が悪いのではなく、「動けなくなるほどモノや執着を抱え込むこと」が問題なのだと、議論を通じて改めて整理できました。<strong>たとえ同じ街・同じ家に長く住むとしても、家の中を身軽に保ち、不要な固定観念を持たなければ、精神的な自由は十分に確保できます。</strong>さらに人生の節目が変わったときに「移るか留まるか」を自分で判断できる余白を残しておけば、所有の呪縛に陥ることはありません。結局、大切なのは「無料だから3年ごとに動く」といった外部のルールに人生を委ねるのではなく、自分にとって本当に必要な居場所のあり方を主体的に選び取り続けることですね。</p>
+        </article>
+
+        <article class="utterance-card" data-speaker="suzuki" data-leaning="a">
+          <div class="utterance-header">
+            <div class="utterance-author">
+              <span class="speaker-name">鈴木 恵美</span>
+              <span class="speaker-role">旅番組が好きな主婦</span>
+            </div>
+            <span class="stance-chip">「ただいま」があるから旅が輝く</span>
+          </div>
+          <p class="utterance-quote">本当にその通りですね！ 私も最初「3年ごとに家賃タダで新しい街なんて夢みたい！」って飛びつきそうになりましたけど、お話を聞いていて気づきました。<strong>旅先での出会いがあんなに楽しくて愛おしいのは、最後に「ただいま」って帰れる自分の街と家があるからなんですよね。</strong>帰る場所がないまま永遠に移動し続けるのは、旅ではなくてただの引っ越しの連続になっちゃうのかもしれません。普段は馴染みの商店街で安心して暮らしながら、年に1回は旅行やプチ滞在で新しい街の空気を吸いに行く。そんな「日常の安心と旅のワクワクのハイブリッド」が一番幸せだなと思いました！</p>
+        </article>
+
+        <article class="utterance-card" data-speaker="takahashi" data-leaning="swing">
+          <div class="utterance-header">
+            <div class="utterance-author">
+              <span class="speaker-name">高橋 ゆうと</span>
+              <span class="speaker-role">好奇心旺盛な大学生（18歳）</span>
+            </div>
+            <span class="stance-chip">「根っこと翼」の結論</span>
+          </div>
+          <p class="utterance-quote">うわー、めっちゃ綺麗な着地点っすね！ 結局、俺たちが本当に欲しかったのは「一生同じ場所に縛られる安心」でも「ずっと根なし草で移動し続けるタダ暮らし」でもなくて、<strong>「帰れる『根っこ（拠点）』を持ちつつ、いつでも外の世界へ飛び出せる『翼（余白と選択権）』を持ってる状態」</strong>なんですね！ 若いうちはいろんな街を見て視野を広げて、自分が心から「ここに根を下ろしたい」と思える街に出会えたら腰を据える。それでもたまに別の街に遊びに行ったり、短期で暮らしてみたりできるなら、後悔のない住まい方ができそうです！ 今日で「家選びと生き方」の見方がガラッと変わりました！</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Summary & Next Steps -->
+    <section id="summary" class="editorial-section">
+      <div class="section-header">
+        <span class="section-kicker">SYNTHESIS &amp; NEXT STEPS</span>
+        <h2 class="section-title">座談会の総括と、読者へのネクストステップ</h2>
+        <p class="section-standfirst">「移動」と「定住」の対立を乗り越えた先に浮かび上がった4つの気づきと、明日からの暮らしを見直す実践のヒント。</p>
+      </div>
+
+      <div class="washi-card washi-card--moss">
+        <span class="label-ascii">CORE CONCLUSION</span>
+        <h3 class="option-title" style="margin-top: var(--space-xs);">「お客様」でも「縛られた定住者」でもなく、根っこと翼を自分でデザインする</h3>
+        <p style="margin: var(--space-sm) 0 0; line-height: 1.85;">6人の議論を通じて明らかになったのは、<strong>「3年ごとの強制リセットは、人間関係と住空間が成熟する直前で土台を奪い、一生固定の定住は、地域の新陳代謝と選択の自由を奪う」</strong>という対称的な構造だった。真の豊かさは、片方の極端なルールに身を委ねることではなく、顔の見える安心を育む「暮らしの拠点（根っこ）」をベースに持ちながら、外の風と新しい街の刺激を取り込める「二拠点・関係人口的な余白（翼）」を自ら確保し続けることにある。</p>
+      </div>
+
+      <!-- 4 Key Insights -->
+      <div class="insights-grid">
+        <article class="insight-card">
+          <span class="insight-num">INSIGHT 01</span>
+          <h3 class="insight-title">3年は「愛着と信頼が育つ直前」で終わる</h3>
+          <p class="insight-body">街の空気やご近所の顔が見え、ようやく関係が芽生え始める3年目で毎回リセットされると、人生が「浅い観光の連続」になりやすい。</p>
+        </article>
+        <article class="insight-card">
+          <span class="insight-num">INSIGHT 02</span>
+          <h3 class="insight-title">「当事者」になる手間こそが居場所を作る</h3>
+          <p class="insight-body">面倒な地域の役割や家のメンテナンスを引き受けて初めて、単なる居住スペースが「自分の街・自分の家」へと育っていく。</p>
+        </article>
+        <article class="insight-card">
+          <span class="insight-num">INSIGHT 03</span>
+          <h3 class="insight-title">最大の問題は「切り替え不能な固定ルール」</h3>
+          <p class="insight-body">若い時期の移動と、暮らしを落ち着かせたい時期の定住は、人生の節目によって必要性が変わる。固定化そのものが窮屈さを生む。</p>
+        </article>
+        <article class="insight-card">
+          <span class="insight-num">INSIGHT 04</span>
+          <h3 class="insight-title">「根っこ（拠点）＋ 翼（短期滞在）」が最強</h3>
+          <p class="insight-body">本拠地で顔の見える関係を育てつつ、年に数週間のワーケーションや別の街での短期暮らしを組み合わせるのが現実的な最適解となる。</p>
+        </article>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="table-wrap">
+        <table class="kiln-table">
+          <thead>
+            <tr>
+              <th>比較の視点</th>
+              <th>3年ごと無料引っ越し（A）</th>
+              <th>同じ地元に一生定住（B）</th>
+              <th>本拠地＋関係人口（第3の道）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>経済・所有の身軽さ</td>
+              <td>家賃・修繕費ゼロ。モノを持たず極めて身軽。</td>
+              <td>住居費・維持費や持ち家の管理負担が続く。</td>
+              <td>拠点の持ち物を厳選し、身軽さと安定を両立。</td>
+            </tr>
+            <tr>
+              <td>住まい・空間の味わい</td>
+              <td>常に清潔で好条件だが「仮住まいの消費」に留まる。</td>
+              <td>傷や光に馴染み、住むほどに「自分の器」に育つ。</td>
+              <td>育てる本拠地を持ちつつ、旅先の空間から学ぶ。</td>
+            </tr>
+            <tr>
+              <td>人間関係と防災・老後</td>
+              <td>3年でリセット。「お客様」で終わり老後が不安。</td>
+              <td>10年単位の信頼と互助網。災害時も助け合える。</td>
+              <td>本拠地で安全網を守り、外では新しい縁を楽しむ。</td>
+            </tr>
+            <tr>
+              <td>視野の広さと選択権</td>
+              <td>常に新鮮だが、年齢を重ねた後の撤退が困難。</td>
+              <td>同調圧力や閉鎖性に陥り、動けなくなる恐れ。</td>
+              <td>人生の節目に応じて「留まる・動く」を自ら選ぶ。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Practical 3 Steps -->
+      <h3 class="section-title" style="font-size: var(--subhead-size); margin-top: var(--space-xl);">明日から始められる「根っこと翼」の3ステップ</h3>
+      <div class="roadmap-grid">
+        <div class="step-card">
+          <span class="step-num">STEP 01</span>
+          <h4 class="step-title">今の街での「馴染み」を1つ作る</h4>
+          <p class="step-desc">今後引っ越す予定があってもなくても、まずは近所の個人店や八百屋、喫茶店に週1回通い、短い一言を交わす関係を作ってみる。</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">STEP 02</span>
+          <h4 class="step-title">身軽さを保つ定期的なモノの見直し</h4>
+          <p class="step-desc">定住していても「いつでも動ける」と思える程度に持ち物を厳選し、家やモノへの過度な執着による閉塞感をあらかじめ防ぐ。</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">STEP 03</span>
+          <h4 class="step-title">年に1〜2回の「プチ住み替え体験」</h4>
+          <p class="step-desc">観光旅行ではなく、1週間〜1ヶ月ほど別の街の短期滞在宿や地域拠点で「暮らすように過ごす」ことで、移動の鮮度を日常に取り込む。</p>
+        </div>
+      </div>
+
+      <!-- Interactive Reader Reflection -->
+      <div class="reflection-box" aria-labelledby="reflection-heading">
+        <span class="section-kicker">READER REFLECTION / 読者への問いかけ</span>
+        <h3 id="reflection-heading" class="section-title" style="font-size: 1.5rem; margin-top: var(--space-xs);">いまのあなたに必要なのは「根っこ」か、「翼」か</h3>
+        <p class="prompt-context" style="margin-top: var(--space-sm);">座談会の4つの視点を借りて、ご自身の現在の暮らしぶりを点検してみてください。チェックを入れると、いま意識しておきたい次の一歩が表示されます。</p>
+
+        <div class="reflection-grid">
+          <div>
+            <div class="checklist-group" role="group" aria-label="暮らしの点検項目">
+              <label class="check-item">
+                <input type="checkbox" id="chk-1" onchange="updateReflection()">
+                <span class="check-text">
+                  <span class="check-main">今の街に、顔を合わせて一言交わせる個人店やご近所さんがいる</span>
+                  <span class="check-sub">島田・木村の視点：日常の挨拶が、いざという時の安心感と「ただいま」の感覚を支えます。</span>
+                </span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="chk-2" onchange="updateReflection()">
+                <span class="check-text">
+                  <span class="check-main">今の住まいの光や風、使い勝手に合わせて自分で工夫や手入れをしている</span>
+                  <span class="check-sub">久世の視点：既製品を消費するだけでなく手を加えることで、空間は「自分の器」になります。</span>
+                </span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="chk-3" onchange="updateReflection()">
+                <span class="check-text">
+                  <span class="check-main">家の中のモノは「いつでも身軽に動ける」と思える量に保たれている</span>
+                  <span class="check-sub">高田の視点：モノへの執着を減らすことが、定住しながらも心の自由を守る鍵になります。</span>
+                </span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" id="chk-4" onchange="updateReflection()">
+                <span class="check-text">
+                  <span class="check-main">この1年以内に、生活圏外の街で「暮らすように過ごす」時間を持った</span>
+                  <span class="check-sub">鈴木・高橋の視点：外の空気に触れることで視野が広がり、地元の良さにも気づき直せます。</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="choice-poll">
+              <span class="poll-label">もし今日この制度を提示されたら、あなたはどう答えますか？</span>
+              <div class="poll-buttons" role="group" aria-label="読者の選択">
+                <button type="button" class="btn-kiln" id="poll-a" aria-pressed="false" onclick="selectPoll('a')">A：3年ごとに無料で移る</button>
+                <button type="button" class="btn-kiln" id="poll-b" aria-pressed="false" onclick="selectPoll('b')">B：同じ地元に一生住む</button>
+                <button type="button" class="btn-kiln" id="poll-c" aria-pressed="true" onclick="selectPoll('c')">C：時期によって選びたい</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="reflection-result" id="reflection-result" aria-live="polite">
+            <span class="result-kicker" id="result-kicker">REFLECTION NOTE</span>
+            <h4 class="result-heading" id="result-heading">「根っこ」と「翼」の現在地を見つめる</h4>
+            <p class="result-body" id="result-body">左のチェック項目に当てはまるものを選択すると、今の暮らしに「根っこ（地元の蓄積）」と「翼（移動の余白）」のどちらを足すとバランスが整うか、座談会の議論に沿ったヒントが表示されます。</p>
+            <div class="result-action" id="result-action"><strong>まずは小さな一歩から：</strong>いま「時期によって選びたい（C）」に惹かれているあなたは、固定ルールに縛られない主体性を大切にしています。今の暮らしの中で、地元の馴染み（根っこ）と年1回の短期滞在（翼）のどちらが不足しているか、上の4項目で確かめてみてください。</div>
+          </div>
+        </div>
+
+        <div class="open-question-box">
+          <span class="aside-label">次なる探究の問い</span>
+          <p class="aside-text" style="max-width: 68ch;">本座談会では「どこに住み、どう動くか」という物理的な居場所を掘り下げた。しかしフルリモートワークが定着した現代において、<strong>「職場のコミュニティ」や「オンライン上の居場所」は、いざという時の物理的なご近所づきあいの代替になり得るのだろうか。</strong>この問いを、読者それぞれの暮らしの中で引き続き考えてみてほしい。</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="article-footer">
+      <span>出典：座談会記録「3年ごと無料引っ越し vs 同じ地元に一生定住」（2026年12月14日実施）をもとに編集・構成</span>
+      <span>Kiln Editorial Edition</span>
+    </footer>
+  </main>
+
+  <script>
+    function setModelMode(mode) {
+      var btnA = document.getElementById('mode-btn-a');
+      var btnB = document.getElementById('mode-btn-b');
+      var btnC = document.getElementById('mode-btn-c');
+      var grpA = document.getElementById('svg-group-a');
+      var grpB = document.getElementById('svg-group-b');
+      var grpC = document.getElementById('svg-group-c');
+      var titleEl = document.getElementById('model-caption-title');
+      var textEl = document.getElementById('model-caption-text');
+
+      if (!btnA || !btnB || !btnC || !grpA || !grpB || !grpC || !titleEl || !textEl) return;
+
+      btnA.setAttribute('aria-pressed', mode === 'a' ? 'true' : 'false');
+      btnB.setAttribute('aria-pressed', mode === 'b' ? 'true' : 'false');
+      btnC.setAttribute('aria-pressed', mode === 'c' ? 'true' : 'false');
+
+      grpA.setAttribute('opacity', mode === 'a' ? '1' : '0.16');
+      grpB.setAttribute('opacity', mode === 'b' ? '1' : '0.16');
+      grpC.setAttribute('opacity', mode === 'c' ? '1' : '0.16');
+
+      if (mode === 'a') {
+        titleEl.textContent = `選択肢A：3年リセット型（鮮度は高いが蓄積が途切れる）`;
+        textEl.textContent = `3年ごとに新しい街へ移るため、環境の新鮮さや所有ノイズからの解放感は高い水準を保ちます。しかし「街の空気が馴染み信頼が芽生え始める3年目」で毎回リセットされるため、ご近所の互助や空間への愛着が深まりきらない構造になります。`;
+      } else if (mode === 'b') {
+        titleEl.textContent = `選択肢B：一生定住型（深い安心と引き換えに鮮度が低下）`;
+        textEl.textContent = `10年・20年と住み続けることで、魚屋やご近所との信頼、建物の味わい、災害時の安全網は着実に積み上がります。一方で、外の世界の刺激に触れにくくなり、同調圧力や「動けない閉塞感」が強まるリスクと隣り合わせです。`;
+      } else {
+        titleEl.textContent = `結論モデル：本拠地の「根っこ」× 外に出る「翼」`;
+        textEl.textContent = `本拠地で10年・20年と地域の信頼や住まいの愛着を育てながら、年に数週間〜1ヶ月ほど別の街で「暮らすように過ごす」ことで、鮮度と新しい知恵を日常へ持ち帰る。議論が辿り着いた折衷案です。`;
+      }
+    }
+
+    function filterSpeaker(speakerKey, clickedBtn) {
+      var buttons = document.querySelectorAll('.filter-btn');
+      var cards = document.querySelectorAll('.utterance-card');
+      var statusEl = document.getElementById('filter-status');
+
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].setAttribute('aria-pressed', buttons[i] === clickedBtn ? 'true' : 'false');
+      }
+
+      var speakerNames = {
+        all: `全員の発言を表示中`,
+        suzuki: `鈴木 恵美（旅番組が好きな主婦）の発言をハイライト中`,
+        takahashi: `高橋 ゆうと（大学生）の発言をハイライト中`,
+        takada: `高田 誠（ミニマリスト）の発言をハイライト中`,
+        shimada: `島田 文治（アナログ派）の発言をハイライト中`,
+        kuze: `久世 慎吾（空間建築家）の発言をハイライト中`,
+        kimura: `木村 美咲（市役所職員）の発言をハイライト中`
+      };
+
+      if (statusEl) {
+        statusEl.textContent = `現在：` + (speakerNames[speakerKey] || speakerNames.all);
+      }
+
+      for (var j = 0; j < cards.length; j++) {
+        var card = cards[j];
+        if (speakerKey === 'all') {
+          card.classList.remove('is-dimmed');
+          card.classList.remove('is-highlighted');
+        } else if (card.getAttribute('data-speaker') === speakerKey) {
+          card.classList.remove('is-dimmed');
+          card.classList.add('is-highlighted');
+        } else {
+          card.classList.add('is-dimmed');
+          card.classList.remove('is-highlighted');
+        }
+      }
+    }
+
+    var currentPoll = 'c';
+
+    function selectPoll(choice) {
+      currentPoll = choice;
+      var pollA = document.getElementById('poll-a');
+      var pollB = document.getElementById('poll-b');
+      var pollC = document.getElementById('poll-c');
+      if (pollA) pollA.setAttribute('aria-pressed', choice === 'a' ? 'true' : 'false');
+      if (pollB) pollB.setAttribute('aria-pressed', choice === 'b' ? 'true' : 'false');
+      if (pollC) pollC.setAttribute('aria-pressed', choice === 'c' ? 'true' : 'false');
+      updateReflection();
+    }
+
+    function updateReflection() {
+      var c1 = document.getElementById('chk-1');
+      var c2 = document.getElementById('chk-2');
+      var c3 = document.getElementById('chk-3');
+      var c4 = document.getElementById('chk-4');
+      var kickerEl = document.getElementById('result-kicker');
+      var headEl = document.getElementById('result-heading');
+      var bodyEl = document.getElementById('result-body');
+      var actionEl = document.getElementById('result-action');
+
+      if (!c1 || !c2 || !c3 || !c4 || !kickerEl || !headEl || !bodyEl || !actionEl) return;
+
+      var rootsScore = (c1.checked ? 1 : 0) + (c2.checked ? 1 : 0);
+      var wingsScore = (c3.checked ? 1 : 0) + (c4.checked ? 1 : 0);
+
+      var pollIntro = ``;
+      if (currentPoll === 'a') {
+        pollIntro = `「3年ごとに無料で移りたい（A）」を選んだあなたは、身軽さと新しい景色への感度が非常に高いタイプです。`;
+      } else if (currentPoll === 'b') {
+        pollIntro = `「同じ地元に一生住みたい（B）」を選んだあなたは、顔の見える関係や積み重ねの安心感を何より大切にするタイプです。`;
+      } else {
+        pollIntro = `「時期によって選びたい（C）」を選んだあなたは、固定ルールに縛られず自分で人生を設計したいタイプです。`;
+      }
+
+      if (rootsScore === 2 && wingsScore === 2) {
+        kickerEl.textContent = `BALANCE: ROOTS & WINGS`;
+        headEl.textContent = `「根っこ」と「翼」のバランスが整っています`;
+        bodyEl.textContent = pollIntro + ` 今の街に馴染みと手触りを育てながら、モノの身軽さと外の空気を取り込む余白も確保できている状態です。`;
+        actionEl.innerHTML = `<strong>次の一歩：</strong>年に1〜2回の「プチ住み替え体験」で得た気づきを、本拠地の商店街や友人との会話に持ち帰り、地元の暮らしをさらに面白くしてみてください。`;
+      } else if (rootsScore < wingsScore) {
+        kickerEl.textContent = `FOCUS: GROWING ROOTS`;
+        headEl.textContent = `いまは「根っこ（地元の手触り）」を少し足す時期かも`;
+        bodyEl.textContent = pollIntro + ` 身軽さや外の刺激は十分にある一方で、同じ街の中で「ただいま」と言える関係や空間への愛着がまだ育ちきっていない可能性があります。`;
+        actionEl.innerHTML = `<strong>おすすめの実践（STEP 01）：</strong>まずは近所の個人店や八百屋に週1回通い、一言だけ言葉を交わす「馴染み」を1つ作ることから始めてみませんか。`;
+      } else if (wingsScore < rootsScore) {
+        kickerEl.textContent = `FOCUS: OPENING WINGS`;
+        headEl.textContent = `いまは「翼（身軽さと外の風）」を取り込む時期かも`;
+        bodyEl.textContent = pollIntro + ` 今いる街や住まいへの愛着・安心感はしっかり育っていますが、同じ日常が長く続くことで視野や選択肢が少しずつ固定化しやすい状態です。`;
+        actionEl.innerHTML = `<strong>おすすめの実践（STEP 02・03）：</strong>持ち物を少し見直して身軽さを確保したうえで、年に1度は別の街で「暮らすように過ごす」短期滞在を試してみてください。`;
+      } else if (rootsScore === 0 && wingsScore === 0) {
+        kickerEl.textContent = `STARTING POINT`;
+        headEl.textContent = `まずは「地元の馴染み」か「身軽な旅」のどちらか一つから`;
+        bodyEl.textContent = pollIntro + ` まだチェックが入っていない項目がすべて残っているということは、これから「根っこ」も「翼」も自分の好みに合わせて伸ばせる余白があるということです。`;
+        actionEl.innerHTML = `<strong>おすすめの実践：</strong>今週末、近所の気になる個人店に足を運ぶか、家の中の不要なモノを1つ手放すことから小さく動かしてみてください。`;
+      } else {
+        kickerEl.textContent = `BALANCED BASE`;
+        headEl.textContent = `「安心の土台」と「変化の余白」が育ち始めています`;
+        bodyEl.textContent = pollIntro + ` 根っこと翼の双方がそれぞれ半分ずつ芽生えている状態です。チェックが入らなかった項目に、これからの暮らしを豊かにするヒントが隠れています。`;
+        actionEl.innerHTML = `<strong>次の一歩：</strong>まだチェックが入っていない項目のうち、一番気負わずに試せそうなもの（馴染みの店・モノの見直し・短期滞在）を今月1つだけ試してみましょう。`;
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,2165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="bauhaus">
+<title>過去の嫌な記憶を消すボタン、押す？ 押さない？ — 6つの視点が辿り着いた「黒歴史の毒抜き」</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Bauhaus + Pop-Editorial Palette (Cerulean Sky x Matte Coral Red x Off-White Concrete) */
+  --background: #f5f4ee;
+  --surface-container-low: #ffffff;
+  --surface-container: #eae8e0;
+  --surface-container-high: #dedcd2;
+
+  --on-surface: #16181a;
+  --on-surface-variant: #4a4d52;
+
+  --outline: #16181a;
+  --outline-variant: #cbc7bc;
+
+  --primary: #16181a;
+  --on-primary: #ffffff;
+  --primary-container: #6cc3f5;
+  --on-primary-container: #16181a;
+
+  --secondary: #c4372b;
+  --on-secondary: #ffffff;
+  --secondary-container: #fde5e2;
+  --on-secondary-container: #8a2017;
+
+  --tertiary: #0b63a8;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #dceefa;
+  --on-tertiary-container: #074578;
+
+  --error: #b42318;
+  --on-error: #ffffff;
+
+  --positive: #1f6b4a;
+  --positive-container: #dff2e8;
+  --warning: #8a5600;
+  --warning-container: #faefd4;
+  --focus: #0b63a8;
+
+  --data-1: #c4372b;
+  --data-2: #0b63a8;
+  --data-3: #16181a;
+  --data-4: #8a5600;
+  --data-context: #a8a498;
+
+  /* Fonts */
+  --font-headline: 'Noto Sans JP', 'Space Grotesk', sans-serif;
+  --font-body: 'Noto Sans JP', sans-serif;
+  --font-label: 'Space Grotesk', 'Noto Sans JP', monospace;
+
+  /* Shape */
+  --rounded: 0.125rem;
+  --rounded-lg: 0.25rem;
+  --rounded-full: 0.75rem;
+
+  /* Style effects */
+  --border-thick: 3px solid var(--outline);
+  --border-medium: 2px solid var(--outline);
+  --offset-shadow: 5px 5px 0 var(--outline);
+  --offset-shadow-sm: 3px 3px 0 var(--outline);
+  --rule-heavy: 6px solid var(--outline);
+
+  /* Type scale (Narrative) */
+  --display-size: clamp(2rem, 1.35rem + 2.8vw, 3.35rem);
+  --headline-size: clamp(1.45rem, 1.15rem + 1.3vw, 2.05rem);
+  --subhead-size: clamp(1.125rem, 1rem + 0.45vw, 1.35rem);
+  --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 5.5rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-2xl);
+}
+.page-shell * { min-width: 0; }
+
+/* Editorial Masthead & Hero */
+.hero-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+  gap: var(--space-xl);
+  align-items: stretch;
+  border-top: var(--rule-heavy);
+  padding-top: var(--space-lg);
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.kicker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.kicker-block {
+  display: inline-block;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--tertiary);
+  color: var(--on-tertiary);
+  padding: var(--space-xs) var(--space-sm);
+  border: var(--border-medium);
+}
+
+.kicker-meta {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  letter-spacing: 0.04em;
+}
+
+.hero-title {
+  font-family: var(--font-headline);
+  font-weight: 900;
+  font-size: var(--display-size);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--on-surface);
+}
+
+.hero-title mark {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  padding: 0 var(--space-xs);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.hero-standfirst {
+  font-size: var(--subhead-size);
+  line-height: 1.6;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+  margin: 0;
+  max-width: 62ch;
+}
+
+.hero-visual-frame {
+  border: var(--border-thick);
+  border-radius: var(--rounded);
+  box-shadow: var(--offset-shadow);
+  background: var(--surface-container-low);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.hero-visual-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: var(--tertiary-container);
+  border-bottom: var(--border-thick);
+}
+
+.hero-visual-caption {
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface);
+  background: var(--surface-container);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+/* Premise & Pre-Reading Poll */
+.premise-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.block-card {
+  border: var(--border-thick);
+  border-radius: var(--rounded);
+  box-shadow: var(--offset-shadow);
+  background: var(--surface-container-low);
+  padding: var(--space-lg);
+}
+
+.block-card--concrete {
+  background: var(--surface-container);
+}
+
+.block-card--sky {
+  background: var(--tertiary-container);
+}
+
+.section-label {
+  display: inline-block;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  letter-spacing: 0.06em;
+  background: var(--primary);
+  color: var(--on-primary);
+  padding: var(--space-xs) var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.section-label--coral {
+  background: var(--secondary);
+  color: var(--on-secondary);
+}
+
+.section-label--blue {
+  background: var(--tertiary);
+  color: var(--on-tertiary);
+}
+
+.section-label--sky {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border: var(--border-medium);
+}
+
+.premise-title {
+  font-family: var(--font-headline);
+  font-weight: 900;
+  font-size: var(--headline-size);
+  line-height: 1.25;
+  margin: 0 0 var(--space-md) 0;
+}
+
+.premise-body {
+  margin: 0;
+  max-width: 65ch;
+}
+
+.poll-options {
+  display: grid;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.poll-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+  padding: var(--space-md);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border: var(--border-thick);
+  border-radius: var(--rounded);
+  box-shadow: var(--offset-shadow-sm);
+  cursor: pointer;
+  transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+
+.poll-btn:hover {
+  transform: translate(-2px, -2px);
+  background: var(--tertiary-container);
+}
+
+.poll-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+.poll-btn[aria-pressed="true"] {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--outline);
+}
+
+.poll-btn-head {
+  font-weight: 700;
+  font-size: var(--body-size);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.poll-btn-tag {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  padding: 2px var(--space-xs);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.poll-btn-desc {
+  font-size: 0.92rem;
+  color: var(--on-surface-variant);
+  line-height: 1.5;
+}
+
+.poll-btn[aria-pressed="true"] .poll-btn-desc {
+  color: var(--on-primary-container);
+}
+
+.poll-feedback {
+  margin-top: var(--space-md);
+  padding: var(--space-md);
+  border: var(--border-medium);
+  background: var(--surface-container);
+  font-size: 0.95rem;
+  display: none;
+}
+
+.poll-feedback.is-visible {
+  display: block;
+}
+
+/* Section Openings */
+.section-open {
+  border-top: var(--rule-heavy);
+  padding-top: var(--space-lg);
+}
+
+.section-open--blue {
+  border-top-color: var(--tertiary);
+}
+
+.section-open--coral {
+  border-top-color: var(--secondary);
+}
+
+.section-open--sky {
+  border-top-color: var(--primary-container);
+}
+
+.section-heading {
+  font-family: var(--font-headline);
+  font-weight: 900;
+  font-size: var(--headline-size);
+  line-height: 1.25;
+  margin: var(--space-xs) 0 var(--space-sm) 0;
+  color: var(--on-surface);
+}
+
+.section-lead {
+  color: var(--on-surface-variant);
+  margin: 0;
+  max-width: 65ch;
+}
+
+/* Panelists Roster & Filter */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  align-items: center;
+}
+
+.filter-pill {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border: var(--border-medium);
+  border-radius: var(--rounded);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-weight: 700;
+  font-size: 0.875rem;
+  cursor: pointer;
+  box-shadow: var(--offset-shadow-sm);
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+
+.filter-pill:hover {
+  background: var(--surface-container);
+  transform: translate(-1px, -1px);
+}
+
+.filter-pill[aria-pressed="true"] {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.panelist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+.panelist-card {
+  border: var(--border-thick);
+  border-radius: var(--rounded);
+  box-shadow: var(--offset-shadow);
+  background: var(--surface-container-low);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  cursor: pointer;
+  transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+
+.panelist-card:hover {
+  transform: translate(-2px, -2px);
+}
+
+.panelist-card.is-selected {
+  background: var(--tertiary-container);
+}
+
+.panelist-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+.panelist-name {
+  font-weight: 900;
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.panelist-role {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--tertiary);
+  margin: 0;
+}
+
+.stance-badge {
+  display: inline-block;
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px var(--space-sm);
+  border: var(--border-medium);
+  white-space: nowrap;
+}
+
+.stance-badge--push {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+}
+
+.stance-badge--hold {
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+}
+
+.stance-badge--conditional {
+  background: var(--warning-container);
+  color: var(--warning);
+}
+
+.stance-badge--resolved {
+  background: var(--positive-container);
+  color: var(--positive);
+}
+
+.panelist-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--on-surface-variant);
+  line-height: 1.55;
+}
+
+/* Moderator Question / Prompt Box */
+.moderator-prompt {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: start;
+  border: var(--border-thick);
+  background: var(--surface-container);
+  padding: var(--space-lg);
+  margin-top: var(--space-lg);
+  border-left-width: 10px;
+  border-left-color: var(--tertiary);
+}
+
+.moderator-prompt--coral {
+  border-left-color: var(--secondary);
+}
+
+.moderator-badge {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  background: var(--primary);
+  color: var(--on-primary);
+  padding: var(--space-xs) var(--space-sm);
+  white-space: nowrap;
+}
+
+.moderator-text {
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.7;
+  max-width: 68ch;
+}
+
+.moderator-text strong {
+  color: var(--on-surface);
+  background: var(--primary-container);
+  padding: 0 3px;
+}
+
+/* Dialogue Thread */
+.dialogue-stream {
+  display: grid;
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+.quote-card {
+  border: var(--border-thick);
+  border-radius: var(--rounded);
+  box-shadow: var(--offset-shadow);
+  background: var(--surface-container-low);
+  padding: var(--space-lg);
+  display: grid;
+  grid-template-columns: minmax(180px, 230px) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+  transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+
+.quote-card.is-dimmed {
+  opacity: 0.34;
+}
+
+.quote-card.is-highlighted {
+  background: var(--tertiary-container);
+  transform: translate(-3px, -3px);
+}
+
+.speaker-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  border-right: var(--border-medium);
+  padding-right: var(--space-md);
+}
+
+.speaker-avatar-bar {
+  height: 8px;
+  width: 48px;
+  border: 1px solid var(--outline);
+  margin-bottom: var(--space-xs);
+}
+
+.speaker-avatar-bar--hayami { background: var(--secondary); }
+.speaker-avatar-bar--kurosaki { background: var(--primary); }
+.speaker-avatar-bar--ayaka { background: var(--primary-container); }
+.speaker-avatar-bar--matsunaga { background: var(--positive); }
+.speaker-avatar-bar--kirishima { background: var(--tertiary); }
+.speaker-avatar-bar--kuramoto { background: var(--warning); }
+
+.speaker-name {
+  font-weight: 900;
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.speaker-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+
+.speaker-angle {
+  font-size: 0.8rem;
+  color: var(--tertiary);
+  font-weight: 700;
+  margin-top: var(--space-xs);
+}
+
+.quote-content {
+  margin: 0;
+  font-size: var(--body-size);
+  line-height: 1.8;
+  max-width: 65ch;
+}
+
+.quote-content p {
+  margin: 0;
+}
+
+.quote-takeaway {
+  margin-top: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--outline-variant);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--on-surface-variant);
+}
+
+/* Inline Editorial Graphic Diagrams */
+.diagram-panel {
+  border: var(--border-thick);
+  box-shadow: var(--offset-shadow);
+  background: var(--surface-container-low);
+  margin-top: var(--space-lg);
+  overflow: hidden;
+}
+
+.diagram-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--surface-container);
+  border-bottom: var(--border-thick);
+}
+
+.diagram-title {
+  font-weight: 900;
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.diagram-body {
+  padding: var(--space-lg);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+.diagram-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: var(--border-medium);
+  background: var(--background);
+}
+
+.diagram-notes {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.diagram-note-item {
+  padding: var(--space-sm) var(--space-md);
+  border-left: 4px solid var(--tertiary);
+  background: var(--surface-container);
+  font-size: 0.93rem;
+}
+
+.diagram-note-item--coral {
+  border-left-color: var(--secondary);
+}
+
+/* Stance Shift Comparison Widget */
+.shift-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.shift-btn {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border: var(--border-medium);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-weight: 700;
+  font-size: 0.875rem;
+  cursor: pointer;
+  box-shadow: var(--offset-shadow-sm);
+}
+
+.shift-btn[aria-pressed="true"] {
+  background: var(--tertiary);
+  color: var(--on-tertiary);
+  box-shadow: none;
+  transform: translate(2px, 2px);
+}
+
+.shift-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-md);
+  padding: var(--space-lg);
+}
+
+.shift-item {
+  border: var(--border-medium);
+  padding: var(--space-md);
+  background: var(--background);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.shift-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.shift-item-name {
+  font-weight: 900;
+  font-size: 0.98rem;
+}
+
+.shift-item-summary {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--on-surface-variant);
+  line-height: 1.55;
+}
+
+/* Insights & 3-Step Roadmap */
+.insights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+.insight-card {
+  border: var(--border-thick);
+  box-shadow: var(--offset-shadow);
+  background: var(--surface-container-low);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.insight-num {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--tertiary);
+}
+
+.insight-title {
+  font-weight: 900;
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.insight-text {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--on-surface-variant);
+  line-height: 1.65;
+}
+
+/* Interactive 3-Line Externalization Workshop */
+.workshop-card {
+  border: var(--border-thick);
+  box-shadow: var(--offset-shadow);
+  background: var(--surface-container-low);
+  margin-top: var(--space-xl);
+  overflow: hidden;
+}
+
+.workshop-top {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: var(--border-thick);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.workshop-title {
+  font-family: var(--font-headline);
+  font-weight: 900;
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.workshop-body {
+  padding: var(--space-lg);
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.workshop-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.btn-secondary {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border: var(--border-medium);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-weight: 700;
+  font-size: 0.875rem;
+  cursor: pointer;
+  box-shadow: var(--offset-shadow-sm);
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+.btn-secondary:hover {
+  background: var(--tertiary-container);
+  transform: translate(-1px, -1px);
+}
+
+.btn-primary {
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-lg);
+  border: var(--border-thick);
+  background: var(--secondary);
+  color: var(--on-secondary);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: var(--offset-shadow-sm);
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+
+.btn-primary:hover {
+  background: var(--primary);
+  color: var(--on-primary);
+  transform: translate(-2px, -2px);
+}
+
+.btn-primary:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+.field-label {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--on-surface);
+}
+
+.field-hint {
+  font-size: 0.8rem;
+  color: var(--on-surface-variant);
+}
+
+.field-input {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-medium);
+  border-radius: var(--rounded);
+  background: var(--background);
+  color: var(--on-surface);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.field-input:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+  background: var(--surface-container-low);
+}
+
+.workshop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.inline-msg {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--error);
+  margin-top: var(--space-xs);
+  min-height: 1.4em;
+}
+
+.archive-box-stage {
+  border: var(--border-thick);
+  background: var(--surface-container);
+  padding: var(--space-lg);
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.archive-empty {
+  color: var(--on-surface-variant);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.archive-ticket {
+  border: var(--border-thick);
+  background: var(--surface-container-low);
+  padding: var(--space-md);
+  box-shadow: var(--offset-shadow-sm);
+  display: none;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.archive-ticket.is-archived {
+  display: flex;
+  animation: slideInBox var(--dur-long) var(--ease-out);
+}
+
+@keyframes slideInBox {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.archive-stamp {
+  align-self: flex-start;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 2px var(--space-sm);
+  border: var(--border-medium);
+  background: var(--positive-container);
+  color: var(--positive);
+}
+
+.archive-row-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--on-surface-variant);
+}
+
+.archive-row-val {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.archive-row-val--crossed {
+  text-decoration: line-through;
+  color: var(--on-surface-variant);
+}
+
+.medical-notice {
+  margin-top: var(--space-lg);
+  padding: var(--space-md) var(--space-lg);
+  border: var(--border-medium);
+  border-left: 8px solid var(--secondary);
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+  font-size: 0.93rem;
+  line-height: 1.65;
+}
+
+/* Closing & Next Step Question */
+.next-step-box {
+  border: var(--border-thick);
+  box-shadow: var(--offset-shadow);
+  background: var(--tertiary-container);
+  padding: var(--space-xl);
+  display: grid;
+  gap: var(--space-md);
+}
+
+.next-step-title {
+  font-family: var(--font-headline);
+  font-weight: 900;
+  font-size: var(--headline-size);
+  line-height: 1.3;
+  margin: 0;
+}
+
+.revote-panel {
+  border: var(--border-medium);
+  background: var(--surface-container-low);
+  padding: var(--space-lg);
+  margin-top: var(--space-sm);
+}
+
+.revote-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.footer-note {
+  border-top: var(--border-thick);
+  padding-top: var(--space-lg);
+  padding-bottom: var(--space-xl);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-md);
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+
+/* Reveal utility */
+.reveal-item {
+  opacity: 1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 860px) {
+  .hero-header,
+  .premise-grid,
+  .diagram-body,
+  .workshop-body {
+    grid-template-columns: 1fr;
+  }
+
+  .quote-card {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .speaker-meta {
+    border-right: none;
+    border-bottom: var(--border-medium);
+    padding-right: 0;
+    padding-bottom: var(--space-sm);
+  }
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    padding: var(--space-md);
+    gap: var(--space-xl);
+  }
+
+  .moderator-prompt {
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+  }
+
+  .block-card,
+  .quote-card,
+  .next-step-box {
+    padding: var(--space-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<main class="page-shell">
+
+  <!-- HERO MASTHEAD -->
+  <header class="hero-header">
+    <div class="hero-copy">
+      <div class="kicker-row">
+        <span class="kicker-block">ROUNDTABLE FEATURE</span>
+        <span class="kicker-meta">記憶と経験の哲学座談会 ／ 6人の対話記録</span>
+      </div>
+      <h1 class="hero-title">過去の嫌な記憶を消すボタン、<mark>押す？ 押さない？</mark></h1>
+      <p class="hero-standfirst">
+        夜中に思い出して悶絶する「黒歴史」や、深く傷ついた記憶を、痛みごとゼロにできるボタンがあるとしたら——。ただし、その経験から学んだ教訓や「今の自分を作った痛み」も同時に消える。精神科医、外科医、効率化推進派、訪問介護士、民俗学者、そしてSNS世代の6人が4つの論点から本音で語り合った先に見えたのは、完全消去でも我慢でもない「記憶の毒抜き」という第三の道だった。
+      </p>
+    </div>
+
+    <div class="hero-visual-frame">
+      <svg class="hero-visual-svg" viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Cerulean Sky Backdrop -->
+        <rect x="0" y="0" width="420" height="175" fill="var(--primary-container)"/>
+        <!-- Sharp Cloud / Architectural Terrace Lines -->
+        <rect x="28" y="28" width="96" height="20" fill="var(--surface-container-low)"/>
+        <rect x="295" y="46" width="84" height="14" fill="var(--surface-container-low)"/>
+        <!-- Pale Concrete Terrace Ledge -->
+        <polygon points="0,175 420,145 420,260 0,260" fill="var(--surface-container)"/>
+        <line x1="0" y1="175" x2="420" y2="145" stroke="var(--outline)" stroke-width="3"/>
+        <!-- Sharp Diagonal Shadow of the Pedestal -->
+        <polygon points="150,192 270,192 318,242 185,242" fill="var(--outline)"/>
+        <!-- Concrete Base Pedestal -->
+        <rect x="145" y="142" width="130" height="50" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+        <!-- Matte Coral-Red Button -->
+        <ellipse cx="210" cy="142" rx="46" ry="13" fill="var(--secondary)" stroke="var(--outline)" stroke-width="3"/>
+        <rect x="164" y="116" width="92" height="26" fill="var(--secondary)" stroke="var(--outline)" stroke-width="3"/>
+        <ellipse cx="210" cy="116" rx="46" ry="13" fill="var(--secondary)" stroke="var(--outline)" stroke-width="3"/>
+        <!-- Button Highlight Arc -->
+        <path d="M 180 114 Q 210 107 238 113" fill="none" stroke="var(--surface-container-low)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div class="hero-visual-caption">
+        <span>条件：痛みと教訓が同時に消えるスイッチ</span>
+        <span>6名 × 4論点</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- PREMISE & INTERACTIVE PRE-READING POLL -->
+  <section class="premise-grid" aria-label="前提と読者投票">
+    <div class="block-card block-card--concrete">
+      <span class="section-label">前提条件</span>
+      <h2 class="premise-title">もし目の前に「記憶消去ボタン」が差し出されたら</h2>
+      <p class="premise-body">
+        人生で後悔している失敗、深く傷ついた記憶、深夜にふと思い出して頭を抱えてしまう恥ずかしい黒歴史。そのすべてを痛みごと完全に消去できるボタンが、いま目の前にあるとします。
+      </p>
+      <p class="premise-body" style="margin-top: var(--space-sm);">
+        ただし、条件がひとつだけあります。<strong>「その失敗から学んだ教訓や、今の自分を作った痛みも同時に消える」</strong>こと。押せば眠れない夜や自己嫌悪から今すぐ解放されますが、押さなければボタンはその場で消え、記憶はこれからも自分の中に残り続けます。
+      </p>
+    </div>
+
+    <div class="block-card">
+      <span class="section-label section-label--coral">読む前の直感チェック</span>
+      <h2 class="premise-title" style="font-size: var(--subhead-size);">今のあなたなら、どうしますか？</h2>
+      <p class="premise-body" style="font-size: 0.94rem; color: var(--on-surface-variant);">
+        座談会を読む前に、直感に近い選択肢を選んでみてください。記事の最後でもう一度、心境の変化を比べられます。
+      </p>
+      <div class="poll-options" role="group" aria-label="座談会を読む前の選択">
+        <button type="button" class="poll-btn" id="pre-choice-A" aria-pressed="false" onclick="selectPreChoice('A')">
+          <span class="poll-btn-head"><span class="poll-btn-tag">A</span> 迷わず「押す」</span>
+          <span class="poll-btn-desc">眠れない夜や引きずる自己嫌悪から今すぐ解放されて、軽やかに前を向きたい。</span>
+        </button>
+        <button type="button" class="poll-btn" id="pre-choice-B" aria-pressed="false" onclick="selectPreChoice('B')">
+          <span class="poll-btn-head"><span class="poll-btn-tag">B</span> 絶対に「押さない」</span>
+          <span class="poll-btn-desc">失敗や痛みごと自分であり、消したら同じ過ちを繰り返したり今の自分ではなくなったりしそう。</span>
+        </button>
+        <button type="button" class="poll-btn" id="pre-choice-C" aria-pressed="false" onclick="selectPreChoice('C')">
+          <span class="poll-btn-head"><span class="poll-btn-tag">C</span> 条件付き（トラウマだけ消したい）</span>
+          <span class="poll-btn-desc">生活に支障が出る本当に辛い傷だけ消したいが、恥ずかしい程度の失敗は残したい。</span>
+        </button>
+      </div>
+      <div id="pre-poll-feedback" class="poll-feedback" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- PANELISTS ROSTER + SPEAKER HIGHLIGHTER -->
+  <section aria-labelledby="panelists-heading">
+    <div class="section-open section-open--blue">
+      <span class="section-label section-label--blue">登壇者プロフィール</span>
+      <h2 class="section-heading" id="panelists-heading">異なる現場から集まった6人の視点</h2>
+      <p class="section-lead">
+        医療、効率化、介護、民俗学、そしてSNS世代のリアルな日常感覚まで。バックグラウンドの異なる6人が、それぞれの経験と価値観をぶつけ合いました。下のボタンやカードを選ぶと、各テーマで特定の発言者の言葉をハイライトして追いかけられます。
+      </p>
+
+      <div class="filter-bar" role="group" aria-label="発言者ハイライト切り替え">
+        <button type="button" class="filter-pill" id="filter-all" aria-pressed="true" onclick="highlightSpeaker('all')">全員を表示</button>
+        <button type="button" class="filter-pill" id="filter-kirishima" aria-pressed="false" onclick="highlightSpeaker('kirishima')">霧島 聡（精神科医）</button>
+        <button type="button" class="filter-pill" id="filter-kurosaki" aria-pressed="false" onclick="highlightSpeaker('kurosaki')">黒崎 隼人（外科医）</button>
+        <button type="button" class="filter-pill" id="filter-hayami" aria-pressed="false" onclick="highlightSpeaker('hayami')">速水 健一（ライフハック）</button>
+        <button type="button" class="filter-pill" id="filter-matsunaga" aria-pressed="false" onclick="highlightSpeaker('matsunaga')">松永 澄江（訪問介護士）</button>
+        <button type="button" class="filter-pill" id="filter-kuramoto" aria-pressed="false" onclick="highlightSpeaker('kuramoto')">倉本 茂（民俗学者）</button>
+        <button type="button" class="filter-pill" id="filter-ayaka" aria-pressed="false" onclick="highlightSpeaker('ayaka')">アヤカ（SNS世代）</button>
+      </div>
+    </div>
+
+    <div class="panelist-grid">
+      <article class="panelist-card" data-speaker-card="kirishima" onclick="highlightSpeaker('kirishima')">
+        <div class="panelist-top">
+          <div>
+            <h3 class="panelist-name">霧島 聡</h3>
+            <p class="panelist-role">精神科医</p>
+          </div>
+          <span class="stance-badge stance-badge--hold">初期：押さない</span>
+        </div>
+        <p class="panelist-desc">臨床現場でトラウマや反芻思考に向き合う。「なぜ消したいほど苦しいのか」を丁寧にほどき、痛み＝自分を守る警報装置の側面を指摘する。</p>
+      </article>
+
+      <article class="panelist-card" data-speaker-card="kurosaki" onclick="highlightSpeaker('kurosaki')">
+        <div class="panelist-top">
+          <div>
+            <h3 class="panelist-name">黒崎 隼人</h3>
+            <p class="panelist-role">外科医</p>
+          </div>
+          <span class="stance-badge stance-badge--push">初期：押す</span>
+        </div>
+        <p class="panelist-desc">リスクと根治の最短ルートを見る現実派。当初は「生活破綻を招く患部は切除すべき」と主張するが、教訓喪失の合併症コストに直面する。</p>
+      </article>
+
+      <article class="panelist-card" data-speaker-card="hayami" onclick="highlightSpeaker('hayami')">
+        <div class="panelist-top">
+          <div>
+            <h3 class="panelist-name">速水 健一</h3>
+            <p class="panelist-role">ライフハック系ガジェット愛好家</p>
+          </div>
+          <span class="stance-badge stance-badge--push">初期：押す</span>
+        </div>
+        <p class="panelist-desc">時間対効果（タイパ）を重視。「過去の失敗を夜中に再生するのは脳メモリの浪費」とし、最も合理的なメンテナンスとして消去を推す。</p>
+      </article>
+
+      <article class="panelist-card" data-speaker-card="matsunaga" onclick="highlightSpeaker('matsunaga')">
+        <div class="panelist-top">
+          <div>
+            <h3 class="panelist-name">松永 澄江</h3>
+            <p class="panelist-role">ベテラン訪問介護士（現場歴25年）</p>
+          </div>
+          <span class="stance-badge stance-badge--hold">初期：押さない</span>
+        </div>
+        <p class="panelist-desc">在宅介護と看取りの最前線に立ち、望まず記憶を失う現実を見続けてきた。「嫌な記憶だけ綺麗に切り取れると思うな」と現場の重みで語る。</p>
+      </article>
+
+      <article class="panelist-card" data-speaker-card="kuramoto" onclick="highlightSpeaker('kuramoto')">
+        <div class="panelist-top">
+          <div>
+            <h3 class="panelist-name">倉本 茂</h3>
+            <p class="panelist-role">日本民俗学者</p>
+          </div>
+          <span class="stance-badge stance-badge--hold">初期：押さない</span>
+        </div>
+        <p class="panelist-desc">山村や漁村の聞き書きから、昔の人が災いや恥と折り合いをつけてきた「お焚き上げ」「厄払い」といった区切りの作法を差し出す。</p>
+      </article>
+
+      <article class="panelist-card" data-speaker-card="ayaka" onclick="highlightSpeaker('ayaka')">
+        <div class="panelist-top">
+          <div>
+            <h3 class="panelist-name">アヤカ</h3>
+            <p class="panelist-role">トレンドウォッチャー／SNS世代</p>
+          </div>
+          <span class="stance-badge stance-badge--conditional">初期：条件付きで押したい</span>
+        </div>
+        <p class="panelist-desc">深夜2時にSNS誤爆などの黒歴史を思い出して悶絶する等身大の視点。「秒で消したい」と「消えたらまた炎上しそうで怖い」の間で揺れる。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- THEME 1 -->
+  <section aria-labelledby="theme1-heading">
+    <div class="section-open section-open--coral">
+      <span class="section-label section-label--coral">論点 01</span>
+      <h2 class="section-heading" id="theme1-heading">なぜ「消したい」のか、なぜ「怖い」のか — ボタンが突きつける最初のリスク</h2>
+      <p class="section-lead">
+        まず編集部が聞いたのは、ボタンを押すことで得られる解放感と、押すこと・押さないことそれぞれに潜むリスクについて。効率化と医療の現場からは意外にも「押す」賛成論が飛び出し、生活と臨床の現場からは強い警戒が示された。
+      </p>
+    </div>
+
+    <div class="moderator-prompt moderator-prompt--coral">
+      <span class="moderator-badge">進行・問いかけ</span>
+      <p class="moderator-text">
+        教訓や「今の自分を作った痛み」も同時に消えてしまうこのボタン。目の前に差し出されたとき、みなさんは<strong>「押さずに抱え続けるリスク」</strong>と<strong>「押して消去してしまうリスク」</strong>のどちらを重く見ますか？
+      </p>
+    </div>
+
+    <div class="dialogue-stream">
+      <article class="quote-card" data-speaker="hayami">
+        <div class="speaker-meta">
+          <div class="speaker-avatar-bar speaker-avatar-bar--hayami"></div>
+          <h3 class="speaker-name">速水 健一</h3>
+          <p class="speaker-title">ライフハック愛好家</p>
+          <p class="speaker-angle">立場：迷わず押す（脳メモリの解放）</p>
+        </div>
+        <div class="quote-content">
+          <p>結論から言うと、私なら迷わずボタンを押しますよ。理由はシンプルで、ROI（投資対効果）が圧倒的だからです。過去の失敗や恥ずかしい記憶を夜中に何度も反芻する時間って、脳のバックグラウンドで動き続ける不要なアプリと同じなんですよ。メモリは食う、睡眠の質は落ちる、翌日のパフォーマンスまで下がる。これほど生産性を下げるレガシーデータはありません。「教訓が消える」という懸念はありますが、今は失敗から学ぶための知見なんて本やAIにいくらでも外部保存できる時代です。自分の脳に痛みのキャッシュを抱え込むリスクの方がよっぽど高い。ワンクリックでクリーンインストールできるなら、私のワークフロー上、即採用ですね。</p>
+          <div class="quote-takeaway">要点：反芻による睡眠・認知リソースの損失を重視し、教訓の外部保存を主張。</div>
+        </div>
+      </article>
+
+      <article class="quote-card" data-speaker="kurosaki">
+        <div class="speaker-meta">
+          <div class="speaker-avatar-bar speaker-avatar-bar--kurosaki"></div>
+          <h3 class="speaker-name">黒崎 隼人</h3>
+          <p class="speaker-title">外科医</p>
+          <p class="speaker-angle">立場：押す（患部の直接切除）</p>
+        </div>
+        <div class="quote-content">
+          <p>速水氏の言い回しは軽いが、判断の方向性は正しい。医療の現場で言えば、日常生活を著しく阻害するトラウマや強烈な記憶のフラッシュバックは、進行性の患部と同じだ。温存して耐えさせ続けることが必ずしも美徳ではない。確かに「痛みと同時に教訓まで消える」という副作用のリスクはゼロではないが、その記憶に縛られて睡眠障害や対人恐怖に陥り、現在の社会生活が破綻する現状維持の方がはるかに危険だ。リスクとベネフィットを冷静に比較し、保存療法で回復しない患部であれば直接切除する。それが最も確実で現実的な最善手だ。議論の余地はない。</p>
+          <div class="quote-takeaway">要点：生活機能を壊す苦痛を「進行性の患部」と捉え、現状維持の危険性を指摘。</div>
+        </div>
+      </article>
+
+      <article class="quote-card" data-speaker="ayaka">
+        <div class="speaker-meta">
+          <div class="speaker-avatar-bar speaker-avatar-bar--ayaka"></div>
+          <h3 class="speaker-name">アヤカ</h3>
+          <p class="speaker-title">トレンドウォッチャー</p>
+          <p class="speaker-angle">立場：揺らぎ（トラウマだけ消したい）</p>
+        </div>
+        <div class="quote-content">
+          <p>え、待って、速水さんと黒崎先生の言うこと、分かりみ深すぎるんですけど！ 私とか普通に深夜2時くらいに、3年前にインスタのストーリーで盛大に誤爆した黒歴史とか、面接で噛みまくった記憶が急に再生されて「うわあああ！」って布団の中で転がるんですよね。あれ、マジでメンタル削られるし次の日のむくみヤバいし、ほんと秒で消したい！ でも、ちょっと引っかかるのが「教訓も消える」って部分で……もし消したあとに、また同じような失敗やらかして炎上したりしたら、それはそれで超絶ダサくないですか？ ほんとに辛いトラウマだけ選んで消せたら最高なのに、全部まとめて消えるのはちょっと怖いかもって思っちゃいました。</p>
+          <div class="quote-takeaway">要点：深夜のフラッシュバックの辛さに共感しつつ、再発のダサさ・怖さで揺れる。</div>
+        </div>
+      </article>
+
+      <article class="quote-card" data-speaker="matsunaga">
+        <div class="speaker-meta">
+          <div class="speaker-avatar-bar speaker-avatar-bar--matsunaga"></div>
+          <h3 class="speaker-name">松永 澄江</h3>
+          <p class="speaker-title">訪問介護士（25年）</p>
+          <p class="speaker-angle">立場：絶対に押さない（記憶喪失の現実）</p>
+        </div>
+        <div class="quote-content">
+          <p>速水さんだか何だか知らないけど、「キャッシュ」とか「クリーンインストール」とか、人の頭をスマホみたいに言わないでよ。あたしの介護の現場じゃあね、本人が望んでもいないのに記憶がボロボロ抜け落ちて、昨日食べたものも、長年連れ添った旦那の顔も分からなくなっていくお年寄りを毎日見てるのよ。記憶ってのはね、嫌なところだけ綺麗に切り取れるようにできちゃいないの。悔しい思いをしたとか、誰かを怒らせて泣いたとか、そういう恥ずかしい記憶の隣に、ちゃんと人の優しさや反省の根っこがくっついてんのよ。ボタン一つで都合よく綺麗になろうなんて、人間の記憶の重みを舐めすぎよ。</p>
+          <div class="quote-takeaway">要点：認知症ケアの現場から「記憶は一部分だけ都合よく切り取れない」と警鐘。</div>
+        </div>
+      </article>
+
+      <article class="quote-card" data-speaker="kirishima">
+        <div class="speaker-meta">
+          <div class="speaker-avatar-bar speaker-avatar-bar--kirishima"></div>
+          <h3 class="speaker-name">霧島 聡</h3>
+          <p class="speaker-title">精神科医</p>
+          <p class="speaker-angle">立場：押さない（痛みは心の警報装置）</p>
+        </div>
+        <div class="quote-content">
+          <p>松永さんのおっしゃる「記憶は網の目のように結びついている」という感覚は、臨床の現場からも非常に大切なご指摘だと思います。またアヤカさんが感じた「消したいけれど、同じ失敗を繰り返すのが怖い」という揺らぎも、とても自然な反応です。黒崎先生のおっしゃる通り、耐え難い苦痛に苦しむ方を救いたいという切実な願いは私も同じです。ただ、精神医学の立場から懸念するのは、失敗に伴う痛みまで完全に消去してしまうと、人が自分の限界や「何をされて傷つくか」という心の境界線を保つ力まで弱まりかねないという点です。痛みは確かに辛いものですが、同時に自分自身を守る警報装置でもあるのかもしれません。</p>
+          <div class="quote-takeaway">要点：痛みの記憶は「自分の限界や境界線を守る警報装置」でもある。</div>
+        </div>
+      </article>
+
+      <article class="quote-card" data-speaker="kuramoto">
+        <div class="speaker-meta">
+          <div class="speaker-avatar-bar speaker-avatar-bar--kuramoto"></div>
+          <h3 class="speaker-name">倉本 茂</h3>
+          <p class="speaker-title">日本民俗学者</p>
+          <p class="speaker-angle">立場：押さない（白黒思考への疑問）</p>
+        </div>
+        <div class="quote-content">
+          <p>ほう、実に賑やかな議論ですなぁ。ボタンで消してすっきりしたいというお気持ちも、消えてしまう危うさも、どちらもよく分かります。ただね、私が山村や漁村でお年寄りから話を聞いてきた限り、昔の村じゃあね、忘れたい恥や理屈で割り切れない災いは、「なかったことにする」んじゃなくて、ちゃんとした作法で隅っこに収めていたんですよ。たとえばお焚き上げで古い札を焼いたり、祭りの日にだけ愚痴や悪態を吐いて笑いに変えたりね。現代はちょっと、「全部抱えるか、完全に消すか」って白黒つけ急ぎすぎなんじゃないかね。そもそも、ボタンで消したくなる前に、何か別の片付け方がある気もするんですがねぇ。</p>
+          <div class="quote-takeaway">要点：「全部抱えるか、消すか」の二択以前に、昔の知恵には「収め方」があった。</div>
+        </div>
+      </article>
+    </div>
+
+    <div class="diagram-panel">
+      <div class="diagram-header">
+        <h3 class="diagram-title">図解：記憶の連続性 — 「1枚だけ抜く」ことが難しい理由</h3>
+        <span class="kicker-meta">記憶の網の目モデル</span>
+      </div>
+      <div class="diagram-body">
+        <svg class="diagram-svg" viewBox="0 0 380 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Left: Broken Tiles -->
+          <rect x="16" y="20" width="156" height="160" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="28" y="34" width="38" height="38" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="74" y="34" width="38" height="38" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="120" y="34" width="38" height="38" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="28" y="80" width="38" height="38" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+          <!-- Missing erased tile -->
+          <rect x="74" y="80" width="38" height="38" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="4 3"/>
+          <line x1="78" y1="84" x2="108" y2="114" stroke="var(--secondary)" stroke-width="2"/>
+          <line x1="108" y1="84" x2="78" y2="114" stroke="var(--secondary)" stroke-width="2"/>
+          <rect x="120" y="80" width="38" height="38" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="28" y="126" width="38" height="38" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="74" y="126" width="38" height="38" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="120" y="126" width="38" height="38" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+          <!-- Right: Woven Network -->
+          <rect x="208" y="20" width="156" height="160" fill="var(--tertiary-container)" stroke="var(--outline)" stroke-width="2"/>
+          <line x1="230" y1="45" x2="286" y2="95" stroke="var(--tertiary)" stroke-width="2.5"/>
+          <line x1="342" y1="45" x2="286" y2="95" stroke="var(--tertiary)" stroke-width="2.5"/>
+          <line x1="286" y1="95" x2="236" y2="152" stroke="var(--tertiary)" stroke-width="2.5"/>
+          <line x1="286" y1="95" x2="338" y2="152" stroke="var(--tertiary)" stroke-width="2.5"/>
+          <line x1="230" y1="45" x2="342" y2="45" stroke="var(--outline)" stroke-width="2"/>
+          <line x1="236" y1="152" x2="338" y2="152" stroke="var(--outline)" stroke-width="2"/>
+          <circle cx="230" cy="45" r="10" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5"/>
+          <circle cx="342" cy="45" r="10" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5"/>
+          <circle cx="286" cy="95" r="13" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2.5"/>
+          <circle cx="236" cy="152" r="10" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5"/>
+          <circle cx="338" cy="152" r="10" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5"/>
+        </svg>
+        <div class="diagram-notes">
+          <div class="diagram-note-item diagram-note-item--coral">
+            <strong>単体ファイル的な消去の危うさ：</strong>「嫌な記憶1枚」を抜いたつもりでも、そこにつながっていた教訓や他者への想像力までぽっかり欠落する。
+          </div>
+          <div class="diagram-note-item">
+            <strong>網の目としての経験：</strong>失敗の痛み（中央の赤い節点）は、慎重さや優しさ・境界線（青や水色の節点）と糸で結びついている。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THEME 2 -->
+  <section aria-labelledby="theme2-heading">
+    <div class="section-open section-open--blue">
+      <span class="section-label section-label--blue">論点 02</span>
+      <h2 class="section-heading" id="theme2-heading">教訓を「メモ」に残せば同じ失敗は防げるか？ — 感情抜きの教訓と線引きの限界</h2>
+      <p class="section-lead">
+        速水氏が提案した「教訓の外部保存（テキスト化）」。しかし精神医学と介護の現場からは「痛みのない文字情報では人は踏みとどまれない」という反論が上がり、外科医・黒崎氏の評価も大きく揺れ動き始める。
+      </p>
+    </div>
+
+    <div class="moderator-prompt">
+      <span class="moderator-badge">進行・問いかけ</span>
+      <p class="moderator-text">
+        もし嫌な記憶と一緒にそこからの教訓が消えて、<strong>1年後にまったく同じ失敗や傷を繰り返すとしたら</strong>、それでもボタンを押す価値はあるのでしょうか。また、アヤカさんが挙げた「深刻なトラウマだけ消して、軽い失敗は残す」という<strong>条件付きの線引き</strong>は、現実的に成り立つのでしょうか。
+      </p>
+    </div>
+
+    <div class="dialogue-stream">
+      <article class="quote-card" data-speaker="kirishima">
+        <div class="speaker-meta">
+          <div class="speaker-avatar-bar speaker-avatar-bar--kirishima"></div>
+          <h3 class="speaker-name">霧島 聡</h3>
+          <p class="speaker-title">精神科医</p>
+          <p class="speaker-angle">視点：身体に刻まれたブレーキ</p>
+        </div>
+        <div class="quote-content">
+          <p>先ほど速水さんが「失敗の教訓は本やAIに外部保存できる」とおっしゃいましたが、その点については少し立ち止まって考える必要があるかもしれません。臨床の現場では、「頭では分かっているのに、どうしても同じ関係や行動を選んでしまう」という現象によく出会います。人が本当に「次は気をつけよう」と踏みとどまれるのは、文字で書かれたデータのおかげではなく、あの時の胸の締め付けや冷や汗といった「感情を伴った記憶」がブレーキになるからなんです。もしボタンで痛みごと消してしまって、その記憶が単なる無味乾燥な文字情報になったら、人は1年後にまったく同じ落とし穴にまた落ちてしまう危険性が高くないでしょうか。</p>
+          <div class="quote-takeaway">要点：行動を止めるブレーキは文字情報ではなく、胸の締め付けなど身体感覚を伴う記憶。</div>
+        </div>
+      </article>
+
+      <article class="quote-card" data-speaker="hayami">
+        <div class="speaker-meta">
+          <div class="speaker-avatar-bar speaker-avatar-bar--hayami"></div>
+          <h3 class="speaker-name">速水 健一</h3>
+          <p class="speaker-title">ライフハック愛好家</p>
+          <p class="speaker-angle">反論：3点テキスト化＋ログ運用</p>
+        </div>
+        <div class="quote-content">
+          <p>霧島先生の指摘はロジカルですが、それならワークフローを1つ挟めば解決しますよ。ボタンを押す前に「失敗の事実・原因・再発防止策」の3点だけをテキスト化して感情と切り離し、その上で不快な記憶キャッシュだけを削除するんです。要はログは残してエラー画面だけ閉じるイメージですね。それに「1年後に同じ失敗をするかも」ってリスクも、再発防止のチェックリストで自動化できます。深夜にメンタルを削られ続ける10年間の損失コストを考えれば、完璧じゃなくてもいったんリセットして、前に進むリソースを確保する方がよっぽど合理的じゃないですか？</p>
+          <div class="quote-takeaway">要点：「ログだけ残してエラー画面を閉じる」手順で10年分の消耗を防げるという再主張。</div>
+        </div>
+      </article>
+
+      <article class="quote-card" data-speaker="matsunaga">
+        <div class="speaker-meta">
+          <div class="speaker-avatar-bar speaker-avatar-bar--matsunaga"></div>
+          <h3 class="speaker-name">松永 澄江</h3>
+          <p class="speaker-title">訪問介護士（25年）</p>
+          <p class="speaker-angle">反論：熱さを忘れた人に張り紙は無力</p>
+        </div>
+        <div class="quote-content">
+          <p>速水さん、あんた本気で言ってるの？ 綺麗事はいいけどさ、メモに「二度と火傷するな」って書いて冷蔵庫に貼ったところで、熱さを忘れた人間にその怖さが分かるわけないでしょ。あたしが担当してるお年寄りの家だってね、家族が心配して「ガスは危ないから使うな」「この人に電話するな」って張り紙だらけにするんだけど、本人が「怖い」っていう感覚ごと抜けちゃってると、紙を見ても「なんのこと？」って首を傾げるだけなのよ。感情の痛みを抜いた文字なんて、ただの紙切れよ。そんな状態でまた同じ目に遭って、今度はもっと酷い傷を負うのが落ちじゃないの。</p>
+          <div class="quote-takeaway">要点：現場の張り紙の例を挙げ、感覚を伴わない警告文は再発を防げないと一蹴。</div>
+        </div>
+      </article>
+
+      <article class="quote-card" data-speaker="kurosaki">
+        <div class="speaker-meta">
+          <div class="speaker-avatar-bar speaker-avatar-bar--kurosaki"></div>
+          <h3 class="speaker-name">黒崎 隼人</h3>
+          <p class="speaker-title">外科医</p>
+          <p class="speaker-angle">転換点：神経ごと切る合併症リスク</p>
+        </div>
+        <div class="quote-content">
+          <p>……松永氏の指摘は無視できないな。外科医としてシビアに評価し直すと、当初私は「患部を直接切除すれば根治する」と見ていたが、「教訓や危機回避の感覚まで一緒に失う」という仕様は、手術で言えば神経ごと切り落とすような重大な合併症リスクを孕んでいる。速水氏の「メモに残せば済む」という案も、実効性には疑問が残る。とはいえ、放置すれば確実に日常機能が破綻する重度のトラウマ患者を目の前にして、「学ぶためだから痛みに耐えろ」と言うのも無責任だ。結局のところ、押してよいのは「それ以上の代償を払ってでも今すぐ止めないと命や生活が持たない」極めて限定的なケースだけだろう。</p>
+          <div class="quote-takeaway">要点：教訓喪失を「神経を切る合併症」と再評価し、押す派の前提を大きく修正。</div>
+        </div>
+      </article>
+
+      <article class="quote-card" data-speaker="ayaka">
+        <div class="speaker-meta">
+          <div class="speaker-avatar-bar speaker-avatar-bar--ayaka"></div>
+          <h3 class="speaker-name">アヤカ</h3>
+          <p class="speaker-title">トレンドウォッチャー</p>
+          <p class="speaker-angle">気づき：しんどい夜に線引きは無理</p>
+        </div>
+        <div class="quote-content">
+          <p>黒崎先生の話、めちゃくちゃリアルになってきてドキドキしてきた……！ てか確かに、「本当に命とか生活が危ないトラウマ」なら消したいけど、私がさっき言った「インスタ誤爆の黒歴史」レベルまでボタンで消すかって言われたら、なんか急に怖くなってきました。だって松永さんの言う通り、もし友達とのちょっとした喧嘩とか恋愛の痛い失敗まで全部メモだけ残して消えちゃったら、同じダメ男に何回も引っかかったりしそうですもん！ でも、「ここまではトラウマで、ここから先はただの恥ずかしい思い出」って線引き、誰が決めるんですかね？ 自分だと一番しんどい夜は全部「今すぐ消したい！」って押しちゃいそう……。</p>
+          <div class="quote-takeaway">要点：条件付き消去の落とし穴（心が弱っている夜に判断を誤ること）を自覚。</div>
+        </div>
+      </article>
+
+      <article class="quote-card" data-speaker="kuramoto">
+        <div class="speaker-meta">
+          <div class="speaker-avatar-bar speaker-avatar-bar--kuramoto"></div>
+          <h3 class="speaker-name">倉本 茂</h3>
+          <p class="speaker-title">日本民俗学者</p>
+          <p class="speaker-angle">視点転換：消したいのは記憶か、癖か</p>
+        </div>
+        <div class="quote-content">
+          <p>アヤカさんのその一言、実に本質を突いてますなぁ。しんどい夜というのは誰だって一番弱い時ですから、目の前にボタンがあったら「これさえ消せば楽になる」と押したくなってしまうものですよ。黒崎先生のように「重い時だけ」と慎重に線引きしても、人の心は定規で測れるものではありませんからね。……それにしても、速水さんの「エラー画面を閉じる」というお話を聞いていてふと思ったんですがね、私たちが本当に消したいのは「失敗の記憶」そのものなんでしょうか。それとも、いつまでも頭の中で同じ場面を流し続けて、今の自分を責め続ける「止め方を知らない癖」の方なんでしょうかね。</p>
+          <div class="quote-takeaway">要点：問題は「失敗の記憶」そのものではなく「自分を責め続ける止め方のなさ」ではと問う。</div>
+        </div>
+      </article>
+    </div>
+
+    <!-- INTERACTIVE STANCE SHIFT COMPARISON -->
+    <div class="diagram-panel">
+      <div class="diagram-header">
+        <h3 class="diagram-title">論点の推移：6人のスタンスはどう動いたか</h3>
+        <div class="shift-controls" role="group" aria-label="スタンスの時点切り替え">
+          <button type="button" class="shift-btn" id="shift-btn-early" aria-pressed="true" onclick="setShiftView('early')">議論のはじめ（二択の対立）</button>
+          <button type="button" class="shift-btn" id="shift-btn-late" aria-pressed="false" onclick="setShiftView('late')">議論の着地（第三の道へ）</button>
+        </div>
+      </div>
+      <div id="shift-grid" class="shift-grid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- THEME 3 -->
+  <section aria-labelledby="theme3-heading">
+    <div class="section-open section-open--sky">
+      <span class="section-label section-label--sky">論点 03</span>
+      <h2 class="section-heading" id="theme3-heading">消すのではなく「済んだこと」にする — 現代が見失った記憶の毒抜きとアーカイブ化</h2>
+      <p class="section-lead">
+        「私たちが消したいのは記憶そのものではなく、自分を責め続ける止め方のなさではないか」。倉本氏のこの問いをきっかけに、議論は「押す・押さない」を超え、記憶のトゲだけを抜いて過去形にする方法へと深く潜っていく。
+      </p>
+    </div>
+
+    <div class="moderator-prompt">
+      <span class="moderator-badge">進行・問いかけ</span>
+      <p class="moderator-text">
+        そもそも、なぜ私たちは過去の嫌な記憶を「消去」したくなるほど追い詰められるのでしょうか。<strong>ボタンのような完全消去に頼らず、記憶の事実と「今の自分を傷つける痛み」を切り離して過去のものにする現実的な知恵</strong>は、どこにあるのでしょうか。
+      </p>
+    </div>
+
+    <div class="dialogue-stream">
+      <article class="quote-card" data-speaker="kuramoto">
+        <div class="speaker-meta">
+          <div class="speaker-avatar-bar speaker-avatar-bar--kuramoto"></div>
+          <h3 class="speaker-name">倉本 茂</h3>
+          <p class="speaker-title">日本民俗学者</p>
+          <p class="speaker-angle">知恵：厄払い・囲炉裏端の笑い</p>
+        </div>
+        <div class="quote-content">
+          <p>昔の村じゃあね、嫌な出来事や恥をかいた記憶というのは、「なかったことにする」のではなく、ちゃんと「済んだこと」として区切りをつける作法を持っていたんですよ。たとえば厄年の厄払いとか、大晦日の年越し、あるいは囲炉裏端で誰かの失敗談をみんなで笑い飛ばす時間なんかがそうですな。不思議なもので、失敗や災いってのは「まだ片付いていない話」として自分の中に閉じ込めているうちは、夜中に何度も顔を出して脅かしてくるんです。でもね、火にくべたり、誰かの前で「いやぁ、あの時は参ったよ」と笑って外に出したりすると、そこで初めて「もう終わった昔話」になって、心の棚の奥へすっと収まってくれるんですよ。</p>
+          <div class="quote-takeaway">要点：未完了のまま閉じ込めるから夜中に蘇る。外に出して区切りをつければ棚に収まる。</div>
+        </div>
+      </article>
+
+      <article class="quote-card" data-speaker="ayaka">
+        <div class="speaker-meta">
+          <div class="speaker-avatar-bar speaker-avatar-bar--ayaka"></div>
+          <h3 class="speaker-name">アヤカ</h3>
+          <p class="speaker-title">トレンドウォッチャー</p>
+          <p class="speaker-angle">実感：ネタにした瞬間に痛くなくなる</p>
+        </div>
+        <div class="quote-content">
+          <p>あーーっ！ 倉本さんの話、めちゃくちゃ鳥肌立ちました！！ 確かに私、さっき深夜2時に思い出す黒歴史が超しんどいって言いましたけど、考えてみたら一番ヤバかった大学時代の誤爆とか、カフェのバイトでグラス割った事件って、後から友達に「マジで聞いてよ〜！」ってネタとして話してみんなに爆笑してもらった瞬間から、全然痛くなくなったんですよね！ むしろ「あれがあったから今のネタがあるじゃん」みたいな。逆に今も布団の中で転がるやつって、誰にも言えずにスマホのスクショみたいに一人で握りしめてるやつばっかりだ……！ 消したいんじゃなくて、「過去形」にしたいだけだったのかも！</p>
+          <div class="quote-takeaway">要点：一人で握りしめる記憶ほど痛む。誰かと笑い飛ばした瞬間に「過去形」になる。</div>
+        </div>
+      </article>
+
+      <article class="quote-card" data-speaker="kirishima">
+        <div class="speaker-meta">
+          <div class="speaker-avatar-bar speaker-avatar-bar--kirishima"></div>
+          <h3 class="speaker-name">霧島 聡</h3>
+          <p class="speaker-title">精神科医</p>
+          <p class="speaker-angle">臨床：反芻回路から過去への整理</p>
+        </div>
+        <div class="quote-content">
+          <p>アヤカさんが今おっしゃった「誰にも言えずに一人で握りしめているものほど痛む」というのは、まさに精神医学の核心を突いています。人が苦しめられているのは、過去の出来事そのものというよりも、その記憶に「私はダメな人間だ」という今の自分への攻撃がくっついたまま、頭の中で何度も再上映される「反芻回路」なんです。倉本さんがおっしゃったように、言葉にして誰かに話したり、紙に書き出して外に出したりすると、出来事が「今起きている危機」から「もう終わった過去の出来事」へ脳の中で整理されていきます。消去して真っ白にしなくても、感情のトゲだけが少しずつ抜けていくんですね。</p>
+          <div class="quote-takeaway">要点：苦しみの正体は記憶にくっついた自己攻撃の反芻回路。外在化でトゲが抜ける。</div>
+        </div>
+      </article>
+
+      <article class="quote-card" data-speaker="hayami">
+        <div class="speaker-meta">
+          <div class="speaker-avatar-bar speaker-avatar-bar--hayami"></div>
+          <h3 class="speaker-name">速水 健一</h3>
+          <p class="speaker-title">ライフハック愛好家</p>
+          <p class="speaker-angle">再定義：Deleteではなくアーカイブ化</p>
+        </div>
+        <div class="quote-content">
+          <p>なるほど、倉本さんとアヤカさんの事例を聞いて、私のシステム観が完全にアップデートされましたよ。これ、完全消去（Delete）じゃなくて「アーカイブ化」なんですよ！ メールでも写真でも、一番最悪なのは受信トレイの一番上にエラー通知がずっと居座り続ける状態です。でも、それを削除するとあとで証拠やログが必要になった時に詰む。だから、教訓と事実は残したまま「日常のメイン画面からは非表示のアーカイブフォルダ」へ移動させる。さらに、その移動トリガーとして「誰かに話す」「紙に3行で書き出して閉じる」という小さな儀式を使う。これなら合併症リスクゼロで、脳のワーキングメモリもしっかり解放できますね。</p>
+          <div class="quote-takeaway">要点：削除ではなく、日常の受信トレイからアーカイブフォルダへ移す運用への転換。</div>
+        </div>
+      </article>
+
+      <article class="quote-card" data-speaker="matsunaga">
+        <div class="speaker-meta">
+          <div class="speaker-avatar-bar speaker-avatar-bar--matsunaga"></div>
+          <h3 class="speaker-name">松永 澄江</h3>
+          <p class="speaker-title">訪問介護士（25年）</p>
+          <p class="speaker-angle">現場：人との温かい手触りが傷を癒す</p>
+        </div>
+        <div class="quote-content">
+          <p>速水さんもやっと人間の話をするようになったじゃないの。「アーカイブ」だか何だか横文字だけどさ、要するに「一人で抱えて腐らせるな」ってことでしょ。あたしの現場だってね、昔のことをどんどん忘れていっちゃうお年寄りでも、若い頃に恥をかいて大笑いしたこととか、誰かと一緒に乗り越えた温かい手触りだけは、不思議なことに最後まで笑顔で覚えてたりするのよ。一人で「消したい、消したい」って壁向いて唸ってるうちは傷が膿むばっかりだけど、誰かの前でちょっとボヤいて「あんたも大変だったね」って肩をポンと叩かれるだけで、人って案外また明日から生きていけるもんなのよ。</p>
+          <div class="quote-takeaway">要点：一人で壁を向いて抱えると傷は膿むが、人との笑い声や共感が明日を支える。</div>
+        </div>
+      </article>
+
+      <article class="quote-card" data-speaker="kurosaki">
+        <div class="speaker-meta">
+          <div class="speaker-avatar-bar speaker-avatar-bar--kurosaki"></div>
+          <h3 class="speaker-name">黒崎 隼人</h3>
+          <p class="speaker-title">外科医</p>
+          <p class="speaker-angle">整理：切除ではなく瘢痕化と専門ケア</p>
+        </div>
+        <div class="quote-content">
+          <p>速水氏の「アーカイブ化」という整理と、松永氏の「腐らせず外に出す」という現場感覚は、外科の原則とも完全に一致する。日常の小さな傷や失敗をいちいち切除（完全消去）するのは過剰治療であり、教訓喪失という合併症を招く悪手だ。適切な対処は、傷口を密閉して膿ませるのではなく、安全に外へ流して「瘢痕化（傷跡にはなっても、もう痛まず生活できる状態）」させることにある。もちろん、放置すれば命や生活に関わる重度のトラウマや急性ストレス障害であれば、個人の我慢に任せず医療・専門家という確かな処置を仰ぐべきだが、ボタンによる無差別な完全消去は選択肢から外すべきだろう。</p>
+          <div class="quote-takeaway">要点：日常の傷は切除せず外へ流して痛まない傷跡（瘢痕化）へ。重度トラウマは医療へ。</div>
+        </div>
+      </article>
+    </div>
+
+    <div class="diagram-panel">
+      <div class="diagram-header">
+        <h3 class="diagram-title">記憶との向き合い方：3つのアプローチ比較</h3>
+        <span class="kicker-meta">消去 ／ 反芻 ／ アーカイブ化</span>
+      </div>
+      <div class="diagram-body">
+        <svg class="diagram-svg" viewBox="0 0 380 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Column 1: Delete (Empty void + pitfall) -->
+          <rect x="14" y="20" width="108" height="160" fill="var(--secondary-container)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="28" y="34" width="80" height="24" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+          <line x1="48" y1="90" x2="88" y2="130" stroke="var(--secondary)" stroke-width="3"/>
+          <line x1="88" y1="90" x2="48" y2="130" stroke="var(--secondary)" stroke-width="3"/>
+          <rect x="28" y="146" width="80" height="18" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+          <!-- Column 2: Rumination (Looping thorn) -->
+          <rect x="136" y="20" width="108" height="160" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="150" y="34" width="80" height="24" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+          <circle cx="190" cy="108" r="24" fill="none" stroke="var(--outline)" stroke-width="3" stroke-dasharray="6 4"/>
+          <polygon points="190,88 197,108 190,128 183,108" fill="var(--secondary)"/>
+          <rect x="150" y="146" width="80" height="18" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+          <!-- Column 3: Archive (Neat White Box + Sunlit Path) -->
+          <rect x="258" y="20" width="108" height="160" fill="var(--tertiary-container)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="272" y="34" width="80" height="24" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="282" y="82" width="60" height="44" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5"/>
+          <rect x="278" y="76" width="68" height="12" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5"/>
+          <line x1="296" y1="106" x2="328" y2="106" stroke="var(--tertiary)" stroke-width="2.5"/>
+          <rect x="272" y="146" width="80" height="18" fill="var(--positive-container)" stroke="var(--outline)" stroke-width="1.5"/>
+        </svg>
+        <div class="diagram-notes">
+          <div class="diagram-note-item diagram-note-item--coral">
+            <strong>左・完全消去（Delete）：</strong>痛みは消えても教訓や境界線まで空白になり、同じ落とし穴を踏みやすい。
+          </div>
+          <div class="diagram-note-item">
+            <strong>中・抱え込み（反芻）：</strong>未処理のまま頭の中で何度も再生され、今の自分を責めるトゲが刺さり続ける。
+          </div>
+          <div class="diagram-note-item">
+            <strong>右・毒抜きアーカイブ化：</strong>事実と教訓を白い箱に収めて棚に置き、日常の視界を明るく保ちながら前に進む。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THEME 4 -->
+  <section aria-labelledby="theme4-heading">
+    <div class="section-open section-open--coral">
+      <span class="section-label section-label--coral">論点 04</span>
+      <h2 class="section-heading" id="theme4-heading">ボタンに頼らない明日へ — それぞれの現場から持ち帰る「記憶との付き合い方」</h2>
+      <p class="section-lead">
+        「完全消去ボタンは押さない」という地点で6人の意見が重なり合った。最後に編集部は、読者が今夜から日常で実践できる具体的なアプローチと、気をつけるべき境界線について一人ひとりに聞いた。
+      </p>
+    </div>
+
+    <div class="moderator-prompt moderator-prompt--coral">
+      <span class="moderator-badge">進行・問いかけ</span>
+      <p class="moderator-text">
+        ボタンに頼らず生きていく私たちが、過去の失敗や黒歴史に夜の心を奪われず、明日を軽やかに生きるために持ち帰るべき<strong>「記憶との付き合い方」</strong>とは何でしょうか。それぞれの立場から、具体的な一歩を教えてください。
+      </p>
+    </div>
+
+    <div class="dialogue-stream">
+      <article class="quote-card" data-speaker="hayami">
+        <div class="speaker-meta">
+          <div class="speaker-avatar-bar speaker-avatar-bar--hayami"></div>
+          <h3 class="speaker-name">速水 健一</h3>
+          <p class="speaker-title">ライフハック愛好家</p>
+          <p class="speaker-angle">実践：深夜の3行仕分けメモ</p>
+        </div>
+        <div class="quote-content">
+          <p>議論を通じて、私の結論は「完全消去（Delete）はしない。その代わりに、高効率なアーカイブ化を実装する」に変わりました。深夜に黒歴史が脳内で自動再生されたら、布団の中で戦わずにすぐメモを開き、「①起きた事実」「②次に活かせる教訓を1行」「③今の自分を責める余計なノイズ」の3つに仕分けして保存し、画面を閉じるんです。こうすれば教訓という貴重な資産は残したまま、メインメモリからは追い出せます。完全消去ボタンの副作用に怯えるより、自分の手でログを整理する方がよっぽど安全で再現性の高いライフハックですね。</p>
+          <div class="quote-takeaway">要点：「事実・教訓1行・手放すノイズ」の3行仕分けで脳内メモリを解放する。</div>
+        </div>
+      </article>
+
+      <article class="quote-card" data-speaker="kurosaki">
+        <div class="speaker-meta">
+          <div class="speaker-avatar-bar speaker-avatar-bar--kurosaki"></div>
+          <h3 class="speaker-name">黒崎 隼人</h3>
+          <p class="speaker-title">外科医</p>
+          <p class="speaker-angle">実践：専門ケアに頼る冷静な線引き</p>
+        </div>
+        <div class="quote-content">
+          <p>速水氏の仕分け手順は極めて合理的だ。私も結論として、教訓ごと切り落とすような完全消去ボタンは押さない。日常の失敗や恥は切除せず、適切に外へ出して痛まない傷跡として収めておくのが医学的にも最善手だ。ただし、ひとつだけ冷静に線引きをしておく。もし過去の記憶によって睡眠が著しく奪われたり、仕事や人付き合いが立ち行かなくなったりしているなら、それは個人の工夫や気合いで抱える領域を超えている。そういう時は迷わず専門の医療機関や相談先を頼ること。自分の手で扱える傷と、プロに任せる傷を冷静に見極めることこそが、現実を生き抜くための危機管理だ。</p>
+          <div class="quote-takeaway">要点：睡眠や日常が立ち行かない重い傷は、一人で工夫せず医療機関に頼る線引き。</div>
+        </div>
+      </article>
+
+      <article class="quote-card" data-speaker="kirishima">
+        <div class="speaker-meta">
+          <div class="speaker-avatar-bar speaker-avatar-bar--kirishima"></div>
+          <h3 class="speaker-name">霧島 聡</h3>
+          <p class="speaker-title">精神科医</p>
+          <p class="speaker-angle">実践：思い出すたび意味は書き換わる</p>
+        </div>
+        <div class="quote-content">
+          <p>黒崎先生がおっしゃったその線引きに、私も心から賛同します。そして最後にお伝えしたいのは、私たちの記憶は石に刻まれた変わらない彫刻ではなく、思い出すたびに少しずつ意味が書き換わっていくものだ、ということです。今は思い出すだけで胸が痛む失敗であっても、少し時間を置いて、誰かと語り合ったり、自分を少し労ったりするうちに、「あの頃は必死だったんだな」と静かに眺められる日がきっと来ます。過去の出来事そのものを消すことはできなくても、そこに張り付いた「自分を責める鎖」をほどいていくことは、今日からでも少しずつできるんですよ。</p>
+          <div class="quote-takeaway">要点：記憶は固定された彫刻ではなく、他者や時間との関わりで意味を書き換えられる。</div>
+        </div>
+      </article>
+
+      <article class="quote-card" data-speaker="matsunaga">
+        <div class="speaker-meta">
+          <div class="speaker-avatar-bar speaker-avatar-bar--matsunaga"></div>
+          <h3 class="speaker-name">松永 澄江</h3>
+          <p class="speaker-title">訪問介護士（25年）</p>
+          <p class="speaker-angle">実践：情けない過去も自分の味にする</p>
+        </div>
+        <div class="quote-content">
+          <p>本当にいい着地に落ち着いたわね。あたしが見てきたお年寄りだってね、立派な自慢話ばっかりじゃなくて、「あの時は大失敗してさ」「ほんと情けなかったのよ」って話してる時の顔が、一番生き生きして人間らしいのよ。綺麗に磨き上げた失敗ゼロの人生なんて、味気なくて面白くもなんともないじゃない。だからね、あたしたちもボタンなんかに頼らないで、転んだら泥を払って、たまに誰かに「聞いとくれよ」って愚痴って笑い合えばいいのよ。痛みも恥もまとめて抱えて生きていく方が、年を取った時にちゃんと自分の味になるんだからさ。</p>
+          <div class="quote-takeaway">要点：失敗ゼロの人生より、転んだ記憶を誰かにこぼして笑い合える方が人間らしく強い。</div>
+        </div>
+      </article>
+
+      <article class="quote-card" data-speaker="kuramoto">
+        <div class="speaker-meta">
+          <div class="speaker-avatar-bar speaker-avatar-bar--kuramoto"></div>
+          <h3 class="speaker-name">倉本 茂</h3>
+          <p class="speaker-title">日本民俗学者</p>
+          <p class="speaker-angle">実践：自分なりの小さな区切りの儀礼</p>
+        </div>
+        <div class="quote-content">
+          <p>ええ、実に見事な知恵が集まりましたなぁ。昔の人が季節ごとの祭りや厄払いで気持ちを切り替えながら暮らしていたように、現代に生きる私たちも、自分なりの小さな「区切りの儀礼」を持っておくといいんでしょうな。たとえば、書いた後悔のメモをビリビリに破って捨てるのでもいい、週末に少し遠くまで歩いて頭の中を風通し良くするのでもいい。「はい、この話はここで一区切り」と自分に言ってやれば、過去の失敗も悪さをする化け物ではなく、静かな守り神のような存在に変わってくれますよ。白黒急がず、うまく付き合ってまいりましょう。</p>
+          <div class="quote-takeaway">要点：メモを破り捨てる・散歩するなど「ここで一区切り」と脳に知らせる小さな儀礼。</div>
+        </div>
+      </article>
+
+      <article class="quote-card" data-speaker="ayaka">
+        <div class="speaker-meta">
+          <div class="speaker-avatar-bar speaker-avatar-bar--ayaka"></div>
+          <h3 class="speaker-name">アヤカ</h3>
+          <p class="speaker-title">トレンドウォッチャー</p>
+          <p class="speaker-angle">実感：ネタ化と共有で心軽やかに</p>
+        </div>
+        <div class="quote-content">
+          <p>みんなの話、マジで胸に刺さりすぎました……！ 最初は「深夜2時に黒歴史を思い出さないなら、ボタンとか秒で押しちゃうじゃん！」って思ってたんですけど、今は全然押したくないです。だって、全部綺麗に消しちゃったら、同じ失敗またやらかしそうで怖いし、何より友達と「あの時の私、マジ終わってたよね〜」って笑い合える大事なネタまでなくなっちゃうんだもん！ 今夜からまた嫌なこと思い出しちゃったら、まずは速水さんの「3行メモ」で外に出して、次の日カフェで友達にちょっとこぼしてみようと思います。なんか心が超軽くなりました！ ありがとうございました！</p>
+          <div class="quote-takeaway">要点：「3行メモで外に出す」＋「友達に笑い話としてこぼす」一歩へ変化。</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SYNTHESIS & ACTION PLAN + INTERACTIVE 3-LINE TOOL -->
+  <section aria-labelledby="synthesis-heading">
+    <div class="section-open section-open--blue">
+      <span class="section-label section-label--blue">座談会の総括</span>
+      <h2 class="section-heading" id="synthesis-heading">議論から見えた4つのインサイトと「毒抜き」の処方箋</h2>
+      <p class="section-lead">
+        「押すか、押さないか」という極端な二択から出発した対話は、記憶の扱い方を問い直すことで、誰もが日常に持ち帰れる4つの視点へと結晶した。
+      </p>
+    </div>
+
+    <div class="insights-grid">
+      <article class="insight-card">
+        <span class="insight-num">01</span>
+        <h3 class="insight-title">教訓ごとの完全消去は、同じ地雷を再び踏むリスクを生む</h3>
+        <p class="insight-text">失敗の記憶は単なる不快なノイズではなく、自分の弱さや「何をされて傷つくか」の境界線を知る防衛センサーとして機能している。</p>
+      </article>
+      <article class="insight-card">
+        <span class="insight-num">02</span>
+        <h3 class="insight-title">苦しみの正体は「記憶」ではなく「未処理の反芻回路」</h3>
+        <p class="insight-text">深夜に蘇って心を削る黒歴史の多くは、記憶の内容そのもの以上に「誰にも共有されず、今の自分を責め続ける回路」が引き起こしている。</p>
+      </article>
+      <article class="insight-card">
+        <span class="insight-num">03</span>
+        <h3 class="insight-title">「忘れる」のではなく「棚に収める」第三の道</h3>
+        <p class="insight-text">記憶をゼロにするか抱えて苦しむかの二択ではなく、事実と教訓を白い箱に整理して、思い出しても心が揺れない過去形へ移すのが持続可能。</p>
+      </article>
+      <article class="insight-card">
+        <span class="insight-num">04</span>
+        <h3 class="insight-title">他者との語らいと区切りが記憶の「毒抜き」になる</h3>
+        <p class="insight-text">一人の頭の中で再生するほど傷は肥大化するが、紙に書いたり信頼できる相手に笑って話したりした瞬間、痛みは客観的な物語へ変わる。</p>
+      </article>
+    </div>
+
+    <!-- INTERACTIVE 3-LINE ARCHIVE WORKSHOP -->
+    <div class="workshop-card" aria-labelledby="workshop-heading">
+      <div class="workshop-top">
+        <h3 class="workshop-title" id="workshop-heading">実践ワーク：今夜使える「3行の毒抜きアーカイブ」を試す</h3>
+        <span class="kicker-meta" style="color: var(--on-primary-container);">ブラウザ内のみで完結（外部送信・保存はされません）</span>
+      </div>
+      <div class="workshop-body">
+        <div>
+          <p style="margin-top: 0; font-size: 0.94rem; color: var(--on-surface-variant);">
+            座談会で提案された「①起きた事実」「②学んだ1行」「③手放す責め言葉」の3行仕分けを、そのまま体験できます。例を読み込むか、気になる出来事を短く書き出して「アーカイブに収める」を押してみてください。
+          </p>
+          <div class="workshop-presets" role="group" aria-label="サンプル入力を読み込む">
+            <button type="button" class="btn-secondary" onclick="loadWorkshopPreset('sns')">例1：SNS・メールの誤爆</button>
+            <button type="button" class="btn-secondary" onclick="loadWorkshopPreset('speech')">例2：大事な場面の言い間違い</button>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="input-fact">① 起きた事実（感情を混ぜず短く）</label>
+            <span class="field-hint">例：3年前、全体公開のまま内輪の愚痴を投稿してすぐ消した。</span>
+            <input type="text" id="input-fact" class="field-input" maxlength="120" value="">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="input-lesson">② 次に活かせる教訓（1行だけ残す）</label>
+            <span class="field-hint">例：疲れている夜にSNSを投稿せず、下書きのまま一晩置く。</span>
+            <input type="text" id="input-lesson" class="field-input" maxlength="120" value="">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="input-noise">③ 今の自分に不要な責め言葉（手放すトゲ）</label>
+            <span class="field-hint">例：「私は本当にダメで恥ずかしい人間だ」という自己否定。</span>
+            <input type="text" id="input-noise" class="field-input" maxlength="120" value="">
+          </div>
+
+          <div class="workshop-actions">
+            <button type="button" class="btn-primary" onclick="archiveMemoryNote()">アーカイブに収める（区切りをつける）</button>
+            <button type="button" class="btn-secondary" id="reset-workshop-btn" onclick="resetWorkshop(this)">入力をクリア</button>
+          </div>
+          <div id="workshop-msg" class="inline-msg" aria-live="polite"></div>
+        </div>
+
+        <div class="archive-box-stage">
+          <div id="archive-empty" class="archive-empty">
+            <strong>アーカイブ棚（待機中）</strong><br>
+            左側の3行を入力して「アーカイブに収める」を押すと、教訓だけをラベルとして残し、自己否定のトゲを取り除いた「済んだ過去の記録」へと変換されます。<br><br>
+            区切りがついたら、書いたメモは閉じて散歩に出たり、信頼できる友人に笑い話として話してみたりするのも効果的です。
+          </div>
+
+          <div id="archive-ticket" class="archive-ticket" aria-live="polite">
+            <span class="archive-stamp">ARCHIVED ／ 区切り完了</span>
+            <div>
+              <div class="archive-row-label">保存された事実</div>
+              <p class="archive-row-val" id="out-fact"></p>
+            </div>
+            <div>
+              <div class="archive-row-label">手元に残す教訓（防衛センサー）</div>
+              <p class="archive-row-val" id="out-lesson" style="color: var(--tertiary); font-weight: 700;"></p>
+            </div>
+            <div>
+              <div class="archive-row-label">手放した責め言葉（毒抜き済み）</div>
+              <p class="archive-row-val archive-row-val--crossed" id="out-noise"></p>
+            </div>
+            <div style="font-size: 0.85rem; color: var(--on-surface-variant); border-top: 1px solid var(--outline-variant); padding-top: var(--space-xs);">
+              これはもう「済んだ出来事」です。受信トレイから棚の奥へ移動しました。
+            </div>
+          </div>
+
+          <svg viewBox="0 0 320 76" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width: 100%; height: auto; border: var(--border-medium); background: var(--background);">
+            <rect x="0" y="0" width="320" height="44" fill="var(--primary-container)"/>
+            <rect x="0" y="44" width="320" height="32" fill="var(--surface-container-low)"/>
+            <line x1="0" y1="44" x2="320" y2="44" stroke="var(--outline)" stroke-width="2"/>
+            <rect x="28" y="22" width="44" height="32" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+            <rect x="24" y="18" width="52" height="8" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2"/>
+            <rect x="92" y="22" width="44" height="32" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+            <rect x="88" y="18" width="52" height="8" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2"/>
+            <rect x="156" y="22" width="44" height="32" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+            <rect x="152" y="18" width="52" height="8" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2"/>
+            <circle cx="268" cy="24" r="10" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="medical-notice">
+      <strong>大切な境界線について：</strong>
+      この記事で紹介した「書き出し」や「語り合い」は、日常的な失敗や恥ずかしい記憶を整理するための工夫です。眠れない日が続く、仕事や生活に支障が出ているなど、個人の工夫だけでは抱えきれない深い傷やトラウマがある場合は、無理に一人で抱え込まず専門の医療機関や相談窓口を頼ってください。
+    </div>
+  </section>
+
+  <!-- CLOSING & NEXT STEP QUESTION -->
+  <section aria-labelledby="next-step-heading">
+    <div class="next-step-box">
+      <span class="section-label">読者へのネクストステップ</span>
+      <h2 class="next-step-title" id="next-step-heading">あなたの選択はどう変わりましたか？ そして、次なる問いへ。</h2>
+
+      <div class="revote-panel">
+        <div style="font-weight: 700; font-size: 1rem;">座談会を読み終えた今のあなたの答えは？</div>
+        <div id="before-after-summary" style="font-size: 0.9rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+          まだ読む前の選択が未回答です。読み終えた今の感覚を選んでみてください。
+        </div>
+        <div class="revote-buttons" role="group" aria-label="読了後の選択">
+          <button type="button" class="filter-pill" id="post-choice-A" aria-pressed="false" onclick="selectPostChoice('A')">A：やっぱり「押す」</button>
+          <button type="button" class="filter-pill" id="post-choice-B" aria-pressed="false" onclick="selectPostChoice('B')">B：「押さない（棚に収める）」</button>
+          <button type="button" class="filter-pill" id="post-choice-C" aria-pressed="false" onclick="selectPostChoice('C')">C：条件付きで迷う</button>
+        </div>
+        <div id="post-poll-feedback" class="poll-feedback" aria-live="polite"></div>
+      </div>
+
+      <div class="block-card" style="margin-top: var(--space-sm);">
+        <span class="section-label section-label--coral">次なる探究の問い</span>
+        <h3 style="margin: var(--space-xs) 0 var(--space-sm) 0; font-size: 1.2rem; font-weight: 900;">
+          もし「自分の記憶」ではなく、「ネット上に残った過去の失敗（デジタルタトゥー）」を一生に一度だけ完全に消せるボタンがあったら？
+        </h3>
+        <p style="margin: 0; max-width: 65ch; color: var(--on-surface-variant);">
+          自分自身の心の中では許して「過去形」にできた失敗であっても、インターネット上の検索結果や過去ログには半永久的に記録が残り続ける現代。もし一生に一度だけネット上の過去を完全に消去できるボタンが社会に導入されたとしたら、<strong>「個人の再出発の権利」</strong>と<strong>「社会の知る権利・記録の連続性」</strong>の境界線を、あなたならどこに引きますか？
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-note">
+    <div>出典：2026年12月17日実施 多角視点座談会記録「過去の嫌な記憶を消すボタンは押すか押さないか」をもとに構成・編集</div>
+    <div>編集・進行：編集部（公平・中立の立場で各発言者の主張を再構成）</div>
+  </footer>
+
+</main>
+
+<script>
+const shiftData = {
+  early: [
+    { name: `速水 健一`, badge: `押す派`, cls: `stance-badge--push`, text: `脳のメモリ浪費と睡眠低下を止めるため、教訓は外部保存して即押すべき。` },
+    { name: `黒崎 隼人`, badge: `押す派`, cls: `stance-badge--push`, text: `日常を壊す患部を温存するより、リスク承知で直接切除するのが最善手。` },
+    { name: `アヤカ`, badge: `条件付きで揺らぎ`, cls: `stance-badge--conditional`, text: `深夜の黒歴史は秒で消したいが、同じ失敗で再炎上する怖さも捨てきれない。` },
+    { name: `松永 澄江`, badge: `押さない派`, cls: `stance-badge--hold`, text: `介護現場では望まず記憶が抜ける。嫌な部分だけ都合よく切り取れるはずがない。` },
+    { name: `霧島 聡`, badge: `押さない派`, cls: `stance-badge--hold`, text: `痛みは自分の限界や境界線を守る警報装置。消去は防衛力を弱める危うさがある。` },
+    { name: `倉本 茂`, badge: `押さない派`, cls: `stance-badge--hold`, text: `消すか抱えるかの二択を急ぎすぎ。昔の知恵には「済んだことにする作法」があった。` }
+  ],
+  late: [
+    { name: `速水 健一`, badge: `アーカイブ化へ転換`, cls: `stance-badge--resolved`, text: `Delete（完全消去）をやめ、3行仕分けで日常画面からアーカイブフォルダへ移す運用へ。` },
+    { name: `黒崎 隼人`, badge: `押さない・線引き明確化`, cls: `stance-badge--resolved`, text: `教訓喪失は神経を切る合併症と同じ。日常の傷は外へ流し、重い傷は医療へ委ねる。` },
+    { name: `アヤカ`, badge: `押さない（ネタ化）`, cls: `stance-badge--resolved`, text: `消さずに3行メモで外に出し、翌日に友達と笑い飛ばして「過去形」にする一歩を選択。` },
+    { name: `松永 澄江`, badge: `押さない（共有の勧め）`, cls: `stance-badge--resolved`, text: `一人で抱えて腐らせず、情けない失敗も誰かにこぼして笑い合えば人生の味になる。` },
+    { name: `霧島 聡`, badge: `押さない（意味の更新）`, cls: `stance-badge--resolved`, text: `記憶は固定の彫刻ではない。時間を置き語り合うことで「自分を責める鎖」はほどける。` },
+    { name: `倉本 茂`, badge: `押さない（区切りの儀礼）`, cls: `stance-badge--resolved`, text: `メモを破る、散歩に出るなど小さな区切りの儀礼で、失敗を静かな守り神に変える。` }
+  ]
+};
+
+let readerPreChoice = null;
+
+function selectPreChoice(choice) {
+  readerPreChoice = choice;
+  const ids = [`A`, `B`, `C`];
+  ids.forEach(function(id) {
+    const btn = document.getElementById(`pre-choice-` + id);
+    if (btn) btn.setAttribute(`aria-pressed`, id === choice ? `true` : `false`);
+  });
+
+  const feedback = document.getElementById(`pre-poll-feedback`);
+  const summary = document.getElementById(`before-after-summary`);
+  const messages = {
+    A: `あなたは<strong>「A：迷わず押す」</strong>を選びました。座談会では速水氏（ライフハック）や黒崎氏（外科医）が同じ立場からスタートしましたが、中盤で大きな転機を迎えます。`,
+    B: `あなたは<strong>「B：絶対に押さない」</strong>を選びました。松永氏（訪問介護士）、霧島氏（精神科医）、倉本氏（民俗学者）と同じ出発点です。押す側の切実な理由にも耳を傾けてみてください。`,
+    C: `あなたは<strong>「C：条件付き（トラウマだけ消したい）」</strong>を選びました。アヤカさんと同じく最も揺れやすい立場です。論点02の「線引きは誰にできるのか」が大きな見どころです。`
+  };
+
+  if (feedback) {
+    feedback.innerHTML = messages[choice] || ``;
+    feedback.classList.add(`is-visible`);
+  }
+  if (summary) {
+    const labels = { A: `A：迷わず押す`, B: `B：絶対に押さない`, C: `C：条件付きで消したい` };
+    summary.innerHTML = `読む前のあなたの選択：<strong>` + labels[choice] + `</strong>。座談会を経た今の答えと比べてみてください。`;
+  }
+}
+
+function selectPostChoice(choice) {
+  const ids = [`A`, `B`, `C`];
+  ids.forEach(function(id) {
+    const btn = document.getElementById(`post-choice-` + id);
+    if (btn) btn.setAttribute(`aria-pressed`, id === choice ? `true` : `false`);
+  });
+
+  const feedback = document.getElementById(`post-poll-feedback`);
+  if (!feedback) return;
+
+  const labels = { A: `A：やっぱり「押す」`, B: `B：「押さない（棚に収める）」`, C: `C：条件付きで迷う` };
+  let note = ``;
+  if (readerPreChoice && readerPreChoice !== choice) {
+    note = `読む前の選択から視点が変化しましたね。`;
+  } else if (readerPreChoice && readerPreChoice === choice) {
+    note = `読む前と一貫した選択です。`;
+  }
+
+  const tail = {
+    A: `それほど今抱えている痛みが強いのかもしれません。もし日常生活や睡眠に支障が出ているなら、一人で抱えず専門家の力を借りることも大切な選択肢です。`,
+    B: `6人の到達点と同じく、「事実と教訓は残したまま感情のトゲだけを抜く」道を選びました。今夜から「3行の毒抜きメモ」をぜひ試してみてください。`,
+    C: `深刻な傷と日常の失敗の境界線は、確かに一筋縄ではいきません。だからこそ、誰かに話したり専門ケアの基準を知っておいたりすることがお守りになります。`
+  };
+
+  feedback.innerHTML = `今の選択：<strong>` + labels[choice] + `</strong> — ` + note + tail[choice];
+  feedback.classList.add(`is-visible`);
+}
+
+function highlightSpeaker(speakerId) {
+  const allSpeakers = [`all`, `kirishima`, `kurosaki`, `hayami`, `matsunaga`, `kuramoto`, `ayaka`];
+  allSpeakers.forEach(function(id) {
+    const pill = document.getElementById(`filter-` + id);
+    if (pill) pill.setAttribute(`aria-pressed`, id === speakerId ? `true` : `false`);
+  });
+
+  const rosterCards = document.querySelectorAll(`[data-speaker-card]`);
+  rosterCards.forEach(function(card) {
+    const target = card.getAttribute(`data-speaker-card`);
+    if (speakerId !== `all` && target === speakerId) {
+      card.classList.add(`is-selected`);
+    } else {
+      card.classList.remove(`is-selected`);
+    }
+  });
+
+  const quoteCards = document.querySelectorAll(`.quote-card`);
+  quoteCards.forEach(function(card) {
+    const speaker = card.getAttribute(`data-speaker`);
+    card.classList.remove(`is-dimmed`, `is-highlighted`);
+    if (speakerId !== `all`) {
+      if (speaker === speakerId) {
+        card.classList.add(`is-highlighted`);
+      } else {
+        card.classList.add(`is-dimmed`);
+      }
+    }
+  });
+}
+
+function setShiftView(phase) {
+  const btnEarly = document.getElementById(`shift-btn-early`);
+  const btnLate = document.getElementById(`shift-btn-late`);
+  if (btnEarly) btnEarly.setAttribute(`aria-pressed`, phase === `early` ? `true` : `false`);
+  if (btnLate) btnLate.setAttribute(`aria-pressed`, phase === `late` ? `true` : `false`);
+
+  const grid = document.getElementById(`shift-grid`);
+  if (!grid) return;
+
+  const items = shiftData[phase] || [];
+  let html = ``;
+  items.forEach(function(item) {
+    html += `<div class="shift-item">` +
+      `<div class="shift-item-head">` +
+      `<span class="shift-item-name">` + item.name + `</span>` +
+      `<span class="stance-badge ` + item.cls + `">` + item.badge + `</span>` +
+      `</div>` +
+      `<p class="shift-item-summary">` + item.text + `</p>` +
+      `</div>`;
+  });
+  grid.innerHTML = html;
+}
+
+function loadWorkshopPreset(type) {
+  const factEl = document.getElementById(`input-fact`);
+  const lessonEl = document.getElementById(`input-lesson`);
+  const noiseEl = document.getElementById(`input-noise`);
+  const msgEl = document.getElementById(`workshop-msg`);
+  if (!factEl || !lessonEl || !noiseEl) return;
+
+  if (type === `sns`) {
+    factEl.value = `3年前の夜、公開範囲を確認せずに内輪の愚痴を投稿してしまい、慌てて削除した。`;
+    lessonEl.value = `疲れている夜にすぐ投稿せず、下書きのまま一晩寝かせてから確認する。`;
+    noiseEl.value = `自分はいつまで経っても空気の読めない恥ずかしい人間だという自己否定。`;
+  } else {
+    factEl.value = `大切な面接や発表の場で緊張して言葉を噛み、用意していたフレーズを言い間違えた。`;
+    lessonEl.value = `冒頭の挨拶だけはゆっくり間を取って話し、完璧ではなく伝える姿勢を優先する。`;
+    noiseEl.value = `あの失敗のせいで自分の価値が全部台無しになったという過剰な思い込み。`;
+  }
+  if (msgEl) msgEl.textContent = ``;
+}
+
+function archiveMemoryNote() {
+  const factEl = document.getElementById(`input-fact`);
+  const lessonEl = document.getElementById(`input-lesson`);
+  const noiseEl = document.getElementById(`input-noise`);
+  const msgEl = document.getElementById(`workshop-msg`);
+  const emptyEl = document.getElementById(`archive-empty`);
+  const ticketEl = document.getElementById(`archive-ticket`);
+  const outFact = document.getElementById(`out-fact`);
+  const outLesson = document.getElementById(`out-lesson`);
+  const outNoise = document.getElementById(`out-noise`);
+
+  if (!factEl || !lessonEl || !noiseEl || !ticketEl || !emptyEl) return;
+
+  const fact = factEl.value.trim();
+  const lesson = lessonEl.value.trim();
+  const noise = noiseEl.value.trim();
+
+  if (!fact || !lesson || !noise) {
+    if (msgEl) {
+      msgEl.textContent = `3つの欄すべてを入力するか、上の「例1・例2」ボタンを押してからアーカイブしてください。`;
+    }
+    return;
+  }
+
+  if (msgEl) msgEl.textContent = ``;
+  if (outFact) outFact.textContent = fact;
+  if (outLesson) outLesson.textContent = lesson;
+  if (outNoise) outNoise.textContent = noise;
+
+  emptyEl.style.display = `none`;
+  ticketEl.classList.remove(`is-archived`);
+  void ticketEl.offsetWidth;
+  ticketEl.classList.add(`is-archived`);
+}
+
+function resetWorkshop(btn) {
+  if (btn && btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `もう一度押すとリセット`;
+    return;
+  }
+  if (btn) {
+    btn.dataset.armed = `false`;
+    btn.textContent = `入力をクリア`;
+  }
+
+  const factEl = document.getElementById(`input-fact`);
+  const lessonEl = document.getElementById(`input-lesson`);
+  const noiseEl = document.getElementById(`input-noise`);
+  const msgEl = document.getElementById(`workshop-msg`);
+  const emptyEl = document.getElementById(`archive-empty`);
+  const ticketEl = document.getElementById(`archive-ticket`);
+
+  if (factEl) factEl.value = ``;
+  if (lessonEl) lessonEl.value = ``;
+  if (noiseEl) noiseEl.value = ``;
+  if (msgEl) msgEl.textContent = ``;
+  if (ticketEl) ticketEl.classList.remove(`is-archived`);
+  if (emptyEl) emptyEl.style.display = `block`;
+}
+
+document.addEventListener(`DOMContentLoaded`, function() {
+  setShiftView(`early`);
+});
+</script>
+</body>
+</html>

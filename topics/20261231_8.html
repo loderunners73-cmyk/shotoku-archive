@@ -1,0 +1,1883 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>努力が100%報われる世界 vs 偶然の幸運もある人生 ―― 6人の視点が交差する座談会</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Speaker accents (all >= 4.5:1 on white and stone-white) */
+      --speaker-smith: #1f4e5f;
+      --speaker-arimori: #274c77;
+      --speaker-onizuka: #9e3325;
+      --speaker-suzuki: #2b6e52;
+      --speaker-kiraku: #785008;
+      --speaker-yuki: #5a4b81;
+
+      /* Subtle architectural illustration tones */
+      --arch-sky: #dce6eb;
+      --arch-concrete: #e6e2d6;
+      --arch-concrete-dark: #c4bfb2;
+      --arch-track: #b84a39;
+      --arch-warm-light: #f5e6c4;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif JP', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans JP', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+
+      /* Shared tokens */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(1.875rem, 1.35rem + 2.2vw, 3rem);
+      --headline-size: clamp(1.375rem, 1.1rem + 1.1vw, 1.95rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Dossier bar & Masthead */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.02em;
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.25;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .hero-standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.65;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 68ch;
+    }
+
+    /* Premise comparison */
+    .premise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .choice-card-a {
+      border-top: 3px solid var(--secondary);
+    }
+    .choice-card-b {
+      border-top: 3px solid var(--data-4);
+    }
+    .choice-badge {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      margin-bottom: var(--space-sm);
+    }
+    .choice-badge-a {
+      background: var(--surface-container);
+      color: var(--secondary);
+    }
+    .choice-badge-b {
+      background: var(--arch-warm-light);
+      color: var(--tertiary);
+    }
+    .card-title-serif {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .prose-lead {
+      max-width: 68ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Table of contents strip */
+    .toc-nav {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-bottom: var(--card-border);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .toc-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .toc-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm) var(--space-md);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .toc-link {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      text-decoration: none;
+      color: var(--on-surface);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      padding: var(--space-xs) 0;
+      transition: color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      color: var(--secondary);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    /* Participants Roster & Interactive Highlight */
+    .section-header-block {
+      margin-bottom: var(--space-lg);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.35;
+      letter-spacing: var(--heading-tracking);
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .section-sub {
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .speaker-profile-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border-left: 4px solid var(--outline-variant);
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .speaker-profile-card[data-speaker="smith"] { border-left-color: var(--speaker-smith); }
+    .speaker-profile-card[data-speaker="arimori"] { border-left-color: var(--speaker-arimori); }
+    .speaker-profile-card[data-speaker="onizuka"] { border-left-color: var(--speaker-onizuka); }
+    .speaker-profile-card[data-speaker="suzuki"] { border-left-color: var(--speaker-suzuki); }
+    .speaker-profile-card[data-speaker="kiraku"] { border-left-color: var(--speaker-kiraku); }
+    .speaker-profile-card[data-speaker="yuki"] { border-left-color: var(--speaker-yuki); }
+
+    .speaker-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .speaker-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+    }
+    .speaker-role {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .speaker-bio {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* Filter toolbar */
+    .filter-toolbar {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .filter-toolbar-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .filter-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .filter-status {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .filter-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .btn-filter {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-filter:hover {
+      background: var(--surface-container);
+    }
+    .btn-filter[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Chapter Structure */
+    .chapter-section {
+      padding-top: var(--space-xl);
+    }
+    .chapter-hero-wrap {
+      container-type: inline-size;
+      margin-bottom: var(--space-lg);
+    }
+    .chapter-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    @container (min-width: 720px) {
+      .chapter-hero-grid {
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      }
+    }
+
+    .prompt-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 4px solid var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .prompt-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .prompt-text {
+      margin: 0;
+      font-weight: 500;
+      color: var(--on-surface);
+      line-height: 1.7;
+    }
+
+    .scene-figure {
+      margin: 0;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .scene-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+    }
+    .scene-caption {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--card-border);
+      background: var(--surface-container);
+    }
+
+    /* Dialogue Cards */
+    .dialogue-stack {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .quote-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border-left: 4px solid var(--outline-variant);
+      transition: opacity var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .quote-card[data-speaker="smith"] { border-left-color: var(--speaker-smith); }
+    .quote-card[data-speaker="arimori"] { border-left-color: var(--speaker-arimori); }
+    .quote-card[data-speaker="onizuka"] { border-left-color: var(--speaker-onizuka); }
+    .quote-card[data-speaker="suzuki"] { border-left-color: var(--speaker-suzuki); }
+    .quote-card[data-speaker="kiraku"] { border-left-color: var(--speaker-kiraku); }
+    .quote-card[data-speaker="yuki"] { border-left-color: var(--speaker-yuki); }
+
+    .quote-card.is-dimmed {
+      opacity: 0.38;
+    }
+    .quote-card.is-highlighted {
+      background: var(--surface-container-low);
+      box-shadow: 0 0 0 2px var(--primary-container);
+    }
+
+    .quote-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .quote-speaker-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .quote-speaker {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+    .quote-role {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .quote-tag {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--secondary);
+    }
+    .quote-body {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--on-surface);
+      line-height: 1.8;
+    }
+    .quote-body strong {
+      font-weight: 600;
+      color: var(--on-surface);
+      background: var(--arch-warm-light);
+      padding: 0 var(--space-xs);
+    }
+
+    /* Editorial synthesis aside */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .aside-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .aside-body {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--on-surface);
+      line-height: 1.75;
+    }
+
+    /* Shift / Stance Table */
+    .table-scroll {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    .stance-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    .stance-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+      white-space: nowrap;
+    }
+    .stance-table td {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+      line-height: 1.6;
+    }
+    .stance-table tr:last-child td {
+      border-bottom: 0;
+    }
+    .choice-chip {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      white-space: nowrap;
+    }
+    .choice-chip-effort {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+    .choice-chip-luck {
+      background: var(--arch-warm-light);
+      color: var(--tertiary);
+    }
+
+    /* Interactive Reader Reflection & Workbench */
+    .interactive-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+    }
+    .vote-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .vote-btn {
+      text-align: left;
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+      border: 1.5px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .vote-btn:hover {
+      background: var(--surface-container);
+    }
+    .vote-btn[aria-pressed="true"] {
+      border-color: var(--primary);
+      background: var(--surface-container);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .vote-btn-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+    .vote-btn-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+    .vote-feedback {
+      background: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      margin-top: var(--space-md);
+      display: none;
+    }
+    .vote-feedback.is-visible {
+      display: block;
+    }
+    .vote-feedback-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--secondary);
+    }
+
+    /* Domain Workbench */
+    .domain-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .domain-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+    .domain-info {
+      flex: 1 1 240px;
+    }
+    .domain-name {
+      font-weight: 700;
+      color: var(--on-surface);
+      display: block;
+    }
+    .domain-hint {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+    .domain-toggle-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .domain-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .domain-btn:hover {
+      background: var(--surface-container);
+    }
+    .domain-btn[aria-pressed="true"].mode-effort {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .domain-btn[aria-pressed="true"].mode-luck {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--tertiary);
+    }
+    .workbench-summary {
+      margin-top: var(--space-lg);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded);
+    }
+
+    /* Final Summary & Next Steps */
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .insight-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .insight-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      line-height: 1.45;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .insight-text {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.7;
+    }
+
+    .closing-question-card {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      margin-top: var(--space-lg);
+    }
+    .closing-question-quote {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
+      line-height: 1.55;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 var(--space-md) 0;
+    }
+
+    .colophon {
+      border-top: var(--card-border);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      line-height: 1.7;
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .interactive-panel,
+      .closing-question-card,
+      .quote-card,
+      .figure-card {
+        padding: var(--space-md);
+      }
+      .toc-nav {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD & PREMISE -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">特集座談会</span>
+          <span class="dossier-meta">思考実験ダイジェスト ・ 2026年12月</span>
+        </div>
+        <span class="dossier-meta">全4テーマ ／ 6名の対話記録</span>
+      </div>
+
+      <h1 class="hero-title">努力が100%報われる世界か、偶然の幸運もある今の人生か</h1>
+      <p class="hero-standfirst">
+        「頑張った分だけ確実に結果が出る」安心感と、計算を超えた「たまたまの救い」。6人の異なる立場から交わされた対話は、やがて「努力の保証」の裏に潜む残酷なパラドックスを浮かび上がらせていく。
+      </p>
+
+      <p class="prose-lead">
+        勉強や仕事、人間関係、日々の暮らしの中で、「これだけ努力したのに報われないのか」という悔しさは誰しもが一度は味わう痛みだ。もし一度だけ人生のルールを選び直せるとしたら、あなたはどちらの人生を選ぶだろうか。今回は経済学、トップスポーツ、格闘技、生活者の日常、伝統芸能、そして新生活を迎えたばかりの学生という異なる背景を持つ6名に集まってもらい、編集部を聞き手として4つの論点から本音で語り合ってもらった。
+      </p>
+
+      <div class="premise-grid" aria-label="思考実験の前提条件">
+        <div class="figure-card choice-card-a">
+          <span class="choice-badge choice-badge-a">選択肢 A</span>
+          <h2 class="card-title-serif">努力が100%報われる（偶然の幸運ゼロ）人生</h2>
+          <p class="speaker-bio">
+            費やした努力の量と質が100%裏切られずに結果へ直結する。タイミングの悪さで努力が水の泡になる絶望はないが、棚ぼた、ビギナーズラック、偶然の助けや奇跡は一生一切起きない。
+          </p>
+        </div>
+        <div class="figure-card choice-card-b">
+          <span class="choice-badge choice-badge-b">選択肢 B</span>
+          <h2 class="card-title-serif">努力が報われないこともあるが、偶然の幸運もある今の人生</h2>
+          <p class="speaker-bio">
+            どれだけ頑張っても結果が出ない理不尽を引き受ける代わりに、思いがけない人との出会い、ビギナーズラック、計算を超えた嬉しいハプニングや「運が良かった」と思える余白が残る。
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- TABLE OF CONTENTS -->
+    <nav class="toc-nav" aria-label="記事の構成">
+      <p class="toc-label">座談会の流れ</p>
+      <ol class="toc-list">
+        <li>
+          <a class="toc-link" href="#theme-1">
+            <span class="index-num">01</span>
+            <span>確実な積み上げか、計算外の奇跡か</span>
+          </a>
+        </li>
+        <li>
+          <a class="toc-link" href="#theme-2">
+            <span class="index-num">02</span>
+            <span>生存者バイアスか、完全自己責任の地獄か</span>
+          </a>
+        </li>
+        <li>
+          <a class="toc-link" href="#theme-3">
+            <span class="index-num">03</span>
+            <span>努力100%が招く「休めない消耗戦」</span>
+          </a>
+        </li>
+        <li>
+          <a class="toc-link" href="#theme-4">
+            <span class="index-num">04</span>
+            <span>最終選択と「努力・余白」の両輪</span>
+          </a>
+        </li>
+        <li>
+          <a class="toc-link" href="#summary">
+            <span class="index-num">05</span>
+            <span>議論の総括と、読者への問いかけ</span>
+          </a>
+        </li>
+      </ol>
+    </nav>
+
+    <!-- PARTICIPANTS & INTERACTIVE TRACE FILTER -->
+    <section aria-labelledby="participants-heading">
+      <div class="section-header-block">
+        <h2 class="section-title" id="participants-heading">座談会に参加した6名</h2>
+        <p class="section-sub">理論、勝負の現場、生活の実感、庶民の知恵、そして迷い多き若者の視点まで、立場も年齢も異なる6名が議論を交わした。</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="speaker-profile-card" data-speaker="smith">
+          <div class="speaker-head">
+            <span class="speaker-name">ジョン・スミス</span>
+            <span class="speaker-role">経済学者</span>
+          </div>
+          <p class="speaker-bio">マクロ経済学・行動経済学が専門。データと理論を重んじ、「努力に対するリターンとインセンティブ設計」の観点から構造を分析する。</p>
+        </article>
+
+        <article class="speaker-profile-card" data-speaker="arimori">
+          <div class="speaker-head">
+            <span class="speaker-name">有森 翔</span>
+            <span class="speaker-role">スポーツ解説者（元五輪金メダリスト）</span>
+          </div>
+          <p class="speaker-bio">世界の頂点を知る元トップアスリート。血の滲むような日々の鍛錬と、本番の一瞬を左右する風向きや重圧のリアルを語る。</p>
+        </article>
+
+        <article class="speaker-profile-card" data-speaker="onizuka">
+          <div class="speaker-head">
+            <span class="speaker-name">鬼塚 剛</span>
+            <span class="speaker-role">格闘技解説者（元王者）</span>
+          </div>
+          <p class="speaker-bio">数々の死闘をくぐり抜けてきた勝負師。机上の綺麗事ではなく、人間の心が折れる瞬間や逆転劇の本能をストレートに突きつける。</p>
+        </article>
+
+        <article class="speaker-profile-card" data-speaker="suzuki">
+          <div class="speaker-head">
+            <span class="speaker-name">鈴木 恵美</span>
+            <span class="speaker-role">旅番組が好きな主婦</span>
+          </div>
+          <p class="speaker-bio">完璧な計画よりも予期せぬ出会いやハプニングを愛する生活者。効率や損得では測れない日常の小さな幸運や人情の温かみを大切にする。</p>
+        </article>
+
+        <article class="speaker-profile-card" data-speaker="kiraku">
+          <div class="speaker-head">
+            <span class="speaker-name">扇亭 喜楽</span>
+            <span class="speaker-role">真打の落語家</span>
+          </div>
+          <p class="speaker-bio">寄席で修業を積んだ江戸前の噺家。堅苦しい正論を古典落語の与太郎や長屋の人情にたとえながら、人間の滑稽さと本音へ引き戻す。</p>
+        </article>
+
+        <article class="speaker-profile-card" data-speaker="yuki">
+          <div class="speaker-head">
+            <span class="speaker-name">ユウキ</span>
+            <span class="speaker-role">大学1年生（一人暮らしビギナー）</span>
+          </div>
+          <p class="speaker-bio">この春から静岡を離れて大学生活を始めた19歳。失敗への不安を抱えながら、「普通の人間が一番折れずに生きられるのはどちらか」を素直に問いかける。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="filter-toolbar" aria-label="発言者の絞り込みハイライト">
+      <div class="filter-toolbar-header">
+        <span class="filter-label">読み方ガイド：特定の発言者の軌跡をハイライトする</span>
+        <span class="filter-status" id="filter-status">現在：全員の発言を均等に表示中</span>
+      </div>
+      <div class="filter-btn-row" role="group" aria-label="発言者フィルター">
+        <button type="button" class="btn-filter" data-filter="all" aria-pressed="true" onclick="highlightSpeaker('all', this)">全員を表示</button>
+        <button type="button" class="btn-filter" data-filter="smith" aria-pressed="false" onclick="highlightSpeaker('smith', this)">ジョン・スミス</button>
+        <button type="button" class="btn-filter" data-filter="arimori" aria-pressed="false" onclick="highlightSpeaker('arimori', this)">有森 翔</button>
+        <button type="button" class="btn-filter" data-filter="onizuka" aria-pressed="false" onclick="highlightSpeaker('onizuka', this)">鬼塚 剛</button>
+        <button type="button" class="btn-filter" data-filter="suzuki" aria-pressed="false" onclick="highlightSpeaker('suzuki', this)">鈴木 恵美</button>
+        <button type="button" class="btn-filter" data-filter="kiraku" aria-pressed="false" onclick="highlightSpeaker('kiraku', this)">扇亭 喜楽</button>
+        <button type="button" class="btn-filter" data-filter="yuki" aria-pressed="false" onclick="highlightSpeaker('yuki', this)">ユウキ</button>
+      </div>
+    </section>
+
+    <!-- THEME 01 -->
+    <section class="chapter-section" id="theme-1" aria-labelledby="theme-1-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">THEME 01</span>
+          <span class="dossier-meta">第一の論点：努力と運の役割</span>
+        </div>
+      </div>
+
+      <div class="chapter-hero-wrap">
+        <div class="chapter-hero-grid">
+          <div>
+            <h2 class="section-title" id="theme-1-heading">確実な積み上げか、計算外の奇跡か —— 「努力」と「運」が人生に果たす役割</h2>
+            <div class="prompt-box">
+              <span class="prompt-kicker">編集部からの問いかけ</span>
+              <p class="prompt-text">
+                まず原点から伺います。私たちの人生において、「努力」と「運（偶然の幸運）」はそれぞれどのような役割を果たしているのでしょうか。努力が100%報われる安心感を取るか、それとも偶然の幸運が残る今の人生を取るか。最初の率直なお考えをお聞かせください。
+              </p>
+            </div>
+          </div>
+
+          <figure class="scene-figure">
+            <svg class="scene-svg" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="640" height="360" fill="var(--arch-sky)"/>
+              <!-- Morning sun diagonal light -->
+              <polygon points="0,0 260,0 120,360 0,360" fill="var(--arch-warm-light)" opacity="0.55"/>
+              <!-- Distant concrete stadium stand -->
+              <rect x="0" y="135" width="640" height="55" fill="var(--arch-concrete)"/>
+              <line x1="0" y1="152" x2="640" y2="152" stroke="var(--arch-concrete-dark)" stroke-width="2"/>
+              <line x1="0" y1="169" x2="640" y2="169" stroke="var(--arch-concrete-dark)" stroke-width="2"/>
+              <!-- Reddish clay track converging lanes -->
+              <rect x="0" y="190" width="640" height="170" fill="var(--arch-track)"/>
+              <!-- Crisp white parallel perspective lanes -->
+              <line x1="80" y1="360" x2="275" y2="190" stroke="var(--surface-container-low)" stroke-width="3"/>
+              <line x1="190" y1="360" x2="305" y2="190" stroke="var(--surface-container-low)" stroke-width="3"/>
+              <line x1="320" y1="360" x2="335" y2="190" stroke="var(--surface-container-low)" stroke-width="3"/>
+              <line x1="450" y1="360" x2="365" y2="190" stroke="var(--surface-container-low)" stroke-width="3"/>
+              <line x1="560" y1="360" x2="395" y2="190" stroke="var(--surface-container-low)" stroke-width="3"/>
+              <!-- Sharp architectural shadow across track -->
+              <polygon points="460,190 640,190 640,360 360,360" fill="var(--on-surface)" opacity="0.16"/>
+            </svg>
+            <figcaption class="scene-caption">情景イメージ 01：早朝の競技場と真っ直ぐに伸びるレーン（確実な積み上げ）</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="dialogue-stack">
+        <article class="quote-card" data-speaker="smith">
+          <div class="quote-meta">
+            <div class="quote-speaker-wrap">
+              <span class="quote-speaker">ジョン・スミス</span>
+              <span class="quote-role">経済学者</span>
+            </div>
+            <span class="quote-tag">期待値の安定と合理性</span>
+          </div>
+          <p class="quote-body">
+            まずは感情論を排して構造を分解しましょう。数字は嘘をつきません。人間の行動を決めるのは、要するにインセンティブの問題なのです。今の現実世界では、どれほど努力を投資しても、外部要因や運というノイズによってリターンがゼロになるリスクが常に存在します。この不確実性こそが、人々の挑戦意欲を削ぐ最大のコストです。もし「努力した分だけ必ず100%報われる」という確実なリターンが保証されるなら、投資対効果は劇的に安定します。<strong>棚ぼたやビギナーズラックのような再現性のない上振れを捨ててでも、期待値が確実に積み上がる前者を選ぶのが、経済学的には圧倒的に合理的</strong>ですよ。
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="arimori">
+          <div class="quote-meta">
+            <div class="quote-speaker-wrap">
+              <span class="quote-speaker">有森 翔</span>
+              <span class="quote-role">スポーツ解説者</span>
+            </div>
+            <span class="quote-tag">努力の裏切り vs 限界を超える奇跡</span>
+          </div>
+          <p class="quote-body">
+            ええ、スミス先生の指摘は、勝負の世界に身を置いてきた私にも痛いほど分かります。トップレベルの現場では、4年間すべてを犠牲にして仕上げた選手が、当日の風向きやコンマ数秒の偶然で涙を呑む光景を何度も見てきました。もし「やった練習量と質が100%結果に反映される」のであれば、あれほど救われることはありません。実力者が正当に評価され、努力の裏切りによる絶望が消えるわけですからね。ただ、一つだけ引っかかるのは、<strong>競技の面白さや人間の限界を超える爆発力というのは、時として「計算外の奇跡」を信じる気持ちから生まれることもある</strong>、という点です。そこが完全にゼロになった世界がどうなるかは、慎重に見極めたいですね。
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="onizuka">
+          <div class="quote-meta">
+            <div class="quote-speaker-wrap">
+              <span class="quote-speaker">鬼塚 剛</span>
+              <span class="quote-role">格闘技解説者</span>
+            </div>
+            <span class="quote-tag">番狂わせが消えた予定調和</span>
+          </div>
+          <p class="quote-body">
+            おいおい、スミス先生も有森さんも、ちょっと綺麗事すぎねえか？ 努力が100%報われる世界だって？ そりゃ一見フェアに見えるが、要するに「ラッキーパンチ」も「番狂わせ」も一生起きねえってことだろ。格闘技でも人生でもな、格上の化け物にボコボコにされながら、万に一つの偶然や奇跡を信じて前に出るから面白いんだよ！ <strong>最初から「かけた時間と努力の量」で100%勝敗が決まるなら、リングに上がる前に電卓叩いて勝敗決めときゃいいじゃねえか。</strong>そんな予定調和の世界で、誰がリスク背負って前に出るんだよ。俺からすりゃ、運ゼロの世界なんて死んだ試合と一緒だな。
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="suzuki">
+          <div class="quote-meta">
+            <div class="quote-speaker-wrap">
+              <span class="quote-speaker">鈴木 恵美</span>
+              <span class="quote-role">旅番組が好きな主婦</span>
+            </div>
+            <span class="quote-tag">日常を潤す小さなラッキー</span>
+          </div>
+          <p class="quote-body">
+            鬼塚さんの仰る「計算外の面白さ」、日常の暮らしでも本当によく分かります！ 私、旅行が大好きなんですけど、ガイドブック通りに完璧に準備した旅よりも、道に迷ってたまたま入った食堂のおばちゃんに親切にしてもらったり、雨予報だったのに急に晴れて虹が見えたりする「ちょっとしたラッキー」が一番心に残るんですよね。<strong>努力した分だけきっちり結果が返ってくる世界って、なんだか毎日テストの点数を付けられているみたいで、息が詰まりそうじゃないですか？</strong> もちろん努力が報われなくて悔しい日もありますけど、予想外の嬉しいハプニングがあるからこそ、明日もちょっと楽しみになると思うんです。
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="kiraku">
+          <div class="quote-meta">
+            <div class="quote-speaker-wrap">
+              <span class="quote-speaker">扇亭 喜楽</span>
+              <span class="quote-role">真打の落語家</span>
+            </div>
+            <span class="quote-tag">人間の愛嬌と「遊び」の余白</span>
+          </div>
+          <p class="quote-body">
+            おやおや、経済学のご高説から格闘技のリングまで、ずいぶんと勇ましい話が並びましたね。でもね、スミス先生、そんな「努力した分だけきっちり100%お釣りが返ってくる世界」なんて、ちっと野暮じゃありませんか？ 古典落語に出てくる長屋の与太郎なんてのはね、ろくに努力もしねえのに、たまたま拾った福やご隠居の気まぐれでうまい酒にありつくから愛嬌があるんでさぁ。人間ってやつはそんなに立派にできちゃいませんよ。<strong>棚ぼたもビギナーズラックも一切なしで、毎日コツコツ稼いだ分しか手に入らないんじゃ、人生の「遊び」も「笑い」も干上がっちまう。</strong>あっしは、ちょっとくらい理不尽でも運が転がり込む今の世の方が、人間らしくて好きでさぁ。
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="yuki">
+          <div class="quote-meta">
+            <div class="quote-speaker-wrap">
+              <span class="quote-speaker">ユウキ</span>
+              <span class="quote-role">大学1年生</span>
+            </div>
+            <span class="quote-tag">頑張れない時期への切実な問い</span>
+          </div>
+          <p class="quote-body">
+            あの、すみません……皆さんの話を聞いていて、正直すごく迷ってしまいました。私、春から一人暮らしを始めたばかりで、アルバイトでも大学の課題でも失敗するのがすごく怖いんです。だから最初は、スミス先生の仰るみたいに「頑張った分だけ絶対報われる」なら、こんなに安心なことはないって思いました。でも、鬼塚さんや鈴木さんの話を聞いて、ふと怖くなったんです。<strong>もし「運がゼロ」の世界で、自分がどうしても頑張れないとき……たとえば体調を崩したり、心が弱って動けなくなったりしたときって、誰かとの偶然の出会いやラッキーな助けも一切起きないってことでしょうか……？</strong> それって、私みたいな自信のない人間には、かえって厳しすぎませんか……？
+          </p>
+        </article>
+      </div>
+
+      <aside class="aside-box">
+        <span class="aside-kicker">編集部メモ：この論点で見えた構図</span>
+        <h3 class="aside-title">「設計の安心感」と「救済の不在」という二つの顔</h3>
+        <p class="aside-body">
+          序盤では「投資対効果と予測可能性（スミス氏・有森氏）」対「番狂わせや日常の潤い・愛嬌（鬼塚氏・鈴木氏・喜楽氏）」という対立軸がくっきりと浮かび上がった。しかし、議論を大きく動かしたのはユウキさんの素朴な問いかけだった。「努力が100%報われる世界」とは裏を返せば、「努力できない状態に陥ったとき、偶然の助けも一切起きない世界」ではないか。次のテーマでは、この双方の「痛点」をさらに正面からぶつけ合っていく。
+        </p>
+      </aside>
+    </section>
+
+    <!-- THEME 02 -->
+    <section class="chapter-section" id="theme-2" aria-labelledby="theme-2-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">THEME 02</span>
+          <span class="dossier-meta">第二の論点：公平性の逆説と心の逃げ道</span>
+        </div>
+      </div>
+
+      <div class="chapter-hero-wrap">
+        <div class="chapter-hero-grid">
+          <div>
+            <h2 class="section-title" id="theme-2-heading">それは「生存者バイアス」か、「完全自己責任の地獄」か</h2>
+            <div class="prompt-box">
+              <span class="prompt-kicker">編集部からの問いかけ</span>
+              <p class="prompt-text">
+                先ほどユウキさんから「自分が頑張れないときに偶然の助けがないのは怖い」という問いが出ました。一方で、「運がある今の人生」を肯定できるのは、たまたまこれまでの人生で運に恵まれてきた側の余裕（生存者バイアス）ではないか、という見方もあります。両陣営の主張が抱える「もっとも厳しい側面」について、互いに斬り込んでみてください。
+              </p>
+            </div>
+          </div>
+
+          <figure class="scene-figure">
+            <svg class="scene-svg" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="640" height="360" fill="var(--arch-sky)"/>
+              <!-- Monolithic concrete stairs with uniform shadows (no upset) -->
+              <polygon points="0,360 0,90 640,90 640,360" fill="var(--arch-concrete)"/>
+              <!-- Repeating stair treads and sharp cast shadows -->
+              <rect x="40" y="110" width="560" height="22" fill="var(--surface-container-low)"/>
+              <rect x="40" y="132" width="560" height="14" fill="var(--arch-concrete-dark)"/>
+              <rect x="40" y="146" width="560" height="22" fill="var(--surface-container-low)"/>
+              <rect x="40" y="168" width="560" height="14" fill="var(--arch-concrete-dark)"/>
+              <rect x="40" y="182" width="560" height="22" fill="var(--surface-container-low)"/>
+              <rect x="40" y="204" width="560" height="14" fill="var(--arch-concrete-dark)"/>
+              <rect x="40" y="218" width="560" height="22" fill="var(--surface-container-low)"/>
+              <rect x="40" y="240" width="560" height="14" fill="var(--arch-concrete-dark)"/>
+              <rect x="40" y="254" width="560" height="22" fill="var(--surface-container-low)"/>
+              <rect x="40" y="276" width="560" height="14" fill="var(--arch-concrete-dark)"/>
+              <rect x="40" y="290" width="560" height="22" fill="var(--surface-container-low)"/>
+              <rect x="40" y="312" width="560" height="14" fill="var(--arch-concrete-dark)"/>
+              <!-- Uniform diagonal geometric shadow block -->
+              <polygon points="360,90 640,90 640,360 220,360" fill="var(--on-surface)" opacity="0.14"/>
+            </svg>
+            <figcaption class="scene-caption">情景イメージ 02：均等な影を落とす直線階段（番狂わせのない序列）</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="dialogue-stack">
+        <article class="quote-card" data-speaker="smith">
+          <div class="quote-meta">
+            <div class="quote-speaker-wrap">
+              <span class="quote-speaker">ジョン・スミス</span>
+              <span class="quote-role">経済学者</span>
+            </div>
+            <span class="quote-tag">生存者バイアスへの批判</span>
+          </div>
+          <p class="quote-body">
+            鈴木さん、喜楽さん、あえて手厳しく指摘させていただきます。お二人が「偶然の出会いが素敵だ」「棚ぼたが人間らしい」と語れるのは、これまでの人生で致命的な不運に見舞われていない、典型的な生存者バイアスですよ。現実の市場や社会を見てください。どれほど真面目に働いても、不況や運の悪さで職を失い、報われない努力に心を折られる人が山ほどいるのです。<strong>恵まれないスタートラインから自分の力で這い上がりたい人にとって、最大の味方は「不確実な奇跡」ではなく「努力すれば確実に100%リターンが返ってくるルール」です。</strong>気まぐれな運をロマンチックに語るのは、余裕のある者の贅沢ではありませんか？
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="onizuka">
+          <div class="quote-meta">
+            <div class="quote-speaker-wrap">
+              <span class="quote-speaker">鬼塚 剛</span>
+              <span class="quote-role">格闘技解説者</span>
+            </div>
+            <span class="quote-tag">運という心理的クッション</span>
+          </div>
+          <p class="quote-body">
+            はっ、スミス先生、今のカウンターは鋭いが、人間のメンタルの脆さを甘く見すぎだな！ いいか、努力が100%報われる代わりに運がゼロの世界をちゃんと想像してみろよ。そこで結果が出なかった奴、試験に落ちた奴、試合に負けた奴は、誰一人として「今日は運が悪かった」「タイミングが合わなかった」と言い訳できねえんだぞ？ <strong>結果が100%お前の努力の通信簿になるんだ。そんな逃げ道ゼロのリングで一回でも挫折してみろ。完全に心が折れて、二度と立ち上がれねえよ。</strong>綺麗事抜きで言うがな、人間がもう一回這い上がるために、「運」っていうクッションは絶対に必要なんだよ！
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="arimori">
+          <div class="quote-meta">
+            <div class="quote-speaker-wrap">
+              <span class="quote-speaker">有森 翔</span>
+              <span class="quote-role">スポーツ解説者</span>
+            </div>
+            <span class="quote-tag">未来を制御できる納得感</span>
+          </div>
+          <p class="quote-body">
+            鬼塚さんの言う「言い訳というクッション」の役割は、確かに否定できません。ですが、逆の視点も見てください。トップレベルの世界で、何年も自分のすべてを注ぎ込み、家族との時間も削って挑んだ本番で、たった一度のアクシデントや不運な判定ですべてが水の泡になる残酷さを知っていますか？ 「運が悪かったね」と慰められても、失った時間は二度と戻ってこないんです。<strong>その理不尽さに比べれば、鬼塚さんの言う「完全実力主義の厳しさ」の方が、少なくとも納得感がある。</strong>自分の手で未来をコントロールできるという確信こそが、挑戦者を支える一番強い盾になるはずですよ。
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="kiraku">
+          <div class="quote-meta">
+            <div class="quote-speaker-wrap">
+              <span class="quote-speaker">扇亭 喜楽</span>
+              <span class="quote-role">真打の落語家</span>
+            </div>
+            <span class="quote-tag">「おかげさま」が消える分断</span>
+          </div>
+          <p class="quote-body">
+            おやおや、スミス先生と有森さんに鬼塚さん、皆さん目が据わってきましたねえ。ちっとお茶でも飲んで聞いておくんなさい。あっしが一番ゾッとするのはね、勝った奴の顔つきでさぁ。今の世の中なら、大出世した旦那でも「いやあ、たまたま運が良かっただけで」と頭を下げられるから、周りの長屋の連中も「まあ、縁があったんだな」と祝ってやれる。ところが運がゼロで「全部100%自分の努力の成果」になったらどうなりますかい？ <strong>勝った奴は「俺が偉いから勝った」と鼻を高くし、負けた奴は「お前は怠けただけ」と見下される。そりゃあ、人間関係がギスギスして、とても住めたもんじゃありませんでさぁ！</strong>
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="suzuki">
+          <div class="quote-meta">
+            <div class="quote-speaker-wrap">
+              <span class="quote-speaker">鈴木 恵美</span>
+              <span class="quote-role">旅番組が好きな主婦</span>
+            </div>
+            <span class="quote-tag">他者の優しさとご縁の喪失</span>
+          </div>
+          <p class="quote-body">
+            喜楽さんの仰ること、すごくハッとしました！ 確かにスミス先生に「余裕のある者の贅沢」と言われて、ドキッとしたのも事実です。私も不運で苦しんでいる方のことを軽く見たいわけじゃありません。でも、<strong>もし世の中から「たまたま」や「ご縁」という偶然の幸運が全部消えてしまったら、困っているときに誰かがふっと手を差し伸べてくれるような出来事まで、「努力の対価じゃないから起きない」ことになりませんか？</strong> 私が今の人生を捨てきれないのは、派手な大成功を夢見ているからじゃなくて、計算外の人との出会いや「おかげさま」って言い合える温かさが、毎日の心の支えになっているからなんです。
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="yuki">
+          <div class="quote-meta">
+            <div class="quote-speaker-wrap">
+              <span class="quote-speaker">ユウキ</span>
+              <span class="quote-role">大学1年生</span>
+            </div>
+            <span class="quote-tag">普通の人間が折れない条件</span>
+          </div>
+          <p class="quote-body">
+            あの、すみません……今のやり取りを聞いていて、頭がいっぱいになってしまいました。有森さんが仰る「頑張って報われない理不尽」も本当に辛いと思いますし、スミス先生の「努力で這い上がれる安心感」にも強く惹かれます。でも、鬼塚さんと喜楽さんの話を聞いて、<strong>「運がない世界では、うまくいかない全部が自分のせいになって、周りからもそう見られる」と考えたら、急に息が苦しくなりました……。</strong>私みたいに要領が悪くて、すぐ不安になる普通の人間って、結局どちらの世界の方が心が折れずに生きていけるんでしょうか……？
+          </p>
+        </article>
+      </div>
+
+      <aside class="aside-box">
+        <span class="aside-kicker">編集部メモ：この論点で見えた構造</span>
+        <h3 class="aside-title">「運」が果たしていた3つの社会的機能</h3>
+        <p class="aside-body">
+          議論は単なる個人の損得計算を超え、社会のあり方へと踏み込んだ。ここで見えてきたのは、運（偶然性）が単なるギャンブルではなく、<strong>①敗者が心を守る免罪符（クッション）</strong>、<strong>②勝者が謙虚さを保つ潤滑油（「おかげさま」）</strong>、<strong>③努力できない状態からのセーフティネット（予期せぬ縁や助け）</strong>という3つの機能を果たしているという点だ。では逆に、「努力100%」のルールは、努力を続ける人自身を本当に幸せにするのだろうか？
+        </p>
+      </aside>
+    </section>
+
+    <!-- THEME 03 -->
+    <section class="chapter-section" id="theme-3" aria-labelledby="theme-3-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">THEME 03</span>
+          <span class="dossier-meta">第三の論点：隠れた落とし穴の深掘り</span>
+        </div>
+      </div>
+
+      <div class="chapter-hero-wrap">
+        <div class="chapter-hero-grid">
+          <div>
+            <h2 class="section-title" id="theme-3-heading">努力が100%報われる世界は、本当に「努力する人」を幸せにするのか</h2>
+            <div class="prompt-box">
+              <span class="prompt-kicker">編集部からの問いかけ</span>
+              <p class="prompt-text">
+                これまでの議論を受けて、もう一段深く掘り下げてみたいと思います。「努力した分だけ確実に結果が出る」世界は、挑戦者を守るはずのルールに見えますが、実際のところ「休めない無限のプレッシャー」を生むことはないのでしょうか。また、そもそも「努力できること自体」は本人の力だけで成り立つものなのでしょうか。
+              </p>
+            </div>
+          </div>
+
+          <figure class="scene-figure">
+            <svg class="scene-svg" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Overcast flat light long slope -->
+              <rect width="640" height="360" fill="var(--surface-container)"/>
+              <rect x="0" y="0" width="640" height="150" fill="var(--arch-concrete-dark)" opacity="0.45"/>
+              <!-- Long uninterrupted concrete ramp ascending right -->
+              <polygon points="0,330 640,120 640,360 0,360" fill="var(--arch-concrete)"/>
+              <line x1="0" y1="330" x2="640" y2="120" stroke="var(--outline-variant)" stroke-width="3"/>
+              <!-- Guardrail uprights along the endless slope -->
+              <line x1="80" y1="304" x2="80" y2="254" stroke="var(--on-surface-variant)" stroke-width="3"/>
+              <line x1="180" y1="271" x2="180" y2="221" stroke="var(--on-surface-variant)" stroke-width="3"/>
+              <line x1="280" y1="238" x2="280" y2="188" stroke="var(--on-surface-variant)" stroke-width="3"/>
+              <line x1="380" y1="205" x2="380" y2="155" stroke="var(--on-surface-variant)" stroke-width="3"/>
+              <line x1="480" y1="172" x2="480" y2="122" stroke="var(--on-surface-variant)" stroke-width="3"/>
+              <line x1="580" y1="140" x2="580" y2="90" stroke="var(--on-surface-variant)" stroke-width="3"/>
+              <line x1="0" y1="280" x2="640" y2="70" stroke="var(--on-surface-variant)" stroke-width="3"/>
+            </svg>
+            <figcaption class="scene-caption">情景イメージ 03：曇天の終わりなき長いスロープ（休めない消耗戦）</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="dialogue-stack">
+        <article class="quote-card" data-speaker="arimori">
+          <div class="quote-meta">
+            <div class="quote-speaker-wrap">
+              <span class="quote-speaker">有森 翔</span>
+              <span class="quote-role">スポーツ解説者</span>
+            </div>
+            <span class="quote-tag">ブレーキを踏めない消耗戦</span>
+          </div>
+          <p class="quote-body">
+            先ほどのユウキさんの問いと、鬼塚さんの指摘を聞いて、私自身の中で大きな気づきがありました。トップレベルの競技経験から冷静に分析すると、もし「努力した分だけ100%結果に直結する」ルールになったら、実は一番苦しむのは真面目に努力する人自身かもしれません。なぜなら、<strong>「休めばその分だけ確実に結果が落ちる」「昨日より1時間多く練習すれば確実に上に行ける」と分かっている世界では、人間は自分でブレーキを踏めなくなるからです。</strong>運という不確実さがない代わりに、終わりなき消耗戦と「まだ努力が足りない」という無限のプレッシャーに晒され続ける危険があるんですね。
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="onizuka">
+          <div class="quote-meta">
+            <div class="quote-speaker-wrap">
+              <span class="quote-speaker">鬼塚 剛</span>
+              <span class="quote-role">格闘技解説者</span>
+            </div>
+            <span class="quote-tag">降りられないリングの非情さ</span>
+          </div>
+          <p class="quote-body">
+            おっ、有森さん、そこを言い切ったか！ まさにそれが俺の言いたかった急所だな！ 努力が100%結果に変わる世界ってのは、言い換えりゃ「体力が尽きるまでリングから降りられねえ消耗戦」なんだよ。普通の世界なら、「今日はもう十分やった、あとは運を天に任せよう」って腹を括って休める。だが運がゼロの世界じゃ、寝る間を惜しんで殴り続けた奴が勝つ。しかも、<strong>怪我や病気でちょっと足が止まった瞬間に、偶然のラッキーで逆転する目もゼロだ。そんなもん、強い奴がもっと強くなって、一度ダメージを負った奴は永遠に這い上がれない一番非情なルール</strong>じゃねえか。
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="smith">
+          <div class="quote-meta">
+            <div class="quote-speaker-wrap">
+              <span class="quote-speaker">ジョン・スミス</span>
+              <span class="quote-role">経済学者</span>
+            </div>
+            <span class="quote-tag">競争ではなく「生活の最低ライン」</span>
+          </div>
+          <p class="quote-body">
+            なるほど、有森さんと鬼塚さんの指摘は行動経済学の観点からも極めて重要です。確実なリターンが保証されることで、かえって過剰投資——つまり「休めない競争」という囚人のジレンマに陥るリスクですね。また、喜楽さんの言う「『運が良かった』という謙遜が社会的摩擦を減らす」という機能も、確かに見落とせません。しかし、それでもなお私が「努力100%」の価値を完全に捨てないのは、<strong>競争に勝つためではなく「自分の生活の最低ラインを確実に守るため」</strong>です。誰かと競うのではなく、「これだけ学べば確実にこの技術が身につく」という絶対評価の安心感は、特に不安の強い人にとっては大きな支えになるはずですよ。
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="kiraku">
+          <div class="quote-meta">
+            <div class="quote-speaker-wrap">
+              <span class="quote-speaker">扇亭 喜楽</span>
+              <span class="quote-role">真打の落語家</span>
+            </div>
+            <span class="quote-tag">努力できること自体が「運」</span>
+          </div>
+          <p class="quote-body">
+            はっはっは、スミス先生も少し肩の力が抜けてきましたねえ。でもね、もう一つだけ、あっしがどうしても言っておきたいことがあるんでさぁ。そもそも「努力した分だけ報われる」って言いますけど、<strong>朝ちゃんと起きて、丈夫な体で机に向かったり仕事に打ち込めたりすること自体、実はとんでもない「運」じゃありませんかい？</strong> 丈夫な体に生まれたのも、優しい親や師匠に出会えたのも、みんな本人の努力の前に転がり込んできた「棚ぼた」みたいなもんでさぁ。だからね、運をゼロにしちまうと、努力できる人間とできねえ人間の差が、余計に残酷に見えちまうんじゃないかと、あっしは思うんでさぁ。
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="suzuki">
+          <div class="quote-meta">
+            <div class="quote-speaker-wrap">
+              <span class="quote-speaker">鈴木 恵美</span>
+              <span class="quote-role">旅番組が好きな主婦</span>
+            </div>
+            <span class="quote-tag">空回りの日を支える小さな偶然</span>
+          </div>
+          <p class="quote-body">
+            喜楽さんの「元気に努力できること自体が運」という言葉、胸にじんわり響きました。本当にそうですよね。私だって毎日元気いっぱい頑張れるわけじゃなくて、家事も仕事もなんだか空回りして、もう今日はダメだって落ち込む日もあります。そういう日に、たまたまスーパーで仲良しの店員さんに「お疲れさま」って笑いかけてもらえたり、テレビをつけた瞬間に素敵な旅の景色が映ったりする「小さな偶然」があるから、「まあ、明日はまたぼちぼちやろうかな」って思えるんですよね。<strong>ユウキさんも、ずっと全力で走り続けなくて大丈夫なんだって思える余白が、人生には必要なんじゃないでしょうか。</strong>
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="yuki">
+          <div class="quote-meta">
+            <div class="quote-speaker-wrap">
+              <span class="quote-speaker">ユウキ</span>
+              <span class="quote-role">大学1年生</span>
+            </div>
+            <span class="quote-tag">怖さの正体への気づき</span>
+          </div>
+          <p class="quote-body">
+            あの……皆さんのお話を聞いていて、自分が何に怖がっていたのか、少しだけ分かった気がします。私、最初は「失敗したくないから、努力が100%報われる方が安心だ」と思っていたんですけど、有森さんの「休めなくなる」っていう言葉と、喜楽さんの「努力できること自体が運」っていう言葉を聞いて、ハッとしました。<strong>私が本当に怖かったのは、「頑張っても報われないこと」だけじゃなくて、「頑張れなくなった自分を許せなくなること」だったのかもしれません……。</strong>スミス先生が仰るみたいに、コツコツやれば身につく安心感もすごく魅力的ですけど、運という余白がゼロになるのは、やっぱりちょっと苦しそうですね……。
+          </p>
+        </article>
+      </div>
+
+      <aside class="aside-box">
+        <span class="aside-kicker">編集部メモ：核心の深化</span>
+        <h3 class="aside-title">「競い合う世界」と「土台を築く世界」の切り分け</h3>
+        <p class="aside-body">
+          有森氏が気づいた「自分でブレーキを踏めなくなる消耗戦」、そして喜楽氏が突いた「努力できる心身や環境自体がすでに運ではないか」という問いによって、議論の解像度は一段と深まった。一方、スミス氏が示した「他者との競争ではなく、生活の最低ラインを守る絶対評価における努力の確実性」という視点も重みを持つ。光と影が出揃ったいま、最後に6人それぞれの最終選択を聞いてみよう。
+        </p>
+      </aside>
+    </section>
+
+    <!-- THEME 04 -->
+    <section class="chapter-section" id="theme-4" aria-labelledby="theme-4-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">THEME 04</span>
+          <span class="dossier-meta">第四の論点：最終選択と人生の歩き方</span>
+        </div>
+      </div>
+
+      <div class="chapter-hero-wrap">
+        <div class="chapter-hero-grid">
+          <div>
+            <h2 class="section-title" id="theme-4-heading">最終選択と、明日からの歩き方 —— 「努力」と「運」をどう両立させるか</h2>
+            <div class="prompt-box">
+              <span class="prompt-kicker">編集部からの問いかけ</span>
+              <p class="prompt-text">
+                ここまでの議論で、双方の魅力と厳しさがすべて出揃いました。改めて伺います。今の時点でのあなたの最終選択は選択肢A（努力100%・運ゼロ）と選択肢B（偶然の幸運もある今の人生）のどちらでしょうか。そして、日々の暮らしの中で「努力」と「運」とどう付き合っていけばよいか、お考えをお聞かせください。
+              </p>
+            </div>
+          </div>
+
+          <figure class="scene-figure">
+            <svg class="scene-svg" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Dusk alley corner with warm diagonal sunlight -->
+              <rect width="640" height="360" fill="var(--secondary)"/>
+              <!-- Left wall in deep dusk shadow -->
+              <polygon points="0,0 240,60 240,280 0,360" fill="var(--on-surface)" opacity="0.55"/>
+              <!-- Right wall catching warm amber light -->
+              <polygon points="640,0 410,50 410,270 640,360" fill="var(--arch-concrete)"/>
+              <!-- Alley floor -->
+              <polygon points="0,360 240,280 410,270 640,360" fill="var(--arch-concrete-dark)"/>
+              <!-- Warm golden light shaft cutting diagonally from the corner -->
+              <polygon points="240,60 410,50 410,270 240,280" fill="var(--arch-warm-light)"/>
+              <polygon points="240,280 410,270 540,360 120,360" fill="var(--primary-container)" opacity="0.45"/>
+              <!-- Distant sunlit doorway arch -->
+              <rect x="295" y="130" width="60" height="144" fill="var(--surface-container-low)"/>
+            </svg>
+            <figcaption class="scene-caption">情景イメージ 04：夕暮れの路地角に差し込む斜光（運というクッション）</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="dialogue-stack">
+        <article class="quote-card" data-speaker="smith">
+          <div class="quote-meta">
+            <div class="quote-speaker-wrap">
+              <span class="quote-speaker">ジョン・スミス</span>
+              <span class="quote-role">経済学者</span>
+            </div>
+            <span class="quote-tag">選択 A：条件付きの努力100%</span>
+          </div>
+          <p class="quote-body">
+            ここまでの議論を通じて、私の視点も大きくアップデートされました。純粋な投資効率と、誰もが自分の手で生活の土台を築ける安心感を重視する立場から、私自身の最終選択はやはり「努力が100%報われる人生」に一票を投じます。ただし、<strong>それは他者との際限ない競争のためではなく、「必要な分だけ努力し、確実に生活の安心を得たうえで、自ら意識して休む」というルールを自分に課すことが条件</strong>です。一方で、人間が再起するための心理的クッションや社会的な潤滑油として「運」が果たす機能については、行動経済学の重要な知見として深く敬意を表します。
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="arimori">
+          <div class="quote-meta">
+            <div class="quote-speaker-wrap">
+              <span class="quote-speaker">有森 翔</span>
+              <span class="quote-role">スポーツ解説者</span>
+            </div>
+            <span class="quote-tag">選択 B：人事を尽くして天命を待つ</span>
+          </div>
+          <p class="quote-body">
+            ええ、スミス先生の条件付きの選択は実に理にかなっていますね。私自身は、悩み抜いた末に「努力が報われないこともあるが、予想外の幸運や奇跡もある今の人生」を選びます。報われない悔しさは本当に辛いものですが、だからこそ人は「人事を尽くして天命を待つ」という境地に辿り着ける。<strong>自分のコントロールできる範囲で最大限の努力を積み上げ、そこから先は運や巡り合わせに委ねて受け入れる。この「自分で頑張る領域」と「手放す領域」の境界線があるからこそ、人は燃え尽きずに長く挑戦し続けられる</strong>のだと思います。
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="onizuka">
+          <div class="quote-meta">
+            <div class="quote-speaker-wrap">
+              <span class="quote-speaker">鬼塚 剛</span>
+              <span class="quote-role">格闘技解説者</span>
+            </div>
+            <span class="quote-tag">選択 B：波乱ごと笑い飛ばす気迫</span>
+          </div>
+          <p class="quote-body">
+            俺の答えは最初から一択、「運も奇跡もある今の人生」だな！ 努力が裏切られる理不尽な世界なんてクソ喰らえだと思う日もあるさ。だがな、だからこそ「くそっ、次は絶対に運ごとねじ伏せてやる」って気迫も湧くし、万に一つのラッキーパンチを掴んだ瞬間に腹の底から震えるんだよ。<strong>スミス先生みてえに自分で土台を固める努力をサボらねえのは大前提だ。その上で、計算外の波乱や番狂わせごと笑い飛ばして前に出る。</strong>そっちの方が、俺にとっちゃ何倍も生きがいのあるリングだな！
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="suzuki">
+          <div class="quote-meta">
+            <div class="quote-speaker-wrap">
+              <span class="quote-speaker">鈴木 恵美</span>
+              <span class="quote-role">旅番組が好きな主婦</span>
+            </div>
+            <span class="quote-tag">選択 B：優しさを受け取る「心の窓」</span>
+          </div>
+          <p class="quote-body">
+            私も「偶然の幸運もある今の人生」を選びます！ 今日の議論を聞いて、<strong>運って決して「怠け者の言い訳」なんかじゃなくて、誰かの優しさや思いがけない出会いを受け取るための「心の窓」みたいなもの</strong>なんだなと感じました。もちろん、毎日の暮らしや家計みたいにコツコツ努力して安心を作りたい部分もありますけど、旅先で道に迷った先にある素敵な景色みたいに、「たまたま」を面白がる余裕を残しておきたいですね。報われない日があっても、「次はいいご縁があるかも」って思える今の人生が、やっぱり私には合っています。
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="kiraku">
+          <div class="quote-meta">
+            <div class="quote-speaker-wrap">
+              <span class="quote-speaker">扇亭 喜楽</span>
+              <span class="quote-role">真打の落語家</span>
+            </div>
+            <span class="quote-tag">選択 B：足腰の努力と、ご縁の運</span>
+          </div>
+          <p class="quote-body">
+            お見事な着地でさぁ！ あっしももちろん「運も棚ぼたもある今の人生」でいかせてもらいますよ。スミス先生の「コツコツやって確実に安心を得る」ってのも立派な生き方ですがね、やっぱり人間ってやつは「おかげさまで」「運が良かった」って笑い合える余白があってこそ、角が立たずに暮らせるもんでさぁ。<strong>努力ってのは自分の足腰を鍛えるため、運ってのは世間様とのご縁を面白がるため。どっちか片方だけ握りしめるんじゃなく、うまく両方と付き合っていくのが、一番粋な生き方</strong>じゃありませんかい？
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="yuki">
+          <div class="quote-meta">
+            <div class="quote-speaker-wrap">
+              <span class="quote-speaker">ユウキ</span>
+              <span class="quote-role">大学1年生</span>
+            </div>
+            <span class="quote-tag">選択 B：自分を許せる余白を残して</span>
+          </div>
+          <p class="quote-body">
+            皆さん、本当にありがとうございました……！ 最初は失敗が怖くて「努力が100%報われる人生」の方が絶対にいいと思っていたんですけど、最後まで聞いて、私も「偶然の幸運もある今の人生」を選びたいと思いました。<strong>完璧に頑張り続けなきゃいけない世界より、たまには「今日は運が悪かっただけ」って自分を許せたり、思いがけない人との出会いに助けられたりする余白がある方が、私みたいな不器用な人間には優しい気がするから</strong>です。その代わり、スミス先生や有森さんが仰ったみたいに、自分がコントロールできる小さな努力だけは逃げずにコツコツ続けていこうと思います！
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- STANCE SHIFT TABLE -->
+    <section aria-labelledby="shift-heading">
+      <div class="section-header-block">
+        <h2 class="section-title" id="shift-heading">対話を通じて6人の視点はどう動いたか</h2>
+        <p class="section-sub">最終選択では「選択肢A（1名）」と「選択肢B（5名）」に分かれたが、全員が議論前とは異なる確かな視座を持ち帰った。</p>
+      </div>
+
+      <div class="table-scroll">
+        <table class="stance-table">
+          <thead>
+            <tr>
+              <th scope="col">参加者</th>
+              <th scope="col">当初の重視点</th>
+              <th scope="col">議論を通じた発見・変化</th>
+              <th scope="col">最終選択</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ジョン・スミス</strong><br><span class="quote-role">経済学者</span></td>
+              <td>投資対効果とインセンティブの安定</td>
+              <td>競争に使えば過剰投資になるが、「生活の最低ラインを守る絶対評価」として価値を再定義</td>
+              <td><span class="choice-chip choice-chip-effort">選択肢A（条件付き）</span></td>
+            </tr>
+            <tr>
+              <td><strong>有森 翔</strong><br><span class="quote-role">スポーツ解説者</span></td>
+              <td>報われない努力への痛恨と、奇跡の力</td>
+              <td>努力100%は「自分でブレーキを踏めなくなる消耗戦」を招く危険に気づき、手放す境界線を重視</td>
+              <td><span class="choice-chip choice-chip-luck">選択肢B（今の人生）</span></td>
+            </tr>
+            <tr>
+              <td><strong>鬼塚 剛</strong><br><span class="quote-role">格闘技解説者</span></td>
+              <td>番狂わせやラッキーパンチの面白さ</td>
+              <td>「運というクッション」がなければ、敗者は一回折れたら立てない自己責任地獄になることを喝破</td>
+              <td><span class="choice-chip choice-chip-luck">選択肢B（今の人生）</span></td>
+            </tr>
+            <tr>
+              <td><strong>鈴木 恵美</strong><br><span class="quote-role">旅番組が好きな主婦</span></td>
+              <td>旅先や日常のちょっとしたハプニング</td>
+              <td>生存者バイアスへの指摘を受け止めつつ、運は他者の優しさを受け取る「心の窓」だと言語化</td>
+              <td><span class="choice-chip choice-chip-luck">選択肢B（今の人生）</span></td>
+            </tr>
+            <tr>
+              <td><strong>扇亭 喜楽</strong><br><span class="quote-role">真打の落語家</span></td>
+              <td>与太郎的な愛嬌と、人生の「遊び」</td>
+              <td>勝者が「おかげさま」と言えない社会の分断と、そもそも「努力できること自体が運」である盲点を指摘</td>
+              <td><span class="choice-chip choice-chip-luck">選択肢B（今の人生）</span></td>
+            </tr>
+            <tr>
+              <td><strong>ユウキ</strong><br><span class="quote-role">大学1年生</span></td>
+              <td>失敗を避けたい安心感への憧れ</td>
+              <td>怖さの正体が「頑張れなくなった自分を許せなくなること」だと気づき、余白の中で小さな努力を選ぶ</td>
+              <td><span class="choice-chip choice-chip-luck">選択肢B（今の人生）</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE READER REFLECTION & WORKBENCH -->
+    <section class="interactive-panel" aria-labelledby="reader-interactive-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">読者参加コーナー</span>
+          <span class="dossier-meta">自分の立ち位置を整理してみる</span>
+        </div>
+      </div>
+
+      <h2 class="section-title" id="reader-interactive-heading">あなたなら、どちらの人生を選びますか？</h2>
+      <p class="section-sub">6人の意見をすべて読んだうえで、いまの直感に近い方を選んでみてください。選択に応じた「議論からの参照視点」が表示されます。</p>
+
+      <div class="vote-grid" role="group" aria-label="読者の選択">
+        <button type="button" class="vote-btn" id="vote-btn-a" aria-pressed="false" onclick="selectReaderChoice('a')">
+          <span class="vote-btn-title">選択肢A：努力が100%報われる人生</span>
+          <span class="vote-btn-desc">不運に振り回されず、自分の積み上げが裏切られない確実性と納得感を取りたい。</span>
+        </button>
+        <button type="button" class="vote-btn" id="vote-btn-b" aria-pressed="false" onclick="selectReaderChoice('b')">
+          <span class="vote-btn-title">選択肢B：偶然の幸運もある今の人生</span>
+          <span class="vote-btn-desc">報われないリスクを引き受けてでも、予期せぬ縁や心の逃げ道・余白を残したい。</span>
+        </button>
+      </div>
+
+      <div class="vote-feedback" id="vote-feedback" aria-live="polite">
+        <h3 class="vote-feedback-title" id="vote-feedback-title"></h3>
+        <p class="prose-lead" id="vote-feedback-body"></p>
+      </div>
+
+      <hr style="border: 0; border-top: var(--card-border); margin: var(--space-xl) 0;">
+
+      <h3 class="card-title-serif">暮らしの4領域：「努力で固める」か、「運に委ねる」か</h3>
+      <p class="section-sub">議論の結論として見えたのは、すべてを努力か運のどちらかに統一するのではなく、領域ごとに使い分ける知恵でした。あなたの生活では、各領域をどう配分しますか？</p>
+
+      <div class="domain-list">
+        <div class="domain-row">
+          <div class="domain-info">
+            <span class="domain-name">1. 資格・学習・仕事の基礎スキル</span>
+            <span class="domain-hint">日々の再現性や、生活の安心を支える領域</span>
+          </div>
+          <div class="domain-toggle-group" role="group" aria-label="資格・学習・仕事の基礎スキルの配分">
+            <button type="button" class="domain-btn mode-effort" aria-pressed="true" onclick="setDomainMode('skill', 'effort', this)">努力で固める</button>
+            <button type="button" class="domain-btn mode-luck" aria-pressed="false" onclick="setDomainMode('skill', 'luck', this)">偶然も楽しむ</button>
+          </div>
+        </div>
+
+        <div class="domain-row">
+          <div class="domain-info">
+            <span class="domain-name">2. 健康習慣・家計管理</span>
+            <span class="domain-hint">無理のない最低ラインを自分で守る領域</span>
+          </div>
+          <div class="domain-toggle-group" role="group" aria-label="健康習慣・家計管理の配分">
+            <button type="button" class="domain-btn mode-effort" aria-pressed="true" onclick="setDomainMode('health', 'effort', this)">努力で固める</button>
+            <button type="button" class="domain-btn mode-luck" aria-pressed="false" onclick="setDomainMode('health', 'luck', this)">偶然も楽しむ</button>
+          </div>
+        </div>
+
+        <div class="domain-row">
+          <div class="domain-info">
+            <span class="domain-name">3. 人との出会い・雑談・ご縁</span>
+            <span class="domain-hint">計算や損得を超えた「たまたま」が効く領域</span>
+          </div>
+          <div class="domain-toggle-group" role="group" aria-label="人との出会い・雑談・ご縁の配分">
+            <button type="button" class="domain-btn mode-effort" aria-pressed="false" onclick="setDomainMode('relation', 'effort', this)">努力で固める</button>
+            <button type="button" class="domain-btn mode-luck" aria-pressed="true" onclick="setDomainMode('relation', 'luck', this)">偶然も楽しむ</button>
+          </div>
+        </div>
+
+        <div class="domain-row">
+          <div class="domain-info">
+            <span class="domain-name">4. 旅・趣味・普段の寄り道</span>
+            <span class="domain-hint">肩の力を抜いて余白を味わう領域</span>
+          </div>
+          <div class="domain-toggle-group" role="group" aria-label="旅・趣味・普段の寄り道の配分">
+            <button type="button" class="domain-btn mode-effort" aria-pressed="false" onclick="setDomainMode('leisure', 'effort', this)">努力で固める</button>
+            <button type="button" class="domain-btn mode-luck" aria-pressed="true" onclick="setDomainMode('leisure', 'luck', this)">偶然も楽しむ</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="workbench-summary" id="workbench-summary" aria-live="polite">
+        <span class="aside-kicker">あなたの現在バランス</span>
+        <p class="aside-body" id="workbench-summary-text"></p>
+      </div>
+    </section>
+
+    <!-- FINAL SUMMARY & NEXT STEPS -->
+    <section class="chapter-section" id="summary" aria-labelledby="summary-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">CONCLUSION</span>
+          <span class="dossier-meta">議論全体の総括とネクストステップ</span>
+        </div>
+      </div>
+
+      <div class="chapter-hero-wrap">
+        <div class="chapter-hero-grid">
+          <div>
+            <h2 class="section-title" id="summary-heading">「結果への取引」から「心の余白」へ —— 議論が辿り着いた4つの到達点</h2>
+            <p class="prose-lead">
+              4つのテーマを通じた白熱の対話は、当初の「努力派 vs 運派」という単純な二項対立を大きく超えていった。私たちが本当に向き合うべきは、努力を「裏切らない取引」としてのみ求める危うさと、コントロールできない偶然をどう心の支えに変えるかという生き方の設計図だった。
+            </p>
+          </div>
+
+          <figure class="scene-figure">
+            <svg class="scene-svg" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Clear blue sky rooftop stairs and bench -->
+              <rect width="640" height="360" fill="var(--arch-sky)"/>
+              <!-- Crisp sunlit concrete parapet & stairs leading upward -->
+              <polygon points="0,360 0,210 280,140 280,360" fill="var(--arch-concrete)"/>
+              <polygon points="280,140 420,140 420,360 280,360" fill="var(--surface-container-low)"/>
+              <!-- Rooftop terrace floor & shadow -->
+              <rect x="0" y="275" width="640" height="85" fill="var(--arch-concrete-dark)"/>
+              <polygon points="280,275 420,275 640,360 280,360" fill="var(--arch-concrete)"/>
+              <!-- Simple architectural wooden/concrete bench -->
+              <rect x="445" y="248" width="135" height="14" fill="var(--tertiary)"/>
+              <rect x="462" y="262" width="12" height="24" fill="var(--on-surface)"/>
+              <rect x="550" y="262" width="12" height="24" fill="var(--on-surface)"/>
+              <!-- Subtle railing lines against the open sky -->
+              <line x1="0" y1="185" x2="280" y2="115" stroke="var(--secondary)" stroke-width="2.5"/>
+              <line x1="420" y1="140" x2="640" y2="140" stroke="var(--secondary)" stroke-width="2.5"/>
+            </svg>
+            <figcaption class="scene-caption">情景イメージ 05：青空へ抜ける屋上階段とベンチ（努力と余白の両輪）</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="insights-grid">
+        <article class="insight-card">
+          <span class="index-num">INSIGHT 01</span>
+          <h3 class="insight-heading">「努力100%報われる世界」は「100%自己責任の世界」である</h3>
+          <p class="insight-text">
+            運がゼロになると、失敗したときに「タイミングが悪かった」と心を守るクッションが消滅する。体調不良や環境要因で努力できない時期の絶望感が極端に重くなり、終わりのない消耗戦に陥りやすい。
+          </p>
+        </article>
+
+        <article class="insight-card">
+          <span class="index-num">INSIGHT 02</span>
+          <h3 class="insight-heading">偶然の幸運は「ご褒美」だけでなく「潤滑油と再起の扉」になる</h3>
+          <p class="insight-text">
+            成功したときに「運が良かった」「おかげさまで」と謙遜できることで嫉妬や分断が和らぐ。また、どん底にいるときに「思わぬ出会い」が再起のきっかけを開くことも少なくない。
+          </p>
+        </article>
+
+        <article class="insight-card">
+          <span class="index-num">INSIGHT 03</span>
+          <h3 class="insight-heading">それでも「努力が報われない理不尽」の痛みは現実の脅威</h3>
+          <p class="insight-text">
+            長期的な生活の安定や基礎スキルの習得においては、努力と成果の相関が高いほど人は安心して前へ進める。「努力100%」に惹かれる背景には、裏切られたくないという切実な願いがある。
+          </p>
+        </article>
+
+        <article class="insight-card">
+          <span class="index-num">INSIGHT 04</span>
+          <h3 class="insight-heading">鍵は「努力で積み上げる領域」と「運に委ねる領域」の使い分け</h3>
+          <p class="insight-text">
+            すべてを運任せにしても、すべてを計算ずくの努力に縛り付けても息苦しくなる。生活の土台は地道な積み上げで固めつつ、人との出会いや旅・趣味には偶然の余白を残すバランスが現実解となる。
+          </p>
+        </article>
+      </div>
+
+      <aside class="aside-box">
+        <span class="aside-kicker">読者へのネクストステップ：今日から試せる2つの行動</span>
+        <h3 class="aside-title">自分の「両輪」をそっと切り分けてみる</h3>
+        <p class="aside-body">
+          <strong>ステップ 1：</strong>自分の人生の中で「ここは確実に努力が報われてほしい領域（資格、健康管理、家計の土台など）」を1つだけ決め、他者との比較ではなく自分なりの再現性が高い習慣に落とし込んでみる。<br>
+          <strong>ステップ 2：</strong>逆に「思い通りにいかなくても偶然を楽しんでいい領域（初めて入る店、人との雑談、休日の寄り道など）」を1つ決め、結果の損得を手放して飛び込んでみる。
+        </p>
+      </aside>
+
+      <div class="closing-question-card">
+        <span class="aside-kicker">最後に、あなたへ残された探究の問い</span>
+        <p class="closing-question-quote">
+          「私たちが本当に欲しいのは『努力が必ず報われる保証』なのか、それとも『報われなかったとしても納得して次へ進める仕組み』なのか？」
+        </p>
+        <p class="prose-lead">
+          もし努力が100%報われる世界で、2人の人間が「1つしかない椅子（優勝や合格枠）」をめぐって全く同じ量の努力をしたらどう決着がつくのか。あるいは、そもそも生まれ持った体力や育った環境はどこまで「運」に含まれるのか。今回の6人の対話は幕を閉じたが、その先にある答えは、日々の選択を重ねる私たち一人ひとりの手の中に委ねられている。
+        </p>
+      </div>
+    </section>
+
+    <footer class="colophon">
+      <strong>編集後記・出典について</strong><br>
+      本記事は、「努力した分だけ必ず100%報われる（偶然の幸運ゼロ）人生」と「努力が報われないこともあるが、偶然の幸運もある今の人生」をテーマに行われた座談会記録をもとに、4つの論点と総括として編集・再構成したものです。挿絵の建築的イメージは、議論の歩み（確実な積み上げ／番狂わせの消失／休めない消耗戦／運というクッション／努力と余白の両輪）を象徴するオリジナル図版として作成しています。
+    </footer>
+
+  </div>
+
+  <script>
+    const speakerNames = {
+      all: `全員の発言を均等に表示中`,
+      smith: `ジョン・スミス（経済学者）の発言をハイライト中`,
+      arimori: `有森 翔（スポーツ解説者）の発言をハイライト中`,
+      onizuka: `鬼塚 剛（格闘技解説者）の発言をハイライト中`,
+      suzuki: `鈴木 恵美（旅番組が好きな主婦）の発言をハイライト中`,
+      kiraku: `扇亭 喜楽（真打の落語家）の発言をハイライト中`,
+      yuki: `ユウキ（大学1年生）の発言をハイライト中`
+    };
+
+    function highlightSpeaker(speakerKey, clickedBtn) {
+      const buttons = document.querySelectorAll(`.btn-filter`);
+      buttons.forEach(function (btn) {
+        btn.setAttribute(`aria-pressed`, btn === clickedBtn ? `true` : `false`);
+      });
+
+      const statusEl = document.getElementById(`filter-status`);
+      if (statusEl) {
+        statusEl.textContent = `現在：` + (speakerNames[speakerKey] || speakerNames.all);
+      }
+
+      const quoteCards = document.querySelectorAll(`.quote-card`);
+      quoteCards.forEach(function (card) {
+        const cardSpeaker = card.getAttribute(`data-speaker`);
+        if (speakerKey === `all`) {
+          card.classList.remove(`is-dimmed`, `is-highlighted`);
+        } else if (cardSpeaker === speakerKey) {
+          card.classList.remove(`is-dimmed`);
+          card.classList.add(`is-highlighted`);
+        } else {
+          card.classList.remove(`is-highlighted`);
+          card.classList.add(`is-dimmed`);
+        }
+      });
+    }
+
+    function selectReaderChoice(choice) {
+      const btnA = document.getElementById(`vote-btn-a`);
+      const btnB = document.getElementById(`vote-btn-b`);
+      const feedbackBox = document.getElementById(`vote-feedback`);
+      const titleEl = document.getElementById(`vote-feedback-title`);
+      const bodyEl = document.getElementById(`vote-feedback-body`);
+
+      if (!btnA || !btnB || !feedbackBox || !titleEl || !bodyEl) return;
+
+      btnA.setAttribute(`aria-pressed`, choice === `a` ? `true` : `false`);
+      btnB.setAttribute(`aria-pressed`, choice === `b` ? `true` : `false`);
+      feedbackBox.classList.add(`is-visible`);
+
+      if (choice === `a`) {
+        titleEl.textContent = `あなたは「選択肢A（努力100%・偶然の幸運ゼロ）」を選びました`;
+        bodyEl.textContent = `ジョン・スミス氏が重視した「努力が裏切られない確実性と生活の土台」に共鳴する立場です。議論の中で浮かび上がったポイントとして、有森氏や鬼塚氏が警鐘を鳴らした「競争に使うと休めなくなる消耗戦」や「頑張れないときの自己責任の重さ」をどう意識的に避けるか——つまり「自ら意識して休むルール」をセットで持つことが鍵になりそうです。`;
+      } else {
+        titleEl.textContent = `あなたは「選択肢B（偶然の幸運もある今の人生）」を選びました`;
+        bodyEl.textContent = `有森氏、鬼塚氏、鈴木氏、喜楽氏、ユウキさんの5名が最終的に選んだ「心の逃げ道やご縁の余白を残す」立場です。一方で、スミス氏が指摘した「報われない努力の痛み」や生存者バイアスへの視点も忘れず、自分の生活の最低ラインを守る領域だけは再現性の高い小さな努力で固めておくことが、この人生をより心地よく歩く支えになります。`;
+      }
+    }
+
+    const domainState = {
+      skill: `effort`,
+      health: `effort`,
+      relation: `luck`,
+      leisure: `luck`
+    };
+
+    const domainLabels = {
+      skill: `資格・学習・仕事`,
+      health: `健康・家計`,
+      relation: `出会い・ご縁`,
+      leisure: `旅・趣味・寄り道`
+    };
+
+    function setDomainMode(domainKey, mode, clickedBtn) {
+      domainState[domainKey] = mode;
+
+      const group = clickedBtn.closest(`.domain-toggle-group`);
+      if (group) {
+        const siblingBtns = group.querySelectorAll(`.domain-btn`);
+        siblingBtns.forEach(function (btn) {
+          btn.setAttribute(`aria-pressed`, btn === clickedBtn ? `true` : `false`);
+        });
+      }
+      updateWorkbenchSummary();
+    }
+
+    function updateWorkbenchSummary() {
+      const summaryEl = document.getElementById(`workbench-summary-text`);
+      if (!summaryEl) return;
+
+      const effortAreas = [];
+      const luckAreas = [];
+
+      Object.keys(domainState).forEach(function (key) {
+        if (domainState[key] === `effort`) {
+          effortAreas.push(domainLabels[key]);
+        } else {
+          luckAreas.push(domainLabels[key]);
+        }
+      });
+
+      if (effortAreas.length === 4) {
+        summaryEl.textContent = `4領域すべてを「努力で固める」設定です。非常に計画的でブレにくい反面、有森氏が懸念した「自分でブレーキを踏めなくなる消耗戦」に陥らないよう、意識的な休息日をあらかじめ組み込んでおくのがおすすめです。`;
+      } else if (luckAreas.length === 4) {
+        summaryEl.textContent = `4領域すべてを「偶然も楽しむ」設定です。柔軟で伸びやかな反面、スミス氏が指摘した「生活の最低ラインの不安定さ」に備え、1つだけでも再現性の高い習慣を土台として持っておくと安心感が増します。`;
+      } else {
+        summaryEl.textContent = `「${effortAreas.join(`・`)}」を地道な努力の土台として固めつつ、「${luckAreas.join(`・`)}」には偶然の余白を残すバランス設計です。座談会の6人が辿り着いた「足腰を鍛える努力と、ご縁を面白がる運の両輪」に近い配分になっています。`;
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      updateWorkbenchSummary();
+    });
+  </script>
+</body>
+</html>

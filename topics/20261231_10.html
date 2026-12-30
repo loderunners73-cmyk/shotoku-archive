@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>新作だけの一期一会か、名作だけのリピートか。—— 6人の文化体験をめぐる座談会</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: unbleached linen and river clay (Kiln) */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data series, in order of use */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Semantic & Stance tokens */
+      --positive: #4a5d46;
+      --warning: #8a6f48;
+      --focus: #1c1b18;
+      --stance-new-surface: #e4eae2;
+      --stance-repeat-surface: #f2e4e0;
+      --slate-ink: #38495c;
+      --slate-surface: #e4e8ec;
+
+      /* Fonts */
+      --font-headline: 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans JP', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 2px solid var(--secondary);
+      --rule-cinnabar-left: 2px solid var(--tertiary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* Type scale (Narrative, calibrated for Japanese Shippori Mincho + Noto Sans JP) */
+      --display-size: clamp(2.1rem, 1.35rem + 2.7vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.15vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      z-index: 100;
+      text-decoration: none;
+      font-size: var(--label-size);
+    }
+    .skip-link:focus {
+      left: var(--space-md);
+      top: var(--space-md);
+    }
+
+    /* Masthead / Header */
+    .masthead {
+      border-bottom: var(--rule-sumi);
+      padding-bottom: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+    }
+    .mono-kicker {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .jp-meta {
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.22;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 24ch;
+    }
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0;
+      max-width: 44rem;
+    }
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      letter-spacing: 0.16em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      line-height: 1.4;
+      user-select: none;
+      justify-self: end;
+    }
+
+    /* Editorial TOC / Chapter navigation */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      padding-top: var(--space-md);
+      margin-top: var(--space-lg);
+      border-top: var(--rule-linen);
+    }
+    .chapter-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-bottom: 1px solid transparent;
+      transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .chapter-link:hover {
+      color: var(--on-surface);
+      border-bottom-color: var(--outline);
+    }
+    .chapter-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+    }
+
+    /* Lead prose and premise */
+    .editorial-lead {
+      max-width: 46rem;
+      font-size: 1.0625rem;
+      line-height: 1.9;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .editorial-lead + .editorial-lead {
+      margin-top: var(--space-md);
+    }
+
+    /* Washi spine panels */
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .washi-card--moss {
+      border-left: var(--rule-moss-left);
+    }
+    .washi-card--cinnabar {
+      border-left: var(--rule-cinnabar-left);
+    }
+
+    .premise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .premise-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.1875rem;
+      margin: var(--space-xs) 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .premise-body {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section structure */
+    .section-block {
+      border-top: var(--rule-linen);
+      padding-top: var(--space-2xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-subtitle {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    /* Cast roster grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .speaker-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .speaker-card-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .monogram {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      flex-shrink: 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+    }
+    .monogram--moss {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+    .monogram--cinnabar {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+    .monogram--slate {
+      border-color: var(--slate-ink);
+      color: var(--slate-ink);
+    }
+    .speaker-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .speaker-role {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .speaker-angle {
+      font-size: 0.875rem;
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+    }
+
+    /* Spotlight filter bar */
+    .spotlight-bar {
+      background: var(--surface-container-low);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-linen);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .spotlight-label-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .spotlight-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container);
+    }
+    .btn:active {
+      background: var(--surface-container-high);
+    }
+    .btn[aria-pressed="true"],
+    .btn--primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn--primary:hover {
+      background: var(--on-surface-variant);
+      border-color: var(--on-surface-variant);
+    }
+
+    /* Moderator prompt ("問いかけ") */
+    .prompt-box {
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg) var(--space-xl);
+      max-width: 48rem;
+    }
+    .prompt-tag {
+      display: inline-block;
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      padding: 0.125rem var(--space-sm);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-sm);
+    }
+    .prompt-question {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.1875rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .prompt-context {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.75;
+      color: var(--on-surface-variant);
+    }
+
+    /* Roundtable dialogue stream */
+    .dialogue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      max-width: 48rem;
+    }
+    .utterance {
+      padding: var(--space-lg) 0;
+      border-top: var(--rule-linen);
+      transition: opacity var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .utterance:first-child {
+      border-top: none;
+      padding-top: var(--space-sm);
+    }
+    .utterance.is-dimmed {
+      opacity: 0.35;
+    }
+    .utterance.is-highlighted {
+      background: var(--surface-container-low);
+      padding-inline: var(--space-lg);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+    }
+    .utterance-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .utterance-speaker {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .utterance-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+    .utterance-role {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .topic-tag {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: 0.125rem var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .topic-tag--cinnabar {
+      color: var(--tertiary);
+      background: var(--stance-repeat-surface);
+    }
+    .topic-tag--moss {
+      color: var(--secondary);
+      background: var(--stance-new-surface);
+    }
+    .utterance-quote {
+      margin: 0;
+      padding: 0;
+    }
+    .utterance-thesis {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .utterance-body {
+      margin: 0;
+      font-size: var(--body-size);
+      line-height: 1.85;
+      color: var(--on-surface);
+    }
+
+    /* Editorial synthesis note between chapters */
+    .editor-note {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      max-width: 48rem;
+    }
+    .editor-note-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+    .editor-note p {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.75;
+      color: var(--on-surface-variant);
+    }
+
+    /* Interactive Quadrant Anchor (Theme 2) */
+    .anchor-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .quadrant-svg-wrap {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quadrant-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .quadrant-node {
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+    .quadrant-detail {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quadrant-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .quadrant-selector .btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+    .quadrant-readout {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 180px;
+    }
+    .quadrant-readout h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .quadrant-axis-tag {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+      margin-bottom: var(--space-sm);
+      display: block;
+    }
+    .quadrant-readout p {
+      margin: 0;
+      font-size: 0.925rem;
+      line-height: 1.75;
+      color: var(--on-surface-variant);
+    }
+
+    /* Final Verdict Tally Visual (Theme 4) */
+    .verdict-panel {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      max-width: 48rem;
+    }
+    .tally-bar {
+      display: grid;
+      grid-template-columns: 5fr 1fr;
+      gap: 2px;
+      height: 2.25rem;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background: var(--background);
+    }
+    .tally-new {
+      background: var(--secondary);
+      color: var(--on-primary);
+      display: flex;
+      align-items: center;
+      padding-inline: var(--space-md);
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+    .tally-repeat {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+    .verdict-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .verdict-group-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      margin: 0 0 var(--space-xs);
+    }
+    .verdict-names {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      line-height: 1.7;
+    }
+
+    /* Summary Insights & Next Steps */
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .insight-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      letter-spacing: var(--label-tracking);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .insight-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+    .insight-text {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.75;
+      color: var(--on-surface-variant);
+    }
+
+    .next-inquiry-box {
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      padding: var(--space-lg) 0;
+      max-width: 48rem;
+    }
+    .next-inquiry-quote {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 var(--space-sm);
+    }
+
+    /* Interactive Reader Reflection Tool */
+    .reflection-box {
+      background: var(--surface-container-low);
+      border-left: var(--rule-cinnabar-left);
+      border-radius: var(--rounded);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      max-width: 48rem;
+    }
+    .choice-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .choice-btn {
+      text-align: left;
+      align-items: flex-start;
+      flex-direction: column;
+      padding: var(--space-md);
+      min-height: 64px;
+    }
+    .choice-btn strong {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      display: block;
+    }
+    .choice-btn span {
+      font-size: 0.8125rem;
+      opacity: 0.85;
+      font-weight: 400;
+    }
+    .reflection-feedback {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .reflection-feedback h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      margin: 0 0 var(--space-xs);
+      color: var(--secondary);
+    }
+    .reflection-feedback p {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.75;
+      color: var(--on-surface);
+    }
+
+    .habit-checklist {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .habit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .habit-item input[type="checkbox"] {
+      width: 1.125rem;
+      height: 1.125rem;
+      margin-top: 0.25rem;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+    }
+    .habit-item span {
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+    }
+    .habit-summary {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    /* Footer */
+    .article-footer {
+      border-top: var(--rule-sumi);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Scroll reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 780px) {
+      .anchor-split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .masthead {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+        padding: var(--space-xs) var(--space-sm);
+      }
+      .prompt-box, .reflection-box {
+        padding: var(--space-md);
+      }
+      .tally-bar {
+        grid-template-columns: 4fr 1.5fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+
+  <div class="page-grid">
+    <!-- Masthead -->
+    <header class="masthead">
+      <div>
+        <div class="masthead-meta">
+          <span class="mono-kicker">ROUNDTABLE ARCHIVE / DEC 2026</span>
+          <span class="jp-meta">特集座談会・文化体験の現在地</span>
+        </div>
+        <h1 class="display-title">新作だけの一期一会か、名作だけのリピートか。</h1>
+        <p class="subhead-moss">「二度見できない人生」と「新しい作品に出会えない人生」——一生変えられないとしたら、どちらを選ぶか</p>
+
+        <nav class="chapter-nav" aria-label="記事の構成">
+          <a class="chapter-link" href="#cast"><span class="chapter-num">00</span>参加者紹介</a>
+          <a class="chapter-link" href="#theme-1"><span class="chapter-num">01</span>同時代性と心のホーム</a>
+          <a class="chapter-link" href="#theme-2"><span class="chapter-num">02</span>消費か停滞かの逆説</a>
+          <a class="chapter-link" href="#theme-3"><span class="chapter-num">03</span>記憶の中で育つ作品</a>
+          <a class="chapter-link" href="#theme-4"><span class="chapter-num">04</span>最終決断と合意</a>
+          <a class="chapter-link" href="#summary"><span class="chapter-num">05</span>総括と問いかけ</a>
+        </nav>
+      </div>
+
+      <div class="seal-stamp" aria-hidden="true">文化座談会・二〇二六</div>
+    </header>
+
+    <main id="main-content">
+      <!-- Editorial Lead & Premise -->
+      <section aria-labelledby="intro-heading">
+        <h2 id="intro-heading" class="section-title" style="position:absolute;left:-9999px;">導入と企画趣旨</h2>
+        <p class="editorial-lead">
+          街角のミニシアターのロビー、夕日の差し込むレコードショップの棚、あるいは一日の終わりに一息つく自宅リビングの窓辺。動画配信や音楽サブスクリプションが当たり前になった現代、私たちは無数の「新作」に囲まれながら、ふとした瞬間に昔好きだった映画や曲、本を何度も見返して心を落ち着ける。
+        </p>
+        <p class="editorial-lead">
+          では、もしこれから先の人生で、映画・ドラマ・アニメ・音楽・小説・マンガ・ゲームといったあらゆる作品について、<strong>「常に初めて出会う新作だけを楽しめる（ただし一度体験した作品は二度と見返せない）」</strong>か、<strong>「すでに一度体験したお気に入りの名作だけを何度でも味わえる（ただし新作や未体験の作品には一生触れられない）」</strong>のどちらか一方しか選べないとしたら——。世代も立場も異なる6名の語り手を迎え、四つの論点からその本質を掘り下げた。
+        </p>
+
+        <div class="premise-grid">
+          <div class="washi-card washi-card--moss">
+            <span class="mono-kicker">OPTION A — 一期一会</span>
+            <h3 class="premise-title">「新作だけ」の人生を選ぶ</h3>
+            <p class="premise-body">
+              最新のカルチャーや未知の感動、時代との同時代性を常に追いかけられる。ただし、人生を変えたバイブルや思い出の曲、好きなシーンをもう一度味わうことも、見返して伏線を考察することも一生できない。
+            </p>
+          </div>
+          <div class="washi-card washi-card--cinnabar">
+            <span class="mono-kicker">OPTION B — 深掘り</span>
+            <h3 class="premise-title">「お気に入りの名作リピートだけ」の人生を選ぶ</h3>
+            <p class="premise-body">
+              自分の心を支えてくれる最高の名作だけを何度でも味わい、人生の節目に寄り添う「変わらない居場所」として深掘りできる。ただし、これからの新作や流行には一生触れられず、周囲や次世代との話題から切り離される。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cast & Spotlight Controls -->
+      <section id="cast" class="section-block" aria-labelledby="cast-heading">
+        <div class="section-header">
+          <span class="mono-kicker">PARTICIPANTS</span>
+          <h2 id="cast-heading" class="section-title">語り手となる6名のプロフィール</h2>
+          <p class="section-subtitle">批評家、ゲームライター、トレンドの現場、生活者、オタク文化、そして19歳のビギナーまで</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="speaker-card">
+            <div class="speaker-card-head">
+              <span class="monogram monogram--moss" aria-hidden="true">青</span>
+              <div>
+                <h3 class="speaker-name">青木 拓也</h3>
+                <p class="speaker-role">ゲームライター</p>
+              </div>
+            </div>
+            <p class="speaker-angle">物語体験とインタラクティブ構造の分析者。「初見プレイの一度きりの衝撃」と「二周目による伏線の構造理解」の両面から体験の設計を語る。</p>
+          </article>
+
+          <article class="speaker-card">
+            <div class="speaker-card-head">
+              <span class="monogram monogram--cinnabar" aria-hidden="true">オ</span>
+              <div>
+                <h3 class="speaker-name">オリバー・リード</h3>
+                <p class="speaker-role">文芸評論家</p>
+              </div>
+            </div>
+            <p class="speaker-angle">シェイクスピア研究から現代文学まで精通。「一度しか読めぬ書物は真に味わったとは言えぬ」と再読の美学を掲げ、一過性の消費を問い直す。</p>
+          </article>
+
+          <article class="speaker-card">
+            <div class="speaker-card-head">
+              <span class="monogram monogram--moss" aria-hidden="true">ア</span>
+              <div>
+                <h3 class="speaker-name">アヤカ</h3>
+                <p class="speaker-role">トレンドウォッチャー（24歳）</p>
+              </div>
+            </div>
+            <p class="speaker-angle">アパレルECのSNS担当兼モデル。新作映画やK-POPを友人やSNSとリアルタイムで分かち合う同時代性の熱狂を等身大の言葉で代弁する。</p>
+          </article>
+
+          <article class="speaker-card">
+            <div class="speaker-card-head">
+              <span class="monogram monogram--slate" aria-hidden="true">佐</span>
+              <div>
+                <h3 class="speaker-name">佐藤 恵美</h3>
+                <p class="speaker-role">生活者・二児の母（42歳）</p>
+              </div>
+            </div>
+            <p class="speaker-angle">地域コミュニティと家庭を守る現実的な視点。家計のやりくりに加え、「子どもと定番作品を共有する時間」と「子どもの新しい文化に寄り添う親心」の間で揺れる。</p>
+          </article>
+
+          <article class="speaker-card">
+            <div class="speaker-card-head">
+              <span class="monogram monogram--moss" aria-hidden="true">翼</span>
+              <div>
+                <h3 class="speaker-name">佐々木 翼</h3>
+                <p class="speaker-role">深夜アニメ好きの大学生</p>
+              </div>
+            </div>
+            <p class="speaker-angle">毎クール約30本の新作をリアルタイム実況で追う熱量と、円盤で何周も伏線を考察するオタク文化の双方を熟知。物語構造に例えて議論を揺さぶる。</p>
+          </article>
+
+          <article class="speaker-card">
+            <div class="speaker-card-head">
+              <span class="monogram monogram--slate" aria-hidden="true">ユ</span>
+              <div>
+                <h3 class="speaker-name">ユウキ</h3>
+                <p class="speaker-role">大学1年生・一人暮らし（19歳）</p>
+              </div>
+            </div>
+            <p class="speaker-angle">読書やミニシアター映画を愛する素朴なビギナー。「新作でハズレを引く怖さ」と「名作だけに閉じこもって周囲から孤立する怖さ」の板挟みを率直に問いかける。</p>
+          </article>
+        </div>
+
+        <!-- Interactive Speaker Spotlight -->
+        <div class="spotlight-bar" role="region" aria-label="発言者スポットライト">
+          <div class="spotlight-label-row">
+            <span class="mono-kicker">SPOTLIGHT READER — 特定の語り手の発言を追う</span>
+            <span id="spotlight-status" class="jp-meta">現在：全員の発言を均等に表示中</span>
+          </div>
+          <div class="spotlight-buttons">
+            <button type="button" class="btn" data-speaker="all" aria-pressed="true" onclick="setSpeakerSpotlight('all', this)">全員を表示</button>
+            <button type="button" class="btn" data-speaker="ayaka" aria-pressed="false" onclick="setSpeakerSpotlight('ayaka', this)">アヤカ</button>
+            <button type="button" class="btn" data-speaker="emi" aria-pressed="false" onclick="setSpeakerSpotlight('emi', this)">佐藤 恵美</button>
+            <button type="button" class="btn" data-speaker="oliver" aria-pressed="false" onclick="setSpeakerSpotlight('oliver', this)">オリバー</button>
+            <button type="button" class="btn" data-speaker="aoki" aria-pressed="false" onclick="setSpeakerSpotlight('aoki', this)">青木 拓也</button>
+            <button type="button" class="btn" data-speaker="tsubasa" aria-pressed="false" onclick="setSpeakerSpotlight('tsubasa', this)">佐々木 翼</button>
+            <button type="button" class="btn" data-speaker="yuki" aria-pressed="false" onclick="setSpeakerSpotlight('yuki', this)">ユウキ</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- THEME 1 -->
+      <section id="theme-1" class="section-block reveal-item" aria-labelledby="t1-heading">
+        <div class="section-header">
+          <span class="mono-kicker">THEME 01</span>
+          <h2 id="t1-heading" class="section-title">同時代性の熱狂か、何度でも立ち返る「心のホーム」か</h2>
+          <p class="section-subtitle">日常の暮らしと感性から見た、それぞれの最初の違和感とこだわり</p>
+        </div>
+
+        <div class="prompt-box">
+          <span class="prompt-tag">問いかけ・論点提示</span>
+          <p class="prompt-question">もし明日から「新作だけ（二度見禁止）」か「名作リピートだけ（新作禁止）」のどちらか一方しか選べないとしたら、日々の暮らしや友人・家族との関係はどう変わりますか？</p>
+          <p class="prompt-context">まずはSNSのトレンド、家計と子育て、古典文学の再読、ゲームの設計、深夜アニメの周回考察、そして一人暮らしの鑑賞体験という6つの現実から、率直な反応を聞いた。</p>
+        </div>
+
+        <div class="dialogue-list">
+          <article class="utterance" data-speaker="ayaka">
+            <div class="utterance-meta">
+              <div class="utterance-speaker">
+                <span class="monogram monogram--moss" aria-hidden="true">ア</span>
+                <span class="utterance-name">アヤカ</span>
+                <span class="utterance-role">トレンドウォッチャー</span>
+              </div>
+              <span class="topic-tag">同時代性とリアルタイム共有</span>
+            </div>
+            <blockquote class="utterance-quote">
+              <p class="utterance-thesis">「新しい曲が一生聴けないとなったら、毎日が過去の再生ボタンだけで終わってしまう」</p>
+              <p class="utterance-body">正直「新作禁止」は絶対に無理です。今流行っている映画や、推しの新曲、来週公開のドラマが観られないってことですよね。友達とカフェで「昨日のあれ観た？」と盛り上がれないとか、SNSのタイムラインが全部ネタバレ地雷で何もわからなくなるとか、孤独すぎて耐えられません。確かに昔どハマりしたK-POPのMVや、何回も観返したくなるお気に入りの映画はあります。でも、私は「次なにが来るんだろう」とワクワクしている時間が一番テンションが上がる。二度見できなくても、その瞬間をみんなで「エモい」と共有できれば最高だと思います。</p>
+            </blockquote>
+          </article>
+
+          <article class="utterance" data-speaker="emi">
+            <div class="utterance-meta">
+              <div class="utterance-speaker">
+                <span class="monogram monogram--slate" aria-hidden="true">佐</span>
+                <span class="utterance-name">佐藤 恵美</span>
+                <span class="utterance-role">生活者・二児の母</span>
+              </div>
+              <span class="topic-tag">家計と家族の世代間ギャップ</span>
+            </div>
+            <blockquote class="utterance-quote">
+              <p class="utterance-thesis">「家族で何十回も笑い合う『ホーム』も大切。でも、子どもの新しい歌を断る親にはなりたくない」</p>
+              <p class="utterance-body">アヤカさんの「友達と話が合わなくなる」というのも切実ですよね。でも、主婦で母親の立場からすると逆の心配もあります。まず「新作ばかり」だとお金がかかりそうじゃありませんか？ 映画館に行ったり新しい本やゲームを毎回買ったりしていたら、家計がいくらあっても足りません。それに、うちの子たちは小さい頃から同じアニメ映画や絵本を何十回も繰り返して観て、それで安心したり言葉を覚えたりしているんです。家族で「このシーン笑えるよね」と言い合う時間はかけがえのないホームです。ただ一方で、子どもが大きくなって「お母さん、今これが流行ってるんだよ」と新しい歌やゲームを教えてくれたとき、「新作が禁止だから一緒に見られないの」と断るのも、なんだかすごく寂しい話ですよね……。</p>
+            </blockquote>
+          </article>
+
+          <article class="utterance" data-speaker="oliver">
+            <div class="utterance-meta">
+              <div class="utterance-speaker">
+                <span class="monogram monogram--cinnabar" aria-hidden="true">オ</span>
+                <span class="utterance-name">オリバー・リード</span>
+                <span class="utterance-role">文芸評論家</span>
+              </div>
+              <span class="topic-tag topic-tag--cinnabar">再読の美学と古典の救い</span>
+            </div>
+            <blockquote class="utterance-quote">
+              <p class="utterance-thesis">「一度しか読めぬ書物は、真に味わったとは言えぬ」</p>
+              <p class="utterance-body">同時代性の熱狂も、家庭の安らぎも理解できなくはない。だが、あえて言わせてもらおう。「一度しか読めぬ書物は、真に味わったとは言えぬ」のだよ。シェイクスピアの『ハムレット』を例に挙げるまでもなく、真の傑作というものは、一読目では表層の筋書きを追うだけで精一杯なのだ。二度、三度とページを捲り、言葉の奥に仕掛けられた比喩や多層的な意味合いを読み解いて初めて、作者の魂に触れることができる。新作ばかりを次々と消費し、二度と振り返らぬ生き方は、いわばコース料理のオードブルだけを端から一口ずつ齧って立ち去るようなものだ。そこに教養も、精神の熟成も宿りはしない。人生の苦難に直面したとき、何度でも立ち返り、その都度新しい救いを与えてくれる「揺るぎない古典」が手元にあること。それこそが人間を豊かにするのではないかね。</p>
+            </blockquote>
+          </article>
+
+          <article class="utterance" data-speaker="aoki">
+            <div class="utterance-meta">
+              <div class="utterance-speaker">
+                <span class="monogram monogram--moss" aria-hidden="true">青</span>
+                <span class="utterance-name">青木 拓也</span>
+                <span class="utterance-role">ゲームライター</span>
+              </div>
+              <span class="topic-tag">初見の魔法 vs 二周目の構造美</span>
+            </div>
+            <blockquote class="utterance-quote">
+              <p class="utterance-thesis">「二周目の伏線発見も別格だが、人生で最初の一回しか味わえない震える瞬間も捨てがたい」</p>
+              <p class="utterance-body">オリバーさんのおっしゃる「二度目以降の深み」、ゲームの世界でも痛いほどよくわかるんですよ。ストーリーに緻密な伏線が張られたRPGやアドベンチャーゲームって、初見プレイでは驚きの連続で夢中になるんですが、エンディングを迎えた後に「あのときのセリフ、実はこういう意味だったのか」と気づいて二周目を始めた瞬間に、まったく別のゲームとして立ち上がってくるんです。二度見禁止だと、その「構造の美しさ」を確かめる楽しみが丸ごと奪われてしまいます。……ただ、一方で「初見の一度きり」にしかない魔法もあるんですよね。ネタバレも攻略情報も一切ない状態で、自分の選択がどう転ぶかわからないまま震える手でコントローラーを握るあの感覚は、人生で最初の一回しか味わえない。それを生涯ずっと更新し続けられる「新作だけ」の誘惑も、僕にはとても捨てがたいんです。</p>
+            </blockquote>
+          </article>
+
+          <article class="utterance" data-speaker="tsubasa">
+            <div class="utterance-meta">
+              <div class="utterance-speaker">
+                <span class="monogram monogram--moss" aria-hidden="true">翼</span>
+                <span class="utterance-name">佐々木 翼</span>
+                <span class="utterance-role">深夜アニメ好きの大学生</span>
+              </div>
+              <span class="topic-tag">考察の快楽と、更新される物語</span>
+            </div>
+            <blockquote class="utterance-quote">
+              <p class="utterance-thesis">「円盤を見返す快楽は最高。でも、物語が最終回を迎えたまま時間が止まるのは耐えられない」</p>
+              <p class="utterance-body">青木さんの「二周目の伏線回収」の話、めちゃくちゃ刺さります！ 深夜アニメでも、1話の何気ないカットが最終話の伏線になっていて、BD（円盤）を買って1話から見返し「ここに繋がっていたのか！」と脳が焼かれる瞬間が最高の快楽なんです。でも同時に、毎クール30本近く始まる新作の中から「今期の覇権はどれだ」「この無名スタジオの新作、作画がすごい」とSNSで実況しながら追いかけるあの祭り感も、僕にとっては生きるエネルギーそのものなんです。古典をずっと味わうのも格好いいですけど、それって物語が最終回を迎えたまま時間が止まってしまう感じもして……。推しの声優さんの新しい演技も聴きたいし、まだ誰も知らない新作に出会う可能性をゼロにするのは耐えられないかもしれないです。</p>
+            </blockquote>
+          </article>
+
+          <article class="utterance" data-speaker="yuki">
+            <div class="utterance-meta">
+              <div class="utterance-speaker">
+                <span class="monogram monogram--slate" aria-hidden="true">ユ</span>
+                <span class="utterance-name">ユウキ</span>
+                <span class="utterance-role">大学1年生・一人暮らし</span>
+              </div>
+              <span class="topic-tag">失敗への不安と孤立の恐れ</span>
+            </div>
+            <blockquote class="utterance-quote">
+              <p class="utterance-thesis">「ハズレを引いたときお気に入りで心をリセットできない不安と、友達の輪に入れない怖さ」</p>
+              <p class="utterance-body">皆さんの話を聞いていると、どっちを選んでも怖いことが起きそうで迷ってしまいます……。一人暮らしを始めたばかりで、映画も本もこれからいろいろ観ていきたいと思っているんですけど、正直「新作だけ」だと、たまにつまらない作品や暗い気持ちになる作品に当たってしまったときに、お気に入りの映画を観直して気持ちをリセットできなくなるのが不安なんです。失敗したくないなと思ってしまって。でも逆に「お気に入りの名作だけ」を選んでしまったら、大学でできた新しい友達が話している映画や音楽に「それ私観られないんだ」と、ずっと輪に入れないまま孤立しちゃうのかなって……。一度観た作品は二度と見返せないとしたら、どうやってハズレを引く怖さや寂しさと付き合っていけばいいのでしょうか。</p>
+            </blockquote>
+          </article>
+        </div>
+
+        <aside class="editor-note">
+          <p class="editor-note-label">編集部の論点メモ</p>
+          <p>序盤で早くも、社会・友人・時代と接続する「同時代性（外への開放）」と、人生を支える拠り所としての「再読・定番（内への深化）」という対立軸が明確になった。同時に、「親と子の文化共有」や「ハズレを引いた後の心の修復」といった生活・心理のリアルな懸念が提示され、議論は次の段階へと進む。</p>
+        </aside>
+      </section>
+
+      <!-- THEME 2 -->
+      <section id="theme-2" class="section-block reveal-item" aria-labelledby="t2-heading">
+        <div class="section-header">
+          <span class="mono-kicker">THEME 02</span>
+          <h2 id="t2-heading" class="section-title">一過性の「消費」か、感性の「停滞」か——二度見できない人生の逆説</h2>
+          <p class="section-subtitle">互いの選択肢が抱える死角と、「制約が体験の濃度を変える」という視点</p>
+        </div>
+
+        <div class="prompt-box">
+          <span class="prompt-tag">問いかけ・論点提示</span>
+          <p class="prompt-question">「新作だけ」は流行に流される一過性の消費に過ぎないのか。それとも「名作リピート」こそが新しい感性を拒む停滞なのか。そして、「二度と見返せない」というルールは、私たちの向き合い方をどう変えるのでしょうか？</p>
+          <p class="prompt-context">バランスよく両立できる日常の前提を外し、あえて互いの弱点を突き合わせることで、私たちが無意識に抱えている鑑賞態度の問題が浮かび上がっていく。</p>
+        </div>
+
+        <div class="dialogue-list">
+          <article class="utterance" data-speaker="oliver">
+            <div class="utterance-meta">
+              <div class="utterance-speaker">
+                <span class="monogram monogram--cinnabar" aria-hidden="true">オ</span>
+                <span class="utterance-name">オリバー・リード</span>
+                <span class="utterance-role">文芸評論家</span>
+              </div>
+              <span class="topic-tag topic-tag--cinnabar">「いつでも見返せる」という甘え</span>
+            </div>
+            <blockquote class="utterance-quote">
+              <p class="utterance-thesis">「現代はサブスクという甘えが蔓延し、一冊の本と命がけで向き合う緊張感が失われている」</p>
+              <p class="utterance-body">君たちの言葉を聞いて確信したよ。君たちが恐れているのは「作品に出会えないこと」ではない。「周囲の話題から取り残されること」——すなわち、群れから外れることへの恐怖に過ぎないのだ。流行とは常に翌月には忘れ去られる泡沫である。一度観ただけで消費し、二度と振り返らぬ鑑賞態度に、どうして魂が震えるような深みが生まれるかね？ むしろ現代はサブスクリプションによって「いつでも見返せる」という甘えが蔓延し、一冊の本、一本の映画と命がけで向き合う緊張感が失われているのだ。何度も噛み締め、行間を味わい、人生の節目に再び開く「座右の一冊」を持たぬ人生は、根のない浮草と同じと言わざるを得ない。</p>
+            </blockquote>
+          </article>
+
+          <article class="utterance" data-speaker="ayaka">
+            <div class="utterance-meta">
+              <div class="utterance-speaker">
+                <span class="monogram monogram--moss" aria-hidden="true">ア</span>
+                <span class="utterance-name">アヤカ</span>
+                <span class="utterance-role">トレンドウォッチャー</span>
+              </div>
+              <span class="topic-tag">「今の空気」を受け取る生き方</span>
+            </div>
+            <blockquote class="utterance-quote">
+              <p class="utterance-thesis">「完璧な名作だけ安全な部屋でループするより、外れてもいいから新しい世界を見に行きたい」</p>
+              <p class="utterance-body">それは言い過ぎじゃないですか。群れから外れるのが怖いとかじゃなくて、今この時代を生きているクリエイターやアーティストが「今の空気」を込めて作った新しい作品を、リアルタイムで受け取って応援するのが楽しいんです。逆に、昔好きだった作品ばかり何十回もリピートして、新しい才能や若い世代の表現を「泡沫」と見下してシャットアウトする方が、よっぽど感性が凝り固まって止まっていると思います。それにユウキくんが言った「失敗したらどうしよう」という気持ちもわかりますが、私はハズレ映画を引いて友達と「あれ意味わからなくて逆に面白かったね」と笑い合うのすら思い出になる。安全な部屋でループしている人生より、外れてもいいから新しい世界を見に行く方がずっと生きている感じがします。</p>
+            </blockquote>
+          </article>
+
+          <article class="utterance" data-speaker="tsubasa">
+            <div class="utterance-meta">
+              <div class="utterance-speaker">
+                <span class="monogram monogram--moss" aria-hidden="true">翼</span>
+                <span class="utterance-name">佐々木 翼</span>
+                <span class="utterance-role">深夜アニメ好きの大学生</span>
+              </div>
+              <span class="topic-tag">作り手への敬意と物語の進行</span>
+            </div>
+            <blockquote class="utterance-quote">
+              <p class="utterance-thesis">「『過去の完成品だけで十分』と宣言するのは、最初の村でスライムだけ倒し続けるようなもの」</p>
+              <p class="utterance-body">僕もアヤカさんの意見に全力で乗ります。たしかに円盤で何周も見返す考察は好きですけど、「新作を一生観ない」というのは、作り手からしたら一番悲しい選択じゃないですか。今まさに命を削って新しいアニメや音楽やゲームを作っているクリエイターの挑戦を、「自分は過去の完成された名作だけで十分なんで」と全部スルーするわけですよね。それって、物語で言えば主人公が「もうこれ以上強い敵とは戦いたくないから、最初の村でずっとスライムだけ倒して暮らします」と宣言しているようなものです。安全な村にはお気に入りの宿屋も仲間もいるけれど、そんなの物語として完全に停滞ですし、未来の「次の名作」が生まれる瞬間に立ち会えないのは絶対に嫌です。</p>
+            </blockquote>
+          </article>
+
+          <article class="utterance" data-speaker="aoki">
+            <div class="utterance-meta">
+              <div class="utterance-speaker">
+                <span class="monogram monogram--moss" aria-hidden="true">青</span>
+                <span class="utterance-name">青木 拓也</span>
+                <span class="utterance-role">ゲームライター</span>
+              </div>
+              <span class="topic-tag topic-tag--moss">一期一会が生む集中力の逆説</span>
+            </div>
+            <blockquote class="utterance-quote">
+              <p class="utterance-thesis">「『もう二度と戻れない』という制約があるからこそ、一音・一コマへの没入度は何倍も深くなる」</p>
+              <p class="utterance-body">お二人のやり取り、すごく本質を突いています。ただ、ユウキさんがおっしゃった「二度見できない不安」と、オリバーさんが指摘された「いつでも見返せる甘え」を繋げてみると、面白い逆説が見えてくるんですよ。もし「この映画やゲームは人生で一度しか体験できない」と最初から決まっていたら、僕たちは今みたいにスマホをいじりながら動画を「ながら見」したり、少し難しくて詰まったらすぐ別の作品に逃げたりしなくなると思うんです。「もう二度とこの場面には戻れない」という極限の制約があるからこそ、一音も、一コマも、キャラクターの些細な表情も見逃すまいと、人生で一番真剣に作品と向き合うようになる。つまり「新作だけ（二度見禁止）」の方が、かえって一本あたりの体験の濃度は、今の時代より何倍も深くなる可能性があるんです。</p>
+            </blockquote>
+          </article>
+
+          <article class="utterance" data-speaker="emi">
+            <div class="utterance-meta">
+              <div class="utterance-speaker">
+                <span class="monogram monogram--slate" aria-hidden="true">佐</span>
+                <span class="utterance-name">佐藤 恵美</span>
+                <span class="utterance-role">生活者・二児の母</span>
+              </div>
+              <span class="topic-tag">家族の過去と未来の板挟み</span>
+            </div>
+            <blockquote class="utterance-quote">
+              <p class="utterance-thesis">「自分の過去のお守りを捨てるのか、それとも子どもの未来についていくのか」</p>
+              <p class="utterance-body">青木さんの「一度きりだから真剣に観る」というのは、演劇や音楽のコンサートのようで素敵ですね。でも現実は綺麗事だけじゃないんです。もし私が「名作リピートだけ」を選んだら、これから中学生・高校生になるうちの子が「お母さん、今クラスでこれが流行ってるんだよ」と新しい歌を口ずさんでも、私は一生それを聴くことも理解することもできない。親と子の共通言語がそこでプツッと切れてしまうんです。逆に「新作だけ」を選んだら、昔つらいときに支えてもらった思い出の曲や、結婚した頃に夫と観た映画を二度と再生できない。自分を支えてくれたお守りを捨てるのか、子どもの未来についていくために前に進むのか……どちらを選んでも、家族のどこかが欠けてしまうようで胸が痛くなります。</p>
+            </blockquote>
+          </article>
+
+          <article class="utterance" data-speaker="yuki">
+            <div class="utterance-meta">
+              <div class="utterance-speaker">
+                <span class="monogram monogram--slate" aria-hidden="true">ユ</span>
+                <span class="utterance-name">ユウキ</span>
+                <span class="utterance-role">大学1年生・一人暮らし</span>
+              </div>
+              <span class="topic-tag">変化する自分の好みと時間軸</span>
+            </div>
+            <blockquote class="utterance-quote">
+              <p class="utterance-thesis">「10年後、自分の性格や悩みが変わったとき、昔好きだった作品だけで本当に満たされるのか」</p>
+              <p class="utterance-body">「一度きりだから真剣に向き合える」というお話にハッとしました。たしかに私も、いつでも観られると思うと最初の10分でスマホを見てしまったりして、ちゃんと味わえていなかったかもしれません。でも、もう一つ思ったのは、もし「お気に入りの名作だけ」を選んでしまったら、10年後や20年後に自分の性格や悩みが変わったとき、昔好きだった作品だけで本当に心が満たされるのかな、ということです。大学に入って環境が変わっただけでも、高校の頃と好きな本が少しずつ変わってきたのに、新しい作品に出会えないまま昔の自分の好みに閉じ込められるのは、少し息苦しい気もします。……でも、思い出の曲を二度と聴けないのもやっぱり寂しいですね。</p>
+            </blockquote>
+          </article>
+        </div>
+
+        <!-- Interactive Quadrant Diagram (Theme 2 Anchor) -->
+        <div class="anchor-split" aria-labelledby="quadrant-heading">
+          <div class="quadrant-svg-wrap">
+            <span class="mono-kicker">INTERACTIVE DIAGRAM — 6人の視点が示すジレンマの構図</span>
+            <h3 id="quadrant-heading" class="premise-title" style="margin:0;">「深掘り」と「接続」の2軸マップ</h3>
+            <svg class="quadrant-svg" viewBox="0 0 420 290" role="img" aria-label="6人の議論の焦点を4象限で示す図">
+              <!-- Axes and subtle grid -->
+              <line x1="30" y1="145" x2="390" y2="145" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="210" y1="26" x2="210" y2="264" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3" />
+              <rect x="30" y="26" width="360" height="238" fill="none" stroke="var(--outline-variant)" stroke-width="1" />
+
+              <!-- Axis labels -->
+              <text x="210" y="16" text-anchor="middle" font-size="11" fill="var(--secondary)" font-weight="600">↑ 他者・社会・世代との共有</text>
+              <text x="210" y="282" text-anchor="middle" font-size="11" fill="var(--secondary)" font-weight="600">↓ 個人の内面・構造との対話</text>
+              <text x="34" y="138" text-anchor="start" font-size="10.5" fill="var(--tertiary)" font-weight="600">← 反復・ホーム</text>
+              <text x="386" y="138" text-anchor="end" font-size="10.5" fill="var(--secondary)" font-weight="600">一期一会・未知 →</text>
+
+              <!-- Speaker Plot Nodes -->
+              <g class="quadrant-node" tabindex="0" role="button" aria-label="アヤカの位置を確認" onclick="selectQuadrantSpeaker('ayaka')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectQuadrantSpeaker('ayaka');}">
+                <circle id="node-ayaka" cx="340" cy="64" r="14" fill="var(--secondary)" stroke="var(--background)" stroke-width="2" />
+                <text x="340" y="68" text-anchor="middle" font-size="11" fill="var(--on-primary)" font-weight="600">ア</text>
+                <text x="340" y="92" text-anchor="middle" font-size="11" fill="var(--on-surface)">アヤカ</text>
+              </g>
+
+              <g class="quadrant-node" tabindex="0" role="button" aria-label="佐藤恵美の位置を確認" onclick="selectQuadrantSpeaker('emi')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectQuadrantSpeaker('emi');}">
+                <circle id="node-emi" cx="195" cy="76" r="14" fill="var(--slate-ink)" stroke="var(--background)" stroke-width="2" />
+                <text x="195" y="80" text-anchor="middle" font-size="11" fill="var(--on-primary)" font-weight="600">佐</text>
+                <text x="195" y="104" text-anchor="middle" font-size="11" fill="var(--on-surface)">佐藤 恵美</text>
+              </g>
+
+              <g class="quadrant-node" tabindex="0" role="button" aria-label="佐々木翼の位置を確認" onclick="selectQuadrantSpeaker('tsubasa')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectQuadrantSpeaker('tsubasa');}">
+                <circle id="node-tsubasa" cx="285" cy="112" r="14" fill="var(--secondary)" stroke="var(--background)" stroke-width="2" />
+                <text x="285" y="116" text-anchor="middle" font-size="11" fill="var(--on-primary)" font-weight="600">翼</text>
+                <text x="285" y="140" text-anchor="middle" font-size="11" fill="var(--on-surface)">佐々木 翼</text>
+              </g>
+
+              <g class="quadrant-node" tabindex="0" role="button" aria-label="青木拓也の位置を確認" onclick="selectQuadrantSpeaker('aoki')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectQuadrantSpeaker('aoki');}">
+                <circle id="node-aoki" cx="290" cy="210" r="14" fill="var(--primary)" stroke="var(--background)" stroke-width="2" />
+                <text x="290" y="214" text-anchor="middle" font-size="11" fill="var(--on-primary)" font-weight="600">青</text>
+                <text x="290" y="238" text-anchor="middle" font-size="11" fill="var(--on-surface)">青木 拓也</text>
+              </g>
+
+              <g class="quadrant-node" tabindex="0" role="button" aria-label="ユウキの位置を確認" onclick="selectQuadrantSpeaker('yuki')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectQuadrantSpeaker('yuki');}">
+                <circle id="node-yuki" cx="220" cy="196" r="14" fill="var(--slate-ink)" stroke="var(--background)" stroke-width="2" />
+                <text x="220" y="200" text-anchor="middle" font-size="11" fill="var(--on-primary)" font-weight="600">ユ</text>
+                <text x="220" y="224" text-anchor="middle" font-size="11" fill="var(--on-surface)">ユウキ</text>
+              </g>
+
+              <g class="quadrant-node" tabindex="0" role="button" aria-label="オリバー・リードの位置を確認" onclick="selectQuadrantSpeaker('oliver')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectQuadrantSpeaker('oliver');}">
+                <circle id="node-oliver" cx="85" cy="212" r="14" fill="var(--tertiary)" stroke="var(--background)" stroke-width="2" />
+                <text x="85" y="216" text-anchor="middle" font-size="11" fill="var(--on-primary)" font-weight="600">オ</text>
+                <text x="85" y="240" text-anchor="middle" font-size="11" fill="var(--on-surface)">オリバー</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="quadrant-detail">
+            <p class="premise-body" style="color:var(--on-surface);">各メンバーをクリックすると、この時点で抱えていた核となる葛藤を確認できます。</p>
+            <div class="quadrant-selector" role="group" aria-label="メンバー別の視点を選択">
+              <button type="button" class="btn" id="qbtn-aoki" aria-pressed="true" onclick="selectQuadrantSpeaker('aoki')">青木 拓也</button>
+              <button type="button" class="btn" id="qbtn-oliver" aria-pressed="false" onclick="selectQuadrantSpeaker('oliver')">オリバー</button>
+              <button type="button" class="btn" id="qbtn-ayaka" aria-pressed="false" onclick="selectQuadrantSpeaker('ayaka')">アヤカ</button>
+              <button type="button" class="btn" id="qbtn-emi" aria-pressed="false" onclick="selectQuadrantSpeaker('emi')">佐藤 恵美</button>
+              <button type="button" class="btn" id="qbtn-tsubasa" aria-pressed="false" onclick="selectQuadrantSpeaker('tsubasa')">佐々木 翼</button>
+              <button type="button" class="btn" id="qbtn-yuki" aria-pressed="false" onclick="selectQuadrantSpeaker('yuki')">ユウキ</button>
+            </div>
+            <div class="quadrant-readout" id="quadrant-readout" aria-live="polite">
+              <h4>青木 拓也（ゲームライター）</h4>
+              <span class="quadrant-axis-tag">軸：一期一会の衝撃 × 個人の内的没入</span>
+              <p>二周目プレイによる伏線の構造理解を愛しながらも、「二度と見返せない制約があるからこそ『ながら見』が消え、一期一会の集中力が極限まで高まる」という逆説を提示し、議論に決定的な転換をもたらした。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- THEME 3 -->
+      <section id="theme-3" class="section-block reveal-item" aria-labelledby="t3-heading">
+        <div class="section-header">
+          <span class="mono-kicker">THEME 03</span>
+          <h2 id="t3-heading" class="section-title">変わるのは作品か、自分自身か——「記憶の中で育つ作品」という発見</h2>
+          <p class="section-subtitle">物理的な再体験を超えて、時間と他者がもたらすアップデート</p>
+        </div>
+
+        <div class="prompt-box">
+          <span class="prompt-tag">問いかけ・論点提示</span>
+          <p class="prompt-question">同じ名作を何度観ても新しい発見があるとしたら、変わっているのは作品ではなく「自分自身」ではないでしょうか。だとすれば、たとえ二度見ができなくても、記憶や他者との対話の中で作品は生き続けると言えるのでしょうか？</p>
+          <p class="prompt-context">ユウキが気づいた「自分自身が歳月とともに変化する」という事実と、オリバーが語る「再読のたびに書物が違って見える」という経験。一見正反対の主張が、ここで一つの構造として結びつき始める。</p>
+        </div>
+
+        <div class="dialogue-list">
+          <article class="utterance" data-speaker="oliver">
+            <div class="utterance-meta">
+              <div class="utterance-speaker">
+                <span class="monogram monogram--cinnabar" aria-hidden="true">オ</span>
+                <span class="utterance-name">オリバー・リード</span>
+                <span class="utterance-role">文芸評論家</span>
+              </div>
+              <span class="topic-tag topic-tag--cinnabar">書物を鏡にした自己との対話</span>
+            </div>
+            <blockquote class="utterance-quote">
+              <p class="utterance-thesis">「変わって見えるのは活字ではなく、歳月を経て何かを背負った『読者自身の眼差し』なのだ」</p>
+              <p class="utterance-body">ユウキ君の問いは、実に本質を突いているな。認めよう。10代で読んだ『罪と罰』と、50代で再読する『罪と罰』がまったく別の書物のように響くのは、活字が変わったからではない。歳月を経て傷つき、何かを背負った「読者自身の眼差し」が変わったからなのだよ。再読とはすなわち、過去の自分と現在の自分が一冊の書物を鏡として対話する儀式なのだ。……しかし同時に、佐藤女史の「子ども世代との共通言語を失う」という指摘も重い。人間が老いていく中で、新しい時代の言葉や痛みに触れ続けなければ、やがてその精神は過去の博物館に閉じ込められてしまう危険がある。それでも私は古典の深淵を何度でも潜り直す歓びを捨てがたいが、「記憶の中で作品が育つ」という視点には一理あると言わざるを得ないな。</p>
+            </blockquote>
+          </article>
+
+          <article class="utterance" data-speaker="aoki">
+            <div class="utterance-meta">
+              <div class="utterance-speaker">
+                <span class="monogram monogram--moss" aria-hidden="true">青</span>
+                <span class="utterance-name">青木 拓也</span>
+                <span class="utterance-role">ゲームライター</span>
+              </div>
+              <span class="topic-tag topic-tag--moss">記憶と新作の化学反応</span>
+            </div>
+            <blockquote class="utterance-quote">
+              <p class="utterance-thesis">「別の新作に出会ったとき、心の中に刻まれた過去の作品の記憶が勝手にアップデートされる」</p>
+              <p class="utterance-body">オリバーさんの「書物を鏡にした自己との対話」、すごく美しい表現ですね。でもね、僕は「物理的に二度見できなくても、記憶と対話の中で作品は何度でも再体験できる」とも思うんです。子どもの頃に一度だけ遊んだゲームや、映画館で一度しか観なかった作品って、細部は曖昧になっても「あのとき自分が何に震えたか」という感情の核は心の中に残りますよね。そして何年か経って別の新作に出会ったとき、「あ、この表現は昔観たあの映画と繋がっている！」と記憶が呼び覚まされて、心の中で過去の作品が勝手にアップデートされることがあるんです。誰かと語り合うだけでも頭の中で再生できる。逆に新作禁止だと、その「新しい刺激と過去の記憶が化学反応を起こす瞬間」そのものが永遠に止まってしまうんですよね。</p>
+            </blockquote>
+          </article>
+
+          <article class="utterance" data-speaker="tsubasa">
+            <div class="utterance-meta">
+              <div class="utterance-speaker">
+                <span class="monogram monogram--moss" aria-hidden="true">翼</span>
+                <span class="utterance-name">佐々木 翼</span>
+                <span class="utterance-role">深夜アニメ好きの大学生</span>
+              </div>
+              <span class="topic-tag">名作を心に棲まわせ、次の旅へ</span>
+            </div>
+            <blockquote class="utterance-quote">
+              <p class="utterance-thesis">「記憶を消されるわけじゃない。一度出会った名作を心に住まわせたまま、新しい旅に出る方が自然」</p>
+              <p class="utterance-body">青木さんのその話、すごくわかります！ 僕も昔一度だけ観て衝撃を受けた深夜アニメがあるんですが、何年も経ってから別のアニメや小説に出会ったとき、「あの監督が影響受けてたのってこれだったのか！」と気づいて、頭の中で過去の神回が急に新しい意味を持って蘇ることがあるんです。僕たちが一番怖いのは「物語が更新されなくなること」なんですよね。世界が前に進んで新しいクリエイターたちが問いを投げかけてくる中で、自分だけ過去ループに入ってしまったら、友達とも後輩とも新しい感動を分かち合えない。記憶まで消されるわけじゃないんだから、一度出会った名作は心の中にちゃんと住まわせたまま、新しい旅に出る方がやっぱり自然じゃないですか。</p>
+            </blockquote>
+          </article>
+
+          <article class="utterance" data-speaker="emi">
+            <div class="utterance-meta">
+              <div class="utterance-speaker">
+                <span class="monogram monogram--slate" aria-hidden="true">佐</span>
+                <span class="utterance-name">佐藤 恵美</span>
+                <span class="utterance-role">生活者・二児の母</span>
+              </div>
+              <span class="topic-tag">日々の暮らしへの落とし込み</span>
+            </div>
+            <blockquote class="utterance-quote">
+              <p class="utterance-thesis">「『もう一回観られるから』とスマホを見ながら家事をする毎日より、一度きりの方が豊かな時間になる」</p>
+              <p class="utterance-body">お二人の「心の中で記憶が育つ」「新しい作品と繋がる」というお話に、なんだかすごく救われる気がします。確かに、二度と見返せなくても「あの映画を観たときの感動」や「家族で笑い合った記憶」まで消えるわけじゃないんですよね。それなら、私やっぱり子どもが成長して連れてくる新しい音楽や映画、これから生まれる若い人たちの作品を一緒に楽しめる親でいたいです。お財布のことは図書館で新刊を借りたり映画の日を狙ったりして工夫すればなんとかなります。それに、毎回が「人生で一度きり」だと思えば、子どもと並んでテレビや映画を観る時間も今よりずっと大切にできそうです。「もう一回観られるからいいや」とスマホを見ながら家事をしてしまう毎日より、ずっと豊かな時間になりますよね。</p>
+            </blockquote>
+          </article>
+
+          <article class="utterance" data-speaker="ayaka">
+            <div class="utterance-meta">
+              <div class="utterance-speaker">
+                <span class="monogram monogram--moss" aria-hidden="true">ア</span>
+                <span class="utterance-name">アヤカ</span>
+                <span class="utterance-role">トレンドウォッチャー</span>
+              </div>
+              <span class="topic-tag">倍速・切り抜きからの脱却</span>
+            </div>
+            <blockquote class="utterance-quote">
+              <p class="utterance-thesis">「『一度きりだからスマホを置いてちゃんと観る』のは、今の私たちに一番足りないことかも」</p>
+              <p class="utterance-body">それ、すごくわかります！ 「一度きりだからスマホを置いてちゃんと観る」って、たしかに今の私たちに一番足りないことかもしれません。私も普段、話題だからって倍速で流し見したり、SNSの切り抜きだけ見て観た気になったりすることがあります。もし「この作品とは一生で一回しか出会えない」と決まっていたら、推しのMVも映画も、最初から最後まで全力で目と耳に焼き付けると思うんです。お気に入りの服だって季節や流行に合わせて入れ替えていくからこそ毎日楽しいわけで、過去の思い出は写真や心の中に大事にしまっておいて、私は常に「今」と「これから」のワクワクに向かって歩いていきたいです。</p>
+            </blockquote>
+          </article>
+
+          <article class="utterance" data-speaker="yuki">
+            <div class="utterance-meta">
+              <div class="utterance-speaker">
+                <span class="monogram monogram--slate" aria-hidden="true">ユ</span>
+                <span class="utterance-name">ユウキ</span>
+                <span class="utterance-role">大学1年生・一人暮らし</span>
+              </div>
+              <span class="topic-tag">恐れから前向きな一歩へ</span>
+            </div>
+            <blockquote class="utterance-quote">
+              <p class="utterance-thesis">「損得ばかり考えて怖がっていたけれど、それ以上に新しい友達や時代と話が合わなくなる方が寂しい」</p>
+              <p class="utterance-body">皆さんの話を聞いていて、なんだか霧が晴れてきた気がします。私が「新作だけ」を怖がっていたのは、ハズレを引いたらどうしようとか、二度と見返せないともったいないとか、損得ばかり考えていたからかもしれません。でも、一度観たら二度と戻れないからこそ一本一本をちゃんと大切に味わうようになるし、もし外れたとしても「友達と話すネタができた」と思えばいいのかも……。それに、記憶まで消えるわけじゃないなら好きだった作品のことは心の中で覚えていられますよね。お気に入りの名作だけに閉じこもって、これから先の人生で新しい友達や時代と話が合わなくなる方が、私にとってはもっと寂しいことだと気づきました。</p>
+            </blockquote>
+          </article>
+        </div>
+      </section>
+
+      <!-- THEME 4 -->
+      <section id="theme-4" class="section-block reveal-item" aria-labelledby="t4-heading">
+        <div class="section-header">
+          <span class="mono-kicker">THEME 04</span>
+          <h2 id="t4-heading" class="section-title">最終決断——一生変えられないとしたら、どちらの人生を選ぶか</h2>
+          <p class="section-subtitle">6人の選択と、立場の違いを超えて見出された「作品と向き合う姿勢」</p>
+        </div>
+
+        <div class="prompt-box">
+          <span class="prompt-tag">問いかけ・論点提示</span>
+          <p class="prompt-question">長い対話の最後に、改めてお尋ねします。「新作だけの一期一会」か「お気に入りの名作リピートだけ」か、生涯変えられないとしたらどちらを選びますか？ そして、どちらも選べる現実の日常では、これから作品とどう向き合いたいですか？</p>
+          <p class="prompt-context">それぞれの価値観と譲れない一線を背負った上で、6名が最終決断を下す。</p>
+        </div>
+
+        <div class="dialogue-list">
+          <article class="utterance" data-speaker="oliver">
+            <div class="utterance-meta">
+              <div class="utterance-speaker">
+                <span class="monogram monogram--cinnabar" aria-hidden="true">オ</span>
+                <span class="utterance-name">オリバー・リード</span>
+                <span class="utterance-role">文芸評論家</span>
+              </div>
+              <span class="topic-tag topic-tag--cinnabar">選択：名作リピートだけ</span>
+            </div>
+            <blockquote class="utterance-quote">
+              <p class="utterance-thesis">「本質は二択ではなく、作品と向き合う『覚悟の深さ』。魂を込めて対話する精神は軌を一にしている」</p>
+              <p class="utterance-body">実に興味深い対話であった。私自身の最終的な選択を問われるならば、やはり「お気に入りの名作を何度でも味わう人生」を選ぶほかない。生涯をかけて一人の作家、数冊の古典と対話し続ける知的な豊かさは、私にとって何物にも代えがたいからだ。……だが、諸君の議論を経て、私の考えにも一つ新たな光が差した。問題の本質は「新作か、名作か」という二択そのものではなく、私たちが作品と向き合う際の「覚悟の深さ」にあるのだよ。二度と見返せぬからこそ一秒を惜しんで味わう君たちの姿勢と、幾度もページを捲り行間を掘り下げる私の姿勢——その根底にある「魂を込めて対象と対話する」という精神においては、まさに軌を一にしていると言わざるを得ないな。</p>
+            </blockquote>
+          </article>
+
+          <article class="utterance" data-speaker="aoki">
+            <div class="utterance-meta">
+              <div class="utterance-speaker">
+                <span class="monogram monogram--moss" aria-hidden="true">青</span>
+                <span class="utterance-name">青木 拓也</span>
+                <span class="utterance-role">ゲームライター</span>
+              </div>
+              <span class="topic-tag topic-tag--moss">選択：新作だけ（一期一会）</span>
+            </div>
+            <blockquote class="utterance-quote">
+              <p class="utterance-thesis">「現実の僕たちは両方許されている。新作を一度きりのつもりで遊び、時々名作に帰って自分の変化を確かめたい」</p>
+              <p class="utterance-body">僕は最終的に「初めて出会う新作だけ（二度見禁止）」の人生を選びます。二周目の伏線回収ができなくなるのはゲームライターとして本当に惜しいですが、それでも「まだ見ぬ物語や、これから新しいクリエイターが創り出す未知の体験」への扉を閉ざすことはできません。一度きりしか体験できないと決まっていれば、攻略サイトに頼ったり作業的に消化したりせず、自分の五感と感情をフル回転させて一期一会の物語を生きることができると思うんです。現実の僕たちには幸い、新作も名作リピートも両方許されています。だからこそ、たまに新作を「人生で一度きり」のつもりで真剣に遊び、そして時々お気に入りの名作に帰って自分の変化を確かめる——そんな贅沢なバランスを大切にしていきたいですね。</p>
+            </blockquote>
+          </article>
+
+          <article class="utterance" data-speaker="emi">
+            <div class="utterance-meta">
+              <div class="utterance-speaker">
+                <span class="monogram monogram--moss" aria-hidden="true">佐</span>
+                <span class="utterance-name">佐藤 恵美</span>
+                <span class="utterance-role">生活者・二児の母</span>
+              </div>
+              <span class="topic-tag topic-tag--moss">選択：新作だけ（一期一会）</span>
+            </div>
+            <blockquote class="utterance-quote">
+              <p class="utterance-thesis">「思い出は心に残る。子どもたちと『今、同じ時代』の楽しい話題を共有できる親でいたい」</p>
+              <p class="utterance-body">私もいろいろ悩みましたけれど、やっぱり「新作だけの人生」を選びます。思い出の曲や映画を二度と聴き直せないのは寂しいですけれど、その思い出は心の中にちゃんと残りますし、それ以上にこれから成長していく子どもたちや周りの人たちと「今、同じ時代」の楽しい話題を共有できる親でいたいですからね。これからは「いつでも見返せるから」とスマホを触りながらテレビを流すのではなく、家族で一本の映画を観るときは「今この一回が宝物」と思ってちゃんと向き合いたいです。たまに昔好きだった作品を見返すときも、きっと違う味わい方ができそうですね。</p>
+            </blockquote>
+          </article>
+
+          <article class="utterance" data-speaker="ayaka">
+            <div class="utterance-meta">
+              <div class="utterance-speaker">
+                <span class="monogram monogram--moss" aria-hidden="true">ア</span>
+                <span class="utterance-name">アヤカ</span>
+                <span class="utterance-role">トレンドウォッチャー</span>
+              </div>
+              <span class="topic-tag topic-tag--moss">選択：新作だけ（一期一会）</span>
+            </div>
+            <blockquote class="utterance-quote">
+              <p class="utterance-thesis">「これまで倍速で自分の『初見の感動』を薄めていた。これからはスマホを置いて映画館や部屋でちゃんと味わう」</p>
+              <p class="utterance-body">私も迷わず「新作だけの人生」一択です。来年も再来年も絶対に想像もつかないような神曲やすごい映画が生まれてくるはずだし、それを友達とリアルタイムで共有できる楽しさは絶対手放せないから。でも今回の議論で大きな気づきがありました。私、これまで流行りの映画を倍速で見たり、SNSの感想だけ読んで満足したりして、せっかくの「初見の感動」を自分で薄めてしまっていたんですよね。これからは「この作品と初めて出会えるのは人生で一回だけ」と思って、スマホを置いて映画館とか部屋でちゃんと味わうようにします。</p>
+            </blockquote>
+          </article>
+
+          <article class="utterance" data-speaker="tsubasa">
+            <div class="utterance-meta">
+              <div class="utterance-speaker">
+                <span class="monogram monogram--moss" aria-hidden="true">翼</span>
+                <span class="utterance-name">佐々木 翼</span>
+                <span class="utterance-role">深夜アニメ好きの大学生</span>
+              </div>
+              <span class="topic-tag topic-tag--moss">選択：新作だけ（一期一会）</span>
+            </div>
+            <blockquote class="utterance-quote">
+              <p class="utterance-thesis">「戦うべき相手は新作でも名作でもなく、『作品をただの暇つぶしとして流し見しちゃう自分の惰性』」</p>
+              <p class="utterance-body">僕も最終的には「新作だけの人生」を選びます！ 正直、推しの神回を二周、三周と見返せないのは断腸の思いですが……頭の中で思い出しながら友達と深夜まで考察を語り合うことはできますし、何より「来期はどんな新しい傑作が生まれるんだろう」という未知の冒険を諦めたら、僕の人生の物語そのものが終わってしまう気がします。オリバーさんが「作品と魂を込めて対話する」とおっしゃいましたけど、結局僕たちが戦うべき相手は新作でも名作でもなく、「作品をただの暇つぶしとして流し見しちゃう自分の惰性」なんですよね。一期一会の真剣勝負で新作を追いかけつつ、現実世界では大好きな名作の円盤も大事に観返したいと思います。</p>
+            </blockquote>
+          </article>
+
+          <article class="utterance" data-speaker="yuki">
+            <div class="utterance-meta">
+              <div class="utterance-speaker">
+                <span class="monogram monogram--moss" aria-hidden="true">ユ</span>
+                <span class="utterance-name">ユウキ</span>
+                <span class="utterance-role">大学1年生・一人暮らし</span>
+              </div>
+              <span class="topic-tag topic-tag--moss">選択：新作だけ（一期一会）</span>
+            </div>
+            <blockquote class="utterance-quote">
+              <p class="utterance-thesis">「寂しさから同じ動画を流し見していた日常を変えて、失敗を恐れすぎず新しい一歩を踏み出したい」</p>
+              <p class="utterance-body">私も、勇気を出して「新作だけの人生」を選んでみようと思います。最初はハズレを引くことや二度と見返せないことが怖くて仕方なかったんですけど、「一度きりだからこそ一本一本を大切に味わえる」「記憶や人との会話の中で作品は残っていく」と思えたら、前向きな気持ちになれました。これまで一人暮らしで寂しいと、なんとなく同じ動画ばかり流し見して時間を潰してしまうこともありました。でもこれからは、失敗を恐れすぎずに新しい本や映画にも一歩踏み出してみて、逆に昔好きだった作品を観返すときも「今の自分はどう感じるんだろう」と楽しみながら観てみたいです。</p>
+            </blockquote>
+          </article>
+        </div>
+
+        <!-- Final Tally -->
+        <div class="verdict-panel" aria-labelledby="verdict-heading">
+          <span class="mono-kicker">FINAL CHOICES — 6名の最終決断と共通解</span>
+          <h3 id="verdict-heading" class="premise-title" style="margin:0;">5名が「新作だけ（一期一会）」、1名が「名作リピート」を選択</h3>
+          <div class="tally-bar" role="img" aria-label="6名中5名が新作だけの一期一会、1名が名作リピートを選択">
+            <div class="tally-new">新作だけの一期一会：5名</div>
+            <div class="tally-repeat">名作：1名</div>
+          </div>
+          <div class="verdict-columns">
+            <div>
+              <p class="verdict-group-label" style="color:var(--secondary);">「新作だけ（二度見禁止）」を選んだ5名</p>
+              <p class="verdict-names">青木 拓也 / 佐藤 恵美 / アヤカ / 佐々木 翼 / ユウキ<br><span style="color:var(--on-surface-variant);font-size:0.85rem;">決め手：記憶の中に過去の感動を残したまま、他者・次世代・未知の世界とつながり続けられること。</span></p>
+            </div>
+            <div>
+              <p class="verdict-group-label" style="color:var(--tertiary);">「名作リピートだけ」を選んだ1名</p>
+              <p class="verdict-names">オリバー・リード<br><span style="color:var(--on-surface-variant);font-size:0.85rem;">決め手：古典を鏡として歳月ごとの自己と対話し、行間の深淵を掘り下げる知的な豊かさ。</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SUMMARY & NEXT STEPS -->
+      <section id="summary" class="section-block reveal-item" aria-labelledby="summary-heading">
+        <div class="section-header">
+          <span class="mono-kicker">SYNTHESIS &amp; NEXT STEPS</span>
+          <h2 id="summary-heading" class="section-title">座談会の総括——私たちが得た4つの視点と、次なる問い</h2>
+          <p class="section-subtitle">「新作か名作か」の二択を超えて見えた、現代の鑑賞習慣への処方箋</p>
+        </div>
+
+        <p class="editorial-lead">
+          「外へ開く冒険（新作）」と「内へ帰るホーム（名作）」——人間の文化体験には本来その両方が欠かせない。今回の座談会では最終的に「記憶を携えたまま、未知の他者や次世代と出会い続けられる『新作だけ（一期一会）』」に5票が集まったものの、結論として6名が共有したのは、どちらの選択にも通じる<strong>「受け身で大量消費するのではなく、一つひとつの作品と誠実に向き合う姿勢」</strong>だった。
+        </p>
+
+        <div class="insights-grid">
+          <article class="washi-card">
+            <span class="insight-num">INSIGHT 01</span>
+            <h3 class="insight-title">「一度きり」は体験の濃度を極限まで高める</h3>
+            <p class="insight-text">いつでも見返せると思うと「ながら見」や倍速視聴になりがちだが、二度と戻れないと決まれば一音・一コマへの没入度は劇的に跳ね上がる。</p>
+          </article>
+
+          <article class="washi-card washi-card--cinnabar">
+            <span class="insight-num">INSIGHT 02</span>
+            <h3 class="insight-title">名作リピートは「自分の変化」を映す鏡</h3>
+            <p class="insight-text">10代と40代で同じ映画や小説の違う箇所で心が動くのは、作品が変わったのではなく自分が変わったから。再体験には自己確認の機能がある。</p>
+          </article>
+
+          <article class="washi-card washi-card--moss">
+            <span class="insight-num">INSIGHT 03</span>
+            <h3 class="insight-title">新作禁止は「共通言語」の喪失を招く</h3>
+            <p class="insight-text">家族や友人、若い世代がいま楽しんでいる文化に触れられないことは、個人の好みの問題を超えて社会的な孤立につながる。</p>
+          </article>
+
+          <article class="washi-card">
+            <span class="insight-num">INSIGHT 04</span>
+            <h3 class="insight-title">「冒険」と「定番」を意識的に配分する</h3>
+            <p class="insight-text">どちらも選べる現実世界では、流行の消化に追われるだけでも過去の安心に閉じこもるだけでもなく、自分の意思で配分を組むことが重要になる。</p>
+          </article>
+        </div>
+
+        <div class="next-inquiry-box">
+          <span class="mono-kicker">UNRESOLVED QUESTIONS — 残された課題と次なる探究の問い</span>
+          <p class="next-inquiry-quote">「作品が『いつでも見返せる』ようになった現代で、私たちはかえって一つの作品を深く味わう力を失ってはいないだろうか？」</p>
+          <p class="premise-body">
+            座談会では個人の鑑賞体験を中心に論じたが、「一度体験した作品を自分で観返せなくても、他人の感想やレビューを通じて語り合うことは許されるとしたらどうか」という視点や、ライブ演奏・演劇のように「そもそも一度きりである舞台芸術」と配信・書籍などの「複製芸術」の違いにも、まだ豊かな探究の余地が残されている。
+          </p>
+        </div>
+
+        <!-- Interactive Reader Reflection -->
+        <div class="reflection-box" aria-labelledby="reflection-heading">
+          <div>
+            <span class="mono-kicker">YOUR TURN — 読者へのネクストステップ</span>
+            <h3 id="reflection-heading" class="premise-title" style="margin:var(--space-xs) 0 var(--space-xs);">あなたならどちらを選び、明日から一作とどう向き合いますか？</h3>
+            <p class="premise-body">直感に近い立場をひとつ選び、今日から試してみたい鑑賞の工夫をチェックしてみてください。</p>
+          </div>
+
+          <div class="choice-group" role="group" aria-label="読者の選択">
+            <button type="button" class="btn choice-btn" id="rbtn-new" aria-pressed="false" onclick="selectReaderChoice('new')">
+              <strong>「新作だけの一期一会」を選ぶ</strong>
+              <span>未知の感動と同時代性を大切にしたい</span>
+            </button>
+            <button type="button" class="btn choice-btn" id="rbtn-repeat" aria-pressed="false" onclick="selectReaderChoice('repeat')">
+              <strong>「名作リピートだけ」を選ぶ</strong>
+              <span>心のホームと再読の深淵を守りたい</span>
+            </button>
+            <button type="button" class="btn choice-btn" id="rbtn-balance" aria-pressed="false" onclick="selectReaderChoice('balance')">
+              <strong>現実で「両方の配分」を見直す</strong>
+              <span>一期一会の集中と、定番の再確認を両立したい</span>
+            </button>
+          </div>
+
+          <div class="reflection-feedback" id="reader-feedback" aria-live="polite">
+            <h4>あなたの立場を選んでみてください</h4>
+            <p>上の3つから今の気持ちに近いものを選ぶと、座談会の議論と照らし合わせた視点が表示されます。</p>
+          </div>
+
+          <div>
+            <p class="editor-note-label" style="margin-bottom:var(--space-sm);">日常で試せる小さなアクション（座談会の提言より）</p>
+            <div class="habit-checklist">
+              <label class="habit-item">
+                <input type="checkbox" onchange="updateHabitCount()">
+                <span><strong>新作に「一度きり」のつもりで向き合う：</strong> スマホを別の場所に置き、ながら見や倍速再生をやめて最初から最後まで一作を味わう。</span>
+              </label>
+              <label class="habit-item">
+                <input type="checkbox" onchange="updateHabitCount()">
+                <span><strong>年に1〜2本、昔の名作を見返す：</strong> 作品そのものではなく、「今の自分がどこに心を動かされるか」という自身の変化を確かめる。</span>
+              </label>
+              <label class="habit-item">
+                <input type="checkbox" onchange="updateHabitCount()">
+                <span><strong>世代や立場の違う人の「推し」を一つだけ借りてみる：</strong> 友人や家族が薦める新しい作品を通じて、共通言語の窓を開けておく。</span>
+              </label>
+            </div>
+            <p class="habit-summary" id="habit-summary" style="margin-top:var(--space-sm);">チェックした項目：0 / 3</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="article-footer">
+      <span>特集座談会「新作だけの一期一会か、名作だけのリピートか。」</span>
+      <span>出典：2026年12月 文化体験ディスカッション記録および構成メモより編纂</span>
+    </footer>
+  </div>
+
+  <script>
+    const quadrantData = {
+      aoki: {
+        name: `青木 拓也（ゲームライター）`,
+        axis: `軸：一期一会の衝撃 × 個人の内的没入`,
+        text: `二周目プレイによる伏線の構造理解を愛しながらも、「二度と見返せない制約があるからこそ『ながら見』が消え、一期一会の集中力が極限まで高まる」という逆説を提示し、議論に決定的な転換をもたらした。`
+      },
+      oliver: {
+        name: `オリバー・リード（文芸評論家）`,
+        axis: `軸：反復・ホーム × 個人の内的対話`,
+        text: `一過性の流行消費を「根のない浮草」と批判し、「人生の節目に立ち返る座右の一冊」の不可欠さを主張。一方で、再読で変わるのは書物ではなく読者自身の眼差しであることも認めた。`
+      },
+      ayaka: {
+        name: `アヤカ（トレンドウォッチャー）`,
+        axis: `軸：一期一会・未知 × 他者・社会との共有`,
+        text: `今のクリエイターが作る「今の空気」をリアルタイムで受け取り、友人やSNSで分かち合う歓びを重視。ハズレ作品さえ仲間との思い出になるとして、安全なループより未知への冒険を推す。`
+      },
+      emi: {
+        name: `佐藤 恵美（生活者・二児の母）`,
+        axis: `軸：過去のホームと未来の共有の狭間`,
+        text: `家族で同じ映画を何度も観る温かな時間を愛しつつも、「名作リピートだけ」では将来子どもが連れてくる新しい文化と共通言語が切れてしまうという、親ならではの切実な葛藤を突きつけた。`
+      },
+      tsubasa: {
+        name: `佐々木 翼（深夜アニメ好きの大学生）`,
+        axis: `軸：一期一会・未知 × コミュニティとの熱狂`,
+        text: `円盤での伏線考察を愛する一方、「新作を断つのは最初の村でスライムだけ倒し続けるような停滞だ」と反論。毎クール新しい傑作が生まれる瞬間に立ち会うエネルギーを譲れないと語る。`
+      },
+      yuki: {
+        name: `ユウキ（大学1年生・一人暮らし）`,
+        axis: `軸：失敗の回避 × 成長と孤立への不安`,
+        text: `ハズレを引いて心をリセットできない怖さに揺れながらも、「10年後に自分の好みが変わったとき、過去の作品だけで満たされるのか」という時間軸の問いを立て、議論を深層へ導いた。`
+      }
+    };
+
+    const readerChoiceData = {
+      new: {
+        title: `「新作だけの一期一会」を選んだあなたへ`,
+        body: `あなたは青木さん、アヤカさん、佐藤さん、佐々木さん、ユウキさんの5名と同じ選択です。過去の記憶は心の中に育ち続けると信じ、未知の表現や周囲・次世代との新しい共通言語を大切にする姿勢がうかがえます。せっかくの一期一会を「ながら見」で薄めないためにも、次に観る一作はスマホを置いて味わってみませんか。`
+      },
+      repeat: {
+        title: `「名作リピートだけ」を選んだあなたへ`,
+        body: `あなたは文芸評論家のオリバーさんと同じ選択です。流行の消費に流されず、人生の節目に立ち返って過去の自分と現在の自分を見つめ直す「心のホーム」を何より重んじています。同じ作品を味わうなかでも、ときどき他者の視点や若い世代の感想に耳を傾けると、過去の作品がさらに新しい光を放つかもしれません。`
+      },
+      balance: {
+        title: `現実世界で「両方の意識的な配分」を見直すあなたへ`,
+        body: `座談会の6名が最終的にたどり着いた共通解に最も近い立場です。問題の本質は新作か名作かではなく、「いつでも見返せる」という甘えから生まれる受け身の消費を断つこと。新作には一生に一度の集中力で向き合い、名作には自分の成長を映す鏡として再会する——そんなメリハリのある鑑賞習慣が、文化体験を何倍も豊かにしてくれます。`
+      }
+    };
+
+    function setSpeakerSpotlight(speakerId, clickedBtn) {
+      const buttons = document.querySelectorAll('.spotlight-buttons .btn');
+      buttons.forEach(function (btn) {
+        const isMatch = btn === clickedBtn;
+        btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+      });
+
+      const utterances = document.querySelectorAll('.utterance');
+      utterances.forEach(function (item) {
+        const itemSpeaker = item.getAttribute('data-speaker');
+        if (speakerId === 'all') {
+          item.classList.remove('is-dimmed');
+          item.classList.remove('is-highlighted');
+        } else if (itemSpeaker === speakerId) {
+          item.classList.remove('is-dimmed');
+          item.classList.add('is-highlighted');
+        } else {
+          item.classList.add('is-dimmed');
+          item.classList.remove('is-highlighted');
+        }
+      });
+
+      const statusEl = document.getElementById('spotlight-status');
+      if (statusEl) {
+        if (speakerId === 'all') {
+          statusEl.textContent = `現在：全員の発言を均等に表示中`;
+        } else if (quadrantData[speakerId]) {
+          statusEl.textContent = `現在：${quadrantData[speakerId].name} の発言を強調表示中`;
+        }
+      }
+    }
+
+    function selectQuadrantSpeaker(speakerId) {
+      const info = quadrantData[speakerId];
+      if (!info) return;
+
+      const allKeys = ['aoki', 'oliver', 'ayaka', 'emi', 'tsubasa', 'yuki'];
+      allKeys.forEach(function (key) {
+        const btn = document.getElementById(`qbtn-${key}`);
+        if (btn) {
+          btn.setAttribute('aria-pressed', key === speakerId ? 'true' : 'false');
+        }
+        const node = document.getElementById(`node-${key}`);
+        if (node) {
+          node.setAttribute('r', key === speakerId ? '18' : '14');
+          node.setAttribute('stroke-width', key === speakerId ? '3' : '2');
+        }
+      });
+
+      const readout = document.getElementById('quadrant-readout');
+      if (readout) {
+        readout.innerHTML = '';
+        const h4 = document.createElement('h4');
+        h4.textContent = info.name;
+        const tag = document.createElement('span');
+        tag.className = 'quadrant-axis-tag';
+        tag.textContent = info.axis;
+        const p = document.createElement('p');
+        p.textContent = info.text;
+        readout.appendChild(h4);
+        readout.appendChild(tag);
+        readout.appendChild(p);
+      }
+    }
+
+    function selectReaderChoice(choiceKey) {
+      const data = readerChoiceData[choiceKey];
+      if (!data) return;
+
+      const keys = ['new', 'repeat', 'balance'];
+      keys.forEach(function (k) {
+        const btn = document.getElementById(`rbtn-${k}`);
+        if (btn) {
+          btn.setAttribute('aria-pressed', k === choiceKey ? 'true' : 'false');
+        }
+      });
+
+      const box = document.getElementById('reader-feedback');
+      if (box) {
+        box.innerHTML = '';
+        const h4 = document.createElement('h4');
+        h4.textContent = data.title;
+        const p = document.createElement('p');
+        p.textContent = data.body;
+        box.appendChild(h4);
+        box.appendChild(p);
+      }
+    }
+
+    function updateHabitCount() {
+      const checkboxes = document.querySelectorAll('.habit-checklist input[type="checkbox"]');
+      let count = 0;
+      checkboxes.forEach(function (cb) {
+        if (cb.checked) count += 1;
+      });
+      const summary = document.getElementById('habit-summary');
+      if (summary) {
+        if (count === 0) {
+          summary.textContent = `チェックした項目：0 / 3`;
+        } else if (count === 3) {
+          summary.textContent = `チェックした項目：3 / 3 — 次の1本から、一期一会と再読の贅沢な配分が始まります。`;
+        } else {
+          summary.textContent = `チェックした項目：${count} / 3 — 無理のない一歩から試してみてください。`;
+        }
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      selectQuadrantSpeaker('aoki');
+
+      const revealItems = document.querySelectorAll('.reveal-item');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+
+        revealItems.forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        revealItems.forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      }
+    });
+  </script>
+</body>
+</html>

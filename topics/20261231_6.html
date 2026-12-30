@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>一年中ずっと春の街 vs 四季のある街｜暮らしの選択を巡る座談会</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: unbleached linen and river clay (Kiln) */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts */
+      --font-headline: 'Shippori Mincho', 'Noto Sans JP', serif;
+      --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans JP', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 2px solid var(--secondary);
+      --rule-cinnabar-left: 2px solid var(--tertiary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* Shared tokens */
+      --positive: #4a5d46;
+      --warning: #8a6f48;
+      --focus: #1c1b18;
+
+      /* Type scale (Narrative tuned for Japanese mincho & sans) */
+      --display-size: clamp(1.95rem, 1.35rem + 2.4vw, 3.15rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.1vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header {
+      position: static !important;
+    }
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Masthead / Title Block */
+    .masthead {
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-sumi);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+    .kicker-sep {
+      color: var(--outline-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.24;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0;
+      max-width: 58ch;
+    }
+
+    /* Defining treatment #1: Vertical cinnabar seal stamp */
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      letter-spacing: 0.18em;
+      padding: 0.5rem 0.375rem;
+      writing-mode: vertical-rl;
+      line-height: 1.2;
+      user-select: none;
+      border-radius: var(--rounded);
+      justify-self: end;
+    }
+
+    /* Premise & Diagram Band */
+    .intro-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Defining treatment #2: Washi-stone panels with 2px sumi left spine */
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .washi-card--moss {
+      border-left: var(--rule-moss-left);
+    }
+    .washi-card--cinnabar {
+      border-left: var(--rule-cinnabar-left);
+    }
+    .washi-card-label {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+      margin-bottom: var(--space-sm);
+      display: block;
+    }
+    .washi-card p {
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .washi-card p + p {
+      margin-top: var(--space-sm);
+    }
+
+    .choice-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .choice-box {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .choice-box-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .choice-box-title--spring {
+      color: var(--secondary);
+    }
+    .choice-box-title--seasons {
+      color: var(--tertiary);
+    }
+    .choice-box p {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Diagram Container */
+    .diagram-panel {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .diagram-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .diagram-caption {
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md);
+    }
+    .climate-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-axis {
+      stroke: var(--outline);
+      stroke-width: 1;
+    }
+    .svg-grid {
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+      stroke-dasharray: 2 3;
+    }
+    .svg-spring-line {
+      stroke: var(--data-1);
+      stroke-width: 2;
+      fill: none;
+    }
+    .svg-seasons-wave {
+      stroke: var(--data-2);
+      stroke-width: 2;
+      fill: none;
+    }
+    .svg-comfort-band {
+      fill: var(--surface-container);
+      opacity: 0.7;
+    }
+    .svg-text-label {
+      font-family: var(--font-label);
+      font-size: 10px;
+      fill: var(--on-surface-variant);
+    }
+    .svg-text-moss {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      fill: var(--data-1);
+    }
+    .svg-text-cinnabar {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      fill: var(--data-2);
+    }
+
+    /* Section Headings */
+    .section-block {
+      padding-top: var(--space-xl);
+      border-top: var(--rule-linen);
+    }
+    .section-header {
+      margin-bottom: var(--space-lg);
+    }
+    .section-index {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--secondary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-lead {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0;
+      max-width: 65ch;
+    }
+
+    /* Participants Roster */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .participant-card {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .participant-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .participant-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .participant-role {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--secondary);
+    }
+    .participant-bio {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .stance-tag {
+      display: inline-block;
+      align-self: flex-start;
+      margin-top: var(--space-xs);
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.15rem 0.5rem;
+      border: var(--rule-linen);
+      background: var(--background);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+    }
+    .stance-tag--spring {
+      color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .stance-tag--seasons {
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+
+    /* Navigation & Filter Control Strip */
+    .control-strip {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-md);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.06em;
+    }
+    .chapter-jump-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 0.25rem 0.75rem;
+      border: var(--rule-linen);
+      background: var(--background);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .jump-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .filter-btn {
+      min-height: 44px;
+      padding: 0.375rem 0.875rem;
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.84rem;
+      font-weight: 500;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .filter-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .filter-status {
+      font-size: 0.85rem;
+      color: var(--secondary);
+      margin: 0;
+      padding-top: var(--space-xs);
+      border-top: var(--rule-linen);
+    }
+
+    /* Editorial Moderator Prompt (問いかけ) */
+    .moderator-prompt {
+      background: var(--surface-container);
+      border-left: 3px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .moderator-tag {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .moderator-prompt p {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: 1.075rem;
+      line-height: 1.7;
+      color: var(--on-surface);
+      max-width: 68ch;
+    }
+
+    /* Roundtable Dialogue Cards */
+    .dialogue-stream {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .speech-card {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      transition: opacity var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .speech-card[data-stance="spring"] {
+      border-left-color: var(--secondary);
+    }
+    .speech-card[data-stance="seasons"] {
+      border-left-color: var(--tertiary);
+    }
+    .speech-card[data-stance="neutral"] {
+      border-left-color: var(--outline);
+    }
+    .speech-card.is-dimmed {
+      opacity: 0.34;
+    }
+    .speech-card.is-highlighted {
+      background: var(--background);
+      box-shadow: 0 0 0 1px var(--outline);
+    }
+
+    .speech-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-xs) var(--space-md);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      border-bottom: var(--rule-linen);
+    }
+    .speaker-identity {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .speaker-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.15rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .speaker-title {
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+    }
+    .speech-lean {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.125rem 0.5rem;
+      border-radius: var(--rounded);
+      border: var(--rule-linen);
+      background: var(--background);
+      color: var(--on-surface-variant);
+    }
+    .speech-lean--spring {
+      color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .speech-lean--seasons {
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+
+    .speech-body {
+      margin: 0;
+      max-width: 66ch;
+      color: var(--on-surface);
+      line-height: 1.82;
+    }
+    .speech-keyline {
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--secondary);
+    }
+
+    /* Editorial Interlude / Synthesis */
+    .editorial-note {
+      margin-top: var(--space-lg);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      max-width: 68ch;
+    }
+    .editorial-note-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .editorial-note p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      line-height: 1.7;
+    }
+
+    /* Comparison Table (Kiln rules: 1px sumi header, linen rows, no vertical rules) */
+    .table-wrap {
+      margin-top: var(--space-xl);
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .table-caption {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    table.kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+    table.kiln-table thead th {
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    table.kiln-table tbody td {
+      border-bottom: var(--rule-linen);
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      vertical-align: top;
+      line-height: 1.6;
+    }
+    table.kiln-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .td-axis {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+
+    /* Final Verdict Grid */
+    .verdict-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .verdict-card {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .verdict-card--spring {
+      border-left-color: var(--secondary);
+    }
+    .verdict-card--seasons {
+      border-left-color: var(--tertiary);
+    }
+    .verdict-choice {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--secondary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .verdict-card--seasons .verdict-choice {
+      color: var(--tertiary);
+    }
+    .verdict-card--neutral .verdict-choice {
+      color: var(--on-surface-variant);
+    }
+    .verdict-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin: 0 0 var(--space-xs);
+    }
+    .verdict-homework {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Insights Grid */
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .insight-num {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.65rem;
+      line-height: 1;
+      color: var(--secondary);
+      margin-bottom: var(--space-sm);
+      font-variant-numeric: tabular-nums;
+    }
+    .insight-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.05rem;
+      line-height: 1.45;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .insight-desc {
+      font-size: 0.92rem;
+      line-height: 1.68;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Interactive Next Step Worksheet */
+    .worksheet-panel {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-cinnabar-left);
+      border-radius: var(--rounded);
+      padding: var(--space-xl);
+      margin-top: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .worksheet-group {
+      margin-bottom: var(--space-lg);
+    }
+    .worksheet-group:last-child {
+      margin-bottom: 0;
+    }
+    .worksheet-q {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .worksheet-hint {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md);
+    }
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.45rem 0.75rem;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.88rem;
+      line-height: 1.4;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-item.is-checked {
+      border-color: var(--secondary);
+      background: var(--surface-container);
+    }
+
+    .result-box {
+      background: var(--background);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .result-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      letter-spacing: 0.08em;
+    }
+    .result-headline {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      line-height: 1.4;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .meter-block {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .meter-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .meter-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+    }
+    .meter-track {
+      height: 8px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .meter-fill-spring {
+      height: 100%;
+      width: 0%;
+      background: var(--data-1);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .meter-fill-seasons {
+      height: 100%;
+      width: 0%;
+      background: var(--data-2);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .result-advice {
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .btn-secondary {
+      align-self: flex-start;
+      min-height: 44px;
+      padding: 0.45rem 1rem;
+      background: var(--surface-container-low);
+      border: var(--rule-sumi);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+
+    /* Closing Lingering Question */
+    .closing-question {
+      margin-top: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg);
+      background: var(--surface-container);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      text-align: left;
+    }
+    .closing-question-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      letter-spacing: 0.1em;
+      display: block;
+      margin-bottom: var(--space-sm);
+    }
+    .closing-question-text {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.2rem, 1.05rem + 0.7vw, 1.55rem);
+      line-height: 1.55;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+      max-width: 56ch;
+    }
+    .closing-question-sub {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--on-surface-variant);
+      max-width: 66ch;
+      line-height: 1.75;
+    }
+
+    .article-footer {
+      padding-top: var(--space-lg);
+      border-top: var(--rule-linen);
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    @media (max-width: 860px) {
+      .intro-layout,
+      .worksheet-panel {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .masthead {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+        padding: 0.25rem 0.625rem;
+      }
+      .choice-pair {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .speech-card,
+      .washi-card,
+      .worksheet-panel {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- 1. Editorial Masthead -->
+    <header class="masthead">
+      <div>
+        <div class="masthead-meta">
+          <span class="kicker">ROUNDTABLE ARCHIVE</span>
+          <span class="kicker-sep" aria-hidden="true">/</span>
+          <span class="kicker">6 PERSPECTIVES</span>
+          <span class="kicker-sep" aria-hidden="true">/</span>
+          <span class="kicker">LIFE &amp; CLIMATE</span>
+        </div>
+        <h1 class="display">一年中ずっと20℃の春か、<br>今の四季がある街か。</h1>
+        <p class="subhead-moss">猛暑も極寒も台風もゼロになる代わりに、旬の味覚も季節の景色も一切消える街——「快適と安全」と「時間の輪郭」を巡る、6人の対話記録。</p>
+      </div>
+      <div class="seal-stamp" aria-label="座談会記録">座談会記録</div>
+    </header>
+
+    <!-- 2. Premise & Visual Comparison -->
+    <section aria-labelledby="premise-heading">
+      <div class="intro-layout">
+        <div class="washi-card">
+          <span class="washi-card-label" id="premise-heading">座談会の前提条件｜生涯どちらか一方の街を選ぶとしたら</span>
+          <p>もし私たちが、気温や天候を完全に制御した<strong>「一年中ずっと20℃前後の快晴が続く街」</strong>と、これまで通り真夏の猛暑・厳冬の雪・梅雨や台風もある<strong>「四季がはっきりした街」</strong>のどちらか一方を選び、生涯そこで暮らし続けるとしたら——あなたならどちらを選びますか。</p>
+          <p>一度決めたら生涯変更できないという前提のもと、都市設計・医療・食・民俗学・子育て世代・若者世代の6名が集まり、暮らしのリアルな損得から「人間にとって時間と季節とは何か」まで率直に語り合いました。</p>
+          <div class="choice-pair">
+            <div class="choice-box">
+              <h2 class="choice-box-title choice-box-title--spring">A｜一年中ずっと春の街</h2>
+              <p>熱中症・ヒートショック・台風や豪雪による災害リスク、光熱費や衣替えの負担がほぼゼロに。ただし海や花火、紅葉、雪景色、旬の食材は一切なくなる。</p>
+            </div>
+            <div class="choice-box">
+              <h2 class="choice-box-title choice-box-title--seasons">B｜今の四季がある街</h2>
+              <p>38℃近い猛暑や凍える冬、梅雨・花粉・台風・高い冷暖房費を引き受ける代わりに、桜や花火、紅葉や雪、季節ごとの旬と時間の節目を大切にする。</p>
+            </div>
+          </div>
+        </div>
+
+        <figure class="diagram-panel">
+          <figcaption>
+            <h2 class="diagram-title">1年間の気温と暮らしの振れ幅</h2>
+            <p class="diagram-caption">一定に保たれた20℃の水平線は、災害や体調不良リスクを消し去る一方、季節ごとの変化の波も平らにする。</p>
+          </figcaption>
+          <svg class="climate-svg" viewBox="0 0 420 220" role="img" aria-label="1年間の20℃一定ラインと日本の四季の気温曲線の対比図">
+            <rect class="svg-comfort-band" x="38" y="84" width="364" height="40" />
+            <line class="svg-grid" x1="38" y1="44" x2="402" y2="44" />
+            <line class="svg-grid" x1="38" y1="104" x2="402" y2="104" />
+            <line class="svg-grid" x1="38" y1="164" x2="402" y2="164" />
+            <line class="svg-axis" x1="38" y1="24" x2="38" y2="188" />
+            <line class="svg-axis" x1="38" y1="188" x2="402" y2="188" />
+
+            <!-- Y labels -->
+            <text class="svg-text-label" x="6" y="48">35℃</text>
+            <text class="svg-text-label" x="6" y="108">20℃</text>
+            <text class="svg-text-label" x="12" y="168">0℃</text>
+
+            <!-- X month labels -->
+            <text class="svg-text-label" x="48" y="206">1月</text>
+            <text class="svg-text-label" x="136" y="206">4月</text>
+            <text class="svg-text-label" x="226" y="206">7月</text>
+            <text class="svg-text-label" x="316" y="206">10月</text>
+            <text class="svg-text-label" x="376" y="206">12月</text>
+
+            <!-- Constant 20C line -->
+            <line class="svg-spring-line" x1="38" y1="104" x2="402" y2="104" />
+
+            <!-- Four Seasons Curve -->
+            <path class="svg-seasons-wave" d="M 38 160 C 80 158, 114 126, 144 102 C 174 78, 206 38, 240 36 C 274 34, 308 82, 340 112 C 366 136, 384 156, 402 158" />
+
+            <!-- Direct annotations -->
+            <text class="svg-text-moss" x="52" y="96">一年中ずっと20℃（安全・均質）</text>
+            <text class="svg-text-cinnabar" x="216" y="28">猛暑・台風</text>
+            <text class="svg-text-cinnabar" x="48" y="176">厳冬・寒暖差</text>
+            <text class="svg-text-cinnabar" x="316" y="142">秋の味覚・節目</text>
+          </svg>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 3. Participants Roster -->
+    <section class="section-block" aria-labelledby="participants-heading">
+      <div class="section-header">
+        <span class="section-index">PARTICIPANTS — 06</span>
+        <h2 class="section-title" id="participants-heading">座談会に参加した6人の視点</h2>
+        <p class="section-lead">生活者の実務感覚から、都市設計・医療・料理・民俗学の現場まで、異なる立場から本音を持ち寄りました。</p>
+      </div>
+      <div class="card-grid">
+        <article class="participant-card">
+          <div class="participant-head">
+            <h3 class="participant-name">佐藤 恵美</h3>
+            <span class="participant-role">生活者・2児の母</span>
+          </div>
+          <p class="participant-bio">スーパーのパート勤務をしながら2人の子どもを育てる42歳。毎日の光熱費や洗濯、衣替え、子どもの体調管理など家計と暮らしの切実な現実を見つめる。</p>
+          <span class="stance-tag stance-tag--spring">家計・子育ての安心重視</span>
+        </article>
+        <article class="participant-card">
+          <div class="participant-head">
+            <h3 class="participant-name">高橋 ゆうと</h3>
+            <span class="participant-role">大学1年生（18歳）</span>
+          </div>
+          <p class="participant-bio">情報科学を学ぶ大学1年生。満員電車の暑さや冬の朝の辛さから解放されたい思いと、夏の花火や桜、クリスマスといった青春の区切りへの愛着の間で揺れる。</p>
+          <span class="stance-tag">生活の快適さ×季節の記憶</span>
+        </article>
+        <article class="participant-card">
+          <div class="participant-head">
+            <h3 class="participant-name">白石 恵</h3>
+            <span class="participant-role">内科医</span>
+          </div>
+          <p class="participant-bio">臨床の現場で熱中症やヒートショック、気象病の患者と向き合う内科医。命を守る公衆衛生上の利点と、季節リズムが心身に与える影響の両面を検証する。</p>
+          <span class="stance-tag">医療・QOLの中立的検証</span>
+        </article>
+        <article class="participant-card">
+          <div class="participant-head">
+            <h3 class="participant-name">柴田 宗一</h3>
+            <span class="participant-role">割烹料理人・店主</span>
+          </div>
+          <p class="participant-bio">カウンター8席の割烹を一人で切り盛りする料理人。寒暖差や厳しい自然が育てる「旬」の旨みと、限られた素材の中で工夫を凝らす職人の現場から語る。</p>
+          <span class="stance-tag stance-tag--seasons">旬の食材・五感の歓び重視</span>
+        </article>
+        <article class="participant-card">
+          <div class="participant-head">
+            <h3 class="participant-name">大橋 賢吾</h3>
+            <span class="participant-role">都市インフラ設計者</span>
+          </div>
+          <p class="participant-bio">100年先を見据えて都市の骨格や防災インフラを設計する技術者。台風や豪雪による被害と維持コスト、弱い立場の人々を平等に守る環境設計の合理性を説く。</p>
+          <span class="stance-tag stance-tag--spring">都市の安全性・持続性重視</span>
+        </article>
+        <article class="participant-card">
+          <div class="participant-head">
+            <h3 class="participant-name">倉本 茂</h3>
+            <span class="participant-role">日本民俗学者</span>
+          </div>
+          <p class="participant-bio">全国の山村や漁村で聞き書きを続けてきた民俗学者。自然の厄災や季節の移ろいを「祭り」や「行事」に変えて記憶を刻んできた人間の知恵を問い直す。</p>
+          <span class="stance-tag stance-tag--seasons">時間の輪郭・暮らしの知恵重視</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Navigation & Perspective Highlighter -->
+    <section aria-label="目次と発言ハイライト操作">
+      <div class="control-strip">
+        <div class="control-row">
+          <span class="control-label">CHAPTER JUMP｜テーマ別の章へ移動</span>
+          <nav class="chapter-jump-list" aria-label="議論の章目次">
+            <a class="jump-link" href="#chapter-1">第1章 暮らしの実感</a>
+            <a class="jump-link" href="#chapter-2">第2章 代償の天秤</a>
+            <a class="jump-link" href="#chapter-3">第3章 時間の輪郭</a>
+            <a class="jump-link" href="#chapter-4">第4章 それぞれの選択</a>
+            <a class="jump-link" href="#summary">総括と次の問い</a>
+          </nav>
+        </div>
+        <div class="control-row">
+          <span class="control-label">HIGHLIGHT｜視点や人物ごとに発言を強調</span>
+          <div class="filter-group" role="group" aria-label="発言ハイライトフィルタ">
+            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" onclick="applyHighlightFilter('all', this)">すべて表示</button>
+            <button type="button" class="filter-btn" data-filter="stance:spring" aria-pressed="false" onclick="applyHighlightFilter('stance:spring', this)">「ずっと春」寄りの視点</button>
+            <button type="button" class="filter-btn" data-filter="stance:seasons" aria-pressed="false" onclick="applyHighlightFilter('stance:seasons', this)">「四季」寄りの視点</button>
+            <button type="button" class="filter-btn" data-filter="stance:neutral" aria-pressed="false" onclick="applyHighlightFilter('stance:neutral', this)">医療・中立／迷いの視点</button>
+            <button type="button" class="filter-btn" data-filter="speaker:sato" aria-pressed="false" onclick="applyHighlightFilter('speaker:sato', this)">佐藤</button>
+            <button type="button" class="filter-btn" data-filter="speaker:takahashi" aria-pressed="false" onclick="applyHighlightFilter('speaker:takahashi', this)">高橋</button>
+            <button type="button" class="filter-btn" data-filter="speaker:shiraishi" aria-pressed="false" onclick="applyHighlightFilter('speaker:shiraishi', this)">白石</button>
+            <button type="button" class="filter-btn" data-filter="speaker:shibata" aria-pressed="false" onclick="applyHighlightFilter('speaker:shibata', this)">柴田</button>
+            <button type="button" class="filter-btn" data-filter="speaker:ohashi" aria-pressed="false" onclick="applyHighlightFilter('speaker:ohashi', this)">大橋</button>
+            <button type="button" class="filter-btn" data-filter="speaker:kuramoto" aria-pressed="false" onclick="applyHighlightFilter('speaker:kuramoto', this)">倉本</button>
+          </div>
+        </div>
+        <p class="filter-status" id="filter-status" aria-live="polite">現在：6人すべての発言を標準表示しています。気になる立場や話者を選ぶと、全4章を通して発言の変化を追いやすくなります。</p>
+      </div>
+    </section>
+
+    <!-- Chapter 1 -->
+    <section class="section-block" id="chapter-1" aria-labelledby="ch1-heading">
+      <div class="section-header">
+        <span class="section-index">CHAPTER 01</span>
+        <h2 class="section-title" id="ch1-heading">日常のリアルと最初の違和感——快適さの裏で消えるものは何か</h2>
+        <p class="section-lead">光熱費や通学の楽さという暮らしの実感から、医療・食・防災・民俗の現場が直面する最初の論点が立ち上がります。</p>
+      </div>
+
+      <div class="moderator-prompt">
+        <span class="moderator-tag">編集部からの問いかけ｜01</span>
+        <p>「一年中20℃の快晴」か「今の四季」か。まずは生活に密着した実感から伺います。日々の家計や通学、仕事、健康の面で、どちらの街に魅力や不安を感じるでしょうか。</p>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="speech-card" data-speaker="sato" data-stance="spring">
+          <div class="speech-header">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">佐藤 恵美</h3>
+              <span class="speaker-title">生活者・2児の母</span>
+            </div>
+            <span class="speech-lean speech-lean--spring">暮らし・家計の視点</span>
+          </div>
+          <p class="speech-body">まあ、一年中ずっと20℃の快晴だなんて、主婦からしたら夢みたいな話ですね！だって考えてみてくださいよ。真夏の38℃の中で冷房を一日中つけっぱなしにする電気代も、真冬の暖房費もほとんどゼロになるんでしょう？それに洗濯物が毎日カラッと乾いて、子どもの冬服やダウンジャケット、分厚い羽毛布団を買い替えたり衣替えしたりする手間もいらないんですよ。でも……ちょっと待ってくださいね。そんな都合のいい街、本当に安全なのかしら？子どもたちが「セミ取り」とか「雪だるま作り」とか、季節ならではの思い出を一切経験できなくなるのも、親としてはちょっと寂しい気もするんですよね。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="takahashi" data-stance="neutral">
+          <div class="speech-header">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">高橋 ゆうと</h3>
+              <span class="speaker-title">大学1年生（18歳）</span>
+            </div>
+            <span class="speech-lean">若者・日常イベントの視点</span>
+          </div>
+          <p class="speech-body">佐藤さんの言う通り、電気代ゼロとか神っすよね！俺も真夏の満員電車で汗だくになるのマジで無理だし、冬に布団から出るのが地獄すぎるんで、ずっと春なら最高じゃんって思うんすよ。でも、ちょっと待ってください！四季がなくなるってことは、夏の海とか花火大会とか、秋の味覚、クリスマスのイルミネーションとか雪とか、そういうのが全部消えるってことっすよね！？え、じゃあカレンダーの8月とか12月って、ずっと20℃のまま「ただの数字」になっちゃうんじゃないすか？それって青春のイベントがごっそり消えるみたいで、めちゃくちゃ寂しくないっすか！？専門家の皆さん、そこんとこどうなんすか！</p>
+        </article>
+
+        <article class="speech-card" data-speaker="shiraishi" data-stance="neutral">
+          <div class="speech-header">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">白石 恵</h3>
+              <span class="speaker-title">内科医</span>
+            </div>
+            <span class="speech-lean">医療・公衆衛生の視点</span>
+          </div>
+          <p class="speech-body">お二人の実感は、どちらもとてもよく分かります。医学的な観点から申し上げると、一年中20℃前後の安定した気候は、実は命を守るうえで計り知れないメリットがあります。真夏の熱中症や、冬の急激な寒暖差によるヒートショックで亡くなる方は毎年非常に多いですし、低気圧や気温差で頭痛やめまいが起きる気象病、さらには冬のインフルエンザやノロウイルスの流行も大幅に抑えられる可能性が高いです。ただ、データも重要ですが、一人ひとりの方が日々をどう感じるかも同じくらい大切です。季節の変化がない単調な環境が、心の張り合いや生体リズムにどう影響するかは慎重に見る必要がありますね。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="shibata" data-stance="seasons">
+          <div class="speech-header">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">柴田 宗一</h3>
+              <span class="speaker-title">割烹料理人・店主</span>
+            </div>
+            <span class="speech-lean speech-lean--seasons">食・職人の視点</span>
+          </div>
+          <p class="speech-body">おいおい、みんな「快適だ」「健康だ」って浮かれてるが、食いもんのこと忘れてねえか！？一年中ずっと20℃の春だって？冗談じゃねえよ。そんな街じゃ「旬」が丸ごと死ぬんだぞ。冬の荒波に揉まれて脂が乗った寒ブリも、真夏の太陽を浴びて甘くなるトマトや枝豆も、秋に山から下りてくる松茸や新米も、寒暖差と季節の厳しさがあるからこそ旨くなるんだろうが！毎年同じ20℃のぬるま湯で育った野菜と魚ばっかり並べて、俺たちにどうやって「季節の一皿」を出せってんだよ。そりゃ仕入れの値段は安定するかもしれねえが、舌が喜ぶ驚きも、客が「ああ、もう秋だな」って噛みしめる旨さも消えちまうんだ。そんな飯、腹の足しにはなっても心は満たされねえよ！</p>
+        </article>
+
+        <article class="speech-card" data-speaker="ohashi" data-stance="spring">
+          <div class="speech-header">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">大橋 賢吾</h3>
+              <span class="speaker-title">都市インフラ設計者</span>
+            </div>
+            <span class="speech-lean speech-lean--spring">都市工学・防災の視点</span>
+          </div>
+          <p class="speech-body">柴田さんの職人気質なお気持ちは理解しますが、都市工学と防災の観点から見れば、一年中20℃の快晴という環境は、都市インフラにとって理想的な条件です。まず、台風や豪雨、豪雪といった極端な気象災害がゼロになることで、堤防や除雪設備、過酷な温度差に耐えるための膨大な維持管理コストを大幅に削減できます。その予算を教育や医療、文化施設へ回すことが可能になるのです。先ほど佐藤さんが懸念された家計の安全性についても、エネルギー消費のピークが平準化されるため停電リスクが下がり、生活基盤は極めて強固になります。「風情」を優先して毎年のように災害や熱中症の危険に晒される街と、100年先まで安全な骨格を持つ街、どちらが合理的かは明白でしょう。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="kuramoto" data-stance="seasons">
+          <div class="speech-header">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">倉本 茂</h3>
+              <span class="speaker-title">日本民俗学者</span>
+            </div>
+            <span class="speech-lean speech-lean--seasons">民俗・生活史の視点</span>
+          </div>
+          <p class="speech-body">ほう、皆さんのお話を伺っていると、現代は随分と「快適さと効率」に傾いておられるようですな。ですがね、昔の日本の村を歩いてお年寄りから話を聞くと、お祭りや季節の行事は、ただの娯楽じゃなかったんですよ。厳しい冬を乗り越えて春を祝う、暑い夏に疫病を鎮めるために灯籠を流す、秋の実りに感謝して神輿を担ぐ……。つまり、人間は「四季の過酷さや変化」を乗り越えるたびに、仲間と手を取り合って時間の区切りを刻んできたんです。大橋さんの仰る通り安全は大事ですがね、雨が降らぬ、雪も降らぬ、暑さも寒さもない平らな街で、人はどうやって「今年も一年よく生きた」と実感できるんでしょうかねえ。</p>
+        </article>
+      </div>
+
+      <div class="editorial-note">
+        <span class="editorial-note-label">論点の整理｜第1章</span>
+        <p>光熱費の軽減や熱中症・災害からの防衛を重視する声（佐藤・白石・大橋）に対し、「旬の食材の消滅」や「時間の区切り・季節行事を失う危うさ」を訴える声（柴田・倉本・高橋）が正面からぶつかり、議論の輪郭が鮮明になりました。</p>
+      </div>
+    </section>
+
+    <!-- Chapter 2 -->
+    <section class="section-block" id="chapter-2" aria-labelledby="ch2-heading">
+      <div class="section-header">
+        <span class="section-index">CHAPTER 02</span>
+        <h2 class="section-title" id="ch2-heading">「四季の感動」は、誰かの命や家計を脅かしてまで守るべきものか</h2>
+        <p class="section-lead">情緒や食文化の裏側には、毎年発生する災害復旧費や救急搬送、家計の負担という動かしがたい現実があります。</p>
+      </div>
+
+      <div class="moderator-prompt">
+        <span class="moderator-tag">編集部からの問いかけ｜02</span>
+        <p>「安全と家計の防衛」と「味覚や記憶の豊かさ」がぶつかり合っています。四季の文化や旬の感動は、毎年誰かの命や暮らしが気象リスクに脅かされるコストを払ってでも残すべきものなのでしょうか。それぞれの現場からさらに踏み込んでお聞きします。</p>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="speech-card" data-speaker="ohashi" data-stance="spring">
+          <div class="speech-header">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">大橋 賢吾</h3>
+              <span class="speaker-title">都市インフラ設計者</span>
+            </div>
+            <span class="speech-lean speech-lean--spring">都市工学・防災の視点</span>
+          </div>
+          <p class="speech-body">柴田さん、倉本さん、あえて厳しい現実を申し上げます。お二人が礼賛する「四季の情緒」の裏で、毎年どれだけのインフラが破壊され、高齢者が熱中症やヒートショックで命を落としているかをご存じですか？ 台風や豪雪が来れば物流は止まり、自治体は莫大な復旧予算を強いられます。都市の骨格を設計する立場からすれば、気象の振れ幅は「風情」ではなく純粋な「リスク要因」です。食の旬や祭りのために、毎年誰かの家計が光熱費で圧迫され、命が脅かされるコストを払い続けるのは、設計思想として到底容認できません。一年中20℃で災害ゼロの街こそ、すべての住民を平等に守る基盤ではないでしょうか。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="shibata" data-stance="seasons">
+          <div class="speech-header">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">柴田 宗一</h3>
+              <span class="speaker-title">割烹料理人・店主</span>
+            </div>
+            <span class="speech-lean speech-lean--seasons">食・職人の視点</span>
+          </div>
+          <p class="speech-body">おいおい大橋さん、あんた人間を「壊れねえ機械」か何かだと思ってんのか？ 命やインフラが大事なのは当たり前だ。だがな、365日ずっと同じ20℃の快晴で、台風も雪も来ねえ街で育てられた野菜や魚を想像してみろよ！ 冬の寒さに耐えて糖度を上げるほうれん草も、夏の強い日差しで実る果実も、全部消えちまうんだぞ。毎日同じ温度の温室みてえな街で、同じ味のもんばっか食ってて、本当に「生きてる」って実感が湧くのかよ？ それに、気候が変わらなきゃ、俺たち料理人も農家も「今年は冷夏だからこう工夫しよう」っていう知恵を絞らなくなる。制約がなくなった瞬間、人間の腕も舌も退化するんだよ！</p>
+        </article>
+
+        <article class="speech-card" data-speaker="sato" data-stance="spring">
+          <div class="speech-header">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">佐藤 恵美</h3>
+              <span class="speaker-title">生活者・2児の母</span>
+            </div>
+            <span class="speech-lean speech-lean--spring">暮らし・家計の視点</span>
+          </div>
+          <p class="speech-body">柴田さんの仰る「旬の美味しさ」は、スーパーで買い物をしていてもよく分かりますし、私も新玉ねぎや秋刀魚が並ぶと季節を感じて嬉しくなります。でもね、柴田さん！ それは毎日の生活が安全に回っているから言える贅沢なんですよ。真夏の38℃の日に自転車でパートに行って、帰ったら子どもが熱中症にならないか心配して、月末には電気代の請求書を見てため息をつく……。冬の朝なんて、寒いキッチンでお弁当を作るだけで心が折れそうになるんです。もし一年中20℃で、子どもが元気に外で遊べて、冷暖房代も浮いたお金を子どもの教育費に回せるなら、私は「旬の秋刀魚」を我慢してでも、ずっと春の街を選びますよ！</p>
+        </article>
+
+        <article class="speech-card" data-speaker="shiraishi" data-stance="neutral">
+          <div class="speech-header">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">白石 恵</h3>
+              <span class="speaker-title">内科医</span>
+            </div>
+            <span class="speech-lean">医療・公衆衛生の視点</span>
+          </div>
+          <p class="speech-body">佐藤さんの切実なお気持ち、診察室でも本当によく耳にします。実際、猛暑と厳冬がなくなるだけで、心疾患や脳卒中、熱中症による救急搬送は劇的に減るはずです。ただ、ここで一つだけ、春固定の街にも見落とせない医学的懸念があることをお伝えしておきます。人間の体には「概日リズム（体内時計）」だけでなく、日照時間や気温の変化に合わせて自律神経やホルモンバランスを切り替える「季節リズム」が備わっています。一年中まったく同じ気温と日照が続くと、オンとオフの切り替えが曖昧になり、かえって慢性的な倦怠感や睡眠の質の低下を招く可能性も否定できません。つまり、「過酷な気候による身体的負荷」と「変化のなさによる生体リズムの停滞」、どちらのリスクを引き受けるかという重い選択なのです。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="kuramoto" data-stance="seasons">
+          <div class="speech-header">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">倉本 茂</h3>
+              <span class="speaker-title">日本民俗学者</span>
+            </div>
+            <span class="speech-lean speech-lean--seasons">民俗・生活史の視点</span>
+          </div>
+          <p class="speech-body">白石先生のお話は実に示唆に富んでいますねえ。体だけでなく、人の記憶や心も同じなんですよ。私が聞き書きしてきた村のお年寄りたちは、「あの大雪の年に孫が生まれた」「日照りの夏にみんなで雨乞いをした」と、季節の厳しさや変化と結びつけて自分の人生を語ります。大橋さんは「平らで安全な街」を理想とされますが、昨日も今日も明日も同じ20℃の快晴では、去年の春と今年の春の区別がつかなくなってしまう。人間の記憶に「しおり」を挟んでくれるのは、暑さや寒さという少し厄介な自然の境界線なんじゃないかねえ。境界のない時間は、案外と味気なく、あっという間に指の間からこぼれ落ちてしまいますよ。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="takahashi" data-stance="neutral">
+          <div class="speech-header">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">高橋 ゆうと</h3>
+              <span class="speaker-title">大学1年生（18歳）</span>
+            </div>
+            <span class="speech-lean">若者・日常イベントの視点</span>
+          </div>
+          <p class="speech-body">うわー、めっちゃ分かるっす……。佐藤さんみたいに毎日大変なお母さんからしたら、ずっと春の方が圧倒的に助かるのはガチで納得だし、白石先生の言う通り熱中症で倒れる人が減るのもマジで大事っすよね。でも倉本さんの「去年の春と今年の春の区別がつかなくなる」って言葉、ちょっとゾッとしました。俺、高校の卒業式で桜が咲いてて、夏に部活で死ぬほど汗かいて、冬にマフラー巻いて帰ったから「あ、自分いま成長してるな」って思えた気がするんすよ。もし一年中ずっと同じ気温だったら、いつ切り替えて大人になればいいのか分からなくなりそうっす。快適すぎるのって、逆に人生がセーブデータのないゲームみたいになりません？</p>
+        </article>
+      </div>
+
+      <!-- Structured Comparison Table -->
+      <div class="table-wrap">
+        <h3 class="table-caption">議論から浮かび上がった「2つの街」の構造的なトレードオフ</h3>
+        <table class="kiln-table">
+          <thead>
+            <tr>
+              <th scope="col">比較の軸</th>
+              <th scope="col">一年中ずっと20℃の街</th>
+              <th scope="col">今の四季がある街</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-axis">命・防災のリスク</td>
+              <td>熱中症・ヒートショック・台風や豪雪による被害が大幅に減少し、高齢者や屋外労働者も平等に守られやすい。</td>
+              <td>猛暑や寒暖差による救急搬送、気象災害、物流停止やインフラ復旧コストが毎年のように発生する。</td>
+            </tr>
+            <tr>
+              <td class="td-axis">家計と日々の手間</td>
+              <td>冷暖房費や防寒具の出費、衣替えの負担がほぼゼロになり、浮いた予算を教育や暮らしに回せる。</td>
+              <td>夏冬の電気代高騰や季節ごとの衣類管理、天候に応じた体調ケアが日常の重い負担となる。</td>
+            </tr>
+            <tr>
+              <td class="td-axis">身体と生体リズム</td>
+              <td>気候変化による負担は消える一方、日照・気温変化の欠如による自律神経の切り替え不足や慢性的な倦怠感の懸念。</td>
+              <td>低気圧や気温差による気象病・感染症リスクはあるが、季節の移ろいがオンとオフの自然なリズムを促す。</td>
+            </tr>
+            <tr>
+              <td class="td-axis">食文化と五感</td>
+              <td>作物の供給や価格は安定するが、寒暖差が生む「旬」の旨みや季節限定の食の驚き、農業・料理人の工夫が失われやすい。</td>
+              <td>天候不順によるリスクを抱えつつも、冬野菜の甘みや脂の乗った魚など「今しかない味」が五感を刺激する。</td>
+            </tr>
+            <tr>
+              <td class="td-axis">時間の輪郭と記憶</td>
+              <td>昨日と今日が似通いやすく、人生の節目を刻む「記憶のしおり」を自分たちで意識して作る必要が生じる。</td>
+              <td>祭り・卒業式の桜・夏休み・年末年始など、自然の境界線がそのまま共同体と個人の記憶の目次になる。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Chapter 3 -->
+    <section class="section-block" id="chapter-3" aria-labelledby="ch3-heading">
+      <div class="section-header">
+        <span class="section-index">CHAPTER 03</span>
+        <h2 class="section-title" id="ch3-heading">快適すぎる均一性は「時間の輪郭」を奪うのか、それとも「天候の暴力」からの解放か</h2>
+        <p class="section-lead">議論は単なる好みを超えて、「自然の厳しさを風情と呼ぶ資格」と「人が自分の手で季節や節目を作れるのか」という核心へ踏み込みます。</p>
+      </div>
+
+      <div class="moderator-prompt">
+        <span class="moderator-tag">編集部からの問いかけ｜03</span>
+        <p>ここで一度立ち止まって考えたい点があります。「四季は美しい」と感じられるのは、私たちが空調の効いた部屋に守られているからではないでしょうか。一方で、もし自然が季節を運んでくれなくなったら、人間は暮らしの工夫だけで「時間の輪郭」を生み出すことができるのでしょうか。</p>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="speech-card" data-speaker="ohashi" data-stance="spring">
+          <div class="speech-header">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">大橋 賢吾</h3>
+              <span class="speaker-title">都市インフラ設計者</span>
+            </div>
+            <span class="speech-lean speech-lean--spring">都市工学・防災の視点</span>
+          </div>
+          <p class="speech-body">倉本さんと柴田さんに、あえて根源的な問いを投げかけます。私たちが「四季の風情」や「自然の厳しさが生む味わい」を美しく語れるのは、今この瞬間、冷暖房の効いた堅牢な建物の中で安全に議論できているからではないでしょうか。真夏の炎天下で働く建設作業員や配達員、古い木造住宅で冬の寒さに震える一人暮らしの高齢者にとって、猛暑や厳冬は「記憶のしおり」などではなく、命を削る「天候の暴力」そのものです。都市の骨格を設計する者は、強者のノスタルジーではなく、最も弱い立場の人々が安全に生きられる環境を基準にすべきです。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="kuramoto" data-stance="seasons">
+          <div class="speech-header">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">倉本 茂</h3>
+              <span class="speaker-title">日本民俗学者</span>
+            </div>
+            <span class="speech-lean speech-lean--seasons">民俗・生活史の視点</span>
+          </div>
+          <p class="speech-body">大橋さんのその言葉は、重く受け止めねばなりませんな。確かに、冷暖房がなかった昔の村人にとって、冬の厳しさや夏の飢饉は美しいものなどではなく、本当に恐ろしい厄災でした。だからこそ人々は、厄災を鎮め、生き延びたことを確かめ合うために祭りや年中行事を作ったんです。ただね、ここで考えたいのは、自然が季節の変化という「区切り」をくれなくなったとき、人間は自分たちの暮らしや知恵だけで本当に「ハレとケ」のリズムを保てるのか、ということです。気候という強制力が消えた街では、誰もが毎日同じペースで働き続け、気づけば一年がのっぺりと溶けてしまう危険もあるんじゃないかねえ。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="shibata" data-stance="seasons">
+          <div class="speech-header">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">柴田 宗一</h3>
+              <span class="speaker-title">割烹料理人・店主</span>
+            </div>
+            <span class="speech-lean speech-lean--seasons">食・職人の視点</span>
+          </div>
+          <p class="speech-body">大橋さんの言ってることは正論だよ。現場で倒れる奴がいるのに「風情だ」なんて俺だって言うつもりはねえ。だがな、倉本さんが言う通り、自然が何も変化をくれなくなったら、人間が後から作った「なんちゃって季節イベント」なんてただのハリボテだぞ。俺の店に置き換えてみろよ。年中20℃の温室で育った同じ素材に、無理やり「春メニュー」とか「秋メニュー」って札を貼り替えたって、口に入れりゃバレるんだよ！ 旨さの裏にある寒さや日差しの記憶がねえんだからな。人が「今しか味わえねえ」って大事にする気持ちは、自分の都合で変えられない自然の巡り合わせからしか生まれねえんだよ。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="shiraishi" data-stance="neutral">
+          <div class="speech-header">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">白石 恵</h3>
+              <span class="speaker-title">内科医</span>
+            </div>
+            <span class="speech-lean">医療・公衆衛生の視点</span>
+          </div>
+          <p class="speech-body">お三方の議論を伺っていて、問題の核がとてもはっきり見えてきました。医学的な観点から申し上げると、人間の心身が健康に機能するために必要なのは、命を脅かすほどの「極端な猛暑や厳冬」ではなく、「適度な変化とリズムのメリハリ」です。もし一年中20℃の街で暮らすなら、運動や入浴、照明の工夫などで意図的に体温や活動量に波を作り、自律神経を刺激する習慣が不可欠になります。逆に今の四季がある街を選ぶなら、住宅の断熱化や医療・見守り体制によって、自然の過酷さから命を守る安全網を徹底することが前提になります。つまり、どちらの街にも「人間側が設計し直さなければならない宿題」があるのです。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="sato" data-stance="spring">
+          <div class="speech-header">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">佐藤 恵美</h3>
+              <span class="speaker-title">生活者・2児の母</span>
+            </div>
+            <span class="speech-lean speech-lean--spring">暮らし・家計の視点</span>
+          </div>
+          <p class="speech-body">白石先生の整理を聞いて、すごく腑に落ちました。私たちが本当に嫌なのは「四季そのもの」じゃなくて、「高すぎる電気代」とか「命に関わる暑さ・寒さ」「台風で仕事に行けない不安」なんですよね。でも逆に、一年中20℃の街に行ったとしても、カレンダーがただ流れていって、柴田さんの仰るみたいに食べ物までずっと同じになっちゃうのは、毎日の献立を考える主婦としても正直ちょっと寂しいかも……。結局、自然が厳しすぎるのも困るし、快適すぎて変化がなさすぎるのも人間には物足りないってことなのかしら。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="takahashi" data-stance="neutral">
+          <div class="speech-header">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">高橋 ゆうと</h3>
+              <span class="speaker-title">大学1年生（18歳）</span>
+            </div>
+            <span class="speech-lean">若者・日常イベントの視点</span>
+          </div>
+          <p class="speech-body">それ、マジで核心じゃないっすか！ 要は「命の危険やストレスがない春固定」を選んだら、自分たちで意識してイベントとか変化を作らないと毎日が単調になるし、「エモい四季」を選んだら、エアコンとか断熱とか防災にお金と手間をかけて守らないといけないってことっすよね！ 俺、最初はずっと春なら楽勝じゃんって思ってたけど、柴田さんの「ハリボテの季節メニューは口に入れりゃバレる」って言葉がめっちゃ刺さりました。でも逆に、みんなが安全に生きられるなら、俺たちの世代で「20℃の春専用の新しくてエモい祭り」を作っちゃえばいいんじゃね？ とも思うんすよね！</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Chapter 4 -->
+    <section class="section-block" id="chapter-4" aria-labelledby="ch4-heading">
+      <div class="section-header">
+        <span class="section-index">CHAPTER 04</span>
+        <h2 class="section-title" id="ch4-heading">それぞれの覚悟と、これからの暮らしの選び方</h2>
+        <p class="section-lead">「春固定」にも単調さの懸念があり、「四季」にも災害や負担の代償がある。両面を見据えた上で、6人が下した最終結論です。</p>
+      </div>
+
+      <div class="moderator-prompt">
+        <span class="moderator-tag">編集部からの問いかけ｜04</span>
+        <p>どちらの街も無条件の楽園ではなく、それぞれに引き受けるべき代償と「宿題」があることが見えてきました。最後に、皆さんが最終的にどちらの街を選び、そこで何を自分の手で設計し直したいかお聞かせください。</p>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="speech-card" data-speaker="sato" data-stance="spring">
+          <div class="speech-header">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">佐藤 恵美</h3>
+              <span class="speaker-title">生活者・2児の母</span>
+            </div>
+            <span class="speech-lean speech-lean--spring">最終選択：一年中ずっと春の街</span>
+          </div>
+          <p class="speech-body">皆さんの話を最後まで聞いて、私が出した答えはやっぱり「一年中ずっと春の街」です。だって、子どもたちの健康と毎月の家計を守れる安心感は、何にも代えがたいから。でもね、今日の議論のおかげで、ただ「楽でいいわ」で終わらせちゃいけないって気づきました。自然が季節を運んでくれない分、毎月一回は家族で特別なご馳走を作ったり、部屋の飾りを変えたりして、私たちの手で「時間の節目」を意識して作ってあげようと思います。季節は変わらなくても、家族の思い出のしおりは自分たちで挟めるはずですからね。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="shibata" data-stance="seasons">
+          <div class="speech-header">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">柴田 宗一</h3>
+              <span class="speaker-title">割烹料理人・店主</span>
+            </div>
+            <span class="speech-lean speech-lean--seasons">最終選択：今の四季がある街</span>
+          </div>
+          <p class="speech-body">へっ、佐藤さんみてえに母ちゃんがそこまで覚悟決めてんなら、俺も文句は言えねえな。だが俺は、やっぱり「今の四季がある街」に残るぜ。暑くて死にそうになる夏も、手が悴む冬も、正直言って面倒くせえし仕入れだって大変だ。でもな、その厳しさをくぐり抜けてきた魚や野菜を前にして、「ああ、今年もこいつが出たな」って客と笑い合える瞬間が、俺にとっての生きてる証なんだよ。その代わり、大橋さんが言う通り災害や体調への備えは甘く見ねえ。店も家もしっかり守った上で、自然の気まぐれと付き合っていくのが俺の選び方だ。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="ohashi" data-stance="spring">
+          <div class="speech-header">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">大橋 賢吾</h3>
+              <span class="speaker-title">都市インフラ設計者</span>
+            </div>
+            <span class="speech-lean speech-lean--spring">最終選択：一年中ずっと春の街</span>
+          </div>
+          <p class="speech-body">柴田さんのその覚悟があれば、四季のある街もより強固になりますね。私は設計者として、命とインフラの安全を最優先にできる「一年中ずっと春の街」を選びますが、倉本さんと柴田さんから非常に重要な視座をいただきました。都市の骨格は「安全と快適さ」で均一に守るべきですが、その上で人が暮らす空間には、祭りや市場、季節の移ろいを模した文化的な「余白」を意識的に残さなければ、街は単なる機能的な箱になってしまう。安全という土台を技術で確保しつつ、暮らしの彩りをどう設計するかが共通の課題だと言えます。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="shiraishi" data-stance="neutral">
+          <div class="speech-header">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">白石 恵</h3>
+              <span class="speaker-title">内科医</span>
+            </div>
+            <span class="speech-lean">共通の処方箋：心身のQOLを守る条件</span>
+          </div>
+          <p class="speech-body">どちらの街を選ぶにしても、共通して大切なのは「自分の心と体が何を求めているかを知ること」ですね。春固定の街を選ぶ方は、単調さによって生体リズムが鈍らないよう、意識的な運動や休日の切り替えを大切にしていただきたいです。一方、四季のある街を選ぶ方は、「我慢や根性」で暑さ寒さを乗り切ろうとせず、空調や住宅の断熱、早めの受診といった現実的な対策で身を守ることが不可欠です。自然の快適さに身を委ねるか、自然の変化を愛でながら工夫で身を守るか。どちらも自分なりの健康の守り方を持てれば、豊かな暮らしが実現できるはずです。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="kuramoto" data-stance="seasons">
+          <div class="speech-header">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">倉本 茂</h3>
+              <span class="speaker-title">日本民俗学者</span>
+            </div>
+            <span class="speech-lean speech-lean--seasons">最終選択：今の四季がある街</span>
+          </div>
+          <p class="speech-body">いやあ、実に良い着地点が見えてきましたな。私はやはり、長い時間をかけて先人たちが編み出してきた祭りや暮らしのリズムが息づく「四季のある街」に愛着がありますが、佐藤さんのように「人の手で新しい節目を作る」という道も、これまた新しい民俗の始まりなんですよ。大事なのは、自然が与えてくれるにせよ、人間が作り出すにせよ、私たちが「今日という日が昨日とは少し違う」と感じられる心の余白を手放さないこと。白黒どちらの街を選んでも、その境界線を自分たちの手で大切に育てていければ、人間らしい時間はきっと守られるんじゃないかねえ。</p>
+        </article>
+
+        <article class="speech-card" data-speaker="takahashi" data-stance="spring">
+          <div class="speech-header">
+            <div class="speaker-identity">
+              <h3 class="speaker-name">高橋 ゆうと</h3>
+              <span class="speaker-title">大学1年生（18歳）</span>
+            </div>
+            <span class="speech-lean speech-lean--spring">最終選択：一年中ずっと春の街</span>
+          </div>
+          <p class="speech-body">うわー、めっちゃ綺麗な着地っすね！ 俺、最初は「イベントがなくなるのは嫌だけど、満員電車の汗だくも嫌だしどうしよう」ってずっと迷ってたんすけど、今は「自分なら『一年中ずっと春の街』に行って、新しい季節イベントを自分で作る側になりたい！」って思えてきました。でも、柴田さんみたいに四季の厳しさごと味わう生き方もめちゃくちゃカッコいいっすよね。結局この二択って、「安全と快適さをベースに自分でリズムを作るか」「自然の変化をベースに自分で安全を守るか」っていう、どっちを自分たちで頑張るかの違いなんだなって、めっちゃ腑に落ちました！</p>
+        </article>
+      </div>
+
+      <!-- 6人それぞれの最終選択まとめ -->
+      <div class="verdict-grid" aria-label="6人の最終選択と宿題一覧">
+        <div class="verdict-card verdict-card--spring">
+          <span class="verdict-choice">一年中ずっと春の街</span>
+          <h3 class="verdict-name">佐藤 恵美｜家計と子どもの安全を守る</h3>
+          <p class="verdict-homework">引き受けた工夫：毎月一回の特別な食卓や部屋の模様替えを通じて、家族の手で「思い出のしおり」を挟む。</p>
+        </div>
+        <div class="verdict-card verdict-card--spring">
+          <span class="verdict-choice">一年中ずっと春の街</span>
+          <h3 class="verdict-name">大橋 賢吾｜命を守る強固な骨格を築く</h3>
+          <p class="verdict-homework">引き受けた工夫：安全で均一なインフラの上に、市場や祭りなど暮らしが退屈しない「文化的な余白」を残す。</p>
+        </div>
+        <div class="verdict-card verdict-card--spring">
+          <span class="verdict-choice">一年中ずっと春の街</span>
+          <h3 class="verdict-name">高橋 ゆうと｜快適さを土台に新文化を作る</h3>
+          <p class="verdict-homework">引き受けた工夫：満員電車の苦痛がない環境で、20℃の街ならではの新しいイベントや区切りを自ら生み出す。</p>
+        </div>
+        <div class="verdict-card verdict-card--seasons">
+          <span class="verdict-choice">今の四季がある街</span>
+          <h3 class="verdict-name">柴田 宗一｜自然の厳しさと旬の味を愛でる</h3>
+          <p class="verdict-homework">引き受けた工夫：自然の気まぐれが生む旨みを守りつつ、店と住まいの防災・体調管理の備えを一切甘く見ない。</p>
+        </div>
+        <div class="verdict-card verdict-card--seasons">
+          <span class="verdict-choice">今の四季がある街</span>
+          <h3 class="verdict-name">倉本 茂｜先人のリズムと境界線を継ぐ</h3>
+          <p class="verdict-homework">引き受けた工夫：「今日が昨日と少し違う」と感じられる心の余白を、地域の行事や暮らしの知恵で育て続ける。</p>
+        </div>
+        <div class="verdict-card verdict-card--neutral">
+          <span class="verdict-choice">どちらの街にも共通する医療指針</span>
+          <h3 class="verdict-name">白石 恵｜自分の心身が求めるものを知る</h3>
+          <p class="verdict-homework">共通の処方箋：春固定なら運動や照明で意識的にリズムを作り、四季ありなら断熱や空調・早めの受診で身を守る。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Summary & Next Step -->
+    <section class="section-block" id="summary" aria-labelledby="summary-heading">
+      <div class="section-header">
+        <span class="section-index">SUMMARY &amp; NEXT STEP</span>
+        <h2 class="section-title" id="summary-heading">議論の総括——二択の奥に見えた4つの視点と、あなたの選択軸</h2>
+        <p class="section-lead">対話は単なる「快適さと情緒の比較」から、「環境のリスクを街に委ねるか、時間の節目を自分の手で作るか」という生活の自己決定へと深まりました。</p>
+      </div>
+
+      <div class="washi-card washi-card--moss">
+        <span class="washi-card-label">座談会全体の振り返り</span>
+        <p>序盤は「光熱費ゼロ・熱中症やヒートショックの消滅」という生命・家計防衛の合理性と、「旬の食材や行事、記憶の喪失」への危機感が真っ向から衝突しました。しかし議論を深めるなかで、過酷な気候を「風情」と呼べるのは安全な環境にいる者の余裕ではないかという問いと、不快や変化が完全に均質化された世界では「今しかない」という希少性や時間の輪郭が溶けてしまうという構造的ジレンマが浮かび上がりました。</p>
+        <p>最終的に6人が見出した共通解は、「自然の快適さを土台にして、人の手で時間の節目を作るか」あるいは「自然の変化を土台にして、人の手で安全を守るか」という、一人ひとりが人生で何を優先し、何を自分の工夫で補うかを決める選択軸でした。</p>
+      </div>
+
+      <div class="insights-grid">
+        <article class="washi-card">
+          <div class="insight-num">01</div>
+          <h3 class="insight-title">「四季の風情」は一定の安全と余裕の上に成り立つ</h3>
+          <p class="insight-desc">猛暑や豪雪、光熱費の高騰は、高齢者や子育て世帯、屋外で働く人ほど重くのしかかります。季節を愛でる前提として、過酷な気候から身を守るコストをどう引き受けるかという視点が欠かせません。</p>
+        </article>
+        <article class="washi-card">
+          <div class="insight-num">02</div>
+          <h3 class="insight-title">変化の喪失は「時間の輪郭」と希少性を溶かす</h3>
+          <p class="insight-desc">ずっと同じ20℃が続けば体調や家計は安定する一方、暑さを耐えた後の涼しさや、その時期しか味わえない旬といった「対比による感動」や、人生の記憶の目次は曖昧になりやすくなります。</p>
+        </article>
+        <article class="washi-card">
+          <div class="insight-num">03</div>
+          <h3 class="insight-title">ずっと春の街でも「人の手による節目」は設計できる</h3>
+          <p class="insight-desc">気候が変わらなくても、地域のお祭りや市場、季節ごとの家庭の食卓、照明や空間の演出など、人の手によって「ハレとケ」を切り替える仕組みを意識的に作る余地は十分にあります。</p>
+        </article>
+        <article class="washi-card">
+          <div class="insight-num">04</div>
+          <h3 class="insight-title">四季を残すなら「負荷を技術で緩める」投資が鍵</h3>
+          <p class="insight-desc">四季の恩恵を選びたい場合は、我慢や根性で暑さ寒さに耐えるのではなく、住まいの断熱性能や防災インフラ、日々の健康管理によって「不快と危険」だけを最小化する現実的な備えが求められます。</p>
+        </article>
+      </div>
+
+      <!-- Interactive Next Step Worksheet -->
+      <div class="worksheet-panel" aria-labelledby="worksheet-heading">
+        <div>
+          <span class="washi-card-label" id="worksheet-heading">NEXT STEP｜あなたの暮らしの天秤ワークシート</span>
+          <p class="worksheet-hint">議論で提案された「自分の判断軸を言語化する3ステップ」を、手元で試すことができます。今の暮らしで感じている項目をチェックしてみてください。</p>
+
+          <div class="worksheet-group">
+            <h3 class="worksheet-q">STEP 1｜1年間で最も負担に感じている気象要因は？</h3>
+            <div class="check-grid" id="stressors-group">
+              <label class="check-item"><input type="checkbox" name="stressor" value="heat" onchange="updateCompass()"><span>真夏の猛暑・熱中症の不安</span></label>
+              <label class="check-item"><input type="checkbox" name="stressor" value="cold" onchange="updateCompass()"><span>真冬の極寒・ヒートショック</span></label>
+              <label class="check-item"><input type="checkbox" name="stressor" value="disaster" onchange="updateCompass()"><span>台風・豪雨・豪雪の災害リスク</span></label>
+              <label class="check-item"><input type="checkbox" name="stressor" value="bills" onchange="updateCompass()"><span>夏冬の電気代・光熱費の負担</span></label>
+              <label class="check-item"><input type="checkbox" name="stressor" value="health" onchange="updateCompass()"><span>花粉症や梅雨・低気圧の不調</span></label>
+              <label class="check-item"><input type="checkbox" name="stressor" value="chores" onchange="updateCompass()"><span>衣替えや季節寝具の出し入れ</span></label>
+            </div>
+          </div>
+
+          <div class="worksheet-group">
+            <h3 class="worksheet-q">STEP 2｜「これがないと一年が終わった気がしない」季節の要素は？</h3>
+            <div class="check-grid" id="anchors-group">
+              <label class="check-item"><input type="checkbox" name="anchor" value="sakura" onchange="updateCompass()"><span>桜や卒業・新生活の空気感</span></label>
+              <label class="check-item"><input type="checkbox" name="anchor" value="summer" onchange="updateCompass()"><span>真夏の海や花火大会の夜</span></label>
+              <label class="check-item"><input type="checkbox" name="anchor" value="autumn" onchange="updateCompass()"><span>紅葉や新米・秋刀魚など秋の味覚</span></label>
+              <label class="check-item"><input type="checkbox" name="anchor" value="winter" onchange="updateCompass()"><span>雪景色とこたつ・温かい鍋</span></label>
+              <label class="check-item"><input type="checkbox" name="anchor" value="shun" onchange="updateCompass()"><span>「今しか食べられない」旬の食材</span></label>
+              <label class="check-item"><input type="checkbox" name="anchor" value="matsuri" onchange="updateCompass()"><span>地域の祭りや年末年始の行事</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-box" id="compass-result" aria-live="polite">
+          <span class="result-kicker">STEP 3｜あなたの選択軸の輪郭</span>
+          <h3 class="result-headline" id="result-headline">気になる項目を選ぶと、あなたの暮らしの傾向が見えてきます</h3>
+          <div class="meter-block">
+            <div class="meter-row">
+              <div class="meter-label-row">
+                <span>快適・安全の防衛ニーズ</span>
+                <span id="spring-count-label">0 / 6</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill-spring" id="spring-meter"></div></div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-label-row">
+                <span>季節の振れ幅・節目への愛着</span>
+                <span id="seasons-count-label">0 / 6</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill-seasons" id="seasons-meter"></div></div>
+            </div>
+          </div>
+          <p class="result-advice" id="result-advice">左のチェックボックスから「負担に感じる気象要因」と「手放したくない季節の記憶・味覚」を選んでみてください。座談会のどの視点に近いか、また明日からの暮らしでどんな工夫を足せるかのヒントが表示されます。</p>
+          <button type="button" class="btn-secondary" onclick="resetCompass()">選択をリセット</button>
+        </div>
+      </div>
+
+      <!-- Final Lingering Question -->
+      <div class="closing-question">
+        <span class="closing-question-label">NEXT QUESTION TO PONDER｜読者への問いかけ</span>
+        <p class="closing-question-text">「人間にとって本当に必要なのは『4つの季節』なのか、それとも『日常にメリハリを生む変化のきっかけ』なのか？」</p>
+        <p class="closing-question-sub">もし仮に、生態系や農作物の循環を保ったまま「一年に2回だけ、自分の意思で季節を切り替えられる」としたら、あなたはどの季節を残し、どの負荷を手放すでしょうか。今日という日が昨日と少しだけ違って感じられる工夫を、自身の暮らしの中に一つ置いてみることから、この問いへの答えは始まります。</p>
+      </div>
+    </section>
+
+    <footer class="article-footer">
+      <span>構成・編集：暮らしと環境を巡る座談会アーカイブ</span>
+      <span>出典：座談会記録（都市設計・医療・食文化・民俗学・生活者・学生による4部構成の対話）</span>
+    </footer>
+
+  </main>
+
+  <script>
+    const FILTER_DESCRIPTIONS = {
+      'all': `現在：6人すべての発言を標準表示しています。気になる立場や話者を選ぶと、全4章を通して発言の変化を追いやすくなります。`,
+      'stance:spring': `現在：「一年中ずっと春の街」寄りの視点（佐藤・大橋）を中心に強調しています。暮らしの安全と家計防衛の論理を追えます。`,
+      'stance:seasons': `現在：「四季のある街」寄りの視点（柴田・倉本）を中心に強調しています。旬の味覚と時間の輪郭を重視する論理を追えます。`,
+      'stance:neutral': `現在：医療の中立的検証（白石）と、若者世代の率直な揺らぎ（高橋）を強調しています。両者の架け橋となる視点を追えます。`,
+      'speaker:sato': `現在：佐藤 恵美（生活者・2児の母）の発言を強調しています。家計の現実から「人の手で節目を作る」覚悟への変化を追えます。`,
+      'speaker:takahashi': `現在：高橋 ゆうと（大学1年生）の発言を強調しています。板挟みの迷いから「新しい季節イベントを作る側になる」結論まで追えます。`,
+      'speaker:shiraishi': `現在：白石 恵（内科医）の発言を強調しています。生命を守る利点と生体リズムの懸念を整理した処方箋を追えます。`,
+      'speaker:shibata': `現在：柴田 宗一（割烹料理人・店主）の発言を強調しています。旬の喪失への危機感と、防災への備えを含めた覚悟を追えます。`,
+      'speaker:ohashi': `現在：大橋 賢吾（都市インフラ設計者）の発言を強調しています。弱者を守る安全設計と、街に残すべき文化的余白への気づきを追えます。`,
+      'speaker:kuramoto': `現在：倉本 茂（日本民俗学者）の発言を強調しています。自然の厄災と祭りの関係、心の余白を保つ知恵を追えます。`
+    };
+
+    function applyHighlightFilter(mode, clickedBtn) {
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(function (btn) {
+        btn.setAttribute('aria-pressed', btn === clickedBtn ? 'true' : 'false');
+      });
+
+      const cards = document.querySelectorAll('.speech-card');
+      cards.forEach(function (card) {
+        card.classList.remove('is-dimmed', 'is-highlighted');
+        if (mode === 'all') {
+          return;
+        }
+        const parts = mode.split(':');
+        const kind = parts[0];
+        const value = parts[1];
+        const cardVal = kind === 'speaker' ? card.getAttribute('data-speaker') : card.getAttribute('data-stance');
+        if (cardVal === value) {
+          card.classList.add('is-highlighted');
+        } else {
+          card.classList.add('is-dimmed');
+        }
+      });
+
+      const statusEl = document.getElementById('filter-status');
+      if (statusEl) {
+        statusEl.textContent = FILTER_DESCRIPTIONS[mode] || FILTER_DESCRIPTIONS['all'];
+      }
+    }
+
+    function updateCompass() {
+      const stressors = document.querySelectorAll('input[name="stressor"]');
+      const anchors = document.querySelectorAll('input[name="anchor"]');
+
+      let stressCount = 0;
+      stressors.forEach(function (cb) {
+        const parent = cb.closest('.check-item');
+        if (cb.checked) {
+          stressCount += 1;
+          if (parent) parent.classList.add('is-checked');
+        } else {
+          if (parent) parent.classList.remove('is-checked');
+        }
+      });
+
+      let anchorCount = 0;
+      anchors.forEach(function (cb) {
+        const parent = cb.closest('.check-item');
+        if (cb.checked) {
+          anchorCount += 1;
+          if (parent) parent.classList.add('is-checked');
+        } else {
+          if (parent) parent.classList.remove('is-checked');
+        }
+      });
+
+      const springMeter = document.getElementById('spring-meter');
+      const seasonsMeter = document.getElementById('seasons-meter');
+      const springLabel = document.getElementById('spring-count-label');
+      const seasonsLabel = document.getElementById('seasons-count-label');
+      const headline = document.getElementById('result-headline');
+      const advice = document.getElementById('result-advice');
+
+      if (springMeter) springMeter.style.width = `${Math.round((stressCount / 6) * 100)}%`;
+      if (seasonsMeter) seasonsMeter.style.width = `${Math.round((anchorCount / 6) * 100)}%`;
+      if (springLabel) springLabel.textContent = `${stressCount} / 6`;
+      if (seasonsLabel) seasonsLabel.textContent = `${anchorCount} / 6`;
+
+      if (!headline || !advice) return;
+
+      if (stressCount === 0 && anchorCount === 0) {
+        headline.textContent = `気になる項目を選ぶと、あなたの暮らしの傾向が見えてきます`;
+        advice.textContent = `左のチェックボックスから「負担に感じる気象要因」と「手放したくない季節の記憶・味覚」を選んでみてください。座談会のどの視点に近いか、また明日からの暮らしでどんな工夫を足せるかのヒントが表示されます。`;
+        return;
+      }
+
+      if (stressCount > anchorCount + 1) {
+        headline.textContent = `快適さと安全を優先し、「人の手で節目を作る」タイプ（佐藤・大橋・高橋の視点に近い）`;
+        advice.textContent = `日々の気候ストレスや家計・体調の負担を軽くしたいという実感が強く表れています。「一年中ずっと春の街」のように安定した環境をベースにしつつ、家庭での月例イベントや照明・運動の切り替えによって意識的に時間の輪郭を作っていく暮らし方がフィットしやすい傾向です。`;
+      } else if (anchorCount > stressCount + 1) {
+        headline.textContent = `自然の振れ幅を愛でつつ、「技術と備えで身を守る」タイプ（柴田・倉本の視点に近い）`;
+        advice.textContent = `旬の味覚や季節の行事、その時期にしかない空気感を人生の大切な目次として捉えています。「今の四季がある街」で自然の恵みを味わい続けるためにも、白石さんや大橋さんが指摘した住宅の断熱強化や防災準備、早めの健康ケアへの投資が心地よい暮らしの鍵になります。`;
+      } else {
+        headline.textContent = `「暮らしの守り」と「季節の彩り」の両方を求めるバランス型（白石・第3章の着眼点に近い）`;
+        advice.textContent = `気候による負担は減らしたい一方で、変化のない単調な毎日にも物足りなさを感じています。今の暮らしの中で「最も辛い気象ストレス1つだけを技術や道具で減らし、最も大切な季節の楽しみ3つを意識的に守る」という現実的な調整から始めてみるのがおすすめです。`;
+      }
+    }
+
+    function resetCompass() {
+      const inputs = document.querySelectorAll('#stressors-group input[type="checkbox"], #anchors-group input[type="checkbox"]');
+      inputs.forEach(function (cb) {
+        cb.checked = false;
+      });
+      updateCompass();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="kiln">
+<title>無料のプロ3食と外食一生禁止、あるいは「ハズレを引く自由」——食の主導権をめぐる座談会</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Kiln style tokens: unbleached linen and river clay */
+  --background: #f4f1ea;
+  --surface-container-low: #ebe6db;
+  --surface-container: #e3ddd0;
+  --surface-container-high: #d9d1c2;
+
+  /* Ink */
+  --on-surface: #1c1b18;
+  --on-surface-variant: #5e5a51;
+
+  /* Rules */
+  --outline: #1c1b18;
+  --outline-variant: #d2cbbd;
+
+  /* Accents */
+  --primary: #1c1b18;
+  --on-primary: #f4f1ea;
+  --primary-container: #ebe6db;
+  --on-primary-container: #1c1b18;
+  --secondary: #4a5d46;
+  --tertiary: #9e3b2b;
+  --error: #9e2a22;
+  --on-error: #f4f1ea;
+
+  /* Data series */
+  --data-1: #4a5d46;
+  --data-2: #9e3b2b;
+  --data-3: #1c1b18;
+  --data-4: #8a6f48;
+  --data-context: #c7bfb0;
+
+  /* Fonts */
+  --font-headline: 'Shippori Mincho', serif;
+  --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+  --font-label: 'Geist Mono', 'Noto Sans JP', monospace;
+
+  /* Shape */
+  --rounded: 0.125rem;
+  --rounded-lg: 0.125rem;
+  --rounded-full: 0.125rem;
+
+  /* Style effects */
+  --rule-sumi-left: 2px solid var(--outline);
+  --rule-moss-left: 3px solid var(--secondary);
+  --rule-cinnabar-left: 3px solid var(--tertiary);
+  --rule-sumi: 1px solid var(--outline);
+  --rule-linen: 1px solid var(--outline-variant);
+  --label-tracking: 0.14em;
+
+  /* 3. Shared tokens */
+  --positive: #4a5d46;
+  --warning: #8a6f48;
+  --focus: #1c1b18;
+
+  /* Narrative Type Scale */
+  --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.375rem);
+  --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+  --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+  --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 5.5rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2xl);
+  padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+  max-width: 1080px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Typography helpers */
+.label {
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  color: var(--secondary);
+}
+.jp-label {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--label-size);
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+.display {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--display-size);
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+  color: var(--on-surface);
+  margin: 0;
+}
+.subhead-moss {
+  font-family: var(--font-headline);
+  font-weight: 500;
+  font-size: var(--subhead-size);
+  line-height: 1.55;
+  color: var(--secondary);
+  margin: 0;
+}
+h2.section-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--headline-size);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--on-surface);
+  margin: 0;
+}
+h3.subsection-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  line-height: 1.45;
+  color: var(--on-surface);
+  margin: 0;
+}
+p {
+  margin: 0;
+  max-width: 66ch;
+}
+
+/* Masthead / Header */
+.masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  padding-bottom: var(--space-xl);
+  border-bottom: var(--rule-sumi);
+}
+.catalog-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--rule-linen);
+}
+.title-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-lg);
+  align-items: start;
+}
+.title-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.seal-stamp {
+  border: 1px solid var(--tertiary);
+  color: var(--tertiary);
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--label-size);
+  letter-spacing: 0.14em;
+  padding: var(--space-sm) var(--space-xs);
+  writing-mode: vertical-rl;
+  line-height: 1.2;
+  user-select: none;
+  background-color: var(--background);
+}
+
+/* Lead & Premise Grid */
+.premise-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+}
+.editorial-lede {
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.15rem);
+  line-height: 1.85;
+  color: var(--on-surface);
+  max-width: 68ch;
+}
+.premise-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+.washi-card {
+  background: var(--surface-container-low);
+  border-left: var(--rule-sumi-left);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.washi-card--moss {
+  border-left: var(--rule-moss-left);
+}
+.washi-card--cinnabar {
+  border-left: var(--rule-cinnabar-left);
+}
+.washi-card .card-kicker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.washi-card .value {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  line-height: 1.2;
+  color: var(--on-surface);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.washi-card .note {
+  color: var(--secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.premise-footnote {
+  padding: var(--space-md) var(--space-lg);
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+/* Cast Grid & Filter */
+.section-block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  padding-top: var(--space-xl);
+  border-top: var(--rule-linen);
+}
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.cast-card {
+  background: var(--surface-container-low);
+  border: var(--rule-linen);
+  border-left: var(--rule-sumi-left);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+.cast-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+.cast-name {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.1875rem;
+  color: var(--on-surface);
+}
+.cast-role {
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+  font-weight: 500;
+}
+.stance-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded);
+  border: var(--rule-linen);
+  background: var(--background);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--secondary);
+}
+.stance-tag--free {
+  color: var(--tertiary);
+}
+.stance-tag--swing {
+  color: var(--data-4);
+}
+.cast-bio {
+  font-size: 0.9125rem;
+  line-height: 1.65;
+  color: var(--on-surface-variant);
+}
+
+/* Interactive Voice Filter Toolbar */
+.filter-bar {
+  background: var(--surface-container);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--rounded);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+.filter-btn {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded);
+  border: var(--rule-sumi);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.filter-btn:hover {
+  background: var(--surface-container-high);
+}
+.filter-btn.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.filter-status {
+  font-size: 0.85rem;
+  color: var(--on-surface-variant);
+}
+
+/* Roundtable Theme Chapters */
+.chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  padding-top: var(--space-xl);
+  border-top: var(--rule-sumi);
+}
+.chapter-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.moderator-prompt {
+  background: var(--surface-container);
+  border-left: 3px solid var(--secondary);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.moderator-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--secondary);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.moderator-text {
+  font-family: var(--font-headline);
+  font-weight: 500;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--on-surface);
+  max-width: 68ch;
+}
+
+/* Dialogue Thread */
+.dialogue-stream {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+}
+.speech-card {
+  container-type: inline-size;
+  background: var(--background);
+  border: var(--rule-linen);
+  border-left: var(--rule-sumi-left);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+  transition: opacity var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.speech-card[data-stance="opt"] {
+  border-left-color: var(--secondary);
+}
+.speech-card[data-stance="free"] {
+  border-left-color: var(--tertiary);
+}
+.speech-card[data-stance="swing"] {
+  border-left-color: var(--data-4);
+}
+.speech-card.is-highlighted {
+  background: var(--surface-container-low);
+  box-shadow: inset 3px 0 0 var(--tertiary);
+}
+.speech-card.is-dimmed {
+  opacity: 0.38;
+}
+.speech-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--rule-linen);
+}
+.speaker-identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+.speaker-name {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--on-surface);
+}
+.speaker-title {
+  font-size: 0.85rem;
+  color: var(--on-surface-variant);
+}
+.speech-quote {
+  margin: 0;
+  font-size: var(--body-size);
+  line-height: 1.85;
+  color: var(--on-surface);
+  max-width: 68ch;
+}
+.speech-takeaway {
+  font-size: 0.85rem;
+  color: var(--secondary);
+  font-weight: 500;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+
+/* Editorial Pull Quote & Ledger Visual */
+.pull-quote-band {
+  background: var(--surface-container-low);
+  border-top: var(--rule-sumi);
+  border-bottom: var(--rule-sumi);
+  padding: var(--space-xl) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.pull-quote-text {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.625rem);
+  line-height: 1.55;
+  color: var(--on-surface);
+  max-width: 44ch;
+}
+.pull-quote-attr {
+  font-size: 0.875rem;
+  color: var(--tertiary);
+  font-weight: 600;
+}
+
+.ledger-panel {
+  background: var(--surface-container-low);
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.ledger-table th {
+  text-align: left;
+  padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+  border-top: var(--rule-sumi);
+  border-bottom: var(--rule-sumi);
+  font-family: var(--font-label);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--on-surface);
+}
+.ledger-table td {
+  padding: var(--space-md) var(--space-md) var(--space-md) 0;
+  border-bottom: var(--rule-linen);
+  vertical-align: top;
+  line-height: 1.6;
+}
+.ledger-table td:first-child {
+  font-weight: 600;
+  color: var(--on-surface);
+  white-space: nowrap;
+}
+
+/* Interactive Ke/Hare Simulator */
+.simulator-box {
+  background: var(--surface-container-low);
+  border: var(--rule-sumi);
+  border-radius: var(--rounded);
+  padding: var(--space-xl) var(--space-lg);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+}
+.sim-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+}
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.preset-btn {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded);
+  border: var(--rule-sumi);
+  background: var(--background);
+  color: var(--on-surface);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.preset-btn:hover {
+  background: var(--surface-container-high);
+}
+.preset-btn.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.slider-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background: var(--background);
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+}
+.slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.slider-label {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--on-surface);
+}
+.slider-readout {
+  font-family: var(--font-label);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--secondary);
+}
+input[type="range"].kiln-range {
+  width: 100%;
+  height: 44px;
+  accent-color: var(--secondary);
+  cursor: pointer;
+  margin: 0;
+}
+.sim-visual-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.sim-svg-container {
+  width: 100%;
+  min-height: 84px;
+}
+.sim-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.sim-metric-tile {
+  background: var(--background);
+  border-left: var(--rule-sumi-left);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.sim-metric-tile .metric-val {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: var(--on-surface);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.sim-feedback {
+  background: var(--surface-container);
+  border-left: var(--rule-cinnabar-left);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+/* Summary, Roadmap & Reader Reflection */
+.insight-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.roadmap-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+}
+.roadmap-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: start;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--surface-container-low);
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+}
+.step-badge {
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: 0.875rem;
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--primary);
+  color: var(--on-primary);
+  border-radius: var(--rounded);
+}
+
+.reflection-box {
+  background: var(--surface-container-low);
+  border: var(--rule-sumi);
+  border-left: 4px solid var(--tertiary);
+  border-radius: var(--rounded);
+  padding: var(--space-xl) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+.choice-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.choice-btn {
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border: var(--rule-sumi);
+  background: var(--background);
+  color: var(--on-surface);
+  border-radius: var(--rounded);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.choice-btn:hover {
+  background: var(--surface-container-high);
+}
+.choice-btn.is-selected {
+  background: var(--tertiary);
+  color: var(--on-primary);
+  border-color: var(--tertiary);
+}
+.choice-response {
+  padding: var(--space-md) var(--space-lg);
+  background: var(--background);
+  border-left: var(--rule-moss-left);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+/* Footer */
+.article-footer {
+  padding-top: var(--space-xl);
+  border-top: var(--rule-linen);
+  color: var(--on-surface-variant);
+  font-size: 0.875rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+/* Scroll Reveal */
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(12px);
+}
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+}
+
+/* Responsive */
+@container (min-width: 640px) {
+  .speech-card {
+    padding: var(--space-lg) var(--space-xl);
+  }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-md);
+    gap: var(--space-xl);
+  }
+  .title-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .seal-stamp {
+    writing-mode: horizontal-tb;
+    justify-self: start;
+    padding: var(--space-xs) var(--space-sm);
+  }
+  .ledger-table td:first-child {
+    white-space: normal;
+  }
+  .roadmap-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<main class="page-grid">
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="catalog-bar">
+      <span class="label">ROUNDTABLE MONOGRAPH // 04</span>
+      <span class="jp-label" style="color: var(--on-surface-variant);">特集座談会・食と幸福の境界線</span>
+    </div>
+
+    <div class="title-hero">
+      <div class="title-stack">
+        <span class="label">THE QUESTION OF DAILY BREAD</span>
+        <h1 class="display">無料のプロ3食と外食一生禁止、あるいは「ハズレを引く自由」</h1>
+        <p class="subhead-moss">食費も家事もゼロになる完璧な食卓か、手間も迷いも引き受けて自分で選ぶ人生か。立場の異なる6人が4つの論点で本音を交わした徹底座談会。</p>
+      </div>
+      <div class="seal-stamp" aria-hidden="true">食卓論考・四幕</div>
+    </div>
+
+    <section class="premise-section" aria-label="座談会の前提条件">
+      <p class="editorial-lede">
+        「もし、一流の料理人と管理栄養士があなたの体調や好みに合わせて作る絶品の日替わり3食が、生涯無料で自宅に届くとしたら——」。誰もが一度は憧れるような夢の制度には、たったひとつ厳しい条件がついていた。「自分や家族が料理をすること、外食やコンビニ、お菓子の買い食いをすることが一生禁止される」という制約だ。合理性と健康の極致ともいえる選択肢Aか、これまで通り自腹と手間で味わいを選ぶ選択肢Bか。食の現場、栄養データ、効率化、子育て、食文化、そして一人暮らしのリアルを知る6名が、毎日の「食べる」という営みの正体を語り合った。
+      </p>
+
+      <div class="premise-grid">
+        <div class="washi-card washi-card--moss">
+          <div class="card-kicker">
+            <span class="label">OPTION A</span>
+            <span class="jp-label" style="color: var(--secondary);">完全無料・プロおまかせ</span>
+          </div>
+          <div class="value">食費・家事 生涯ゼロ</div>
+          <p>一流料理人と管理栄養士による日替わり3食が毎日届く。買い物・調理・皿洗い・献立の悩みから解放され、健康状態も理想的に保たれる。ただし<strong>自炊・外食・買い食いは一生禁止</strong>（水・お茶と旅先の非常食のみ例外）。</p>
+        </div>
+
+        <div class="washi-card washi-card--cinnabar">
+          <div class="card-kicker">
+            <span class="label">OPTION B</span>
+            <span class="jp-label" style="color: var(--tertiary);">自腹と手間の自由食</span>
+          </div>
+          <div class="value">選択権は 100%自分</div>
+          <p>これまで通り、自腹で食材を買い、自炊し、外食を楽しむ。深夜のラーメンも、旅先の名物食べ歩きも、その日の気分で買うスイーツも、手料理のちょっとした失敗も、<strong>誰かと同じ鍋や店を囲む体験</strong>もすべて自由。</p>
+        </div>
+      </div>
+
+      <div class="premise-footnote">
+        <span class="jp-label" style="color: var(--on-surface);">議論を揺さぶるもうひとつの前提</span>
+        <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">「忙しい平日の昼夜だけ任せて、週末は自分で作る」「体調を崩した時期だけ頼る」といった期間限定の折衷案が許されず、<strong>一生どちらか片方に固定される</strong>というルールのもとで、人はどこに納得を見出すのか。</p>
+      </div>
+    </section>
+  </header>
+
+  <!-- Cast & Voice Filter -->
+  <section class="section-block" aria-labelledby="cast-heading">
+    <div class="section-header">
+      <span class="label">PARTICIPANTS // 06</span>
+      <h2 id="cast-heading" class="section-title">語り合う6人の立場と視点</h2>
+      <p style="color: var(--on-surface-variant);">食を作る者、科学で測る者、時間を削る者、家族を支える者、店を愛する者、そして暮らし始めたばかりの若者。それぞれの生活実感から議論は始まった。</p>
+    </div>
+
+    <div class="card-grid">
+      <article class="cast-card">
+        <div class="cast-card-head">
+          <div>
+            <div class="cast-name">柴田 宗一</div>
+            <div class="cast-role">割烹料理人・店主</div>
+          </div>
+          <span class="stance-tag stance-tag--free">自由派・作り手</span>
+        </div>
+        <p class="cast-bio">カウンター8席の店を一人で切り盛りする料理人。限られた旬の素材や原価のなかで五感を唸らせる仕事を信条とし、食べる側の「選んで対価を払う重み」を問う。</p>
+      </article>
+
+      <article class="cast-card">
+        <div class="cast-card-head">
+          <div>
+            <div class="cast-name">橘 麗奈</div>
+            <div class="cast-role">データ重視の健康実践家</div>
+          </div>
+          <span class="stance-tag">選択肢A 推進</span>
+        </div>
+        <p class="cast-bio">食事・睡眠・運動をウェアラブル端末で記録し、血糖値や栄養バランスを科学的に最適化する。不調を生む衝動的な食行動より、エビデンスある管理の価値を重視する。</p>
+      </article>
+
+      <article class="cast-card">
+        <div class="cast-card-head">
+          <div>
+            <div class="cast-name">速水 健一</div>
+            <div class="cast-role">ライフハック・効率化推進派</div>
+          </div>
+          <span class="stance-tag">選択肢A 推進</span>
+        </div>
+        <p class="cast-bio">時間対効果（タイムパフォーマンス）の最大化を掲げる合理主義者。買い出しや調理、日々の献立決定を「自動化できるタスク」と捉え、浮いたリソースの投資先を説く。</p>
+      </article>
+
+      <article class="cast-card">
+        <div class="cast-card-head">
+          <div>
+            <div class="cast-name">佐藤 恵美</div>
+            <div class="cast-role">スーパー勤務・2児の母（42歳）</div>
+          </div>
+          <span class="stance-tag stance-tag--swing">生活者の迷い</span>
+        </div>
+        <p class="cast-bio">毎日の献立と物価に追われる共働きの母。家事と食費からの解放に強く惹かれつつ、子どもたちの成長や「家庭の味」「お楽しみの記憶」が消えることへの不安を抱える。</p>
+      </article>
+
+      <article class="cast-card">
+        <div class="cast-card-head">
+          <div>
+            <div class="cast-name">井上 悟</div>
+            <div class="cast-role">営業職・個人店巡り愛好家</div>
+          </div>
+          <span class="stance-tag stance-tag--free">自由派・食文化</span>
+        </div>
+        <p class="cast-bio">各地を飛び回り、路地裏の小さな個人店や老舗の味を愛する。会食や旅先での食べ歩きを通じた人間関係と、数値化できない「店の空気と物語」の大切さを訴える。</p>
+      </article>
+
+      <article class="cast-card">
+        <div class="cast-card-head">
+          <div>
+            <div class="cast-name">ユウキ</div>
+            <div class="cast-role">大学1年生・一人暮らし（19歳）</div>
+          </div>
+          <span class="stance-tag stance-tag--swing">若年層の迷い</span>
+        </div>
+        <p class="cast-bio">この春から一人暮らしを始めた文学部生。自炊の失敗や食費の重さに悩みながらも、友人とのカフェやバイト先のまかないを一生手放す怖さとの間で揺れる。</p>
+      </article>
+    </div>
+
+    <div class="filter-bar" role="region" aria-label="発言者ハイライト機能">
+      <div class="jp-label" style="color: var(--on-surface);">読み方を選ぶ——特定の参加者の視点で議論を追う</div>
+      <div class="filter-row">
+        <button type="button" class="filter-btn is-active" data-speaker="all" onclick="filterSpeaker('all')">全員をフラットに読む</button>
+        <button type="button" class="filter-btn" data-speaker="shibata" onclick="filterSpeaker('shibata')">柴田 宗一（料理人）</button>
+        <button type="button" class="filter-btn" data-speaker="tachibana" onclick="filterSpeaker('tachibana')">橘 麗奈（健康データ）</button>
+        <button type="button" class="filter-btn" data-speaker="hayami" onclick="filterSpeaker('hayami')">速水 健一（効率化）</button>
+        <button type="button" class="filter-btn" data-speaker="sato" onclick="filterSpeaker('sato')">佐藤 恵美（2児の母）</button>
+        <button type="button" class="filter-btn" data-speaker="inoue" onclick="filterSpeaker('inoue')">井上 悟（営業・店巡り）</button>
+        <button type="button" class="filter-btn" data-speaker="yuki" onclick="filterSpeaker('yuki')">ユウキ（大学生）</button>
+      </div>
+      <div id="filter-status" class="filter-status">現在：6人全員の発言を均等に表示しています。特定の人名を選ぶと、その人の発言が全4幕を通じてハイライトされます。</div>
+    </div>
+  </section>
+
+  <!-- Chapter 1 -->
+  <section class="chapter" aria-labelledby="ch1-heading">
+    <div class="chapter-header">
+      <span class="label">TOPIC 01 // DAILY COST VS. FREEDOM</span>
+      <h2 id="ch1-heading" class="section-title">第1の論点：年間700時間の解放か、飼い殺しか——「完璧な無料3食」を日常はどう受け止めるか</h2>
+    </div>
+
+    <div class="moderator-prompt">
+      <div class="moderator-label">
+        <span>編集部からの問いかけ</span>
+      </div>
+      <p class="moderator-text">
+        毎日の食材費も調理の手間も、栄養バランスの悩みもすべてゼロになり、一流の料理人が作る日替わりメニューが無料で届くとしたら、私たちの暮らしや時間にはどのような変化が生まれるでしょうか。その一方で、「自炊も外食も買い食いも一生禁止」という条件は、日常のどんな感覚を奪うことになりますか。まずは率直な第一印象から伺います。
+      </p>
+    </div>
+
+    <div class="dialogue-stream">
+      <article class="speech-card reveal-item" data-speaker="sato" data-stance="swing">
+        <div class="speech-meta">
+          <div class="speaker-identity">
+            <span class="speaker-name">佐藤 恵美</span>
+            <span class="speaker-title">スーパー勤務・2児の母</span>
+          </div>
+          <span class="stance-tag stance-tag--swing">惹かれつつ迷う</span>
+        </div>
+        <p class="speech-quote">
+          まあ、一流のプロが栄養バランスまで完璧に計算した3食をタダで届けてくれるなんて、毎日の献立と買い出しに追われている身からすると夢みたいなお話ですね！ スーパーの値札とにらめっこしなくていいし、食費がまるっと浮くなら子供の教育費や貯金に回せます。……でも、ちょっと待ってくださいね。これ、「家族が料理するのも、外食やお菓子を買うのも一生禁止」なんですよね？ 夏休みに子供とかき氷を食べたり、運動会にお弁当を作ったり、子供が「今日ハンバーグ食べたい！」って言った時にフライパンを振ることもダメってことなのかしら。毎日の家事から解放されるのは本当に助かるけれど、食卓から「家の味」とか「お楽しみ」まで全部消えちゃうと、なんだか少し寂しい気もしますね。
+        </p>
+        <div class="speech-takeaway">論点：家計と家事の劇的な軽減と、家族の食卓から季節のお楽しみが消える寂しさの板挟み。</div>
+      </article>
+
+      <article class="speech-card reveal-item" data-speaker="hayami" data-stance="opt">
+        <div class="speech-meta">
+          <div class="speaker-identity">
+            <span class="speaker-name">速水 健一</span>
+            <span class="speaker-title">ライフハック・効率化推進派</span>
+          </div>
+          <span class="stance-tag">選択肢A 推進</span>
+        </div>
+        <p class="speech-quote">
+          佐藤さん、その「寂しさ」を数字に換算したことはありますか？ 買い出し、献立考案、調理、皿洗い、ゴミ出しまで含めると、人間は1日平均2時間以上、年間700時間以上を食事の周辺タスクに奪われています。しかも食費が月6〜8万円かかるなら、生涯で数千万円単位のキャッシュと数万時間のタイムパフォーマンスが浮くんですよ。私のワークフローから見れば、毎日の意思決定コストと家事労働を完全無料でアウトソースできて、しかもプロの味で健康寿命まで延びるなんて、投資対効果が圧倒的すぎます。お楽しみや家族の交流は、食事以外のアクティビティやスポーツ、お茶の時間に置き換えればいいだけの話です。感情的なノスタルジーで年間700時間をドブに捨てるのは、あまりに非効率ですね。
+        </p>
+        <div class="speech-takeaway">論点：年間700時間・生涯数千万円規模のキャッシュと意思決定コストの解放という圧倒的な合理性。</div>
+      </article>
+
+      <article class="speech-card reveal-item" data-speaker="tachibana" data-stance="opt">
+        <div class="speech-meta">
+          <div class="speaker-identity">
+            <span class="speaker-name">橘 麗奈</span>
+            <span class="speaker-title">データ重視の健康実践家</span>
+          </div>
+          <span class="stance-tag">選択肢A 推進</span>
+        </div>
+        <p class="speech-quote">
+          速水さんの意見に科学的観点から強く同意します。現代人の生活習慣病や日中のパフォーマンス低下の大部分は、高血糖スパイクを引き起こす外食やコンビニ食、そして栄養バランスの偏りに起因しています。私が毎日ウェアラブルデバイスで睡眠と血糖値をトラッキングして痛感するのは、どれほど運動しても食事の質が乱れればすべて台無しになるという事実です。管理栄養士と一流料理人が個人の体調データに合わせて最適化したメニューを3食摂取できるなら、慢性炎症や内臓疲労のリスクを劇的に抑えられます。エビデンスに基づかない「気分の食べ歩き」や「深夜のラーメン」といった衝動的な食行動を制度的に遮断できること自体が、最大のメリットではありませんか？
+        </p>
+        <div class="speech-takeaway">論点：血糖値と炎症リスクの完全コントロール。衝動的な不健康行動を遮断できる制度的価値。</div>
+      </article>
+
+      <article class="speech-card reveal-item" data-speaker="shibata" data-stance="free">
+        <div class="speech-meta">
+          <div class="speaker-identity">
+            <span class="speaker-name">柴田 宗一</span>
+            <span class="speaker-title">割烹料理人・店主</span>
+          </div>
+          <span class="stance-tag stance-tag--free">選択肢B 擁護</span>
+        </div>
+        <p class="speech-quote">
+          おいおい、速水さんよ、橘さんよ。飯を食うってのはスマホの充電じゃねえんだよ。人間が朝起きて「今日は寒いから熱い汁物が欲しいな」とか、仕事帰りに「くたびれたから濃い味のものが食いてえ」って思うのは、体の声であり心の揺らぎだろうが。それを「タスクのアウトソース」だの「衝動の遮断」だの、まるで人間を家畜か精密機械みたいに扱うなよ。俺の店に暖簾くぐって来る客だってな、栄養計算表を食いに出てくんじゃねえ。カウンターの向こうで魚を捌く音や出汁の匂い、季節の走りを「自分で選んで」口に運ぶから旨いんだろうが。一生自分の手で包丁も握れねえ、好きな店にフラッと寄ることもできねえなんて、そんなの飼い殺しと変わらねえよ。
+        </p>
+        <div class="speech-takeaway">論点：食欲は体の声であり心の揺らぎ。五感で選び取る体験を奪う仕組みへの強い拒絶感。</div>
+      </article>
+
+      <article class="speech-card reveal-item" data-speaker="inoue" data-stance="free">
+        <div class="speech-meta">
+          <div class="speaker-identity">
+            <span class="speaker-name">井上 悟</span>
+            <span class="speaker-title">営業職・個人店巡り愛好家</span>
+          </div>
+          <span class="stance-tag stance-tag--free">選択肢B 擁護</span>
+        </div>
+        <p class="speech-quote">
+          柴田さんの言葉、本当にその通りだと思いますよ。私は営業でいろんな街を回るんですが、初めての駅で路地裏の小さな定食屋を見つけて、ちょっと勇気を出して入ってみる。そこのお父さんが黙々と鍋を振って出す一皿には、どれだけ一流ホテルの料理人が完璧に栄養計算した宅配食にも出せない「その場の空気と物語」があるんです。それに現実問題として、取引先との会食や、友人との忘年会、旅先の名物食べ歩きが一生禁止になったら、人付き合いそのものが成り立たなくなりますよ。水やお茶だけ頼んで人が美味しそうに食べているのを眺めるだけの人生で、本当に人との距離が縮まるんでしょうか。私は自腹を切ってでも、自分の足で旨いものを見つけに行く自由を選びますね。
+        </p>
+        <div class="speech-takeaway">論点：店の空気と物語は宅配で代替不能。食事を介した人付き合いの喪失という社会的コスト。</div>
+      </article>
+
+      <article class="speech-card reveal-item" data-speaker="yuki" data-stance="swing">
+        <div class="speech-meta">
+          <div class="speaker-identity">
+            <span class="speaker-name">ユウキ</span>
+            <span class="speaker-title">大学1年生・一人暮らし</span>
+          </div>
+          <span class="stance-tag stance-tag--swing">惹かれつつ迷う</span>
+        </div>
+        <p class="speech-quote">
+          あの、すみません……皆さんの話を聞いていると、どっちもすごく説得力があって余計に迷ってしまいます。私は春から一人暮らしを始めたばかりで、毎日スーパーで安売りのお惣菜を買ったり、自炊に失敗して焦がしたりして「もう誰か作ってくれないかな」って思う日がしょっちゅうあるんです。食費もアルバイト代から出すのが大変なので、無料でプロのご飯が毎日届くなら本当に助かります……。でも、大学帰りに友達とカフェでケーキを食べたり、サークルの打ち上げで同じお鍋をつついたりするのも全部禁止なんですよね？ それって、周りのみんなと同じ楽しみを共有できなくなるってことでしょうか……？ まだ19歳なのに、これから一生ずっと一人だけ別メニューだとしたら、ちょっと怖いなとも思ってしまいます。
+        </p>
+        <div class="speech-takeaway">論点：自炊や食費の切実な負担から逃れたい本音と、同世代の輪から孤立する恐怖。</div>
+      </article>
+    </div>
+
+    <!-- Visual Ledger 1 -->
+    <div class="ledger-panel reveal-item">
+      <div class="card-kicker">
+        <span class="label">LEDGER 01 // THE EXCHANGE</span>
+        <span class="jp-label" style="color: var(--secondary);">座談会で示された損益対照表</span>
+      </div>
+      <table class="ledger-table">
+        <thead>
+          <tr>
+            <th>比較項目</th>
+            <th>選択肢A｜完全無料プロ3食</th>
+            <th>選択肢B｜自腹と手間の自由食</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>時間コスト</td>
+            <td>買い出し・調理・片付け・献立悩みがゼロ（<strong>年間約700時間以上</strong>を創出）</td>
+            <td>1日平均2時間以上を食事関連タスクに消費。暮らしの雑務が常在</td>
+          </tr>
+          <tr>
+            <td>金銭コスト</td>
+            <td>月6〜8万円相当の食費が生涯ゼロ（生涯で数千万円単位の余剰）</td>
+            <td>物価や外食のたびに自腹が発生。ただし自分の稼ぎで味わう重みがある</td>
+          </tr>
+          <tr>
+            <td>健康と身体</td>
+            <td>高血糖スパイクや塩分過多を遮断し、栄養ベースラインを完璧に維持</td>
+            <td>疲れや気分の誘惑で偏りやすいが、体の欲求に即した食事を選べる</td>
+          </tr>
+          <tr>
+            <td>人間関係・記憶</td>
+            <td>会食やカフェは「水・お茶のみ」。同じ釜の飯や季節の寄り道が消滅</td>
+            <td>鍋を囲む時間、食べ歩き、部活帰りの肉まんや家庭の味の記憶が残る</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Chapter 2 -->
+  <section class="chapter" aria-labelledby="ch2-heading">
+    <div class="chapter-header">
+      <span class="label">TOPIC 02 // SOCIAL BONDS &amp; IMPERFECTION</span>
+      <h2 id="ch2-heading" class="section-title">第2の論点：誰かの好意と「肉まんを半分こする記憶」——食を効率化すると人間関係は壊れるか</h2>
+    </div>
+
+    <div class="moderator-prompt">
+      <div class="moderator-label">
+        <span>編集部からの問いかけ</span>
+      </div>
+      <p class="moderator-text">
+        効率や健康の視点からは「食事以外で交流すればよい」「気分の食べ歩きは脳の報酬系のバグにすぎない」という見方がある一方で、生活や文化の視点からは「同じ湯気を囲めない寂しさ」が訴えられました。食事の禁止は、単に空腹を満たす方法だけでなく、人からの好意を受け取る行為や、家族の記憶までも変えてしまうのでしょうか。双方の主張をさらに掘り下げます。
+      </p>
+    </div>
+
+    <div class="dialogue-stream">
+      <article class="speech-card reveal-item" data-speaker="hayami" data-stance="opt">
+        <div class="speech-meta">
+          <div class="speaker-identity">
+            <span class="speaker-name">速水 健一</span>
+            <span class="speaker-title">ライフハック・効率化推進派</span>
+          </div>
+          <span class="stance-tag">選択肢A 推進</span>
+        </div>
+        <p class="speech-quote">
+          井上さんとユウキさんは「同じものを食べないと孤立する」と思い込んでいますが、それ自体が旧世代の同調圧力バイアスですよ。カフェでお茶やブラックコーヒーを飲みながら会話することはルール上許されていますし、会食だって相手が食べている横でドリンク片手に商談や雑談をするだけなら何の支障もありません。むしろ自分が食事を運んだり食べたりする手間がゼロになる分、相手の話に100%集中できてコミュニケーションの質は上がりますよ。旅先にしたって、名物を胃に詰め込む代わりに景色や体験にお金と時間をフル投資できる。そもそも「食が社交の中心」という固定観念をアップデートすれば、生涯無料のプロ食と浮いた年700時間のメリットを捨てる理由は一つもありませんね。
+        </p>
+        <div class="speech-takeaway">論点：食中心の社交は固定観念。お茶だけの同席なら会話に100%集中できるという転換。</div>
+      </article>
+
+      <article class="speech-card reveal-item" data-speaker="tachibana" data-stance="opt">
+        <div class="speech-meta">
+          <div class="speaker-identity">
+            <span class="speaker-name">橘 麗奈</span>
+            <span class="speaker-title">データ重視の健康実践家</span>
+          </div>
+          <span class="stance-tag">選択肢A 推進</span>
+        </div>
+        <p class="speech-quote">
+          速水さんの言う通りです。さらに柴田さんが仰った「疲れたから濃い味のものを食べる」「季節の揺らぎに合わせて自由に食べる」という感覚こそ、実は科学的に見れば最も危険な落とし穴なんです。疲労時に濃い味や糖質・脂質を欲するのは、脳の報酬系が短期的な快楽を求めているバグに過ぎません。その結果として血糖値が乱高下し、翌日の倦怠感や長期的な動脈硬化・医療費増大を招いているのが現代人のリアルなデータです。「自分の体調を自分で選べる自由」を美談にする人は多いですが、実際には多くの人がその自由を使いこなせず不調を抱えている。プロが完全に栄養管理してくれるシステムは、人間を縛る鎖ではなく、健康という最大の自由を守る防壁ですよ。
+        </p>
+        <div class="speech-takeaway">論点：疲労時の濃い味への渇望は脳のバグ。自由を使いこなせない現実から健康を守る防壁。</div>
+      </article>
+
+      <article class="speech-card reveal-item" data-speaker="shibata" data-stance="free">
+        <div class="speech-meta">
+          <div class="speaker-identity">
+            <span class="speaker-name">柴田 宗一</span>
+            <span class="speaker-title">割烹料理人・店主</span>
+          </div>
+          <span class="stance-tag stance-tag--free">選択肢B 擁護</span>
+        </div>
+        <p class="speech-quote">
+          へっ、よくそこまで言い切るもんだな。お前らの話を聞いてると、人間から「不完全さ」を全部削ぎ落とせば幸せになれるって勘違いしてるようにしか聞こえねえよ。速水さんよ、お前、飯を「作業」とか「労働」とか呼ぶけどな、自分で米を研いで、火加減間違えてちょっと焦がしたり、逆に「おっ、今日のだし巻きは我ながら旨く焼けたな」ってニヤリとしたりする、その小さな手応えの積み重ねが生活ってモンだろうが！ 誰かに運ばれた完璧なエサを黙って食って、浮いた時間で別の効率化？ バカ言うな、自分の腹に入れるモンくらい自分の手と舌で責任持たねえで何が自由だよ。橘さんの言う「バグ」もな、たまのラーメンが沁みる夜があるから人間は明日も踏ん張れるんだろうが！
+        </p>
+        <div class="speech-takeaway">論点：少し焦がしたり旨く焼けたりする小さな手応えが生活の本質。不完全さの中にある救い。</div>
+      </article>
+
+      <article class="speech-card reveal-item" data-speaker="inoue" data-stance="free">
+        <div class="speech-meta">
+          <div class="speaker-identity">
+            <span class="speaker-name">井上 悟</span>
+            <span class="speaker-title">営業職・個人店巡り愛好家</span>
+          </div>
+          <span class="stance-tag stance-tag--free">選択肢B 擁護</span>
+        </div>
+        <p class="speech-quote">
+          速水さん、そりゃ理屈の上ではお茶だけで会食に同席できますよ。でもね、想像してみてください。地方に出張して、せっかく地元の人が「井上さん、ここのもつ鍋が絶品なんですよ！」って目を輝かせて連れて行ってくれた店で、自分だけ「すみません、私は水だけで」って座っている空気を。相手は気を遣って箸が止まるし、楽しみも半減します。食卓を囲むってのは、効率よく情報交換する会議じゃないんですよ。同じ湯気にあたって「熱いですね」「これ旨いですね」って五感を共有するから、初対面の相手とも一気に心が開けるんです。コンビニで新作のアイスを見つけて「ちょっと食べてみよう」と寄り道する小さな余白すら禁止されたら、日常の潤いが完全に死んでしまいますよ。
+        </p>
+        <div class="speech-takeaway">論点：もてなしを断る場の気まずさと、同じ湯気を共有する五感の力。寄り道という日常の余白。</div>
+      </article>
+
+      <article class="speech-card reveal-item" data-speaker="sato" data-stance="swing">
+        <div class="speech-meta">
+          <div class="speaker-identity">
+            <span class="speaker-name">佐藤 恵美</span>
+            <span class="speaker-title">スーパー勤務・2児の母</span>
+          </div>
+          <span class="stance-tag stance-tag--swing">生活者の葛藤</span>
+        </div>
+        <p class="speech-quote">
+          お二人のやり取りを聞いていて、私、胸がギュッとなりました……。確かに橘さんの言う通り、プロが作った栄養満点のご飯を食べれば家族みんな病気もしにくいでしょうし、毎日の「今日なに作ろう」のプレッシャーから解放されるのは、正直喉から手が出るほど欲しいです。でもね、うちの子たちが大人になったとき、「お母さんの作る卵焼きが好きだった」とか「お誕生日にみんなでファミレスに行ったよね」っていう記憶が一つも残らないのかと思うと、なんだか背筋が寒くなるんです。お菓子の買い食いもダメなら、部活帰りに友達と肉まんを半分こする青春もできないんですよね？ 親の私が楽をするために、子供からそういう思い出を奪ってしまっていいのかしらって……。
+        </p>
+        <div class="speech-takeaway">論点：自分が楽になる代償として、子どもの世代から食の記憶や青春の情景を奪うことへの恐れ。</div>
+      </article>
+
+      <article class="speech-card reveal-item" data-speaker="yuki" data-stance="swing">
+        <div class="speech-meta">
+          <div class="speaker-identity">
+            <span class="speaker-name">ユウキ</span>
+            <span class="speaker-title">大学1年生・一人暮らし</span>
+          </div>
+          <span class="stance-tag stance-tag--swing">若年層の葛藤</span>
+        </div>
+        <p class="speech-quote">
+          佐藤さんの「部活帰りの肉まん」とか「誕生日」、すごく分かります……！ 私もカフェでアルバイトをしているんですけど、店長が失敗したケーキや余ったパンを「ユウキくん食べていいよ」ってまかないでくれるのが、すごく嬉しくて楽しみなんです。でも選択肢Aを選んだら、そういう「人の好意で作ってもらったもの」まで全部断らなきゃいけないんですよね？ 「せっかく作ってくれたのに、ルールで食べられません」って毎回断るのは、相手を傷つけてしまいそうで辛いです。かといって、自炊に失敗して野菜を腐らせたり、お金がなくて安いカップ麺ばかり食べている今の生活も正直きつくて……。どうして「ちょっとだけプロに頼る」みたいな選択肢がないんでしょうか。
+        </p>
+        <div class="speech-takeaway">論点：食事の禁止は「誰かの厚意を受け取る回路」を閉じること。なぜ白黒の二択なのかという疑問。</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Chapter 3 -->
+  <section class="chapter" aria-labelledby="ch3-heading">
+    <div class="chapter-header">
+      <span class="label">TOPIC 03 // AUTONOMY VS. DECISION FATIGUE</span>
+      <h2 id="ch3-heading" class="section-title">第3の論点：自動運転の車か、自分で握るハンドルか——「ハズレを引く自由」はなぜ必要なのか</h2>
+    </div>
+
+    <div class="moderator-prompt">
+      <div class="moderator-label">
+        <span>編集部からの問いかけ</span>
+      </div>
+      <p class="moderator-text">
+        議論は次第に「お得か、楽しいか」という比較を超え、人間の心理の奥へと踏み込んでいきます。完璧に管理された正解を毎日与えられ続けるとき、人は本当に幸福を感じられるのか。あるいは逆に、現代人が「自分で選ぶ自由」の重圧に疲弊し、健康や生活リズムを崩している現実をどう見ればよいのか。自己決定権の光と影について、率直な考えを伺います。
+      </p>
+    </div>
+
+    <div class="dialogue-stream">
+      <article class="speech-card reveal-item" data-speaker="yuki" data-stance="swing">
+        <div class="speech-meta">
+          <div class="speaker-identity">
+            <span class="speaker-name">ユウキ</span>
+            <span class="speaker-title">大学1年生・一人暮らし</span>
+          </div>
+          <span class="stance-tag stance-tag--swing">内面への問い</span>
+        </div>
+        <p class="speech-quote">
+          あの、ちょっと不思議なんですけど……。もし選択肢Aを選んで、一流のシェフが作る栄養完璧なご飯が毎日タダで届くようになったら、最初の1ヶ月は「すごい！ 天国だ！」って毎日感動すると思うんです。でも、3ヶ月目くらいになったとき、ふと「自分で選んだちょっとジャンキーなもの」とか「少し塩辛いけど好きな味」が無性に恋しくなる気がしませんか？ 自分で「今日はこれがいいかな」って悩んで、たまに失敗して「うわ、この味付けミスった！」って笑うことも、自分の人生を自分で運転している感覚に繋がっているのかなって……。プロが完璧に運転してくれる自動運転の車に乗っている方が安全で楽なのに、それでも自分でハンドルを握りたくなるのは、どうしてなんでしょうね。
+        </p>
+        <div class="speech-takeaway">論点：完璧な自動運転より自分でハンドルを握りたくなる心理。自己決定感が幸福に結びつく理由。</div>
+      </article>
+
+      <article class="speech-card reveal-item" data-speaker="inoue" data-stance="free">
+        <div class="speech-meta">
+          <div class="speaker-identity">
+            <span class="speaker-name">井上 悟</span>
+            <span class="speaker-title">営業職・個人店巡り愛好家</span>
+          </div>
+          <span class="stance-tag stance-tag--free">偶然性の構造</span>
+        </div>
+        <p class="speech-quote">
+          ユウキくん、その例え、すごく的を射てますよ！ まさに「自分でハンドルを握る感覚」なんです。私の食べ歩きでもね、ネットの評判だけで店を回って毎回そこそこ美味しいものを食べるより、自分の勘で路地裏の暖簾をくぐって、たまに「うーん、今日はハズレだったな」って苦笑いする経験があるからこそ、本当に心に刺さる名店に出会えたときの感動が何倍にも跳ね上がるんですよ。人間って、100点満点の料理を毎日与えられ続けると、それが「日常の背景」になって感動が麻痺してしまう。不確実性や失敗の余地があるからこそ、今日の一食がありがたくなるし、季節の移ろいやその日の自分の機嫌まで愛おしくなるんじゃないでしょうか。
+        </p>
+        <div class="speech-takeaway">論点：100点満点の連続は感動を麻痺させる。ハズレのリスクがあるから大当たりの一皿が輝く。</div>
+      </article>
+
+      <article class="speech-card reveal-item" data-speaker="shibata" data-stance="free">
+        <div class="speech-meta">
+          <div class="speaker-identity">
+            <span class="speaker-name">柴田 宗一</span>
+            <span class="speaker-title">割烹料理人・店主</span>
+          </div>
+          <span class="stance-tag stance-tag--free">作り手の矜持</span>
+        </div>
+        <p class="speech-quote">
+          それにな、作る側の俺から言わせりゃ、一番デカい問題があるんだよ。客が自分の財布から汗水垂らして稼いだ金を払って、「今日は柴田のところで魚が食いてえ」って選んで来てくれるから、俺ら料理人も「絶対に満足させてやる」って命削って仕込みができるんだろうが！ これがもし制度で「タダで毎日届く配給」になっちまったら、食う側だって最初は感謝しても、そのうち「今日のやつはイマイチだな」って文句ばっかり言うようになるし、食べる側の「選んで金を払う緊張感」が消えた瞬間に、飯の旨さは半分死ぬんだよ。苦労して自分で作ったり、働いた金で一皿を買ったりするからこそ、一粒の米にありがたみが出る。タダほど高いもんはねえってのは、本当のことだぜ。
+        </p>
+        <div class="speech-takeaway">論点：客の選択と対価の緊張感があってこそ料理に魂が宿る。無料配給が奪う感謝と味わいの本質。</div>
+      </article>
+
+      <article class="speech-card reveal-item" data-speaker="tachibana" data-stance="opt">
+        <div class="speech-meta">
+          <div class="speaker-identity">
+            <span class="speaker-name">橘 麗奈</span>
+            <span class="speaker-title">データ重視の健康実践家</span>
+          </div>
+          <span class="stance-tag">現実の検証</span>
+        </div>
+        <p class="speech-quote">
+          皆さんが仰る「自分で選ぶ感動」や「対価を払う緊張感」は、心理学的には理解できます。しかし、あえて現実のデータから厳しい問いを投げかけます。今の日本社会で「自由に選べる権利」を手にした結果、実際に何が起きているでしょうか？ 忙しい平日にコンビニ弁当やファストフードを無意識に選び続け、野菜不足と塩分・糖質過多で体調を崩し、40代・50代で生活習慣病の薬を飲みながら「こんなはずじゃなかった」と後悔している人がどれほど多いか。人間は「選べる自由」を与えられても、疲労やストレス下では正しい選択ができない生き物なんです。健康を失ってからでは、どんな名店の料理も味わえません。自由の結果として自分を傷つけている現実を、どう説明されるのですか？
+        </p>
+        <div class="speech-takeaway">論点：疲労とストレス下の人間は自由を適切に扱えず、生活習慣病という形で自分を傷つけている現実。</div>
+      </article>
+
+      <article class="speech-card reveal-item" data-speaker="hayami" data-stance="opt">
+        <div class="speech-meta">
+          <div class="speaker-identity">
+            <span class="speaker-name">速水 健一</span>
+            <span class="speaker-title">ライフハック・効率化推進派</span>
+          </div>
+          <span class="stance-tag">戦略的自由</span>
+        </div>
+        <p class="speech-quote">
+          橘さんの指摘は完全に核心ですね。さらに言えば、現代人は1日に数万回もの意思決定をしており、そのうち食事に関する「今日なにを食べよう、どこで買おう、何を作ろう」という決断疲れが、本来の仕事や趣味に使うべき脳の意志力を大量に消費しています。ユウキさんは「自分でハンドルを握りたい」と言いましたが、自動運転に任せるからこそ、車内で本を読んだり仕事を進めたり別の創造的な活動に集中できるんです。つまり、食事の自由を手放すことは「人生の主導権を捨てる」ことではなく、「より本質的な人生の領域にリソースを集中させるための戦略的選択」なんですよ。食べること自体を人生の目的にしなければ、選択肢Aの方がはるかに自由度は広がります。
+        </p>
+        <div class="speech-takeaway">論点：決断疲れからの解放。食を自動化することで他の創造的な領域へ意志力を再配分する戦略。</div>
+      </article>
+
+      <article class="speech-card reveal-item" data-speaker="sato" data-stance="swing">
+        <div class="speech-meta">
+          <div class="speaker-identity">
+            <span class="speaker-name">佐藤 恵美</span>
+            <span class="speaker-title">スーパー勤務・2児の母</span>
+          </div>
+          <span class="stance-tag stance-tag--swing">生活者のジレンマ</span>
+        </div>
+        <p class="speech-quote">
+          橘さんや速水さんの仰ることも、本当に耳が痛いくらい分かります……。実際、仕事と育児でヘトヘトの平日に「もう今日はスーパーのお惣菜でいいや」って買ってきて、あとで栄養バランスが偏ったかなって自己嫌悪になること、私もありますから。でもね、ユウキくんや柴田さんの話を聞いて気づいたのは、親として子供に「自分の体調や予算に合わせて、失敗しながら食べるものを選ぶ力」をどうやって教えるんだろうってことなんです。一生プロにお任せしたら、確かに栄養も家計も完璧で楽になるけれど、子供が将来「何が好きで、何が嫌いか」「誰と何を食べたいか」を自分で感じる力まで育たなくなっちゃうんじゃないかって……。そこが一番のジレンマですね。
+        </p>
+        <div class="speech-takeaway">論点：平日の総菜への自己嫌悪と、子どもが好みや選択力を学ぶ機会を奪うことへの深刻な迷い。</div>
+      </article>
+    </div>
+
+    <blockquote class="pull-quote-band reveal-item" style="margin: 0;">
+      <p class="pull-quote-text">「食べる側の『選んで金を払う緊張感』が消えた瞬間に、飯の旨さは半分死ぬ。苦労して自分で作ったり、働いた金で一皿を買ったりするからこそ、一粒の米にありがたみが出る」</p>
+      <footer class="pull-quote-attr">—— 柴田 宗一（割烹料理人・店主）</footer>
+    </blockquote>
+  </section>
+
+  <!-- Chapter 4 -->
+  <section class="chapter" aria-labelledby="ch4-heading">
+    <div class="chapter-header">
+      <span class="label">TOPIC 04 // KE AND HARE SYNTHESIS</span>
+      <h2 id="ch4-heading" class="section-title">第4の論点：「ケ（燃料）」と「ハレ（楽しみ）」の分離——8割の仕組みと2割の余白という着地点</h2>
+    </div>
+
+    <div class="moderator-prompt">
+      <div class="moderator-label">
+        <span>編集部からの問いかけ</span>
+      </div>
+      <p class="moderator-text">
+        「一生どちらか片方に固定される」という厳しい前提から一歩離れてみたとき、見えてくる構造があります。食事には日々の体を支える側面と、心を潤し人とつながる側面が同居しています。プロに頼る安心と、自分で選ぶ楽しみの対立を超えて、私たちが現実の暮らしの中で納得できる食のベストバランスはどこにあるのでしょうか。それぞれの立場から共通の着地点を探ります。
+      </p>
+    </div>
+
+    <div class="dialogue-stream">
+      <article class="speech-card reveal-item" data-speaker="shibata" data-stance="free">
+        <div class="speech-meta">
+          <div class="speaker-identity">
+            <span class="speaker-name">柴田 宗一</span>
+            <span class="speaker-title">割烹料理人・店主</span>
+          </div>
+          <span class="stance-tag stance-tag--free">構造の整理</span>
+        </div>
+        <p class="speech-quote">
+          おい、ここまで喋っててようやく見えてきたな。結局さ、俺たちが揉めてるのは、飯の中に「毎日を生き抜くための燃料（ケ）」と「心や人との縁を潤す楽しみ（ハレ）」の2つがごっちゃに混ざってるからなんだよ。平日の夜遅くにヘトヘトで帰ってきて、コンビニ弁当かき込むくらいなら、そりゃプロが作った旨くて栄養のある飯がポンと届いた方が体にもいいし助かるに決まってる。俺だって自分の店は「ハレの場」としてやってるわけだ。ただ、「一生、ハレの日も自分で選ぶな、外に出るな」って言われるから腹が立つんであって、日常の土台を支える仕組みと、自分の足で店や食材を選ぶ楽しみが両立できるなら、文句を言う料理人はいねえよ。
+        </p>
+        <div class="speech-takeaway">論点：日常の「ケ（燃料）」と非日常の「ハレ（楽しみ）」を切り分けることで見える両立の道。</div>
+      </article>
+
+      <article class="speech-card reveal-item" data-speaker="hayami" data-stance="opt">
+        <div class="speech-meta">
+          <div class="speaker-identity">
+            <span class="speaker-name">速水 健一</span>
+            <span class="speaker-title">ライフハック・効率化推進派</span>
+          </div>
+          <span class="stance-tag">主導権の再定義</span>
+        </div>
+        <p class="speech-quote">
+          柴田さんの「ケとハレの分離」というフレームワークは非常に腑に落ちますね。私のワークフローで考えても、平日の朝食や昼食のように「とにかくノイズなくエネルギーと栄養をチャージしたい場面」は100%自動化・外部委託した方が、圧倒的に生産性が上がります。一方で、週末に大切な人と店を探したり、旅先で偶然の食体験を楽しんだりする時間までルールで封鎖されると、せっかく浮いた時間と資産の使い道が狭まり、人生トータルの価値がかえって低下してしまいます。つまり、最適なソリューションは「思考停止で一生どちらか一方にロックされること」ではなく、自分で切り替えスイッチを握ったまま日常の意思決定コストだけを削ぎ落とすことですね。
+        </p>
+        <div class="speech-takeaway">論点：平日のルーティンだけを外部化し、週末や旅への切り替えスイッチを自分の手元に残す設計。</div>
+      </article>
+
+      <article class="speech-card reveal-item" data-speaker="tachibana" data-stance="opt">
+        <div class="speech-meta">
+          <div class="speaker-identity">
+            <span class="speaker-name">橘 麗奈</span>
+            <span class="speaker-title">データ重視の健康実践家</span>
+          </div>
+          <span class="stance-tag">8割＋2割の科学解</span>
+        </div>
+        <p class="speech-quote">
+          栄養科学と行動医学の観点から見ても、そのバランスは極めて合理的です。実際の臨床や健康管理データでも、食事全体の8割で適切な栄養バランスと血糖コントロールが維持できていれば、残りの2割で好きな外食やスイーツ、つまり「心の栄養」を楽しんでも、長期的な健康指標や寿命への悪影響はほとんど相殺できることが分かっています。むしろ100%の禁止や完璧主義を一生課す方が、心理的ストレスからストレスホルモンであるコルチゾール値が上がり、かえって心身のパフォーマンスを落とすリスクすらあります。「プロ並みの8割のベースライン」と「2割の自由枠」の併用こそ、身体とメンタル双方にとって最もエビデンスのある最適解と言えますね。
+        </p>
+        <div class="speech-takeaway">論点：8割で栄養と血糖を守れば残り2割の「心の栄養」は健康を損なわない。100%禁止より優れた均衡。</div>
+      </article>
+
+      <article class="speech-card reveal-item" data-speaker="sato" data-stance="swing">
+        <div class="speech-meta">
+          <div class="speaker-identity">
+            <span class="speaker-name">佐藤 恵美</span>
+            <span class="speaker-title">スーパー勤務・2児の母</span>
+          </div>
+          <span class="stance-tag stance-tag--swing">生活の救い</span>
+        </div>
+        <p class="speech-quote">
+          わあ、8割と2割っていうお話、すごくホッとしました……！ もし「忙しい平日の夜や自分が体調を崩した時だけプロのお料理に頼って、週末や誕生日には子供と一緒にハンバーグを作ったり、外食に行ったりできる」としたら、もう全国の親が泣いて喜ぶ理想の仕組みですよね。これまで私、「自分が楽をするためにプロや外注に頼るのは手抜きじゃないか」ってどこかで後ろめたさがあったんですけど、そうじゃないんですよね。日常の負担を賢く減らして心に余裕を作るからこそ、子供との「特別な食卓」や会話をもっと笑顔で楽しめるようになる。そう思えたら、毎日のご飯作りとの向き合い方もずっと軽くなりそうです。
+        </p>
+        <div class="speech-takeaway">論点：外注や仕組み化は「手抜き」ではなく、家族の特別な食卓を笑顔で囲むための心の余裕づくり。</div>
+      </article>
+
+      <article class="speech-card reveal-item" data-speaker="inoue" data-stance="free">
+        <div class="speech-meta">
+          <div class="speaker-identity">
+            <span class="speaker-name">井上 悟</span>
+            <span class="speaker-title">営業職・個人店巡り愛好家</span>
+          </div>
+          <span class="stance-tag stance-tag--free">余白の豊かさ</span>
+        </div>
+        <p class="speech-quote">
+          佐藤さんの仰る通りですね。日々の栄養や体力がプロや仕組みによってしっかり守られているという安心感があるからこそ、いざ週末や出張先で路地裏の暖簾をくぐるときに、後ろめたさもなく心から「今日の一杯」を味わえるんです。ハレとケのメリハリがつけば、柴田さんのような職人さんが作る一皿の価値も、今まで以上に際立つはずです。結局のところ、この二択が教えてくれたのは、「食の主導権を完全に手放してはいけないけれど、全部を自分の肩に背負い込む必要もない」ということなんでしょうね。自分で選んで、たまに頼って、また自分で楽しむ。その余白がある暮らしが一番豊かだと実感しました。
+        </p>
+        <div class="speech-takeaway">論点：日々の土台が守られてこそ、外食の一皿が際立つ。全部を背負わず主導権だけを残す豊かさ。</div>
+      </article>
+
+      <article class="speech-card reveal-item" data-speaker="yuki" data-stance="swing">
+        <div class="speech-meta">
+          <div class="speaker-identity">
+            <span class="speaker-name">ユウキ</span>
+            <span class="speaker-title">大学1年生・一人暮らし</span>
+          </div>
+          <span class="stance-tag stance-tag--swing">世代を超えた納得</span>
+        </div>
+        <p class="speech-quote">
+          皆さんのお話を聞いて、最初のモヤモヤがすごくスッキリしました！ 私が本当に欲しかったのは、「一生なにもしなくていい完璧な配給」でも「全部一人で抱え込んで頑張り続ける自炊生活」でもなくて、<strong>「しんどい時はプロに頼れる安心感」と「元気な時や大切な日だけは自分でワガママに選べる自由」の両方</strong>だったんですね。ルールみたいに一生どちらか片方に縛られなくても、自分の暮らしの中で「平日の定番で迷いを減らす日」と「友達とカフェや美味しいお店を楽しむ日」を自分で決められるなら、明日からの一人暮らしも少し前向きに楽しめそうです。今日は本当に勉強になりました！
+        </p>
+        <div class="speech-takeaway">論点：「頼れる安心感」と「ワガママに選べる自由」を自分の手で配分できる状態こそが幸福の条件。</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Interactive Ke/Hare Balance Explorer -->
+  <section class="section-block" aria-labelledby="sim-heading">
+    <div class="section-header">
+      <span class="label">INTERACTIVE EXPLORER // 21 MEALS A WEEK</span>
+      <h2 id="sim-heading" class="section-title">あなたの週21食で試す「ケの仕組み化」と「ハレの自由枠」</h2>
+      <p style="color: var(--on-surface-variant);">座談会で示された「年間約700時間の食卓タスク」と「8割最適化＋2割自由枠」の視点を、1週間21食のバランスとして体感できます。スライダーを動かすと、時間のゆとり・健康の安定度・体験の余白がどう変化するかを確認できます（座談会での試算に基づく参考モデル）。</p>
+    </div>
+
+    <div class="simulator-box">
+      <div class="sim-controls">
+        <div class="jp-label" style="color: var(--on-surface);">議論で語られた4つのパターンから選ぶ</div>
+        <div class="preset-row">
+          <button type="button" class="preset-btn" data-meals="21" onclick="setKeMeals(21)">選択肢A｜完全おまかせ（21 : 0）</button>
+          <button type="button" class="preset-btn is-active" data-meals="17" onclick="setKeMeals(17)">座談会の最適解｜8割ケ＋2割ハレ（17 : 4）</button>
+          <button type="button" class="preset-btn" data-meals="11" onclick="setKeMeals(11)">平日昼夜のみ委ねる折衷（11 : 10）</button>
+          <button type="button" class="preset-btn" data-meals="0" onclick="setKeMeals(0)">選択肢B｜完全自由食（0 : 21）</button>
+        </div>
+
+        <div class="slider-field">
+          <div class="slider-header">
+            <label for="ke-slider" class="slider-label">週21食のうち「ケ（定番・プロ食・仕組み化）」に委ねる食事数</label>
+            <span id="ke-readout" class="slider-readout">ケ 17食（81%） / ハレ 4食（19%）</span>
+          </div>
+          <input type="range" id="ke-slider" class="kiln-range" min="0" max="21" value="17" oninput="onKeSliderChange(this.value)">
+        </div>
+      </div>
+
+      <div class="sim-visual-wrap">
+        <div class="sim-svg-container">
+          <svg id="ke-hare-svg" viewBox="0 0 680 76" width="100%" height="76" role="img" aria-label="週21食におけるケとハレの割合バー">
+            <rect x="0" y="18" width="680" height="24" fill="var(--surface-container-high)" rx="2"></rect>
+            <rect id="svg-ke-bar" x="0" y="18" width="550" height="24" fill="var(--data-1)" rx="2"></rect>
+            <rect id="svg-hare-bar" x="550" y="18" width="130" height="24" fill="var(--data-2)" rx="2"></rect>
+            <line x1="544" y1="8" x2="544" y2="52" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="3 3"></line>
+            <text x="544" y="68" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11">80% 安定ライン（橘氏）</text>
+            <text id="svg-ke-label" x="10" y="34" fill="var(--on-primary)" font-family="var(--font-label)" font-size="11" font-weight="500">ケ：17食</text>
+            <text id="svg-hare-label" x="670" y="34" text-anchor="end" fill="var(--on-primary)" font-family="var(--font-label)" font-size="11" font-weight="500">ハレ：4食</text>
+          </svg>
+        </div>
+
+        <div class="sim-metrics">
+          <div class="sim-metric-tile">
+            <span class="label">TIME SAVED // 推計</span>
+            <span id="metric-hours" class="metric-val">約 567 時間 / 年</span>
+            <span id="metric-hours-note" style="font-size: 0.85rem; color: var(--on-surface-variant);">買い出し・調理・献立決定から解放される時間（年間700時間ベース試算）</span>
+          </div>
+          <div class="sim-metric-tile" style="border-left-color: var(--secondary);">
+            <span class="label">HEALTH BASELINE</span>
+            <span id="metric-health" class="metric-val">理想的な安定圏</span>
+            <span id="metric-health-note" style="font-size: 0.85rem; color: var(--on-surface-variant);">8割以上の維持により、2割の楽しみがあっても指標は安定</span>
+          </div>
+          <div class="sim-metric-tile" style="border-left-color: var(--tertiary);">
+            <span class="label">AUTONOMY &amp; SOCIAL</span>
+            <span id="metric-social" class="metric-val">週4回の自由な食卓</span>
+            <span id="metric-social-note" style="font-size: 0.85rem; color: var(--on-surface-variant);">週末の外食、家族の手料理、友人とのカフェを気兼ねなく楽しめる余白</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-feedback">
+        <span class="jp-label" style="color: var(--tertiary);">この配分に対する座談会の見立て</span>
+        <p id="sim-comment" style="font-size: 0.95rem; line-height: 1.7; color: var(--on-surface);">
+          柴田の「ケとハレの分離」、速水の「平日自動化」、橘の「8割最適化＋2割自由枠」のすべてが噛み合う均衡点です。日常の迷いと負担を抑えつつ、人生の喜びや人付き合いを手放さずに済みます。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Summary & Next Steps -->
+  <section class="section-block" aria-labelledby="summary-heading">
+    <div class="section-header">
+      <span class="label">SYNTHESIS &amp; NEXT STEPS</span>
+      <h2 id="summary-heading" class="section-title">総括：座談会が辿り着いた4つの気づきと、明日からの一歩</h2>
+      <p style="color: var(--on-surface-variant);">「完全なおまかせ」と「完全な自力」の激しい対立を経て浮かび上がったのは、私たちが本当に恐れていたのは手間やコストそのものではなく、「自分の手で切り替えられない不自由さ」だったという事実でした。</p>
+    </div>
+
+    <div class="insight-grid">
+      <div class="washi-card">
+        <span class="label">INSIGHT 01</span>
+        <h3 class="subsection-title">食は「燃料」と「文化・記憶」の二層構造である</h3>
+        <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">栄養と時短だけで測ると人間関係・季節感・家族の思い出が抜け落ち、逆に自由一辺倒だと時間・お金・健康のコストが膨らむ。ひとつの食事に二つの機能が同居しています。</p>
+      </div>
+
+      <div class="washi-card">
+        <span class="label">INSIGHT 02</span>
+        <h3 class="subsection-title">「タダ・おまかせ」は作り手と食べ手の緊張感を奪う</h3>
+        <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">自分の意思で選び、対価や手間を支払う緊張感があるからこそ、一口の感動や作り手の工夫が研ぎ澄まされる。無料配給の連続は感謝や味わいを薄れさせます。</p>
+      </div>
+
+      <div class="washi-card">
+        <span class="label">INSIGHT 03</span>
+        <h3 class="subsection-title">「一生固定」という制約こそが最大のストレス源</h3>
+        <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">選択肢AとBのどちらが優れているかではなく、ライフステージやその日の体調に応じて「今日は頼る・今日は自分で選ぶ」と切り替えられる権利にこそ価値があります。</p>
+      </div>
+
+      <div class="washi-card">
+        <span class="label">INSIGHT 04</span>
+        <h3 class="subsection-title">日常8割の仕組み化＋2割の遊びが最適解</h3>
+        <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">すべてを手放すのではなく、平日の迷いや家事負担を仕組みで8割減らしつつ、「今日の気分で選んで、たまにハズレも楽しめる余白」を残す設計が心身の幸福を高めます。</p>
+      </div>
+    </div>
+
+    <div class="section-header" style="padding-top: var(--space-md);">
+      <h3 class="subsection-title">明日から自分の食卓に取り入れられる3つの実践ステップ</h3>
+    </div>
+
+    <ol class="roadmap-list">
+      <li class="roadmap-item">
+        <span class="step-badge">STEP 01</span>
+        <div>
+          <strong style="display: block; margin-bottom: var(--space-xs);">ケの自動化——迷いたくない枠を定番化する</strong>
+          <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">平日の朝食や昼食など「エネルギー補給に徹したい時間」を、自分の定番メニューや宅食・作り置きでパターン化し、毎日の決断疲れと出費を抑えます。</p>
+        </div>
+      </li>
+      <li class="roadmap-item">
+        <span class="step-badge">STEP 02</span>
+        <div>
+          <strong style="display: block; margin-bottom: var(--space-xs);">ハレの確保——あえて効率を捨てる自由時間を作る</strong>
+          <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">週1〜2回や週末は効率や損得を脇に置き、新しいレシピを試す自炊や、気になっていた路地裏の個人店への外食・食べ歩きを意図的に楽しみます。</p>
+        </div>
+      </li>
+      <li class="roadmap-item">
+        <span class="step-badge">STEP 03</span>
+        <div>
+          <strong style="display: block; margin-bottom: var(--space-xs);">食卓の価値を言語化する——「手抜き」の罪悪感を手放す</strong>
+          <p style="font-size: 0.9375rem; color: var(--on-surface-variant);">プロの味や市販品に頼ることを「手抜き」と責めるのではなく、「浮いた時間と心の余裕で、家族や友人との会話や笑顔を増やすための選択」と捉え直します。</p>
+        </div>
+      </li>
+    </ol>
+
+    <!-- Reader Reflection & Open Question -->
+    <div class="reflection-box">
+      <div class="section-header">
+        <span class="label" style="color: var(--tertiary);">READER'S TURN // あなたの選択</span>
+        <h3 class="subsection-title">読み終えた今、あなたはどちらの食卓を選びますか？</h3>
+        <p style="font-size: 0.95rem; color: var(--on-surface-variant);">6人の意見を聞き終えたうえで、最初の問いにあなた自身の答えを置いてみてください。</p>
+      </div>
+
+      <div class="choice-buttons">
+        <button type="button" class="choice-btn" data-choice="A" onclick="selectReaderChoice('A')">選択肢A｜プロ3食おまかせ（生涯無料）</button>
+        <button type="button" class="choice-btn" data-choice="B" onclick="selectReaderChoice('B')">選択肢B｜自腹と手間で自由に食べる</button>
+        <button type="button" class="choice-btn is-selected" data-choice="C" onclick="selectReaderChoice('C')">第3の道｜ケとハレを自分で切り替える</button>
+      </div>
+
+      <div id="choice-response" class="choice-response">
+        <span id="choice-title" class="jp-label" style="color: var(--secondary);">「第3の道｜切り替えの主導権を手放さない」を選んだあなたへ</span>
+        <p id="choice-text" style="font-size: 0.95rem; line-height: 1.75; color: var(--on-surface);">
+          6人が最終的に辿り着いたのもまさにこの地点でした。頼れる仕組みを味方につけながら、「今日は誰かと鍋を囲みたい」「少し遠回りしてでもこの店の暖簾をくぐりたい」という気分の余白を手元に残すことで、日常の安心と人生の手触りを両立できます。
+        </p>
+      </div>
+
+      <div style="border-top: var(--rule-linen); padding-top: var(--space-md); display: flex; flex-direction: column; gap: var(--space-xs);">
+        <span class="jp-label" style="color: var(--on-surface);">最後に残された「次なる探究の問い」</span>
+        <p style="font-family: var(--font-headline); font-weight: 500; font-size: 1.0625rem; line-height: 1.75; color: var(--on-surface);">
+          今回は毎日繰り返される「食」を例に考えましたが、住まい、働き方、日々の情報収集、あるいは人との付き合い方において——私たちは人生のどこまでを「プロや仕組みによる完璧な最適化」に委ね、どこからを「失敗してハズレを引くかもしれない自分の手触り」として残すべきなのでしょうか。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="article-footer">
+    <span>特集座談会記録「プロが作る無料3食おまかせ vs 自由に食べる人生」より構成</span>
+    <span>2026年12月 編集</span>
+  </footer>
+
+</main>
+
+<script>
+function filterSpeaker(speakerKey) {
+  const buttons = document.querySelectorAll('.filter-btn');
+  buttons.forEach(function(btn) {
+    if (btn.getAttribute('data-speaker') === speakerKey) {
+      btn.classList.add('is-active');
+    } else {
+      btn.classList.remove('is-active');
+    }
+  });
+
+  const cards = document.querySelectorAll('.speech-card');
+  let count = 0;
+  cards.forEach(function(card) {
+    const cardSpeaker = card.getAttribute('data-speaker');
+    card.classList.remove('is-highlighted', 'is-dimmed');
+    if (speakerKey === 'all') {
+      count += 1;
+    } else if (cardSpeaker === speakerKey) {
+      card.classList.add('is-highlighted');
+      count += 1;
+    } else {
+      card.classList.add('is-dimmed');
+    }
+  });
+
+  const speakerNames = {
+    all: `6人全員`,
+    shibata: `柴田 宗一（割烹料理人・店主）`,
+    tachibana: `橘 麗奈（健康実践家）`,
+    hayami: `速水 健一（効率化推進派）`,
+    sato: `佐藤 恵美（2児の母）`,
+    inoue: `井上 悟（営業職・店巡り）`,
+    yuki: `ユウキ（大学生）`
+  };
+
+  const statusEl = document.getElementById('filter-status');
+  if (statusEl) {
+    if (speakerKey === 'all') {
+      statusEl.textContent = `現在：6人全員の発言を均等に表示しています。特定の人名を選ぶと、その人の発言が全4幕を通じてハイライトされます。`;
+    } else {
+      const label = speakerNames[speakerKey] || speakerKey;
+      statusEl.textContent = `現在：${label} の発言（全${count}箇所）をハイライト表示しています。会話の文脈を保つため、他の参加者の発言も薄く残しています。`;
+    }
+  }
+}
+
+function updateSimulator(keMealsRaw) {
+  let ke = parseInt(keMealsRaw, 10);
+  if (isNaN(ke)) ke = 17;
+  if (ke < 0) ke = 0;
+  if (ke > 21) ke = 21;
+
+  const hare = 21 - ke;
+  const kePct = Math.round((ke / 21) * 100);
+  const harePct = 100 - kePct;
+
+  const slider = document.getElementById('ke-slider');
+  if (slider && parseInt(slider.value, 10) !== ke) {
+    slider.value = String(ke);
+  }
+
+  const presetBtns = document.querySelectorAll('.preset-btn');
+  presetBtns.forEach(function(btn) {
+    const val = parseInt(btn.getAttribute('data-meals'), 10);
+    if (val === ke) {
+      btn.classList.add('is-active');
+    } else {
+      btn.classList.remove('is-active');
+    }
+  });
+
+  const readout = document.getElementById('ke-readout');
+  if (readout) {
+    readout.textContent = `ケ ${ke}食（${kePct}%） / ハレ ${hare}食（${harePct}%）`;
+  }
+
+  const totalWidth = 680;
+  const keWidth = Math.round((ke / 21) * totalWidth);
+  const hareWidth = totalWidth - keWidth;
+
+  const keBar = document.getElementById('svg-ke-bar');
+  const hareBar = document.getElementById('svg-hare-bar');
+  const keLabel = document.getElementById('svg-ke-label');
+  const hareLabel = document.getElementById('svg-hare-label');
+
+  if (keBar) keBar.setAttribute('width', String(keWidth));
+  if (hareBar) {
+    hareBar.setAttribute('x', String(keWidth));
+    hareBar.setAttribute('width', String(hareWidth));
+  }
+  if (keLabel) {
+    keLabel.textContent = ke >= 3 ? `ケ：${ke}食` : ``;
+  }
+  if (hareLabel) {
+    hareLabel.textContent = hare >= 3 ? `ハレ：${hare}食` : ``;
+  }
+
+  const savedHours = Math.round((ke / 21) * 700);
+  const hoursEl = document.getElementById('metric-hours');
+  if (hoursEl) {
+    hoursEl.textContent = `約 ${savedHours} 時間 / 年`;
+  }
+
+  const healthEl = document.getElementById('metric-health');
+  const healthNoteEl = document.getElementById('metric-health-note');
+  const socialEl = document.getElementById('metric-social');
+  const socialNoteEl = document.getElementById('metric-social-note');
+  const commentEl = document.getElementById('sim-comment');
+
+  let healthVal = ``;
+  let healthNote = ``;
+  let socialVal = ``;
+  let socialNote = ``;
+  let comment = ``;
+
+  if (ke === 21) {
+    healthVal = `数値上の完全管理`;
+    healthNote = `栄養と血糖値は100%最適。ただし完全禁止の心理的ストレスが懸念される水準`;
+    socialVal = `自由枠ゼロ（禁止状態）`;
+    socialNote = `会食・カフェ・家族の手料理がすべて不可。生活の余白や好意の受け取りが失われます`;
+    comment = `速水・橘が推す「合理性の極致」ですが、柴田の「飼い殺し」やユウキの「3ヶ月目でジャンクが恋しくなる」という息苦しさが最も強く表れる配分です。`;
+  } else if (ke >= 16) {
+    healthVal = `理想的な安定圏`;
+    healthNote = `8割以上の維持により、残りの自由枠があっても長期の健康指標は十分に安定`;
+    socialVal = `週${hare}回の自由な食卓`;
+    socialNote = `週末の外食や家族の手料理、友人とのカフェを後ろめたさなく楽しめる黄金比`;
+    comment = `柴田の「ケとハレの分離」、速水の「平日自動化」、橘の「8割最適化＋2割自由枠」のすべてが噛み合う均衡点です。日常の負担を抑えつつ、人生の喜びを手放さずに済みます。`;
+  } else if (ke >= 10) {
+    healthVal = `おおむね良好`;
+    healthNote = `平日の軸は保たれるものの、自由枠の選び方次第で栄養バランスが揺らぎやすい領域`;
+    socialVal = `週${hare}回のゆとりある自由`;
+    socialNote = `「忙しい平日の昼夜だけプロに頼る」といった柔軟な暮らし方に近い実感`;
+    comment = `佐藤やユウキが最初に望んだ「しんどい時だけ頼る」折衷案に近い配分です。自分の手でハンドルを握る感覚と、家事負担の軽減をほどよく両立できます。`;
+  } else if (ke >= 1) {
+    healthVal = `自己管理が問われる領域`;
+    healthNote = `自由度が高い分、疲れた日の惣菜や外食で塩分・糖質が偏りやすくなります`;
+    socialVal = `週${hare}回の高い自由度`;
+    socialNote = `路地裏の食べ歩きや自宅での料理の実験を思う存分楽しめる一方、決断疲れは残ります`;
+    comment = `自由の比率が高く体験は豊かですが、橘が指摘する「疲労時の判断ミス」や佐藤の「毎日の献立プレッシャー」を自分である程度引き受ける必要があります。`;
+  } else {
+    healthVal = `完全自己責任`;
+    healthNote = `健康管理も献立もすべて自分次第。疲れが溜まった時ほど食生活が乱れやすい状態`;
+    socialVal = `自由枠100%（21食すべて）`;
+    socialNote = `深夜のラーメンも失敗作の自炊もすべて自分のもの。年間約700時間以上を食に投じます`;
+    comment = `井上・柴田が愛する「ハズレを引く自由」を丸ごと抱える生き方です。五感の豊かさと引き換えに、時間・家計・健康管理のすべてを自分の肩で支える覚悟が求められます。`;
+  }
+
+  if (healthEl) healthEl.textContent = healthVal;
+  if (healthNoteEl) healthNoteEl.textContent = healthNote;
+  if (socialEl) socialEl.textContent = socialVal;
+  if (socialNoteEl) socialNoteEl.textContent = socialNote;
+  if (commentEl) commentEl.textContent = comment;
+}
+
+function setKeMeals(meals) {
+  updateSimulator(meals);
+}
+
+function onKeSliderChange(val) {
+  updateSimulator(val);
+}
+
+function selectReaderChoice(choice) {
+  const btns = document.querySelectorAll('.choice-btn');
+  btns.forEach(function(btn) {
+    if (btn.getAttribute('data-choice') === choice) {
+      btn.classList.add('is-selected');
+    } else {
+      btn.classList.remove('is-selected');
+    }
+  });
+
+  const responses = {
+    A: {
+      title: `「選択肢A｜プロ3食おまかせ」を選んだあなたへ`,
+      text: `浮いた年間700時間以上と数千万円規模のキャッシュ、そして揺るがない健康寿命を何よりの資産と捉える合理的な選択です。食事を「創造性や社交の場」ではなく「信頼できるインフラ」として委ねることで、あなたは仕事や趣味、家族との別のアクティビティに人生の主導権を集中できます。`
+    },
+    B: {
+      title: `「選択肢B｜自腹と手間で自由に食べる」を選んだあなたへ`,
+      text: `効率や安全よりも、「今日なにを食べようか」と自分でハンドルを握る手触りや、誰かと同じ湯気を囲む時間を大切にする選択です。たとえたまにハズレを引いたり、自炊で焦がしたりしても、その不完全さを含めて自分の人生を味わう豊かさがそこにあります。`
+    },
+    C: {
+      title: `「第3の道｜切り替えの主導権を手放さない」を選んだあなたへ`,
+      text: `6人が最終的に辿り着いたのもまさにこの地点でした。頼れる仕組みを味方につけながら、「今日は誰かと鍋を囲みたい」「少し遠回りしてでもこの店の暖簾をくぐりたい」という気分の余白を手元に残すことで、日常の安心と人生の手触りを両立できます。`
+    }
+  };
+
+  const titleEl = document.getElementById('choice-title');
+  const textEl = document.getElementById('choice-text');
+  const data = responses[choice] || responses.C;
+  if (titleEl) titleEl.textContent = data.title;
+  if (textEl) textEl.textContent = data.text;
+}
+
+(function initReveal() {
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const items = document.querySelectorAll('.reveal-item');
+  if (prefersReduced || !('IntersectionObserver' in window)) {
+    return;
+  }
+
+  const vh = window.innerHeight || document.documentElement.clientHeight;
+  items.forEach(function(el) {
+    const rect = el.getBoundingClientRect();
+    if (rect.top > vh * 0.95) {
+      el.classList.add('reveal-pending');
+    }
+  });
+
+  const observer = new IntersectionObserver(function(entries, obs) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.remove('reveal-pending');
+        entry.target.classList.add('reveal-visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  items.forEach(function(el) {
+    if (el.classList.contains('reveal-pending')) {
+      observer.observe(el);
+    }
+  });
+})();
+</script>
+</body>
+</html>

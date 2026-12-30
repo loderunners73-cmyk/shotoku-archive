@@ -1,0 +1,2227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="bauhaus">
+  <title>「壊れない」は呪いだった。——モノが一生壊れない世界 vs 自由に買い替えられる人生</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Bauhaus + Pop-Art Editorial Palette */
+      --background: #f6f4ee;
+      --surface-container-low: #ffffff;
+      --surface-container: #edeae0;
+      --surface-container-high: #e2ded2;
+
+      /* Ink */
+      --on-surface: #141414;
+      --on-surface-variant: #454545;
+
+      /* Lines */
+      --outline: #141414;
+      --outline-variant: #cbc5b8;
+
+      /* Accents: Cobalt Blue, Coral Orange, Signal Yellow */
+      --primary: #141414;
+      --on-primary: #ffffff;
+      --primary-container: #ffd400;
+      --on-primary-container: #141414;
+      --secondary: #ff5a36;
+      --tertiary: #1546c8;
+      --on-tertiary: #ffffff;
+      --error: #b8230a;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #0e6b4e;
+      --on-positive: #ffffff;
+      --warning: #9a6700;
+      --focus: #1546c8;
+
+      /* Data series */
+      --data-1: #ff5a36;
+      --data-2: #1546c8;
+      --data-3: #141414;
+      --data-4: #9a6700;
+      --data-context: #b5afa5;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans JP', 'Space Grotesk', sans-serif;
+      --font-body: 'Noto Sans JP', sans-serif;
+      --font-label: 'Space Grotesk', 'IBM Plex Mono', 'Noto Sans JP', monospace;
+
+      /* Type Scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.3rem + 3.4vw, 3.85rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.5rem;
+
+      /* Style effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --offset-shadow-lg: 7px 7px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      line-height: 1.2;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: var(--border-medium);
+    }
+    .kicker--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .kicker--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    /* Hero Masthead */
+    .hero-section {
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      box-shadow: var(--offset-shadow-lg);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .hero-date {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .hero-title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 var(--space-xs);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    .hero-subtitle {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.55;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--tertiary);
+    }
+    .hero-lead {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+    .hero-visual-panel {
+      border: var(--border-thick);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .hero-svg-frame {
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      padding: var(--space-sm);
+      display: block;
+    }
+    .hero-svg-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .hero-caption {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Premise Two-Choice Block */
+    .premise-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .choice-card {
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .choice-card--a {
+      border-top: var(--space-sm) solid var(--secondary);
+    }
+    .choice-card--b {
+      border-top: var(--space-sm) solid var(--tertiary);
+    }
+    .choice-card h2 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 900;
+      margin: 0;
+      line-height: 1.35;
+    }
+    .choice-card p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+    .choice-points {
+      margin: var(--space-xs) 0 0 0;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    /* Poll Bar */
+    .poll-banner {
+      border: var(--border-thick);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .poll-banner h3 {
+      margin: 0 0 var(--space-xs) 0;
+      font-size: var(--subhead-size);
+      font-weight: 900;
+    }
+    .poll-banner p {
+      margin: 0;
+      font-size: var(--body-size);
+    }
+    .poll-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: flex-end;
+    }
+    .poll-status {
+      grid-column: 1 / -1;
+      border-top: var(--border-medium);
+      padding-top: var(--space-sm);
+      font-weight: 700;
+      display: none;
+    }
+    .poll-status.is-visible {
+      display: block;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: translate(-2px, -2px);
+      box-shadow: var(--offset-shadow);
+    }
+    .btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+    .btn--yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn--blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .btn--blue:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn.is-selected {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+      box-shadow: none;
+      transform: translate(2px, 2px);
+    }
+
+    /* Section Headings */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-xl);
+      border-top: var(--rule-heavy);
+    }
+    .section-block--blue { border-top-color: var(--tertiary); }
+    .section-block--coral { border-top-color: var(--secondary); }
+    .section-block--yellow { border-top-color: var(--primary-container); }
+    .section-block--black { border-top-color: var(--outline); }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 900;
+      line-height: 1.25;
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+
+    /* Moderator Prompt Card */
+    .prompt-box {
+      border: var(--border-thick);
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .prompt-badge {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      white-space: nowrap;
+    }
+    .prompt-box p {
+      margin: 0;
+      font-weight: 500;
+      max-width: 68ch;
+      line-height: 1.7;
+    }
+
+    /* Participants Roster Grid */
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .guest-card {
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .guest-top {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .guest-avatar {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      border: var(--border-medium);
+      background: var(--surface-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .guest-name {
+      font-weight: 900;
+      font-size: var(--subhead-size);
+      margin: 0;
+      line-height: 1.2;
+    }
+    .guest-role {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      margin: var(--space-xs) 0 0 0;
+    }
+    .guest-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+    .guest-quote-sample {
+      margin: var(--space-xs) 0 0 0;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-left: 4px solid var(--outline);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    /* Speaker Highlight Bar */
+    .filter-bar {
+      border: var(--border-thick);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .filter-bar-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .filter-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .filter-btn:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .filter-btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    /* Speech / Dialogue Cards */
+    .dialogue-stream {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .speech-card {
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+      transition: opacity var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out);
+    }
+    .speech-card.is-dimmed {
+      opacity: 0.38;
+    }
+    .speech-card.is-highlighted {
+      background: var(--surface-container-low);
+      box-shadow: var(--offset-shadow-lg);
+      outline: 3px solid var(--tertiary);
+      outline-offset: 2px;
+    }
+    .speech-speaker {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border-right: var(--border-medium);
+      padding-right: var(--space-md);
+    }
+    .speech-speaker-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .speech-avatar-sm {
+      width: 40px;
+      height: 40px;
+      border: var(--border-medium);
+      background: var(--surface-container);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .speech-name {
+      font-weight: 900;
+      font-size: 1.05rem;
+      margin: 0;
+    }
+    .speech-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 2px var(--space-sm);
+      background: var(--surface-container);
+      border: 1px solid var(--outline);
+      margin-top: var(--space-xs);
+    }
+    .speech-stance {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      margin-top: var(--space-xs);
+    }
+    .speech-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .speech-point {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 900;
+      font-size: 0.9rem;
+      padding: 2px var(--space-sm);
+      border: 1px solid var(--outline);
+    }
+    .speech-quote {
+      margin: 0;
+      max-width: 65ch;
+      line-height: 1.8;
+      color: var(--on-surface);
+    }
+
+    /* Editorial Interlude / Synthesis Box */
+    .editorial-note {
+      border: var(--border-thick);
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .editorial-note h3 {
+      margin: 0 0 var(--space-sm) 0;
+      font-size: var(--subhead-size);
+      font-weight: 900;
+    }
+    .editorial-note p {
+      margin: 0;
+      max-width: 62ch;
+      color: var(--on-surface-variant);
+    }
+    .editorial-svg-box {
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      padding: var(--space-sm);
+    }
+    .editorial-svg-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Interactive Life-Stage Simulator */
+    .sim-panel {
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .sim-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      border-bottom: var(--border-medium);
+      padding-bottom: var(--space-md);
+    }
+    .sim-header h3 {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 900;
+    }
+    .sim-stage-buttons {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .stage-btn {
+      min-height: 48px;
+      padding: var(--space-sm);
+      border: var(--border-medium);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .stage-btn:hover {
+      background: var(--primary-container);
+    }
+    .stage-btn.is-active {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+      box-shadow: var(--offset-shadow-sm);
+    }
+    .stage-btn-age {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+    .sim-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .sim-metric-card {
+      border: var(--border-medium);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .sim-metric-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .sim-metric-label {
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+    .sim-metric-val {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 1.5rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .bar-track {
+      height: 24px;
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      position: relative;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .bar-fill--blue { background: var(--tertiary); }
+    .bar-fill--coral { background: var(--secondary); }
+    .sim-details {
+      border-top: var(--border-medium);
+      padding-top: var(--space-md);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .sim-detail-item {
+      background: var(--surface-container);
+      border: 1px solid var(--outline);
+      padding: var(--space-md);
+    }
+    .sim-detail-item strong {
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Final Verdict Grid */
+    .verdict-summary-bar {
+      border: var(--border-thick);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .verdict-score {
+      font-family: var(--font-label);
+      font-size: clamp(2.25rem, 1.5rem + 2vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      background: var(--surface-container-low);
+      border: var(--border-thick);
+      padding: var(--space-md);
+    }
+    .verdict-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .verdict-card {
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .verdict-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      border-bottom: var(--border-medium);
+      padding-bottom: var(--space-sm);
+    }
+    .verdict-pick {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 2px var(--space-sm);
+      white-space: nowrap;
+    }
+    .verdict-rule {
+      margin-top: auto;
+      background: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    /* Insights Grid (Summary) */
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .insight-card {
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .insight-card--featured {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .insight-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary);
+      color: var(--on-primary);
+      align-self: flex-start;
+      padding: 2px var(--space-sm);
+    }
+    .insight-card h3 {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 900;
+      line-height: 1.35;
+    }
+    .insight-card p {
+      margin: 0;
+      line-height: 1.7;
+    }
+
+    /* Next Step Interactive Workshop */
+    .workshop-panel {
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      box-shadow: var(--offset-shadow-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .workshop-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .sort-item {
+      border: var(--border-medium);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .sort-item-title {
+      font-weight: 900;
+      font-size: 1rem;
+    }
+    .sort-item-btns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .sort-btn {
+      min-height: 44px;
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      padding: var(--space-xs);
+    }
+    .sort-btn:hover {
+      background: var(--primary-container);
+    }
+    .sort-btn.is-partner {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+    .sort-btn.is-gear {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .workshop-add-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+      border-top: var(--border-medium);
+      padding-top: var(--space-md);
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 240px;
+    }
+    .input-group label {
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .text-input {
+      min-height: 44px;
+      border: none;
+      border-bottom: var(--border-thick);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .workshop-result {
+      border: var(--border-thick);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .ratio-bar {
+      height: 28px;
+      border: var(--border-medium);
+      display: flex;
+      overflow: hidden;
+      background: var(--surface-container-low);
+    }
+    .ratio-partner {
+      background: var(--positive);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .ratio-gear {
+      background: var(--tertiary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Final Questions & Footer */
+    .next-questions {
+      border: var(--border-thick);
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .next-questions h3 {
+      margin: 0;
+      font-size: var(--headline-size);
+      font-weight: 900;
+      line-height: 1.3;
+    }
+    .question-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+    }
+    .after-poll-box {
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .editorial-footer {
+      border-top: var(--border-thick);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .hero-section,
+      .editorial-note,
+      .poll-banner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .speech-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .speech-speaker {
+        border-right: none;
+        border-bottom: var(--border-medium);
+        padding-right: 0;
+        padding-bottom: var(--space-sm);
+      }
+      .sim-stage-buttons {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .hero-section,
+      .choice-card,
+      .speech-card,
+      .sim-panel,
+      .workshop-panel,
+      .next-questions {
+        padding: var(--space-md);
+      }
+      .premise-grid,
+      .insights-grid,
+      .sim-metrics,
+      .sim-details {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .verdict-summary-bar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .poll-actions {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Hero / Editorial Opening -->
+    <header class="hero-section">
+      <div>
+        <div class="hero-meta-row">
+          <span class="kicker kicker--yellow">特別座談会レポート</span>
+          <span class="hero-date">2026年12月 収録</span>
+        </div>
+        <h1 class="hero-title"><mark>「壊れない」は呪いだった。</mark><br>変わるのはモノじゃなく人間</h1>
+        <p class="hero-subtitle">一生壊れない・汚れない（ただし買い替え禁止）vs 壊れるし劣化する（ただし自由に買い替えられる）——究極の二択から見えた、所有と暮らしの真実。</p>
+        <p class="hero-lead">
+          家電の突然の故障、服のほつれ、バッテリーの劣化。私たちが日常で感じる出費や手間のストレスが一生ゼロになるとしたら、それは本当に理想の世界なのだろうか。DIY修理の達人からガジェット愛好家、サステナブル消費の探求者、子育て中の会社員、トレンド好きの会社員、そして大学生まで、立場の異なる6名が「モノとの付き合い方」を徹底的に語り合った。
+        </p>
+      </div>
+
+      <aside class="hero-visual-panel" aria-label="座談会のテーマ図解">
+        <div class="hero-svg-frame">
+          <svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+            <rect x="0" y="0" width="360" height="220" fill="var(--surface-container-low)" />
+            <!-- Left block: Never breaks / Locked -->
+            <rect x="14" y="18" width="154" height="184" fill="var(--secondary)" stroke="var(--outline)" stroke-width="3" />
+            <rect x="28" y="34" width="126" height="68" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5" />
+            <circle cx="91" cy="68" r="22" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2.5" />
+            <path d="M81 68 L88 75 L103 59" fill="none" stroke="var(--outline)" stroke-width="3.5" stroke-linecap="square" />
+            <rect x="28" y="116" width="126" height="28" fill="var(--primary)" />
+            <text x="91" y="135" text-anchor="middle" fill="var(--on-primary)" font-family="Noto Sans JP, sans-serif" font-weight="700" font-size="13">修理ゼロ・買い替え禁止</text>
+            <rect x="28" y="156" width="126" height="30" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2" />
+            <text x="91" y="176" text-anchor="middle" fill="var(--on-surface)" font-family="Noto Sans JP, sans-serif" font-weight="700" font-size="12">新品のまま時が止まる</text>
+            <!-- Right block: Updates / Evolves -->
+            <rect x="192" y="18" width="154" height="184" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="3" />
+            <rect x="206" y="34" width="126" height="68" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2.5" />
+            <rect x="220" y="54" width="24" height="32" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+            <rect x="256" y="46" width="26" height="40" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2" />
+            <rect x="294" y="40" width="26" height="46" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2" />
+            <rect x="206" y="116" width="126" height="28" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+            <text x="269" y="135" text-anchor="middle" fill="var(--on-primary-container)" font-family="Noto Sans JP, sans-serif" font-weight="900" font-size="13">劣化あり・更新自由</text>
+            <rect x="206" y="156" width="126" height="30" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+            <text x="269" y="176" text-anchor="middle" fill="var(--on-surface)" font-family="Noto Sans JP, sans-serif" font-weight="700" font-size="12">人生の成長に合わせて選ぶ</text>
+          </svg>
+        </div>
+        <p class="hero-caption">
+          完璧な耐久性と引き換えに「選び直す自由」を失うか。劣化コストを引き受けて「変化への柔軟さ」を取るか。
+        </p>
+      </aside>
+    </header>
+
+    <!-- The Two Choices Setup -->
+    <section aria-label="座談会の前提ルール">
+      <div class="premise-grid">
+        <article class="choice-card choice-card--a">
+          <span class="kicker">選択肢 A</span>
+          <h2>一生壊れない・汚れない（ただし買い替え・模様替え禁止）</h2>
+          <p>家電・服・スマホ・靴・車・家具など、自分の持ち物が一生涯まったく壊れず汚れず新品のまま動き続ける人生。</p>
+          <ul class="choice-points">
+            <li>修理費・買い替えコストが一生ゼロになる</li>
+            <li>モノを捨てる罪悪感やゴミ問題から解放される</li>
+            <li>ただし新規購入、模様替え、最新モデルへの乗り換えは一生不可</li>
+          </ul>
+        </article>
+        <article class="choice-card choice-card--b">
+          <span class="kicker kicker--blue">選択肢 B</span>
+          <h2>壊れたり古くなったりする（ただし自由に買い替えられる）</h2>
+          <p>故障や劣化による出費や手間はあるものの、自分の成長や時代・好みに合わせて自由に持ち物を入れ替えられる今の人生。</p>
+          <ul class="choice-points">
+            <li>最新の便利家電やデジタル機器へ乗り換えられる</li>
+            <li>季節・気分・ライフステージに合わせて選び直せる</li>
+            <li>ただし買い替えの出費、浪費、廃棄のリスクを引き受ける</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Reader Pre-Vote -->
+    <section class="poll-banner" aria-label="読者の直感チェック">
+      <div>
+        <h3>記事を読む前の、あなたの直感はどっち？</h3>
+        <p>一度決めたら一生変更できないとしたら、最初に惹かれるのはどちらの人生ですか。座談会の最後に、6名の結論と比べてみてください。</p>
+      </div>
+      <div class="poll-actions">
+        <button type="button" class="btn" id="pre-btn-a" onclick="selectPreVote('A')">A：壊れない人生</button>
+        <button type="button" class="btn btn--blue" id="pre-btn-b" onclick="selectPreVote('B')">B：買い替えられる人生</button>
+      </div>
+      <div class="poll-status" id="pre-vote-status" aria-live="polite"></div>
+    </section>
+
+    <!-- Participants Roster -->
+    <section class="section-block section-block--black" aria-labelledby="heading-roster">
+      <div class="section-head">
+        <span class="kicker">出席者プロフィール</span>
+        <h2 id="heading-roster">価値観の異なる6名がテーブルを囲む</h2>
+      </div>
+      <div class="roster-grid">
+        <article class="guest-card">
+          <div class="guest-top">
+            <div class="guest-avatar" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="14" width="24" height="6" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2" />
+                <rect x="13" y="4" width="6" height="24" fill="var(--primary)" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="guest-name">岩田 剛典</h3>
+              <p class="guest-role">DIY・修理の達人</p>
+            </div>
+          </div>
+          <p class="guest-desc">「ないものは作る、壊れたら直す」が信条。分解やメンテナンス性を重視し、安易な使い捨て文化に厳しい目を向ける実践派。</p>
+          <p class="guest-quote-sample">「部品さえあれば自分で直せる。メーカーはわざと修理しにくく作ってるんだ」</p>
+        </article>
+
+        <article class="guest-card">
+          <div class="guest-top">
+            <div class="guest-avatar" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="16,3 29,27 3,27" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2" />
+                <circle cx="16" cy="19" r="4" fill="var(--primary-container)" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="guest-name">速水 健一</h3>
+              <p class="guest-role">ライフハック・ガジェット愛好家</p>
+            </div>
+          </div>
+          <p class="guest-desc">行動原理は時間対効果（タイパ）の最大化。最新機器や自動化ツールを取り入れ、スペック比較と生産性の観点から合理的に語る。</p>
+          <p class="guest-quote-sample">「最新のワークフローに合わない古い道具に縛られる方が損失は大きい」</p>
+        </article>
+
+        <article class="guest-card">
+          <div class="guest-top">
+            <div class="guest-avatar" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="16" cy="16" r="11" fill="var(--positive)" stroke="var(--outline)" stroke-width="2" />
+                <rect x="12" y="12" width="8" height="8" fill="var(--surface-container-low)" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="guest-name">森川 さとみ</h3>
+              <p class="guest-role">サステナブル消費の探求者</p>
+            </div>
+          </div>
+          <p class="guest-desc">製品の価格や機能以上に、生産背景の環境負荷や作り手の労働環境を注視。5年後・10年後も価値が続く倫理的な消費を問いかける。</p>
+          <p class="guest-quote-sample">「その安さや気軽さの裏で誰かが犠牲になっていませんか？」</p>
+        </article>
+
+        <article class="guest-card">
+          <div class="guest-top">
+            <div class="guest-avatar" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="4" width="11" height="24" fill="var(--primary)" />
+                <rect x="17" y="10" width="11" height="18" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="guest-name">ケンタ</h3>
+              <p class="guest-role">38歳・システムエンジニア（堅実コスパ派）</p>
+            </div>
+          </div>
+          <p class="guest-desc">妻と5歳の息子と郊外で暮らす。レビューを☆1から読み込み、耐久性や長期運用コスト、家族の生活実感から冷静にリスクを計算する。</p>
+          <p class="guest-quote-sample">「メリットだけでなく、長期的な運用コストと明確なデメリットも確認すべきです」</p>
+        </article>
+
+        <article class="guest-card">
+          <div class="guest-top">
+            <div class="guest-avatar" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="11" cy="13" r="7" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+                <circle cx="21" cy="19" r="7" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="guest-name">アヤカ</h3>
+              <p class="guest-role">24歳・アパレルEC担当（トレンドウォッチャー）</p>
+            </div>
+          </div>
+          <p class="guest-desc">ファッションやコスメ、SNSトレンドに敏感。機能性よりも「持つことで気分が上がるか」「自分の気持ちを更新できるか」を大切にする。</p>
+          <p class="guest-quote-sample">「新しいお洋服や模様替えでテンションが上がる時間って大事じゃない？」</p>
+        </article>
+
+        <article class="guest-card">
+          <div class="guest-top">
+            <div class="guest-avatar" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                <rect x="5" y="5" width="22" height="22" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+                <polygon points="16,9 23,23 9,23" fill="var(--primary)" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="guest-name">佐々木 翼</h3>
+              <p class="guest-role">19歳・深夜アニメ好きの大学生</p>
+            </div>
+          </div>
+          <p class="guest-desc">物事を物語の構造やゲームの「装備更新」に例えて捉える読書・アニメ好き。10代ならではの等身大な感覚で議論に風穴を開ける。</p>
+          <p class="guest-quote-sample">「初期装備のまま最終決戦まで固定されるのは、物語が進まないバグですよ！」</p>
+        </article>
+      </div>
+
+      <!-- Speaker Focus Control -->
+      <div class="filter-bar" aria-label="特定の発言者をハイライトする操作パネル">
+        <span class="filter-bar-label">視点追跡モード（特定メンバーの発言を全テーマ通してハイライトできます）：</span>
+        <div class="filter-pills">
+          <button type="button" class="filter-btn is-active" data-speaker="all" onclick="highlightSpeaker('all')">全員を表示</button>
+          <button type="button" class="filter-btn" data-speaker="iwata" onclick="highlightSpeaker('iwata')">岩田 剛典</button>
+          <button type="button" class="filter-btn" data-speaker="hayami" onclick="highlightSpeaker('hayami')">速水 健一</button>
+          <button type="button" class="filter-btn" data-speaker="morikawa" onclick="highlightSpeaker('morikawa')">森川 さとみ</button>
+          <button type="button" class="filter-btn" data-speaker="kenta" onclick="highlightSpeaker('kenta')">ケンタ</button>
+          <button type="button" class="filter-btn" data-speaker="ayaka" onclick="highlightSpeaker('ayaka')">アヤカ</button>
+          <button type="button" class="filter-btn" data-speaker="sasaki" onclick="highlightSpeaker('sasaki')">佐々木 翼</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- THEME 1 -->
+    <section class="section-block section-block--blue" aria-labelledby="heading-t1">
+      <div class="section-head">
+        <span class="kicker kicker--blue">第1テーマ</span>
+        <h2 id="heading-t1">修理費ゼロの理想郷か、人生がフリーズする罠か——生活実感からの第一声</h2>
+      </div>
+
+      <div class="prompt-box">
+        <span class="prompt-badge">編集部からの問い</span>
+        <p>
+          もし自分の持ち物が一生壊れず、汚れもせず、新品のまま使い続けられるとしたら、家計や環境にとっては夢のような条件に思えます。しかし「買い替え・模様替え・最新モデルへの乗り換えが一生禁止」というルールが同時に課されたとき、それぞれの日常には何が起きるのでしょうか。まずは生活者の率直な実感から伺います。
+        </p>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="speech-card" data-speaker="kenta">
+          <div class="speech-speaker">
+            <div class="speech-speaker-head">
+              <div class="speech-avatar-sm" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="11" height="24" fill="var(--primary)" /><rect x="17" y="10" width="11" height="18" fill="var(--tertiary)" /></svg>
+              </div>
+              <h3 class="speech-name">ケンタ</h3>
+            </div>
+            <span class="speech-tag">堅実コスパ派・38歳</span>
+            <span class="speech-stance">論点：OS規格の陳腐化リスク</span>
+          </div>
+          <div class="speech-body">
+            <span class="speech-point">「新品でもアプリが動かなければゴミになる」</span>
+            <p class="speech-quote">
+              いや、ちょっと待ってください。自分の持ち物が一生壊れず、汚れもせず、新品のまま使えるなら、長期的な運用コストは劇的に下がりますよね。冷蔵庫や洗濯機、車や家の修繕費って、子育て世帯の家計にとっては本当に大きな出費ですから、それが一生ゼロになる計算上のメリットは計り知れません。……ただ、私は疑り深いので明確なデメリットも確認しておきたいんです。もし「買い替えが一生禁止」だとしたら、今使っているパソコンやスマホも10年後、20年後まで同じものを使い続けるわけですよね？ 物理的に壊れなくても、OSやアプリの規格が古くなって使い物にならなくなったら、結局コスパ最悪のゴミを抱えることになりませんか？
+            </p>
+          </div>
+        </article>
+
+        <article class="speech-card" data-speaker="ayaka">
+          <div class="speech-speaker">
+            <div class="speech-speaker-head">
+              <div class="speech-avatar-sm" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="13" r="7" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" /><circle cx="21" cy="19" r="7" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2" /></svg>
+              </div>
+              <h3 class="speech-name">アヤカ</h3>
+            </div>
+            <span class="speech-tag">トレンドウォッチャー・24歳</span>
+            <span class="speech-stance">論点：気分と自己表現の停止</span>
+          </div>
+          <div class="speech-body">
+            <span class="speech-point">「24歳の服と部屋のまま、おばあちゃんになるなんて無理」</span>
+            <p class="speech-quote">
+              え、待って、それ以前に「新しい服への買い替えも模様替えも一生禁止」ってマジでヤバくない！？ ケンタさんは家電のコスパとか言ってるけど、私からしたら24歳で今持ってる服とバッグとコスメを、おばあちゃんになるまで一生変えられないとか無理なんだけど！ だって季節ごとにトレンドも変わるし、お気に入りのカフェ行くのに可愛い新作ワンピース着たいじゃん！ 部屋のインテリアだって、気分を変えたいときにクッションやポスター替えるからテンション上がるのに、ずっと同じ部屋のままとか息が詰まるよ。壊れないのは嬉しいけど、持っていて気分が上がらない人生なんて意味なくない？
+            </p>
+          </div>
+        </article>
+
+        <article class="speech-card" data-speaker="morikawa">
+          <div class="speech-speaker">
+            <div class="speech-speaker-head">
+              <div class="speech-avatar-sm" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="16" r="11" fill="var(--positive)" stroke="var(--outline)" stroke-width="2" /><rect x="12" y="12" width="8" height="8" fill="var(--surface-container-low)" /></svg>
+              </div>
+              <h3 class="speech-name">森川 さとみ</h3>
+            </div>
+            <span class="speech-tag">サステナブル消費の探求者</span>
+            <span class="speech-stance">論点：使い捨て文化からの卒業</span>
+          </div>
+          <div class="speech-body">
+            <span class="speech-point">「一つの良いモノを一生使い切る責任と誇りを評価したい」</span>
+            <p class="speech-quote">
+              アヤカさんの「気分を上げたい」というお気持ちも分かりますが、少し立ち止まって考えてみてください。私たちが「流行だから」「気分転換したいから」と次々に服やモノを買い替えているその裏側で、大量の廃棄物が生まれ、途上国の工場で誰かが低賃金で犠牲になっている現実があります。もし自分の持ち物が一生壊れず汚れず新品のまま使えるなら、それこそ究極の循環社会であり、使い捨て文化からの卒業ではありませんか？ 目先の「飽き」や企業のマーケティングに踊らされて買い替え続けることよりも、一つの良いモノを一生大切に使い切る責任と誇りを、もっと評価すべきだと私は思います。
+            </p>
+          </div>
+        </article>
+
+        <article class="speech-card" data-speaker="hayami">
+          <div class="speech-speaker">
+            <div class="speech-speaker-head">
+              <div class="speech-avatar-sm" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><polygon points="16,3 29,27 3,27" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2" /></svg>
+              </div>
+              <h3 class="speech-name">速水 健一</h3>
+            </div>
+            <span class="speech-tag">ガジェット愛好家</span>
+            <span class="speech-stance">論点：時間対効果（タイパ）の損失</span>
+          </div>
+          <div class="speech-body">
+            <span class="speech-point">「古い道具に縛られて毎日10分ロスする方が大きな損失」</span>
+            <p class="speech-quote">
+              森川さんの倫理観は理解しますが、生産性とROI（投資対効果）の観点から見ると、買い替え禁止はビジネスとしても生活としても完全にアウトですね。ケンタさんが指摘した通り、現代はソフトウェアとハードウェアの進化サイクルが極めて速い。5年前のスマホやPCが物理的に新品同様のまま動いたとしても、処理速度やバッテリー効率、最新の自動化ツールに対応できなければ、私のワークフローには全く合いませんよ。時間対効果（タイパ）を最大化するには、常に最適な最新ツールへアップデートし続ける自由が不可欠です。壊れない古い道具に縛られて毎日10分ロスする方が、長期的にはよほど大きな損失ですよ。
+            </p>
+          </div>
+        </article>
+
+        <article class="speech-card" data-speaker="iwata">
+          <div class="speech-speaker">
+            <div class="speech-speaker-head">
+              <div class="speech-avatar-sm" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="14" width="24" height="6" fill="var(--secondary)" /><rect x="13" y="4" width="6" height="24" fill="var(--primary)" /></svg>
+              </div>
+              <h3 class="speech-name">岩田 剛典</h3>
+            </div>
+            <span class="speech-tag">DIY・修理の達人</span>
+            <span class="speech-stance">論点：手入れして育てる余地の消失</span>
+          </div>
+          <div class="speech-body">
+            <span class="speech-point">「使い込んで育てる余地ゼロのモノは、自分の道具と言えるのか」</span>
+            <p class="speech-quote">
+              へっ、速水みたいに「最新だ、アップデートだ」ってすぐ新しいもんに飛びつく奴もどうかと思うが、俺からすりゃ、この「一生壊れず汚れず新品のまま」って話もなんだか気味が悪ぃんだよな。そりゃあ、メーカーがわざと壊れやすく作る「使い捨て家電」には俺もずっと腹が立ってたさ。部品さえありゃ自分で直して20年でも使えるのに、修理させねえ構造にしてやがる。だから「一生壊れない」ってのは一見理想に聞こえる。……だがな、汚れもしねえ、傷もつかねえ、手を入れて直す必要もねえ新品のままってのは、言い換えりゃ「俺たちが使い込んで育てる余地がゼロ」ってことだろ？ そんなもん、本当に自分の道具って言えるのかよ？
+            </p>
+          </div>
+        </article>
+
+        <article class="speech-card" data-speaker="sasaki">
+          <div class="speech-speaker">
+            <div class="speech-speaker-head">
+              <div class="speech-avatar-sm" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="22" height="22" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" /><polygon points="16,9 23,23 9,23" fill="var(--primary)" /></svg>
+              </div>
+              <h3 class="speech-name">佐々木 翼</h3>
+            </div>
+            <span class="speech-tag">大学生・19歳</span>
+            <span class="speech-stance">論点：物語の「初期装備縛り」</span>
+          </div>
+          <div class="speech-body">
+            <span class="speech-point">「19歳のまま部屋の時が止まってしまうのは残酷すぎる」</span>
+            <p class="speech-quote">
+              いやー、岩田さんの話、めちゃくちゃ深いっすね！ 僕もアヤカさんや速水さん寄りっていうか、この「一生買い替え禁止」って設定、物語の構造的に完全に『ステータス固定縛り』の罠ですよ！ だって想像してみてくださいよ。アニメやRPGの主人公が、第1話で手に入れた初期装備の剣と防具が「絶対に壊れないし錆びない」からって、最終決戦まで一生同じ装備のままで戦わされるようなもんじゃないですか！ しかも僕、大好きな深夜アニメの新作グッズとか円盤とか、新しい推しが増えたときに部屋に飾りたくなるのに、模様替えすら禁止されたら僕の部屋は19歳のまま時が止まっちゃいますよ！ それはちょっと残酷すぎませんか！？
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <aside class="editorial-note" aria-label="第1テーマの論点整理">
+        <div>
+          <h3>編集部ノート：早くも露呈した「物理的寿命」と「機能的寿命」のズレ</h3>
+          <p>
+            議論の序盤で明らかになったのは、「モノが物理的に壊れないこと」と「使い続けられること」はイコールではないという現実です。スマートフォンのOSやアプリの規格更新、あるいは「汚れも傷もつかない完璧な状態では愛着を育てる余地がない」という職人の違和感。節約とエコという正論に対し、生活と感情のリアリティが鋭い疑問を投げかけました。
+          </p>
+        </div>
+        <div class="editorial-svg-box">
+          <svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+            <rect width="320" height="150" fill="var(--surface-container-low)" />
+            <!-- Two smartphones comparing OS obsolescence -->
+            <rect x="28" y="16" width="70" height="118" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="3" />
+            <rect x="36" y="28" width="54" height="86" fill="var(--outline)" />
+            <text x="63" y="66" text-anchor="middle" fill="var(--primary-container)" font-family="Space Grotesk, monospace" font-weight="700" font-size="11">OS v1.0</text>
+            <text x="63" y="84" text-anchor="middle" fill="var(--surface-container-low)" font-family="Noto Sans JP, sans-serif" font-weight="700" font-size="10">対応終了</text>
+            <text x="63" y="128" text-anchor="middle" fill="var(--on-surface)" font-family="Noto Sans JP, sans-serif" font-weight="700" font-size="10">外装は新品</text>
+
+            <path d="M118 75 L154 75" stroke="var(--secondary)" stroke-width="4" />
+            <polygon points="154,68 166,75 154,82" fill="var(--secondary)" />
+
+            <rect x="184" y="16" width="110" height="118" rx="4" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="3" />
+            <rect x="194" y="28" width="90" height="86" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+            <rect x="204" y="42" width="70" height="14" fill="var(--primary-container)" />
+            <rect x="204" y="64" width="48" height="14" fill="var(--secondary)" />
+            <rect x="204" y="86" width="70" height="14" fill="var(--tertiary)" />
+            <text x="239" y="128" text-anchor="middle" fill="var(--on-tertiary)" font-family="Noto Sans JP, sans-serif" font-weight="700" font-size="10">最新アプリ対応</text>
+          </svg>
+        </div>
+      </aside>
+    </section>
+
+    <!-- THEME 2 -->
+    <section class="section-block section-block--coral" aria-labelledby="heading-t2">
+      <div class="section-head">
+        <span class="kicker">第2テーマ</span>
+        <h2 id="heading-t2">環境の正義 vs 人間の変化——買い替えの自由は「甘え」なのか？</h2>
+      </div>
+
+      <div class="prompt-box">
+        <span class="prompt-badge">編集部からの問い</span>
+        <p>
+          買い替えの自由を手放したくないという意見に対して、環境負荷や作り手への責任を訴える立場からは「飽きたから変えるという消費ループこそ卒業すべきではないか」という厳しい問いが投げかけられます。買い替えの自由は本当に豊かさなのか、それとも浪費の言い訳なのでしょうか。そして、一生変わらないモノは私たちを守ってくれるのでしょうか。
+        </p>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="speech-card" data-speaker="morikawa">
+          <div class="speech-speaker">
+            <div class="speech-speaker-head">
+              <div class="speech-avatar-sm" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="16" r="11" fill="var(--positive)" stroke="var(--outline)" stroke-width="2" /><rect x="12" y="12" width="8" height="8" fill="var(--surface-container-low)" /></svg>
+              </div>
+              <h3 class="speech-name">森川 さとみ</h3>
+            </div>
+            <span class="speech-tag">サステナブル消費の探求者</span>
+            <span class="speech-stance">論点：廃棄のループと覚悟</span>
+          </div>
+          <div class="speech-body">
+            <span class="speech-point">「買い替えられない制約こそ、本当に愛せるものを厳選する覚悟を生む」</span>
+            <p class="speech-quote">
+              アヤカさん、速水さん、あえて厳しく申し上げます。私たちが「新しいトレンドを楽しみたい」「最新スペックで効率化したい」と気軽に買い替えを繰り返すその瞬間も、世界中の埋め立て地にはまだ使えるはずの服や電子機器が山積みになっています。その安さと気軽さの裏で、誰かが劣悪な環境で働かされているのです。「飽きたから変える」「少し遅いから捨てる」という消費のループこそ、私たちが卒業すべき最大の甘えではありませんか？ 買い替えられない制約があるからこそ、人は最初から本当に長く愛せるものだけを厳選し、5年後も10年後も責任を持って使い切る覚悟が決まるのです。
+            </p>
+          </div>
+        </article>
+
+        <article class="speech-card" data-speaker="kenta">
+          <div class="speech-speaker">
+            <div class="speech-speaker-head">
+              <div class="speech-avatar-sm" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="11" height="24" fill="var(--primary)" /><rect x="17" y="10" width="11" height="18" fill="var(--tertiary)" /></svg>
+              </div>
+              <h3 class="speech-name">ケンタ</h3>
+            </div>
+            <span class="speech-tag">堅実コスパ派・38歳</span>
+            <span class="speech-stance">論点：成長と老いへの追従性</span>
+          </div>
+          <div class="speech-body">
+            <span class="speech-point">「モノが新品でも、人間の体格も家族構成も老いも変化する」</span>
+            <p class="speech-quote">
+              森川さんの環境への危機感はもっともです。ただ、その理屈には生活の現場から見て致命的な見落としがありますよ。うちの5歳の息子を例に出しますね。子どもの靴や服は半年でサイズアウトしますし、小学校に上がれば学習机や自転車も必要になります。さらに私自身も、30代の今の体力や家族構成に合った車や家電と、70代になって足腰が弱ったときに必要な家電や住環境は全く別物です。モノがどれほど新品のままピカピカでも、使う側の人間の体格も家族構成も老いも変化するんです。一生買い替え禁止というのは、未来の自分の変化に一切対応できない、極めてリスクの高い設計ですよ。
+            </p>
+          </div>
+        </article>
+
+        <article class="speech-card" data-speaker="ayaka">
+          <div class="speech-speaker">
+            <div class="speech-speaker-head">
+              <div class="speech-avatar-sm" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="13" r="7" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" /><circle cx="21" cy="19" r="7" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2" /></svg>
+              </div>
+              <h3 class="speech-name">アヤカ</h3>
+            </div>
+            <span class="speech-tag">トレンドウォッチャー・24歳</span>
+            <span class="speech-stance">論点：気分のスイッチと共感</span>
+          </div>
+          <div class="speech-body">
+            <span class="speech-point">「新しいモノは、昨日までの自分を切り替えて前を向くスイッチ」</span>
+            <p class="speech-quote">
+              そうそう！ ケンタさんの言う通りだし、私からも言わせて！ 森川さんは「流行に踊らされてる」って言うけど、私たちが新しいコスメとか服を買うのって、ただモノを捨てたいからじゃないんだよ。「昨日までのちょっと落ち込んでた自分」から気分を切り替えて、「よし、今日も可愛く頑張ろう！」って前を向くためのスイッチなの！ 友達と「それどこの？ めっちゃ可愛い！」って盛り上がる会話も、新しいモノがあるから生まれるじゃん。一生同じバッグと同じ部屋のまま、ずっと我慢して使い続けるのが「正しい生き方」だなんて、ちょっと息苦しすぎない？
+            </p>
+          </div>
+        </article>
+
+        <article class="speech-card" data-speaker="hayami">
+          <div class="speech-speaker">
+            <div class="speech-speaker-head">
+              <div class="speech-avatar-sm" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><polygon points="16,3 29,27 3,27" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2" /></svg>
+              </div>
+              <h3 class="speech-name">速水 健一</h3>
+            </div>
+            <span class="speech-tag">ガジェット愛好家</span>
+            <span class="speech-stance">論点：省エネ・効率の逆転現象</span>
+          </div>
+          <div class="speech-body">
+            <span class="speech-point">「壊れない古い家電にしがみつく方がエネルギー効率を悪化させる」</span>
+            <p class="speech-quote">
+              ケンタさんのライフステージ変化の指摘に加え、テクノロジーの観点からも森川さんの主張は成立しません。「最初から厳選した良いモノを10年使う」というのは、進化の遅い木製家具なら通用しても、デジタル機器や白物家電では完全に思考停止ですよ。例えば10年前の洗濯機や冷蔵庫が壊れずに動いたとしても、最新モデルの省エネ性能や時短機能と比べれば、電気代も家事時間も膨大な赤字を垂れ流すことになります。むしろ「壊れない古いモノ」にしがみつく方が、長期的にはエネルギー効率も人生の生産性も悪化させるという逆転現象が起きるのです。
+            </p>
+          </div>
+        </article>
+
+        <article class="speech-card" data-speaker="iwata">
+          <div class="speech-speaker">
+            <div class="speech-speaker-head">
+              <div class="speech-avatar-sm" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="14" width="24" height="6" fill="var(--secondary)" /><rect x="13" y="4" width="6" height="24" fill="var(--primary)" /></svg>
+              </div>
+              <h3 class="speech-name">岩田 剛典</h3>
+            </div>
+            <span class="speech-tag">DIY・修理の達人</span>
+            <span class="speech-stance">論点：一緒に歳を取る手触り</span>
+          </div>
+          <div class="speech-body">
+            <span class="speech-point">「自分で直してやりながら一緒に歳を取るから、愛着が湧く」</span>
+            <p class="speech-quote">
+              へっ、どっちの言い分も聞いちゃいたが、俺から見りゃ五十歩百歩だな。速水やアヤカみてえに「古くなったら捨てて次買えばいい、気分転換だ」ってのは、モノの命を軽く見すぎてる甘ったれだ。だがな、森川さんが推す「一生壊れず汚れず新品のまま」ってのも、実はモノと向き合う手間を放棄してる点じゃ変わらねえんだよ！ いいか、本当にモノに愛着が湧くのはな、長年使ってついた傷を自分で磨いたり、ガタが来た部品をバラして交換したりして「俺の手で直してやりながら一緒に歳を取る」からなんだよ。絶対に汚れも壊れもしねえ完璧なプラスチックみてえなモノと暮らしたって、そこには「生きた手触り」がまるっきりねえじゃねえか！
+            </p>
+          </div>
+        </article>
+
+        <article class="speech-card" data-speaker="sasaki">
+          <div class="speech-speaker">
+            <div class="speech-speaker-head">
+              <div class="speech-avatar-sm" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="22" height="22" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" /><polygon points="16,9 23,23 9,23" fill="var(--primary)" /></svg>
+              </div>
+              <h3 class="speech-name">佐々木 翼</h3>
+            </div>
+            <span class="speech-tag">大学生・19歳</span>
+            <span class="speech-stance">論点：刃こぼれを研ぎ直す相棒</span>
+          </div>
+          <div class="speech-body">
+            <span class="speech-point">「主人公の剣も、刃こぼれを研ぎ直すから『相棒』になる」</span>
+            <p class="speech-quote">
+              うわー、岩田さんの「一緒に歳を取る手触りがない」っていうの、鳥肌立ちました！ 確かにアニメでも、主人公が最初から最後まで同じ剣を使っていても、刃こぼれを研ぎ直したり、柄を巻き直したりする描写があるから「相棒」って感じがするんですよね。それにケンタさんの言う通り、人間の側がどんどんレベルアップしたりライフステージが変わったりするのに、持ち物だけ「一生買い替え禁止」にロックされたら、それこそ物語の進行を止めるバグですよ！ 森川さんの環境問題もすごく大事なのは分かるんですけど、だったら「買い替え禁止」じゃなくて、もっと別の解決策が必要なんじゃないですか！？
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Interactive Life-Stage Simulator -->
+      <div class="sim-panel" aria-label="ライフステージ変化とモノの適合度シミュレーター">
+        <div class="sim-header">
+          <div>
+            <span class="kicker kicker--yellow">インタラクティブ検証</span>
+            <h3>変わるのはモノではなく人間——年代別ミスマッチ度</h3>
+          </div>
+          <p style="margin: 0; font-size: 0.9rem; color: var(--on-surface-variant);">
+            ステージを切り替えると、「19歳で揃えた持ち物を一生変えられない」場合の生活適合度の変化を確認できます。
+          </p>
+        </div>
+
+        <div class="sim-stage-buttons" role="group" aria-label="ライフステージ選択">
+          <button type="button" class="stage-btn is-active" data-stage="0" onclick="setLifeStage(0)">
+            <span class="stage-btn-age">STAGE 01 / 19歳</span>
+            <span>大学入学・ひとり暮らし</span>
+          </button>
+          <button type="button" class="stage-btn" data-stage="1" onclick="setLifeStage(1)">
+            <span class="stage-btn-age">STAGE 02 / 28歳</span>
+            <span>就職・パートナーと同居</span>
+          </button>
+          <button type="button" class="stage-btn" data-stage="2" onclick="setLifeStage(2)">
+            <span class="stage-btn-age">STAGE 03 / 38歳</span>
+            <span>子育て・家族の成長期</span>
+          </button>
+          <button type="button" class="stage-btn" data-stage="3" onclick="setLifeStage(3)">
+            <span class="stage-btn-age">STAGE 04 / 70歳</span>
+            <span>シニア期・バリアフリー</span>
+          </button>
+        </div>
+
+        <div class="sim-metrics">
+          <div class="sim-metric-card">
+            <div class="sim-metric-top">
+              <span class="sim-metric-label">モノの物理的な新品度（買い替え禁止）</span>
+              <span class="sim-metric-val" id="sim-durability-val">100%</span>
+            </div>
+            <div class="bar-track" aria-hidden="true">
+              <div class="bar-fill bar-fill--blue" id="sim-durability-bar" style="width: 100%;"></div>
+            </div>
+            <span style="font-size: 0.88rem; color: var(--on-surface-variant);" id="sim-durability-note">傷ひとつなく、修理費は生涯0円のまま維持されます。</span>
+          </div>
+
+          <div class="sim-metric-card">
+            <div class="sim-metric-top">
+              <span class="sim-metric-label">暮らしとの適合度（実用性・サイズ感）</span>
+              <span class="sim-metric-val" id="sim-fit-val">98%</span>
+            </div>
+            <div class="bar-track" aria-hidden="true">
+              <div class="bar-fill bar-fill--coral" id="sim-fit-bar" style="width: 98%;"></div>
+            </div>
+            <span style="font-size: 0.88rem; color: var(--on-surface-variant);" id="sim-fit-note">購入直後のため、生活スタイルにぴったり合っています。</span>
+          </div>
+        </div>
+
+        <div class="sim-details" id="sim-details" aria-live="polite">
+          <div class="sim-detail-item">
+            <strong>暮らし・体格・家族の変化</strong>
+            <span id="sim-life-text">単身ワンルーム向けのコンパクトな洗濯機・冷蔵庫と、10代後半の体格に合わせた服が中心。</span>
+          </div>
+          <div class="sim-detail-item">
+            <strong>デジタル・省エネ規格のギャップ</strong>
+            <span id="sim-tech-text">最新OSとアプリが快適に動作し、消費電力も現行基準を満たしている状態。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THEME 3 -->
+    <section class="section-block section-block--yellow" aria-labelledby="heading-t3">
+      <div class="section-head">
+        <span class="kicker kicker--yellow">第3テーマ</span>
+        <h2 id="heading-t3">なぜ「壊れない魔法」に惹かれ、同時に買い替えに疲れるのか</h2>
+      </div>
+
+      <div class="prompt-box">
+        <span class="prompt-badge">編集部からの問い</span>
+        <p>
+          買い替え禁止が「過去の自分に縛られる呪い」になり得るなら、逆に「自由に買い替えられる今の社会」で私たちが直面している苦しさの正体は何でしょうか。メーカーの製品設計から消費者の購買心理まで、現代の「買い替え疲れ」の根源に迫ります。
+        </p>
+      </div>
+
+      <div class="dialogue-stream">
+        <article class="speech-card" data-speaker="iwata">
+          <div class="speech-speaker">
+            <div class="speech-speaker-head">
+              <div class="speech-avatar-sm" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="14" width="24" height="6" fill="var(--secondary)" /><rect x="13" y="4" width="6" height="24" fill="var(--primary)" /></svg>
+              </div>
+              <h3 class="speech-name">岩田 剛典</h3>
+            </div>
+            <span class="speech-tag">DIY・修理の達人</span>
+            <span class="speech-stance">論点：「修理する権利」の欠如</span>
+          </div>
+          <div class="speech-body">
+            <span class="speech-point">「本当に欲しいのは買い替え禁止の魔法ではなく、自分で直せる権利だ」</span>
+            <p class="speech-quote">
+              いいか、ここで一番大事なことを言っておくぞ。なんで俺たちが「一生壊れないモノ」なんて夢みてえな話に惹かれるかっていうと、今のメーカーがわざと修理しにくく作って「壊れたら捨てて新品買え」って強制してきやがるからなんだよ！ バッテリー一つ交換できねえように接着剤で固めて、部品の供給も数年で打ち切る。そりゃ消費者が「もう一生壊れないでくれ！」って叫びたくもなるさ。だがな、本当に必要なのは「一生買い替え禁止の魔法」じゃねえ。自分の成長や暮らしに合わせて手放したり買い替えたりできる自由は残したまま、「直したいと思えば部品を取り寄せて自分で直せる権利」なんだよ！
+            </p>
+          </div>
+        </article>
+
+        <article class="speech-card" data-speaker="morikawa">
+          <div class="speech-speaker">
+            <div class="speech-speaker-head">
+              <div class="speech-avatar-sm" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="16" r="11" fill="var(--positive)" stroke="var(--outline)" stroke-width="2" /><rect x="12" y="12" width="8" height="8" fill="var(--surface-container-low)" /></svg>
+              </div>
+              <h3 class="speech-name">森川 さとみ</h3>
+            </div>
+            <span class="speech-tag">サステナブル消費の探求者</span>
+            <span class="speech-stance">論点：ゴミにしない循環の設計</span>
+          </div>
+          <div class="speech-body">
+            <span class="speech-point">「問題は買い替えそのものではなく、簡単に『ゴミ』にしてしまう仕組み」</span>
+            <p class="speech-quote">
+              岩田さんの仰る通りですね。私もケンタさんの子育てのお話やアヤカさんの気分の切り替えのお話を伺って、「人間の成長や変化に合わせてモノを入れ替えること」自体は否定してはいけないと気づきました。問題なのは「買い替え」そのものではなく、岩田さんが指摘されたような企業の意図的な使い捨て設計と、私たちがまだ使えるモノを「ゴミ」として簡単に捨ててしまう仕組みなんです。もし買い替えの自由を選ぶなら、自分の役目を終えた服や家具を捨てずに次の誰かへ手渡す循環を意識すること——そこにしか、本当の意味での「自由と持続可能性の両立」はないのではないでしょうか。
+            </p>
+          </div>
+        </article>
+
+        <article class="speech-card" data-speaker="kenta">
+          <div class="speech-speaker">
+            <div class="speech-speaker-head">
+              <div class="speech-avatar-sm" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="11" height="24" fill="var(--primary)" /><rect x="17" y="10" width="11" height="18" fill="var(--tertiary)" /></svg>
+              </div>
+              <h3 class="speech-name">ケンタ</h3>
+            </div>
+            <span class="speech-tag">堅実コスパ派・38歳</span>
+            <span class="speech-stance">論点：安物買いの銭失いの罠</span>
+          </div>
+          <div class="speech-body">
+            <span class="speech-point">「余裕がない人ほど安い粗悪品を買い直させられる悪循環がある」</span>
+            <p class="speech-quote">
+              岩田さんと森川さんの指摘で、かなり本質が見えてきました。実は家計の視点から見ても、今の「自由に買い替えられる社会」にはすごく残酷な罠があるんです。それは、経済的に余裕がある人は最初から耐久性の高いモノや最新の省エネ家電を買えるのに、余裕がない人ほど安い粗悪品を買ってはすぐ壊れて買い直させられる「安物買いの銭失い」の悪循環に陥りやすいことです。だからこそ「壊れない世界」に強く惹かれる気持ちも分かるんですよ。でも、やっぱり人生の変化に対応できなくなるロックインのリスクは重すぎる。私たちが取るべきは「買い替えの自由」を残したうえで、いかに無駄な買い替えを減らすかという設計ですね。
+            </p>
+          </div>
+        </article>
+
+        <article class="speech-card" data-speaker="hayami">
+          <div class="speech-speaker">
+            <div class="speech-speaker-head">
+              <div class="speech-avatar-sm" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><polygon points="16,3 29,27 3,27" fill="var(--tertiary)" stroke="var(--outline)" stroke-width="2" /></svg>
+              </div>
+              <h3 class="speech-name">速水 健一</h3>
+            </div>
+            <span class="speech-tag">ガジェット愛好家</span>
+            <span class="speech-stance">論点：アップデート疲れの克服</span>
+          </div>
+          <div class="speech-body">
+            <span class="speech-point">「『買い替えられる自由』と『毎回買い替える義務』を混同してはいけない」</span>
+            <p class="speech-quote">
+              ケンタさんの「無駄な買い替えを減らす設計」には全面的に同意します。正直に言うと、私のようなガジェット好きでも、毎年わずかなマイナーチェンジしかしていない新モデルを追いかけて「アップデート疲れ」や移行作業のコストに時間を奪われる瞬間はありますからね。重要なのは「買い替えられる自由」と「毎回買い替える義務」を混同しないことです。ワークフローに本当にプラスのROIをもたらすときだけ新しいモノへ乗り換え、それ以外の基礎的な道具は岩田さんの言うようにメンテナンスして長く使う。その取捨選択の権利を手放さないことこそが、現代人にとって最大の生産性向上策ですよ。
+            </p>
+          </div>
+        </article>
+
+        <article class="speech-card" data-speaker="ayaka">
+          <div class="speech-speaker">
+            <div class="speech-speaker-head">
+              <div class="speech-avatar-sm" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="13" r="7" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" /><circle cx="21" cy="19" r="7" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2" /></svg>
+              </div>
+              <h3 class="speech-name">アヤカ</h3>
+            </div>
+            <span class="speech-tag">トレンドウォッチャー・24歳</span>
+            <span class="speech-stance">論点：衝動買いと罪悪感の本音</span>
+          </div>
+          <div class="speech-body">
+            <span class="speech-point">「勢いで買って眠る服への自己嫌悪はある。でも譲り合える方が健全」</span>
+            <p class="speech-quote">
+              うーん、みんなの話を聞いてたら、ちょっと耳が痛くなっちゃった……。実は私もね、SNSでバズってるの見て「超カワイイ！ パケ買い不可避！」って勢いでポチったのに、1回しか着てない服とか、使いかけで眠ってるコスメが山ほどあって、クローゼット見るたびに「うわ、私また無駄遣いした…」って自己嫌悪になることあるんだよね。でもやっぱり、「一生買い替え禁止」にされたら息が詰まるのは変わらない！ だから森川さんが言うみたいに、いらなくなった服はフリマアプリで誰かに譲ったり、本当にテンション上がるモノだけ厳選して買ったりする方が、ずっと健全で楽しい気がするな。
+            </p>
+          </div>
+        </article>
+
+        <article class="speech-card" data-speaker="sasaki">
+          <div class="speech-speaker">
+            <div class="speech-speaker-head">
+              <div class="speech-avatar-sm" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="22" height="22" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" /><polygon points="16,9 23,23 9,23" fill="var(--primary)" /></svg>
+              </div>
+              <h3 class="speech-name">佐々木 翼</h3>
+            </div>
+            <span class="speech-tag">大学生・19歳</span>
+            <span class="speech-stance">論点：相棒と装備の線引き</span>
+          </div>
+          <div class="speech-body">
+            <span class="speech-point">「『一生モノの相棒』と『更新する装備』をはっきり線引きする視点が鍵」</span>
+            <p class="speech-quote">
+              アヤカさんのその本音、めっちゃリアルっすね！ 僕も深夜アニメのグッズを勢いで買って、後から棚に入りきらなくなって後悔することありますもん（笑）。でも、今日の議論でめちゃくちゃクリアになった気がします。要するに、「一生買い替え禁止」だと過去の自分の選択に縛られて物語が進まなくなるけど、「買い替え自由」のままだと自分の欲望とか企業の罠に振り回されて浪費しちゃう。だからこそ、自分の中で「これは何年経っても使い続けたい『一生モノの相棒』」と「成長やトレンドに合わせて軽やかに更新する『装備』」をはっきり線引きする視点が大事になるんじゃないですか！？
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- THEME 4 / FINAL VERDICT -->
+    <section class="section-block section-block--blue" aria-labelledby="heading-t4">
+      <div class="section-head">
+        <span class="kicker kicker--blue">第4テーマ・最終選択</span>
+        <h2 id="heading-t4">6名それぞれの最終決断——「壊れない安心」と「更新の自由」、どちらを選んだか</h2>
+      </div>
+
+      <div class="prompt-box">
+        <span class="prompt-badge">編集部からの問い</span>
+        <p>
+          双方の光と影が出揃いました。最後に、6名それぞれの最終的な選択と、その選択を引き受けたうえでこれからの暮らしで実践したい「モノとの付き合い方」を伺います。
+        </p>
+      </div>
+
+      <div class="verdict-summary-bar">
+        <div class="verdict-score">0 : 6</div>
+        <div>
+          <h3 style="margin: 0 0 var(--space-xs) 0; font-size: var(--subhead-size); font-weight: 900;">全員一致で「壊れても自由に買い替えられる人生」を選択</h3>
+          <p style="margin: 0;">
+            当初は「修理費ゼロ・廃棄ゼロ」の壊れない世界に強く惹かれていたメンバーも、議論を通じて「変わるのはモノではなく人間と社会である」という一点を共有。ただし、それは単なる消費の肯定ではなく、各自が「相棒」と「更新品」を見極めるルールとセットの決断でした。
+          </p>
+        </div>
+      </div>
+
+      <div class="verdict-grid">
+        <article class="verdict-card" data-speaker="iwata">
+          <div class="verdict-card-head">
+            <div>
+              <h3 class="speech-name">岩田 剛典</h3>
+              <span style="font-size: 0.85rem; color: var(--on-surface-variant);">DIY・修理の達人</span>
+            </div>
+            <span class="verdict-pick">選択：B 自由に買い替える</span>
+          </div>
+          <p class="speech-quote">
+            俺が選ぶのは、「壊れたり古くなったりしても、自由に買い替えられる今の人生」だ。意外に思うかもしれねえが、傷もつかねえ、直す手間もねえ完璧な新品に一生縛られるより、ボロボロになったら自分の手で直したり、どうしても時代に合わなくなりゃ感謝して次の道具にバトンタッチできる方が、よっぽどモノと真剣に向き合えるんだよ。その代わり、すぐ捨てて次を買うような舐めた真似はしねえ。
+          </p>
+          <div class="verdict-rule">マイルール：分解して手入れしながら長く使う「俺の道具」と、消耗品を明確に見極める。</div>
+        </article>
+
+        <article class="verdict-card" data-speaker="morikawa">
+          <div class="verdict-card-head">
+            <div>
+              <h3 class="speech-name">森川 さとみ</h3>
+              <span style="font-size: 0.85rem; color: var(--on-surface-variant);">サステナブル消費の探求者</span>
+            </div>
+            <span class="verdict-pick">選択：B 自由に買い替える</span>
+          </div>
+          <p class="speech-quote">
+            私も議論の最初は「壊れない人生」に強く惹かれていましたが、皆さんの意見を伺って、「自由に買い替えられる人生」を選びたいと思います。大切なのは、モノを固定することではなく、人間や社会の成長に合わせて「手放し方と受け継ぎ方」を誠実にデザインすることだと気づいたからです。必要なときに買い替える自由を持ちつつも、購入時は背景にある環境や作り手を想像し、手放すときは誰かへ譲って循環させる。その責任を引き受けることこそが、本当のサステナブルな暮らしだと信じています。
+          </p>
+          <div class="verdict-rule">マイルール：買い替えの自由と引き換えに、「手放し方と受け継ぎ方」を誠実にデザインする。</div>
+        </article>
+
+        <article class="verdict-card" data-speaker="kenta">
+          <div class="verdict-card-head">
+            <div>
+              <h3 class="speech-name">ケンタ</h3>
+              <span style="font-size: 0.85rem; color: var(--on-surface-variant);">堅実コスパ派・38歳</span>
+            </div>
+            <span class="verdict-pick">選択：B 自由に買い替える</span>
+          </div>
+          <p class="speech-quote">
+            私も結論は「自由に買い替えられる今の人生」ですね。家族の成長や技術の規格変更という不確実性に備えるうえで、選択肢をロックしない自由は何よりも大きな価値があります。ただし、今日の議論で学んだのは「定番として長く使う家具や基礎道具には最初から修理や耐久性を重視して投資し、変化の速いデジタル機器や子どもの成長品は割り切って更新する」というメリハリです。その見極めさえできれば、無意味な買い替えコストも防ぎつつ、人生の変化に柔軟に対応できるはずです。
+          </p>
+          <div class="verdict-rule">マイルール：耐久性を重視する基礎道具への投資と、変化の速い品目の更新にメリハリをつける。</div>
+        </article>
+
+        <article class="verdict-card" data-speaker="hayami">
+          <div class="verdict-card-head">
+            <div>
+              <h3 class="speech-name">速水 健一</h3>
+              <span style="font-size: 0.85rem; color: var(--on-surface-variant);">ガジェット愛好家</span>
+            </div>
+            <span class="verdict-pick">選択：B 自由に買い替える</span>
+          </div>
+          <p class="speech-quote">
+            もちろん私も「自由に買い替えられる人生」一択です。ソフトウェアとライフスタイルが高速で変化する現代において、アップデートできない環境は致命的なボトルネックになりますからね。ただ、岩田さんやアヤカさんの話を通じて、闇雲に最新を追いかける「アップデート疲れ」の無駄にも改めて気づかされました。今後は「自分のワークフローのROIを確実に上げるか」という基準で厳選して買い替え、それ以外の領域はメンテナンス性の高い定番に任せる。それが最もスマートな最適化だと確信しています。
+          </p>
+          <div class="verdict-rule">マイルール：「ROIを確実に上げるか」で厳選し、それ以外はメンテナンス性の高い定番に任せる。</div>
+        </article>
+
+        <article class="verdict-card" data-speaker="ayaka">
+          <div class="verdict-card-head">
+            <div>
+              <h3 class="speech-name">アヤカ</h3>
+              <span style="font-size: 0.85rem; color: var(--on-surface-variant);">トレンドウォッチャー・24歳</span>
+            </div>
+            <span class="verdict-pick">選択：B 自由に買い替える</span>
+          </div>
+          <p class="speech-quote">
+            私も絶対「自由に買い替えられる人生」！ やっぱり新しいお洋服で気分変えたり、お部屋の模様替えしたりするワクワクは手放せないもん！ でもね、今日みんなの話を聞いて「ただ勢いでポチってクローゼットに眠らせる」のは、お財布にも地球にも可愛くないなって素直に思えたんだ。だからこれからは、ちゃんと着回せるか一晩考えてから買うとか、飽きた服はフリマで次の子に可愛がってもらうとか、そういう「罪悪感ゼロのアップデート」を楽しみたいなって思ったよ！
+          </p>
+          <div class="verdict-rule">マイルール：買う前に一晩考え、飽きた服は次の人へ譲る「罪悪感ゼロのアップデート」。</div>
+        </article>
+
+        <article class="verdict-card" data-speaker="sasaki">
+          <div class="verdict-card-head">
+            <div>
+              <h3 class="speech-name">佐々木 翼</h3>
+              <span style="font-size: 0.85rem; color: var(--on-surface-variant);">大学生・19歳</span>
+            </div>
+            <span class="verdict-pick">選択：B 自由に買い替える</span>
+          </div>
+          <p class="speech-quote">
+            全員一致で「自由に買い替えられる人生」に着地しましたね！ いやあ、最初は「一生壊れないってコスパ最強じゃん！」って思ってたんですけど、変わるのはモノじゃなくて「僕たち自身の物語」の方なんだって気づいたら、答えは完全に一つでした。でも、ただ自由に買い替えるだけじゃなくて、岩田さんみたいに直しながらずっと付き合う「一生モノの相棒」と、アヤカさんや速水さんみたいに成長や気分に合わせて更新する「新しい装備」をちゃんと使い分けること。それができれば、僕たちの人生っていう物語はもっと面白く、豊かに進んでいく気がします！
+          </p>
+          <div class="verdict-rule">マイルール：直して付き合う「一生モノの相棒」と、成長に合わせて更新する「装備」を使い分ける。</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SUMMARY & 4 INSIGHTS -->
+    <section class="section-block section-block--coral" aria-labelledby="heading-summary">
+      <div class="section-head">
+        <span class="kicker">座談会の総括</span>
+        <h2 id="heading-summary">議論が辿り着いた「所有と更新」の4つの本質</h2>
+      </div>
+
+      <p style="margin: 0; max-width: 68ch;">
+        「壊れないから幸せ」でも「自由に買えるから豊か」でもない。6名の議論を通じて浮かび上がったのは、私たちがこれからモノと付き合うための4つの視点でした。
+      </p>
+
+      <div class="insights-grid">
+        <article class="insight-card insight-card--featured">
+          <span class="insight-num">INSIGHT 01</span>
+          <h3>「壊れないこと」と「使い続けられること」は別物</h3>
+          <p>
+            物理的に新品のままでも、進学・就職・子育て・老いといったライフステージや、OS・デジタル規格の変化によって「生活に合わなくなる」瞬間は必ず訪れます。買い替え禁止は、過去の自分の選択に未来の自分を閉じ込めるリスクを孕んでいます。
+          </p>
+        </article>
+
+        <article class="insight-card">
+          <span class="insight-num">INSIGHT 02</span>
+          <h3>「汚れない・傷つかない」は愛着の証（経年変化）も消す</h3>
+          <p>
+            革靴の履きジワやジーパンの色落ち、工具を握り込んだ手触り、自分で修理した跡のように、時間の経過と自分の使い方が刻まれることでモノへの愛着が深まる側面があります。完璧な新品のまま時間が止まることは、モノと一緒に歳を取る喜びも奪ってしまいます。
+          </p>
+        </article>
+
+        <article class="insight-card">
+          <span class="insight-num">INSIGHT 03</span>
+          <h3>買い替えの自由には「計画的陳腐化・浪費・廃棄」という影がある</h3>
+          <p>
+            自由に買える現実の世界では、修理しにくい製品設計やトレンドの圧力に流されやすく、お金とゴミを増やし続ける危険が常に隣り合わせです。経済的余裕の有無によって「安物買いの銭失い」に陥りやすい構造的課題も見逃せません。
+          </p>
+        </article>
+
+        <article class="insight-card">
+          <span class="insight-num">INSIGHT 04</span>
+          <h3>理想の所有は「壊れにくさ（修理可能性）」と「手放し・更新の自由」の両立</h3>
+          <p>
+            一生変えられない強制ではなく、「部品を交換して直しながら長く使えるモノ」を選びつつ、役目を終えたときにはリユースや寄付・買い替えによって次へ循環できる柔軟さこそが、個人にとっても社会にとっても最も持続可能な姿と言えます。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- NEXT STEP / INTERACTIVE ACTION -->
+    <section class="section-block section-block--black" aria-labelledby="heading-next">
+      <div class="section-head">
+        <span class="kicker kicker--yellow">読者へのネクストステップ</span>
+        <h2 id="heading-next">あなたの持ち物を「相棒」と「装備」に仕分けてみる</h2>
+      </div>
+
+      <div class="workshop-panel">
+        <p style="margin: 0; max-width: 68ch;">
+          今回の座談会から見えた具体的な第一歩は、自分の持ち物を<strong>「10年変えたくない相棒（修理・耐久性重視）」</strong>と<strong>「変化に合わせて更新したい装備（循環・アップデート重視）」</strong>の2つに仕分けることです。身近なアイテムをクリックして、自分なりのバランスを確かめてみましょう。
+        </p>
+
+        <div class="workshop-items" id="workshop-items"></div>
+
+        <form class="workshop-add-form" onsubmit="addWorkshopItem(event)">
+          <div class="input-group">
+            <label for="new-item-name">自分の持ち物を追加して仕分ける（例：通勤カバン、フライパン）</label>
+            <input type="text" id="new-item-name" class="text-input" placeholder="アイテム名を入力" maxlength="32">
+          </div>
+          <button type="submit" class="btn btn--yellow">リストに追加する</button>
+        </form>
+        <div id="workshop-form-msg" style="font-size: 0.88rem; font-weight: 700; color: var(--error);" aria-live="polite"></div>
+
+        <div class="workshop-result" aria-live="polite">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm); font-weight: 900;">
+            <span id="ratio-partner-label">10年相棒（修理・定番）：0件</span>
+            <span id="ratio-gear-label">更新装備（循環・変化）：0件</span>
+          </div>
+          <div class="ratio-bar" aria-hidden="true">
+            <div class="ratio-partner" id="ratio-partner-bar" style="width: 50%;"></div>
+            <div class="ratio-gear" id="ratio-gear-bar" style="width: 50%;"></div>
+          </div>
+          <p id="workshop-advice" style="margin: 0; font-size: 0.95rem; color: var(--on-surface-variant);"></p>
+        </div>
+      </div>
+
+      <!-- Remaining Open Questions & Post-Vote -->
+      <div class="next-questions">
+        <span class="kicker kicker--yellow">次なる探究の問い</span>
+        <h3>議論を終えて、あなた自身に問いかけたい2つの視点</h3>
+        <ul class="question-list">
+          <li>もし買い替えは禁止でも、「レンタルやシェア（所有しない利用）」なら最新モデルを使えるとしたら、あなたの選択はどう変わりますか？</li>
+          <li>私たちが本当に求めているのは「モノを所有し続けること」なのでしょうか。それとも「自分の変化に合わせて道具を選び直せる自由」なのでしょうか？</li>
+        </ul>
+
+        <div class="after-poll-box">
+          <div>
+            <strong>座談会を読み終えた今の選択：</strong>
+            <span id="post-vote-summary" style="font-size: 0.92rem; color: var(--on-surface-variant);">記事冒頭の直感から変化はありましたか？</span>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn" id="post-btn-a" onclick="selectPostVote('A')">やはりA：壊れない人生</button>
+            <button type="button" class="btn btn--blue" id="post-btn-b" onclick="selectPostVote('B')">やはり／新しくB：買い替えられる人生</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="editorial-footer">
+      <span>出典：2026年12月収録「所有と消費のトレードオフを巡る特別座談会」および関連ビジュアル構成メモより編集・構成</span>
+      <span>特別編集部 制作</span>
+    </footer>
+  </main>
+
+  <script>
+    var preVoteChoice = null;
+    var postVoteChoice = null;
+
+    function selectPreVote(choice) {
+      preVoteChoice = choice;
+      var btnA = document.getElementById('pre-btn-a');
+      var btnB = document.getElementById('pre-btn-b');
+      var status = document.getElementById('pre-vote-status');
+      if (btnA) btnA.classList.toggle('is-selected', choice === 'A');
+      if (btnB) btnB.classList.toggle('is-selected', choice === 'B');
+      if (status) {
+        status.classList.add('is-visible');
+        if (choice === 'A') {
+          status.textContent = `直感：選択肢A（壊れない人生）を選択しました。修理費も廃棄もゼロの魅力をどう守り抜けるか、各メンバーの議論をご覧ください。`;
+        } else {
+          status.textContent = `直感：選択肢B（自由に買い替えられる人生）を選択しました。その自由の裏にある浪費や陳腐化とどう向き合うか、議論を追ってみましょう。`;
+        }
+      }
+      updatePostSummary();
+    }
+
+    function selectPostVote(choice) {
+      postVoteChoice = choice;
+      var btnA = document.getElementById('post-btn-a');
+      var btnB = document.getElementById('post-btn-b');
+      if (btnA) btnA.classList.toggle('is-selected', choice === 'A');
+      if (btnB) btnB.classList.toggle('is-selected', choice === 'B');
+      updatePostSummary();
+    }
+
+    function updatePostSummary() {
+      var el = document.getElementById('post-vote-summary');
+      if (!el) return;
+      if (!postVoteChoice) {
+        if (preVoteChoice) {
+          el.textContent = `記事冒頭では「選択肢${preVoteChoice}」を選びました。読後の結論はどうなりましたか？`;
+        }
+        return;
+      }
+      var postLabel = postVoteChoice === 'A' ? `A：壊れない人生` : `B：自由に買い替えられる人生`;
+      if (preVoteChoice && preVoteChoice !== postVoteChoice) {
+        el.textContent = `直感の「選択肢${preVoteChoice}」から「${postLabel}」へ考えが変化しました。`;
+      } else if (preVoteChoice && preVoteChoice === postVoteChoice) {
+        el.textContent = `冒頭の直感と同じ「${postLabel}」を選択しました（座談会メンバーの最終結果は 0 : 6 で全員がB）。`;
+      } else {
+        el.textContent = `読後の結論として「${postLabel}」を選択しました。`;
+      }
+    }
+
+    function highlightSpeaker(speakerId) {
+      var buttons = document.querySelectorAll('.filter-btn');
+      for (var i = 0; i < buttons.length; i++) {
+        var btn = buttons[i];
+        btn.classList.toggle('is-active', btn.getAttribute('data-speaker') === speakerId);
+      }
+
+      var cards = document.querySelectorAll('.speech-card, .verdict-card');
+      for (var j = 0; j < cards.length; j++) {
+        var card = cards[j];
+        var cardSpeaker = card.getAttribute('data-speaker');
+        if (speakerId === 'all') {
+          card.classList.remove('is-dimmed');
+          card.classList.remove('is-highlighted');
+        } else if (cardSpeaker === speakerId) {
+          card.classList.remove('is-dimmed');
+          card.classList.add('is-highlighted');
+        } else {
+          card.classList.add('is-dimmed');
+          card.classList.remove('is-highlighted');
+        }
+      }
+    }
+
+    var lifeStages = [
+      {
+        durability: 100,
+        fit: 98,
+        durabilityNote: `傷ひとつなく、修理費は生涯0円のまま維持されます。`,
+        fitNote: `購入直後のため、19歳の暮らしと技術環境にぴったり適合しています。`,
+        lifeText: `単身ワンルーム向けのコンパクトな洗濯機・冷蔵庫と、10代後半の体格に合わせた服・家具が中心。`,
+        techText: `最新OSとアプリが快適に動作し、消費電力や周辺機器の規格も現行基準を満たしている状態。`
+      },
+      {
+        durability: 100,
+        fit: 64,
+        durabilityNote: `9年経過しても新品同様の外観。物理的な故障は一切ゼロ。`,
+        fitNote: `就職や同居による生活変化が起き始め、19歳当時の選択とのズレが拡大します。`,
+        lifeText: `2人暮らしには1人用冷蔵庫が小さすぎ、学生時代の部屋着や机がビジネス・共同生活に合わなくなる。`,
+        techText: `9年前のスマホやPCはOSサポートが終了し、仕事のクラウドツールや最新セキュリティに非対応。`
+      },
+      {
+        durability: 100,
+        fit: 35,
+        durabilityNote: `19年経過してもピカピカですが、生活に必要なサイズへ変更できません。`,
+        fitNote: `子どもの成長や家族増により、物理的に「使えない・足りない」ミスマッチが深刻化。`,
+        lifeText: `子どもの靴や服は半年でサイズアウト。大人数用の洗濯機やファミリーカー、学習机への買い替え不可が致命傷に。`,
+        techText: `19年前の家電は最新の省エネ性能と比べ電気代が割高になり、家事時短の恩恵も受けられない。`
+      },
+      {
+        durability: 100,
+        fit: 18,
+        durabilityNote: `51年経っても新品のまま。ただし70代の身体に合わせることは許されません。`,
+        fitNote: `体力の衰えと社会のデジタル移行により、新品の持ち物が「重荷・足かせ」へ反転。`,
+        lifeText: `若い頃に選んだ重い家具や段差のある住環境、硬い靴が身体に負担をかけ、バリアフリー対応もできない。`,
+        techText: `半世紀前の情報端末は社会のインフラ（行政・医療・決済）に接続できず、生活の支障となる。`
+      }
+    ];
+
+    function setLifeStage(index) {
+      var data = lifeStages[index];
+      if (!data) return;
+
+      var btns = document.querySelectorAll('.stage-btn');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.toggle('is-active', Number(btns[i].getAttribute('data-stage')) === index);
+      }
+
+      var durVal = document.getElementById('sim-durability-val');
+      var durBar = document.getElementById('sim-durability-bar');
+      var durNote = document.getElementById('sim-durability-note');
+      var fitVal = document.getElementById('sim-fit-val');
+      var fitBar = document.getElementById('sim-fit-bar');
+      var fitNote = document.getElementById('sim-fit-note');
+      var lifeText = document.getElementById('sim-life-text');
+      var techText = document.getElementById('sim-tech-text');
+
+      if (durVal) durVal.textContent = `${data.durability}%`;
+      if (durBar) durBar.style.width = `${data.durability}%`;
+      if (durNote) durNote.textContent = data.durabilityNote;
+      if (fitVal) fitVal.textContent = `${data.fit}%`;
+      if (fitBar) fitBar.style.width = `${data.fit}%`;
+      if (fitNote) fitNote.textContent = data.fitNote;
+      if (lifeText) lifeText.textContent = data.lifeText;
+      if (techText) techText.textContent = data.techText;
+    }
+
+    var workshopItems = [
+      { id: 1, name: `DIY工具・メンテナンス道具`, type: `partner` },
+      { id: 2, name: `木製ダイニングテーブル・基礎家具`, type: `partner` },
+      { id: 3, name: `手入れして履く革靴・仕事靴`, type: `partner` },
+      { id: 4, name: `スマートフォン・仕事用PC`, type: `gear` },
+      { id: 5, name: `季節の普段着・トレンド服`, type: `gear` },
+      { id: 6, name: `子どもの靴・成長期の学用品`, type: `gear` },
+      { id: 7, name: `省エネ・時短機能付きの白物家電`, type: `gear` },
+      { id: 8, name: `趣味のコレクション・推しグッズ`, type: `gear` }
+    ];
+
+    function renderWorkshop() {
+      var container = document.getElementById('workshop-items');
+      if (!container) return;
+
+      var html = ``;
+      var partnerCount = 0;
+      var gearCount = 0;
+
+      for (var i = 0; i < workshopItems.length; i++) {
+        var item = workshopItems[i];
+        if (item.type === `partner`) partnerCount++;
+        else gearCount++;
+
+        var pClass = item.type === `partner` ? `sort-btn is-partner` : `sort-btn`;
+        var gClass = item.type === `gear` ? `sort-btn is-gear` : `sort-btn`;
+
+        html += `
+          <div class="sort-item">
+            <span class="sort-item-title">${escapeHtml(item.name)}</span>
+            <div class="sort-item-btns">
+              <button type="button" class="${pClass}" onclick="setItemType(${item.id}, 'partner')">10年相棒</button>
+              <button type="button" class="${gClass}" onclick="setItemType(${item.id}, 'gear')">更新装備</button>
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+
+      var total = partnerCount + gearCount;
+      var pPct = total > 0 ? Math.round((partnerCount / total) * 100) : 50;
+      var gPct = 100 - pPct;
+
+      var pLabel = document.getElementById('ratio-partner-label');
+      var gLabel = document.getElementById('ratio-gear-label');
+      var pBar = document.getElementById('ratio-partner-bar');
+      var gBar = document.getElementById('ratio-gear-bar');
+      var advice = document.getElementById('workshop-advice');
+
+      if (pLabel) pLabel.textContent = `10年相棒（修理・定番）：${partnerCount}件（${pPct}%）`;
+      if (gLabel) gLabel.textContent = `更新装備（循環・変化）：${gearCount}件（${gPct}%）`;
+      if (pBar) pBar.style.width = `${pPct}%`;
+      if (gBar) gBar.style.width = `${gPct}%`;
+
+      if (advice) {
+        if (partnerCount === 0) {
+          advice.textContent = `すべてを「更新装備」に分類しました。変化には強い一方、買い替え疲れや出費が増えやすいため、長く使える定番を少し持つと暮らしが安定します。`;
+        } else if (gearCount === 0) {
+          advice.textContent = `すべてを「10年相棒」に分類しました。愛着は深まりますが、規格の変化やサイズアウトが起きるモノは無理せず更新枠へ逃がすのがおすすめです。`;
+        } else {
+          advice.textContent = `「10年相棒（${partnerCount}件）」を買うときは分解・修理のしやすさや耐久性を最優先し、「更新装備（${gearCount}件）」は不要になったらリユースや譲渡で循環させることで、愛着と変化の両方を心地よく保てます。`;
+        }
+      }
+    }
+
+    function setItemType(id, newType) {
+      for (var i = 0; i < workshopItems.length; i++) {
+        if (workshopItems[i].id === id) {
+          workshopItems[i].type = newType;
+          break;
+        }
+      }
+      renderWorkshop();
+    }
+
+    function addWorkshopItem(event) {
+      if (event) event.preventDefault();
+      var input = document.getElementById('new-item-name');
+      var msg = document.getElementById('workshop-form-msg');
+      if (!input) return;
+
+      var val = input.value.trim();
+      if (!val) {
+        if (msg) msg.textContent = `アイテム名を入力してから「リストに追加する」を押してください。`;
+        return;
+      }
+      if (msg) msg.textContent = ``;
+
+      var nextId = workshopItems.length > 0 ? workshopItems[workshopItems.length - 1].id + 1 : 1;
+      workshopItems.push({ id: nextId, name: val, type: `partner` });
+      input.value = ``;
+      renderWorkshop();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    renderWorkshop();
+  </script>
+</body>
+</html>
