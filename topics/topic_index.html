@@ -400,9 +400,146 @@
       text-decoration: underline;
     }
 
+    /* Archive Search */
+    .archive-search {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .search-field {
+      position: relative;
+      flex: 1;
+      min-width: min(260px, 100%);
+      max-width: 560px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.95rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 17px;
+      height: 17px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.72rem 2.6rem 0.72rem 2.65rem;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.94rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+      opacity: 0.85;
+    }
+
+    .search-input:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(59, 130, 158, 0.16);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 0.55rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .search-clear:hover {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .search-clear.is-visible {
+      display: inline-flex;
+    }
+
+    .search-status {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .search-empty {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 2.2rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+
+    .search-empty[hidden] {
+      display: none;
+    }
+
+    .search-empty__title {
+      margin: 0 0 0.5rem;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .search-empty__text {
+      margin: 0 0 1.2rem;
+      font-size: 0.9rem;
+    }
+
+    .search-empty__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 1.2rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--teal);
+      background: var(--surface);
+      color: var(--teal-dark);
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .search-empty__btn:hover {
+      background: var(--teal);
+      color: #fff;
+    }
+
+    .topic-card[hidden] {
+      display: none;
+    }
+
     @media (max-width: 640px) {
       .hero-content { padding: 1.35rem 1.25rem 1.5rem; }
       .site-header__inner { justify-content: space-between; }
+      .search-field { max-width: 100%; }
     }
   </style>
 </head>
@@ -437,7 +574,19 @@
       <div class="container">
         <div class="section-head">
           <h2 class="section-title" id="all-heading">アーカイブ一覧</h2>
-          <p class="section-sub">全20件</p>
+          <p class="section-sub" id="archive-count">全20件</p>
+        </div>
+
+        <div class="archive-search" role="search" aria-label="アーカイブ検索">
+          <div class="search-field">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="archive-search-input" class="search-input" type="search" placeholder="キーワードで検索（例：スマホ、お金、働き方）" aria-label="キーワードでアーカイブを検索" autocomplete="off">
+            <button id="archive-search-clear" class="search-clear" type="button" aria-label="検索をクリア">×</button>
+          </div>
+          <p id="archive-search-status" class="search-status" aria-live="polite"></p>
         </div>
 
         <div class="topic-grid">
@@ -762,6 +911,12 @@
           </div>
         </article>
         </div>
+
+        <div id="archive-search-empty" class="search-empty" hidden>
+          <p class="search-empty__title">該当する記事が見つかりませんでした</p>
+          <p class="search-empty__text">別のキーワードや短い言葉でお試しください。</p>
+          <button id="archive-search-reset" class="search-empty__btn" type="button">検索をクリア</button>
+        </div>
       </div>
     </section>
   </main>
@@ -778,5 +933,88 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var input = document.getElementById("archive-search-input");
+      var clearBtn = document.getElementById("archive-search-clear");
+      var resetBtn = document.getElementById("archive-search-reset");
+      var status = document.getElementById("archive-search-status");
+      var empty = document.getElementById("archive-search-empty");
+      var grid = document.querySelector(".topic-grid");
+      if (!input || !grid) return;
+
+      var cards = Array.prototype.slice.call(grid.querySelectorAll(".topic-card"));
+      var total = cards.length;
+
+      function normalize(str) {
+        return (str || "").normalize("NFKC").toLowerCase();
+      }
+
+      var index = cards.map(function (card) {
+        var title = card.querySelector(".topic-card__title");
+        var summary = card.querySelector(".topic-card__summary");
+        var date = card.querySelector(".topic-card__date");
+        return {
+          el: card,
+          text: normalize([
+            title ? title.textContent : "",
+            summary ? summary.textContent : "",
+            date ? date.textContent : ""
+          ].join(" "))
+        };
+      });
+
+      function applyFilter(updateUrl) {
+        var raw = input.value.trim();
+        var terms = raw ? normalize(raw).split(/\s+/).filter(Boolean) : [];
+        var shown = 0;
+
+        index.forEach(function (item) {
+          var matched = terms.every(function (t) { return item.text.indexOf(t) !== -1; });
+          item.el.hidden = !matched;
+          if (matched) shown += 1;
+        });
+
+        if (clearBtn) clearBtn.classList.toggle("is-visible", raw.length > 0);
+        if (empty) empty.hidden = !(total > 0 && shown === 0);
+        if (status) {
+          status.textContent = raw ? (shown + " / " + total + "件 表示中") : "";
+        }
+
+        if (updateUrl && window.history && window.history.replaceState) {
+          var url = new URL(window.location.href);
+          if (raw) {
+            url.searchParams.set("q", raw);
+          } else {
+            url.searchParams.delete("q");
+          }
+          window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+        }
+      }
+
+      function clearSearch() {
+        input.value = "";
+        applyFilter(true);
+        input.focus();
+      }
+
+      input.addEventListener("input", function () { applyFilter(true); });
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && input.value) {
+          e.preventDefault();
+          clearSearch();
+        }
+      });
+      if (clearBtn) clearBtn.addEventListener("click", clearSearch);
+      if (resetBtn) resetBtn.addEventListener("click", clearSearch);
+
+      var initialQ = new URLSearchParams(window.location.search).get("q");
+      if (initialQ) {
+        input.value = initialQ;
+        applyFilter(false);
+      }
+    })();
+  </script>
 </body>
 </html>
