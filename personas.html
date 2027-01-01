@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>出演者一覧｜知恵と二択のAIラジオ</title>
-  <meta name="description" content="「知恵と二択のAIラジオ」の議論に参加する多彩な出演者たちを紹介します。">
+  <meta name="description" content="「知恵と二択のAIラジオ」の議論に参加する多彩な出演者たち（全101名）を紹介します。">
   <link rel="icon" href="./images/icon.jpg" type="image/jpeg">
   <style>
     :root {
@@ -397,7 +397,7 @@
   <main class="container">
     <div class="page-header">
       <span class="page-tag">CAST</span>
-      <h1 class="page-title">出演者一覧</h1>
+      <h1 class="page-title">出演者一覧（全101名）</h1>
       <p class="page-lead">カードをクリックすると、それぞれの立場や考え方の詳細が表示されます。</p>
     </div>
 
@@ -444,17 +444,23 @@
       "生徒": { bg: "#fef3dc", fg: "#c7852e" },
       "ナレーター": { bg: "#efe9f5", fg: "#6e5694" },
       "論者": { bg: "#fae9e2", fg: "#c75d38" },
-      "一般・生活者": { bg: "#f4eadb", fg: "#8f6f52" }
+      "一般・生活者": { bg: "#f4eadb", fg: "#8f6f52" },
+      "地域コミュニティ": { bg: "#eaf4ec", fg: "#4a8a5d" }
     };
 
-    // 最適化済みペルソナ画像54枚（ASCIIファイル名）＋写真なし3名（SVGフォールバック）
+    function getBaseGroup(group) {
+      if (group.startsWith("専門家")) return "専門家";
+      return group;
+    }
+
+    // 共通マスター全101名（既存54名＋新規47名）
     // photo が空文字 "" または画像が見つからない場合は、自動で上半身アイコンSVGを表示
     const PERSONAS = [
   {
     "name": "坂上 治",
     "title": "ネットニュースのコメンテーター",
     "group": "論者",
-    "photo": "./images/personas/persona_01.jpg",
+    "photo": "./images/personas/persona_001.jpg",
     "statement": "ネットニュースのコメンテーターとしての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "論者"
   },
@@ -462,7 +468,7 @@
     "name": "梶原 拓也",
     "title": "アマチュア批評家",
     "group": "論者",
-    "photo": "./images/personas/persona_02.jpg",
+    "photo": "./images/personas/persona_002.jpg",
     "statement": "アマチュア批評家としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "論者"
   },
@@ -470,7 +476,7 @@
     "name": "村上 あかり",
     "title": "高校の社会科教師",
     "group": "教師",
-    "photo": "./images/personas/persona_03.jpg",
+    "photo": "./images/personas/persona_003.jpg",
     "statement": "高校の社会科教師としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "教師"
   },
@@ -478,7 +484,7 @@
     "name": "早川 栞",
     "title": "出版社の編集者",
     "group": "論者",
-    "photo": "./images/personas/persona_04.jpg",
+    "photo": "./images/personas/persona_004.jpg",
     "statement": "出版社の編集者としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "論者"
   },
@@ -486,7 +492,7 @@
     "name": "蓮見 壮一郎",
     "title": "大学の政治学教授",
     "group": "専門家",
-    "photo": "./images/personas/persona_05.jpg",
+    "photo": "./images/personas/persona_005.jpg",
     "statement": "大学の政治学教授としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "専門家"
   },
@@ -494,7 +500,7 @@
     "name": "坂下 雄二",
     "title": "『安くて良いモノ』至上主義者",
     "group": "一般・生活者",
-    "photo": "./images/personas/persona_06.jpg",
+    "photo": "./images/personas/persona_006.jpg",
     "statement": "『安くて良いモノ』至上主義者としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "一般・生活者"
   },
@@ -502,7 +508,7 @@
     "name": "一条 薫",
     "title": "『一点豪華主義』の審美家",
     "group": "一般・生活者",
-    "photo": "./images/personas/persona_07.jpg",
+    "photo": "./images/personas/persona_007.jpg",
     "statement": "『一点豪華主義』の審美家としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "一般・生活者"
   },
@@ -510,7 +516,7 @@
     "name": "星野 きらり",
     "title": "『とにかく映え』重視のSNS世代",
     "group": "一般・生活者",
-    "photo": "./images/personas/persona_08.jpg",
+    "photo": "./images/personas/persona_008.jpg",
     "statement": "『とにかく映え』重視のSNS世代としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "一般・生活者"
   },
@@ -518,7 +524,7 @@
     "name": "田中 健太",
     "title": "WBSを欠かさず見る中堅商社マン",
     "group": "一般・生活者",
-    "photo": "./images/personas/persona_09.jpg",
+    "photo": "./images/personas/persona_009.jpg",
     "statement": "WBSを欠かさず見る中堅商社マンとしての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "一般・生活者"
   },
@@ -526,7 +532,7 @@
     "name": "鋭川 淳",
     "title": "テクノロジー・ジャーナリスト",
     "group": "専門家",
-    "photo": "./images/personas/persona_10.jpg",
+    "photo": "./images/personas/persona_010.jpg",
     "statement": "テクノロジー・ジャーナリストとしての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "専門家"
   },
@@ -534,7 +540,7 @@
     "name": "青山 翔",
     "title": "UIUXデザイナー",
     "group": "専門家",
-    "photo": "./images/personas/persona_11.jpg",
+    "photo": "./images/personas/persona_011.jpg",
     "statement": "UIUXデザイナーとしての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "専門家"
   },
@@ -542,7 +548,7 @@
     "name": "岩田 剛典",
     "title": "DIY・修理の達人",
     "group": "一般・生活者",
-    "photo": "./images/personas/persona_12.jpg",
+    "photo": "./images/personas/persona_012.jpg",
     "statement": "DIY・修理の達人としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "一般・生活者"
   },
@@ -550,7 +556,7 @@
     "name": "森川 さとみ",
     "title": "サステナブル消費の探求者",
     "group": "一般・生活者",
-    "photo": "./images/personas/persona_13.jpg",
+    "photo": "./images/personas/persona_013.jpg",
     "statement": "サステナブル消費の探求者としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "一般・生活者"
   },
@@ -558,7 +564,7 @@
     "name": "高田 誠",
     "title": "ミニマリストの実践者",
     "group": "一般・生活者",
-    "photo": "./images/personas/persona_14.jpg",
+    "photo": "./images/personas/persona_014.jpg",
     "statement": "ミニマリストの実践者としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "一般・生活者"
   },
@@ -566,7 +572,7 @@
     "name": "ソフィア・ラング",
     "title": "AI倫理学者",
     "group": "専門家",
-    "photo": "./images/personas/persona_15.jpg",
+    "photo": "./images/personas/persona_015.jpg",
     "statement": "AI倫理学者としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "専門家"
   },
@@ -574,7 +580,7 @@
     "name": "アヤカ",
     "title": "トレンドウォッチャー",
     "group": "論者",
-    "photo": "./images/personas/persona_16.jpg",
+    "photo": "./images/personas/persona_016.jpg",
     "statement": "トレンドウォッチャーとしての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "論者"
   },
@@ -582,7 +588,7 @@
     "name": "ジャック・リー",
     "title": "サイバーセキュリティ専門家",
     "group": "専門家",
-    "photo": "./images/personas/persona_17.jpg",
+    "photo": "./images/personas/persona_017.jpg",
     "statement": "サイバーセキュリティ専門家としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "専門家"
   },
@@ -590,7 +596,7 @@
     "name": "サトミ",
     "title": "こだわり熟練ユーザー",
     "group": "一般・生活者",
-    "photo": "./images/personas/persona_18.jpg",
+    "photo": "./images/personas/persona_018.jpg",
     "statement": "こだわり熟練ユーザーとしての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "一般・生活者"
   },
@@ -598,7 +604,7 @@
     "name": "橘 麗奈",
     "title": "データ重視の健康マニア",
     "group": "一般・生活者",
-    "photo": "./images/personas/persona_19.jpg",
+    "photo": "./images/personas/persona_019.jpg",
     "statement": "データ重視の健康マニアとしての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "一般・生活者"
   },
@@ -606,7 +612,7 @@
     "name": "島田 文治",
     "title": "ローカル志向のアナログ派",
     "group": "一般・生活者",
-    "photo": "./images/personas/persona_20.jpg",
+    "photo": "./images/personas/persona_020.jpg",
     "statement": "ローカル志向のアナログ派としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "一般・生活者"
   },
@@ -614,7 +620,7 @@
     "name": "エミリー・ワトソン",
     "title": "遺伝子工学者",
     "group": "専門家",
-    "photo": "./images/personas/persona_21.jpg",
+    "photo": "./images/personas/persona_021.jpg",
     "statement": "遺伝子工学者としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "専門家"
   },
@@ -622,7 +628,7 @@
     "name": "山田 剛",
     "title": "現場を知る職人技術者",
     "group": "専門家",
-    "photo": "./images/personas/persona_22.jpg",
+    "photo": "./images/personas/persona_022.jpg",
     "statement": "現場を知る職人技術者としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "専門家"
   },
@@ -630,7 +636,7 @@
     "name": "冬月 綾乃",
     "title": "疑り深いレビュー評論家",
     "group": "論者",
-    "photo": "./images/personas/persona_23.jpg",
+    "photo": "./images/personas/persona_023.jpg",
     "statement": "疑り深いレビュー評論家としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "論者"
   },
@@ -638,7 +644,7 @@
     "name": "ケンジ・ホーキング",
     "title": "宇宙物理学者",
     "group": "専門家",
-    "photo": "./images/personas/persona_24.jpg",
+    "photo": "./images/personas/persona_024.jpg",
     "statement": "宇宙物理学者としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "専門家"
   },
@@ -646,7 +652,7 @@
     "name": "ジョン・スミス",
     "title": "経済学者",
     "group": "専門家",
-    "photo": "./images/personas/persona_25.jpg",
+    "photo": "./images/personas/persona_025.jpg",
     "statement": "経済学者としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "専門家"
   },
@@ -654,7 +660,7 @@
     "name": "速水 健一",
     "title": "ライフハック系ガジェット好き",
     "group": "一般・生活者",
-    "photo": "./images/personas/persona_26.jpg",
+    "photo": "./images/personas/persona_026.jpg",
     "statement": "ライフハック系ガジェット好きとしての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "一般・生活者"
   },
@@ -662,7 +668,7 @@
     "name": "ルナ・チャン",
     "title": "現代美術家",
     "group": "専門家",
-    "photo": "./images/personas/persona_27.jpg",
+    "photo": "./images/personas/persona_027.jpg",
     "statement": "現代美術家としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "専門家"
   },
@@ -670,7 +676,7 @@
     "name": "ケンタ",
     "title": "堅実コスパ派",
     "group": "一般・生活者",
-    "photo": "./images/personas/persona_28.jpg",
+    "photo": "./images/personas/persona_028.jpg",
     "statement": "堅実コスパ派としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "一般・生活者"
   },
@@ -678,7 +684,7 @@
     "name": "伊藤 由美",
     "title": "骨太な経済ドキュメンタリーを参考に投資する主婦投資家",
     "group": "一般・生活者",
-    "photo": "./images/personas/persona_29.jpg",
+    "photo": "./images/personas/persona_029.jpg",
     "statement": "骨太な経済ドキュメンタリーを参考に投資する主婦投資家としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "一般・生活者"
   },
@@ -686,7 +692,7 @@
     "name": "高橋 ゆうと",
     "title": "好奇心旺盛な学生",
     "group": "生徒",
-    "photo": "./images/personas/persona_30.jpg",
+    "photo": "./images/personas/persona_030.jpg",
     "statement": "好奇心旺盛な学生としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "生徒"
   },
@@ -694,7 +700,7 @@
     "name": "鈴木 恵美",
     "title": "行き当たりばったりの旅番組が好きな主婦",
     "group": "一般・生活者",
-    "photo": "./images/personas/persona_31.jpg",
+    "photo": "./images/personas/persona_031.jpg",
     "statement": "行き当たりばったりの旅番組が好きな主婦としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "一般・生活者"
   },
@@ -702,7 +708,7 @@
     "name": "井上 悟",
     "title": "個人経営の渋い飯屋を巡るのが好きな営業マン",
     "group": "一般・生活者",
-    "photo": "./images/personas/persona_32.jpg",
+    "photo": "./images/personas/persona_032.jpg",
     "statement": "個人経営の渋い飯屋を巡るのが好きな営業マンとしての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "一般・生活者"
   },
@@ -710,7 +716,7 @@
     "name": "西田 涼子",
     "title": "広告代理店勤務で、テレ東の「ニッチ戦略」を分析するメディアアナリスト",
     "group": "専門家",
-    "photo": "./images/personas/persona_33.jpg",
+    "photo": "./images/personas/persona_033.jpg",
     "statement": "広告代理店勤務で、テレ東の「ニッチ戦略」を分析するメディアアナリストとしての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "専門家"
   },
@@ -718,7 +724,7 @@
     "name": "ユミ・タナカ",
     "title": "社会心理学者",
     "group": "専門家",
-    "photo": "./images/personas/persona_34.jpg",
+    "photo": "./images/personas/persona_034.jpg",
     "statement": "社会心理学者としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "専門家"
   },
@@ -726,7 +732,7 @@
     "name": "鈴木 一郎",
     "title": "思慮深い地域の長老",
     "group": "一般・生活者",
-    "photo": "./images/personas/persona_35.jpg",
+    "photo": "./images/personas/persona_035.jpg",
     "statement": "思慮深い地域の長老としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "一般・生活者"
   },
@@ -734,7 +740,7 @@
     "name": "加藤 浩次",
     "title": "職人や達人が競う番組を見て育った技術者",
     "group": "専門家",
-    "photo": "./images/personas/persona_36.jpg",
+    "photo": "./images/personas/persona_036.jpg",
     "statement": "職人や達人が競う番組を見て育った技術者としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "専門家"
   },
@@ -742,7 +748,7 @@
     "name": "佐藤 恵美",
     "title": "実践的な生活者（親）",
     "group": "一般・生活者",
-    "photo": "./images/personas/persona_37.jpg",
+    "photo": "./images/personas/persona_037.jpg",
     "statement": "実践的な生活者（親）としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "一般・生活者"
   },
@@ -750,7 +756,7 @@
     "name": "田中 真理子",
     "title": "情熱的な市民活動家",
     "group": "論者",
-    "photo": "./images/personas/persona_38.jpg",
+    "photo": "./images/personas/persona_038.jpg",
     "statement": "情熱的な市民活動家としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "論者"
   },
@@ -758,7 +764,7 @@
     "name": "佐々木 翼",
     "title": "深夜アニメ枠を録画してでも追いかける大学生",
     "group": "生徒",
-    "photo": "./images/personas/persona_39.jpg",
+    "photo": "./images/personas/persona_039.jpg",
     "statement": "深夜アニメ枠を録画してでも追いかける大学生としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "生徒"
   },
@@ -766,7 +772,7 @@
     "name": "月島 詩織",
     "title": "感情の調律師",
     "group": "論者",
-    "photo": "./images/personas/persona_40.jpg",
+    "photo": "./images/personas/persona_040.jpg",
     "statement": "感情の調律師としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "論者"
   },
@@ -774,7 +780,7 @@
     "name": "ユウキ",
     "title": "悩み多きビギナー",
     "group": "生徒",
-    "photo": "./images/personas/persona_41.jpg",
+    "photo": "./images/personas/persona_041.jpg",
     "statement": "悩み多きビギナーとしての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "生徒"
   },
@@ -782,7 +788,7 @@
     "name": "相田 ゆうき",
     "title": "共感者",
     "group": "一般・生活者",
-    "photo": "./images/personas/persona_42.jpg",
+    "photo": "./images/personas/persona_042.jpg",
     "statement": "共感者としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "一般・生活者"
   },
@@ -790,7 +796,7 @@
     "name": "マリア・ロドリゲス",
     "title": "文化人類学者",
     "group": "専門家",
-    "photo": "./images/personas/persona_43.jpg",
+    "photo": "./images/personas/persona_043.jpg",
     "statement": "文化人類学者としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "専門家"
   },
@@ -798,7 +804,7 @@
     "name": "木村 美咲",
     "title": "地方の魅力を再発見したい、地方創生に関心がある市役所職員",
     "group": "一般・生活者",
-    "photo": "./images/personas/persona_44.jpg",
+    "photo": "./images/personas/persona_044.jpg",
     "statement": "地方の魅力を再発見したい、地方創生に関心がある市役所職員としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "一般・生活者"
   },
@@ -806,7 +812,7 @@
     "name": "オリバー・リード",
     "title": "文芸評論家",
     "group": "論者",
-    "photo": "./images/personas/persona_45.jpg",
+    "photo": "./images/personas/persona_045.jpg",
     "statement": "文芸評論家としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "論者"
   },
@@ -814,7 +820,7 @@
     "name": "ノア・アダムス",
     "title": "未来学者",
     "group": "専門家",
-    "photo": "./images/personas/persona_46.jpg",
+    "photo": "./images/personas/persona_046.jpg",
     "statement": "未来学者としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "専門家"
   },
@@ -822,7 +828,7 @@
     "name": "高橋 治",
     "title": "他局のワイドショーを嫌い、テレ東の独自路線を評価する退職者",
     "group": "一般・生活者",
-    "photo": "./images/personas/persona_47.jpg",
+    "photo": "./images/personas/persona_047.jpg",
     "statement": "他局のワイドショーを嫌い、テレ東の独自路線を評価する退職者としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "一般・生活者"
   },
@@ -830,7 +836,7 @@
     "name": "アキラ・ソクラテス",
     "title": "哲学対話ファシリテーター",
     "group": "ナレーター",
-    "photo": "./images/personas/persona_48.jpg",
+    "photo": "./images/personas/persona_048.jpg",
     "statement": "哲学対話ファシリテーターとしての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "ナレーター"
   },
@@ -838,7 +844,7 @@
     "name": "ハインリヒ・シュミット",
     "title": "歴史学者",
     "group": "専門家",
-    "photo": "./images/personas/persona_49.jpg",
+    "photo": "./images/personas/persona_049.jpg",
     "statement": "歴史学者としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "専門家"
   },
@@ -846,7 +852,7 @@
     "name": "山田 直樹",
     "title": "予算が少なくても面白い「低予算ドラマ・バラエティ」のファン",
     "group": "一般・生活者",
-    "photo": "./images/personas/persona_50.jpg",
+    "photo": "./images/personas/persona_050.jpg",
     "statement": "予算が少なくても面白い「低予算ドラマ・バラエティ」のファンとしての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "一般・生活者"
   },
@@ -854,7 +860,7 @@
     "name": "石橋 渡",
     "title": "慎重な検証者",
     "group": "論者",
-    "photo": "./images/personas/persona_51.jpg",
+    "photo": "./images/personas/persona_051.jpg",
     "statement": "慎重な検証者としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "論者"
   },
@@ -862,7 +868,7 @@
     "name": "霧島 玲",
     "title": "分析家",
     "group": "専門家",
-    "photo": "./images/personas/persona_52.jpg",
+    "photo": "./images/personas/persona_052.jpg",
     "statement": "分析家としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "専門家"
   },
@@ -870,7 +876,7 @@
     "name": "広瀬 智也",
     "title": "連想の魔術師",
     "group": "論者",
-    "photo": "./images/personas/persona_53.jpg",
+    "photo": "./images/personas/persona_053.jpg",
     "statement": "連想の魔術師としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "論者"
   },
@@ -878,38 +884,391 @@
     "name": "安藤 啓一",
     "title": "司会者",
     "group": "ナレーター",
-    "photo": "./images/personas/persona_54.jpg",
+    "photo": "./images/personas/persona_054.jpg",
     "statement": "司会者としての視点から、議論の論点を多角的に掘り下げます。",
     "roles": "ナレーター"
   },
   {
-    "name": "伊藤 ゆうき",
-    "title": "高校生",
-    "group": "生徒",
-    "photo": "",
-    "statement": "素朴な疑問を率直に投げかける、好奇心旺盛な生徒。",
-    "roles": "深掘り質問役"
+    "name": "沢渡 公生",
+    "title": "プログラマー",
+    "group": "専門家",
+    "photo": "./images/personas/persona_055.jpg",
+    "statement": "プログラマーとしての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家"
   },
   {
-    "name": "渡辺 誠",
-    "title": "ドキュメンタリーナレーター",
-    "group": "ナレーター",
-    "photo": "",
-    "statement": "落ち着いたトーンで、事象を客観的かつ情景豊かに描写する。",
-    "roles": "司会者, 先生"
+    "name": "響 奏",
+    "title": "作曲家",
+    "group": "専門家",
+    "photo": "./images/personas/persona_056.jpg",
+    "statement": "作曲家としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家"
   },
   {
-    "name": "中村 哲也",
-    "title": "社会評論家",
-    "group": "論者",
-    "photo": "",
-    "statement": "ある特定の立場から、鋭い視点で意見を述べる。",
-    "roles": "ゲスト, あえての反対意見役"
+    "name": "ニャービス教授",
+    "title": "知的な猫の賢者",
+    "group": "専門家",
+    "photo": "./images/personas/persona_057.jpg",
+    "statement": "知的な猫の賢者としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家"
+  },
+  {
+    "name": "大前 智也",
+    "title": "金融アナリスト",
+    "group": "専門家（経済・金融）",
+    "photo": "./images/personas/persona_058.jpg",
+    "statement": "金融アナリストとしての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（経済・金融）"
+  },
+  {
+    "name": "白石 恵",
+    "title": "内科医",
+    "group": "専門家（医療）",
+    "photo": "./images/personas/persona_059.jpg",
+    "statement": "内科医としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（医療）"
+  },
+  {
+    "name": "黒崎 隼人",
+    "title": "外科医",
+    "group": "専門家（医療）",
+    "photo": "./images/personas/persona_060.jpg",
+    "statement": "外科医としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（医療）"
+  },
+  {
+    "name": "霧島 聡",
+    "title": "精神科医",
+    "group": "専門家（医療）",
+    "photo": "./images/personas/persona_061.jpg",
+    "statement": "精神科医としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（医療）"
+  },
+  {
+    "name": "熱田 雄介",
+    "title": "スポーツ実況アナウンサー",
+    "group": "専門家（スポーツ）",
+    "photo": "./images/personas/persona_062.jpg",
+    "statement": "スポーツ実況アナウンサーとしての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（スポーツ）"
+  },
+  {
+    "name": "橘 誠司",
+    "title": "フィジカルトレーナー",
+    "group": "専門家（スポーツ）",
+    "photo": "./images/personas/persona_063.jpg",
+    "statement": "フィジカルトレーナーとしての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（スポーツ）"
+  },
+  {
+    "name": "有森 翔",
+    "title": "スポーツ解説者",
+    "group": "専門家（スポーツ）",
+    "photo": "./images/personas/persona_064.jpg",
+    "statement": "スポーツ解説者としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（スポーツ）"
+  },
+  {
+    "name": "鬼塚 剛",
+    "title": "格闘技解説者",
+    "group": "専門家（スポーツ）",
+    "photo": "./images/personas/persona_065.jpg",
+    "statement": "格闘技解説者としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（スポーツ）"
+  },
+  {
+    "name": "長谷部 統",
+    "title": "元日本代表キャプテン",
+    "group": "専門家（スポーツ）",
+    "photo": "./images/personas/persona_066.jpg",
+    "statement": "元日本代表キャプテンとしての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（スポーツ）"
+  },
+  {
+    "name": "東郷 正宗",
+    "title": "軍事戦略家",
+    "group": "専門家（戦略・諜報）",
+    "photo": "./images/personas/persona_067.jpg",
+    "statement": "軍事戦略家としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（戦略・諜報）"
+  },
+  {
+    "name": "坂井 権三",
+    "title": "元特殊部隊指揮官",
+    "group": "専門家（戦略・諜報）",
+    "photo": "./images/personas/persona_068.jpg",
+    "statement": "元特殊部隊指揮官としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（戦略・諜報）"
+  },
+  {
+    "name": "神谷 玲",
+    "title": "サイバー戦・電子戦アナリスト",
+    "group": "専門家（戦略・諜報）",
+    "photo": "./images/personas/persona_069.jpg",
+    "statement": "サイバー戦・電子戦アナリストとしての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（戦略・諜報）"
+  },
+  {
+    "name": "伊能 航",
+    "title": "地政学者・歴史学者",
+    "group": "専門家（戦略・諜報）",
+    "photo": "./images/personas/persona_070.jpg",
+    "statement": "地政学者・歴史学者としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（戦略・諜報）"
+  },
+  {
+    "name": "神宮寺 慧",
+    "title": "戦術家",
+    "group": "専門家（戦略・諜報）",
+    "photo": "./images/personas/persona_071.jpg",
+    "statement": "戦術家としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（戦略・諜報）"
+  },
+  {
+    "name": "ゼロ",
+    "title": "秘密組織の現場工作員",
+    "group": "専門家（戦略・諜報）",
+    "photo": "./images/personas/persona_072.jpg",
+    "statement": "秘密組織の現場工作員としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（戦略・諜報）"
+  },
+  {
+    "name": "オラクル",
+    "title": "秘密組織の情報分析官",
+    "group": "専門家（戦略・諜報）",
+    "photo": "./images/personas/persona_073.jpg",
+    "statement": "秘密組織の情報分析官としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（戦略・諜報）"
+  },
+  {
+    "name": "篠原 恵理",
+    "title": "意識の探究者",
+    "group": "専門家（脳科学）",
+    "photo": "./images/personas/persona_074.jpg",
+    "statement": "意識の探究者としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（脳科学）"
+  },
+  {
+    "name": "大橋 賢吾",
+    "title": "都市の基盤を築く設計者",
+    "group": "専門家（建築）",
+    "photo": "./images/personas/persona_075.jpg",
+    "statement": "都市の基盤を築く設計者としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（建築）"
+  },
+  {
+    "name": "桜井 晶",
+    "title": "分子の芸術家",
+    "group": "専門家（化学）",
+    "photo": "./images/personas/persona_076.jpg",
+    "statement": "分子の芸術家としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（化学）"
+  },
+  {
+    "name": "香坂 錬",
+    "title": "資源循環の化学者",
+    "group": "専門家（化学）",
+    "photo": "./images/personas/persona_077.jpg",
+    "statement": "資源循環の化学者としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（化学）"
+  },
+  {
+    "name": "深見 零",
+    "title": "根源的物理法則の解読者",
+    "group": "専門家（物理学）",
+    "photo": "./images/personas/persona_078.jpg",
+    "statement": "根源的物理法則の解読者としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（物理学）"
+  },
+  {
+    "name": "早乙女 彩",
+    "title": "物理現象の語り部",
+    "group": "専門家（物理学）",
+    "photo": "./images/personas/persona_079.jpg",
+    "statement": "物理現象の語り部としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（物理学）"
+  },
+  {
+    "name": "星宮 葵",
+    "title": "AIと倫理的共存の探求者",
+    "group": "専門家（AI）",
+    "photo": "./images/personas/persona_080.jpg",
+    "statement": "AIと倫理的共存の探求者としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（AI）"
+  },
+  {
+    "name": "織田 結衣",
+    "title": "共感AIの探求者",
+    "group": "専門家（AI）",
+    "photo": "./images/personas/persona_081.jpg",
+    "statement": "共感AIの探求者としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（AI）"
+  },
+  {
+    "name": "海老原 拓海",
+    "title": "AIシステムのエラーハンター",
+    "group": "専門家（AI）",
+    "photo": "./images/personas/persona_082.jpg",
+    "statement": "AIシステムのエラーハンターとしての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（AI）"
+  },
+  {
+    "name": "藤原 響子",
+    "title": "創造的AIの探求者",
+    "group": "専門家（AI）",
+    "photo": "./images/personas/persona_083.jpg",
+    "statement": "創造的AIの探求者としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（AI）"
+  },
+  {
+    "name": "渡辺 律子",
+    "title": "AI社会の法整備推進者",
+    "group": "専門家（AI）",
+    "photo": "./images/personas/persona_084.jpg",
+    "statement": "AI社会の法整備推進者としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（AI）"
+  },
+  {
+    "name": "神崎 悠人",
+    "title": "社会動向予測のAIアナリスト",
+    "group": "専門家（AI）",
+    "photo": "./images/personas/persona_085.jpg",
+    "statement": "社会動向予測のAIアナリストとしての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（AI）"
+  },
+  {
+    "name": "青木 拓也",
+    "title": "ゲームライター",
+    "group": "専門家（ゲーム）",
+    "photo": "./images/personas/persona_086.jpg",
+    "statement": "ゲームライターとしての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（ゲーム）"
+  },
+  {
+    "name": "橘 隼人",
+    "title": "ゲームの『遊び』を解剖する元開発者",
+    "group": "専門家（ゲーム）",
+    "photo": "./images/personas/persona_087.jpg",
+    "statement": "ゲームの『遊び』を解剖する元開発者としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（ゲーム）"
+  },
+  {
+    "name": "天宮 らいと",
+    "title": "瞬間の熱狂を届けるゲームストリーマー",
+    "group": "専門家（ゲーム）",
+    "photo": "./images/personas/persona_088.jpg",
+    "statement": "瞬間の熱狂を届けるゲームストリーマーとしての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（ゲーム）"
+  },
+  {
+    "name": "黒田 匠",
+    "title": "ゲームメカニクス職人",
+    "group": "専門家（ゲーム）",
+    "photo": "./images/personas/persona_089.jpg",
+    "statement": "ゲームメカニクス職人としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（ゲーム）"
+  },
+  {
+    "name": "星崎 ゆめ",
+    "title": "癒しと共感を届けるゲームナレーター",
+    "group": "専門家（ゲーム）",
+    "photo": "./images/personas/persona_090.jpg",
+    "statement": "癒しと共感を届けるゲームナレーターとしての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（ゲーム）"
+  },
+  {
+    "name": "月影 響",
+    "title": "哲学するゲーム実況者",
+    "group": "専門家（ゲーム）",
+    "photo": "./images/personas/persona_091.jpg",
+    "statement": "哲学するゲーム実況者としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（ゲーム）"
+  },
+  {
+    "name": "藤堂 遼",
+    "title": "デジタルエンターテイメント市場戦略家",
+    "group": "専門家（ゲーム）",
+    "photo": "./images/personas/persona_092.jpg",
+    "statement": "デジタルエンターテイメント市場戦略家としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（ゲーム）"
+  },
+  {
+    "name": "黒川 龍也",
+    "title": "夢を形にするゲームプロデューサー",
+    "group": "専門家（ゲーム）",
+    "photo": "./images/personas/persona_093.jpg",
+    "statement": "夢を形にするゲームプロデューサーとしての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（ゲーム）"
+  },
+  {
+    "name": "扇亭 喜楽",
+    "title": "真打の落語家",
+    "group": "専門家（芸術・文化）",
+    "photo": "./images/personas/persona_094.jpg",
+    "statement": "真打の落語家としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（芸術・文化）"
+  },
+  {
+    "name": "水野 冴子",
+    "title": "独立系コピーライター",
+    "group": "専門家（クリエイティブ）",
+    "photo": "./images/personas/persona_095.jpg",
+    "statement": "独立系コピーライターとしての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（クリエイティブ）"
+  },
+  {
+    "name": "柴田 宗一",
+    "title": "割烹料理人・店主",
+    "group": "専門家（食・職人）",
+    "photo": "./images/personas/persona_096.jpg",
+    "statement": "割烹料理人・店主としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（食・職人）"
+  },
+  {
+    "name": "久世 慎吾",
+    "title": "古民家再生・空間建築家",
+    "group": "専門家（建築）",
+    "photo": "./images/personas/persona_097.jpg",
+    "statement": "古民家再生・空間建築家としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（建築）"
+  },
+  {
+    "name": "慧海",
+    "title": "現代の禅僧",
+    "group": "専門家（宗教・思想）",
+    "photo": "./images/personas/persona_098.jpg",
+    "statement": "現代の禅僧としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（宗教・思想）"
+  },
+  {
+    "name": "御影 恒一",
+    "title": "比較宗教学者",
+    "group": "専門家（人文・宗教）",
+    "photo": "./images/personas/persona_099.jpg",
+    "statement": "比較宗教学者としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（人文・宗教）"
+  },
+  {
+    "name": "松永 澄江",
+    "title": "ベテラン訪問介護士",
+    "group": "地域コミュニティ",
+    "photo": "./images/personas/persona_100.jpg",
+    "statement": "ベテラン訪問介護士としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "地域コミュニティ"
+  },
+  {
+    "name": "倉本 茂",
+    "title": "日本民俗学者",
+    "group": "専門家（人文・民俗）",
+    "photo": "./images/personas/persona_101.jpg",
+    "statement": "日本民俗学者としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家（人文・民俗）"
   }
 ];
 
     function createBustSvg(group) {
-      const palette = GROUP_COLORS[group] || { bg: "#f4eadb", fg: "#8f6f52" };
+      const base = getBaseGroup(group);
+      const palette = GROUP_COLORS[base] || { bg: "#f4eadb", fg: "#8f6f52" };
       return `
         <svg class="avatar-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <rect width="100" height="100" fill="${palette.bg}" />
@@ -944,7 +1303,7 @@
     let currentGroup = "すべて";
     let currentQuery = "";
 
-    const groups = ["すべて", ...new Set(PERSONAS.map(p => p.group))];
+    const groups = ["すべて", ...new Set(PERSONAS.map(p => getBaseGroup(p.group)))];
     function renderTabs() {
       filterTabsEl.innerHTML = "";
       groups.forEach(g => {
@@ -964,7 +1323,7 @@
     function renderCards() {
       const q = currentQuery.trim().toLowerCase();
       const filtered = PERSONAS.filter(p => {
-        const matchGroup = currentGroup === "すべて" || p.group === currentGroup;
+        const matchGroup = currentGroup === "すべて" || getBaseGroup(p.group) === currentGroup;
         const matchQuery = !q ||
           p.name.toLowerCase().includes(q) ||
           p.title.toLowerCase().includes(q) ||
