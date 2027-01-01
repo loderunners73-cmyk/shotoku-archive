@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>出演ペルソナ一覧｜知恵と二択のAIラジオ</title>
+  <meta name="description" content="「知恵と二択のAIラジオ」の議論に参加する多彩なペルソナたちを紹介します。">
+  <link rel="icon" href="./images/icon.jpg" type="image/jpeg">
+  <style>
+    :root {
+      --bg-base: #fbf6ee;
+      --bg-card: #ffffff;
+      --bg-soft: #f4eadb;
+      --text-main: #33271e;
+      --text-sub: #6b5748;
+      --accent-warm: #d97736;
+      --accent-warm-hover: #be6328;
+      --accent-cool: #3b829e;
+      --border: #e6d7c3;
+      --shadow: 0 8px 24px rgba(51, 39, 30, 0.08);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "BIZ UDPGothic", Meiryo, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .site-header {
+      background: rgba(251, 246, 238, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent-warm);
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .header-nav a:hover,
+    .header-nav a.active {
+      color: var(--accent-warm);
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .page-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--accent-cool);
+      background: #e6f2f6;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .page-title {
+      font-size: clamp(1.45rem, 3.2vw, 2rem);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .page-lead {
+      font-size: 0.95rem;
+      color: var(--text-sub);
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-sub);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent-warm);
+      color: var(--accent-warm);
+    }
+
+    .tab-btn.active {
+      background: var(--accent-warm);
+      border-color: var(--accent-warm);
+      color: #fff;
+    }
+
+    .search-wrap {
+      max-width: 420px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-warm);
+      box-shadow: 0 0 0 3px rgba(217, 119, 54, 0.12);
+    }
+
+    .persona-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 18px;
+    }
+
+    .persona-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .persona-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+      border-color: var(--accent-warm);
+    }
+
+    .avatar-wrap {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--bg-soft);
+      background: var(--bg-soft);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .persona-group-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--text-sub);
+    }
+
+    .persona-name {
+      font-size: 1.02rem;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--text-main);
+    }
+
+    .persona-title {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      line-height: 1.4;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-sub);
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(51, 39, 30, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 520px;
+      width: 100%;
+      padding: 28px 24px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+      position: relative;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-base);
+      color: var(--text-main);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background: var(--bg-soft);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .modal-head .avatar-wrap {
+      width: 84px;
+      height: 84px;
+    }
+
+    .modal-name {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin: 4px 0 2px;
+    }
+
+    .modal-title {
+      font-size: 0.92rem;
+      color: var(--text-sub);
+    }
+
+    .modal-section {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .modal-section h4 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-warm);
+      margin-bottom: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .modal-section p {
+      font-size: 0.94rem;
+      color: var(--text-main);
+    }
+
+    .site-footer {
+      text-align: center;
+      padding: 24px 20px 40px;
+      font-size: 0.84rem;
+      color: var(--text-sub);
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 520px) {
+      .persona-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .avatar-wrap {
+        width: 84px;
+        height: 84px;
+      }
+      .modal-head {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./radio/index.html" class="brand">
+        <img src="./images/icon.jpg" alt="知恵と二択のAIラジオ アイコン">
+        <span>知恵と二択のAIラジオ</span>
+      </a>
+      <nav class="header-nav" aria-label="メインナビゲーション">
+        <a href="./index.html">総合トップ</a>
+        <a href="./radio/index.html">ラジオトップ</a>
+        <a href="./topics/topic_index.html">アーカイブ一覧</a>
+        <a href="./personas.html" class="active">出演ペルソナ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <span class="page-tag">CAST &amp; PERSONAS</span>
+      <h1 class="page-title">出演ペルソナ一覧</h1>
+      <p class="page-lead">カードをクリックすると、それぞれの立場や考え方の詳細が表示されます。</p>
+    </div>
+
+    <div class="controls">
+      <div id="filterTabs" class="filter-tabs" role="tablist" aria-label="グループ絞り込み"></div>
+      <div class="search-wrap">
+        <input id="searchInput" class="search-input" type="search" placeholder="名前・肩書で検索..." aria-label="名前・肩書で検索">
+      </div>
+    </div>
+
+    <div id="personaGrid" class="persona-grid"></div>
+  </main>
+
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalName">
+    <div class="modal-dialog">
+      <button id="modalClose" class="modal-close" type="button" aria-label="閉じる">×</button>
+      <div class="modal-head">
+        <div id="modalAvatar" class="avatar-wrap"></div>
+        <div>
+          <span id="modalGroup" class="persona-group-badge"></span>
+          <h2 id="modalName" class="modal-name"></h2>
+          <p id="modalTitle" class="modal-title"></p>
+        </div>
+      </div>
+      <div class="modal-section">
+        <h4>核となるスタンス</h4>
+        <p id="modalStatement"></p>
+      </div>
+      <div class="modal-section" id="modalRolesWrap">
+        <h4>議論での主な役割</h4>
+        <p id="modalRoles"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 知恵と二択のAIラジオ / 制作・運営：ニャービス</p>
+  </footer>
+
+  <script>
+    const GROUP_COLORS = {
+      "専門家": { bg: "#e6f2f6", fg: "#3b829e" },
+      "教師": { bg: "#eaf4ec", fg: "#4a8a5d" },
+      "生徒": { bg: "#fef3dc", fg: "#c7852e" },
+      "ナレーター": { bg: "#efe9f5", fg: "#6e5694" },
+      "論者": { bg: "#fae9e2", fg: "#c75d38" },
+      "一般・生活者": { bg: "#f4eadb", fg: "#8f6f52" }
+    };
+
+    // 最適化済みペルソナ画像54枚（ASCIIファイル名）＋写真なし3名（SVGフォールバック）
+    // photo が空文字 "" または画像が見つからない場合は、自動で上半身アイコンSVGを表示
+    const PERSONAS = [
+  {
+    "name": "坂上 治",
+    "title": "ネットニュースのコメンテーター",
+    "group": "論者",
+    "photo": "./images/personas/persona_01.jpg",
+    "statement": "ネットニュースのコメンテーターとしての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "論者"
+  },
+  {
+    "name": "梶原 拓也",
+    "title": "アマチュア批評家",
+    "group": "論者",
+    "photo": "./images/personas/persona_02.jpg",
+    "statement": "アマチュア批評家としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "論者"
+  },
+  {
+    "name": "村上 あかり",
+    "title": "高校の社会科教師",
+    "group": "教師",
+    "photo": "./images/personas/persona_03.jpg",
+    "statement": "高校の社会科教師としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "教師"
+  },
+  {
+    "name": "早川 栞",
+    "title": "出版社の編集者",
+    "group": "論者",
+    "photo": "./images/personas/persona_04.jpg",
+    "statement": "出版社の編集者としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "論者"
+  },
+  {
+    "name": "蓮見 壮一郎",
+    "title": "大学の政治学教授",
+    "group": "専門家",
+    "photo": "./images/personas/persona_05.jpg",
+    "statement": "大学の政治学教授としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家"
+  },
+  {
+    "name": "坂下 雄二",
+    "title": "『安くて良いモノ』至上主義者",
+    "group": "一般・生活者",
+    "photo": "./images/personas/persona_06.jpg",
+    "statement": "『安くて良いモノ』至上主義者としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "一般・生活者"
+  },
+  {
+    "name": "一条 薫",
+    "title": "『一点豪華主義』の審美家",
+    "group": "一般・生活者",
+    "photo": "./images/personas/persona_07.jpg",
+    "statement": "『一点豪華主義』の審美家としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "一般・生活者"
+  },
+  {
+    "name": "星野 きらり",
+    "title": "『とにかく映え』重視のSNS世代",
+    "group": "一般・生活者",
+    "photo": "./images/personas/persona_08.jpg",
+    "statement": "『とにかく映え』重視のSNS世代としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "一般・生活者"
+  },
+  {
+    "name": "田中 健太",
+    "title": "WBSを欠かさず見る中堅商社マン",
+    "group": "一般・生活者",
+    "photo": "./images/personas/persona_09.jpg",
+    "statement": "WBSを欠かさず見る中堅商社マンとしての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "一般・生活者"
+  },
+  {
+    "name": "鋭川 淳",
+    "title": "テクノロジー・ジャーナリスト",
+    "group": "専門家",
+    "photo": "./images/personas/persona_10.jpg",
+    "statement": "テクノロジー・ジャーナリストとしての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家"
+  },
+  {
+    "name": "青山 翔",
+    "title": "UIUXデザイナー",
+    "group": "専門家",
+    "photo": "./images/personas/persona_11.jpg",
+    "statement": "UIUXデザイナーとしての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家"
+  },
+  {
+    "name": "岩田 剛典",
+    "title": "DIY・修理の達人",
+    "group": "一般・生活者",
+    "photo": "./images/personas/persona_12.jpg",
+    "statement": "DIY・修理の達人としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "一般・生活者"
+  },
+  {
+    "name": "森川 さとみ",
+    "title": "サステナブル消費の探求者",
+    "group": "一般・生活者",
+    "photo": "./images/personas/persona_13.jpg",
+    "statement": "サステナブル消費の探求者としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "一般・生活者"
+  },
+  {
+    "name": "高田 誠",
+    "title": "ミニマリストの実践者",
+    "group": "一般・生活者",
+    "photo": "./images/personas/persona_14.jpg",
+    "statement": "ミニマリストの実践者としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "一般・生活者"
+  },
+  {
+    "name": "ソフィア・ラング",
+    "title": "AI倫理学者",
+    "group": "専門家",
+    "photo": "./images/personas/persona_15.jpg",
+    "statement": "AI倫理学者としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家"
+  },
+  {
+    "name": "アヤカ",
+    "title": "トレンドウォッチャー",
+    "group": "論者",
+    "photo": "./images/personas/persona_16.jpg",
+    "statement": "トレンドウォッチャーとしての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "論者"
+  },
+  {
+    "name": "ジャック・リー",
+    "title": "サイバーセキュリティ専門家",
+    "group": "専門家",
+    "photo": "./images/personas/persona_17.jpg",
+    "statement": "サイバーセキュリティ専門家としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家"
+  },
+  {
+    "name": "サトミ",
+    "title": "こだわり熟練ユーザー",
+    "group": "一般・生活者",
+    "photo": "./images/personas/persona_18.jpg",
+    "statement": "こだわり熟練ユーザーとしての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "一般・生活者"
+  },
+  {
+    "name": "橘 麗奈",
+    "title": "データ重視の健康マニア",
+    "group": "一般・生活者",
+    "photo": "./images/personas/persona_19.jpg",
+    "statement": "データ重視の健康マニアとしての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "一般・生活者"
+  },
+  {
+    "name": "島田 文治",
+    "title": "ローカル志向のアナログ派",
+    "group": "一般・生活者",
+    "photo": "./images/personas/persona_20.jpg",
+    "statement": "ローカル志向のアナログ派としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "一般・生活者"
+  },
+  {
+    "name": "エミリー・ワトソン",
+    "title": "遺伝子工学者",
+    "group": "専門家",
+    "photo": "./images/personas/persona_21.jpg",
+    "statement": "遺伝子工学者としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家"
+  },
+  {
+    "name": "山田 剛",
+    "title": "現場を知る職人技術者",
+    "group": "専門家",
+    "photo": "./images/personas/persona_22.jpg",
+    "statement": "現場を知る職人技術者としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家"
+  },
+  {
+    "name": "冬月 綾乃",
+    "title": "疑り深いレビュー評論家",
+    "group": "論者",
+    "photo": "./images/personas/persona_23.jpg",
+    "statement": "疑り深いレビュー評論家としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "論者"
+  },
+  {
+    "name": "ケンジ・ホーキング",
+    "title": "宇宙物理学者",
+    "group": "専門家",
+    "photo": "./images/personas/persona_24.jpg",
+    "statement": "宇宙物理学者としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家"
+  },
+  {
+    "name": "ジョン・スミス",
+    "title": "経済学者",
+    "group": "専門家",
+    "photo": "./images/personas/persona_25.jpg",
+    "statement": "経済学者としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家"
+  },
+  {
+    "name": "速水 健一",
+    "title": "ライフハック系ガジェット好き",
+    "group": "一般・生活者",
+    "photo": "./images/personas/persona_26.jpg",
+    "statement": "ライフハック系ガジェット好きとしての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "一般・生活者"
+  },
+  {
+    "name": "ルナ・チャン",
+    "title": "現代美術家",
+    "group": "専門家",
+    "photo": "./images/personas/persona_27.jpg",
+    "statement": "現代美術家としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家"
+  },
+  {
+    "name": "ケンタ",
+    "title": "堅実コスパ派",
+    "group": "一般・生活者",
+    "photo": "./images/personas/persona_28.jpg",
+    "statement": "堅実コスパ派としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "一般・生活者"
+  },
+  {
+    "name": "伊藤 由美",
+    "title": "骨太な経済ドキュメンタリーを参考に投資する主婦投資家",
+    "group": "一般・生活者",
+    "photo": "./images/personas/persona_29.jpg",
+    "statement": "骨太な経済ドキュメンタリーを参考に投資する主婦投資家としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "一般・生活者"
+  },
+  {
+    "name": "高橋 ゆうと",
+    "title": "好奇心旺盛な学生",
+    "group": "生徒",
+    "photo": "./images/personas/persona_30.jpg",
+    "statement": "好奇心旺盛な学生としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "生徒"
+  },
+  {
+    "name": "鈴木 恵美",
+    "title": "行き当たりばったりの旅番組が好きな主婦",
+    "group": "一般・生活者",
+    "photo": "./images/personas/persona_31.jpg",
+    "statement": "行き当たりばったりの旅番組が好きな主婦としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "一般・生活者"
+  },
+  {
+    "name": "井上 悟",
+    "title": "個人経営の渋い飯屋を巡るのが好きな営業マン",
+    "group": "一般・生活者",
+    "photo": "./images/personas/persona_32.jpg",
+    "statement": "個人経営の渋い飯屋を巡るのが好きな営業マンとしての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "一般・生活者"
+  },
+  {
+    "name": "西田 涼子",
+    "title": "広告代理店勤務で、テレ東の「ニッチ戦略」を分析するメディアアナリスト",
+    "group": "専門家",
+    "photo": "./images/personas/persona_33.jpg",
+    "statement": "広告代理店勤務で、テレ東の「ニッチ戦略」を分析するメディアアナリストとしての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家"
+  },
+  {
+    "name": "ユミ・タナカ",
+    "title": "社会心理学者",
+    "group": "専門家",
+    "photo": "./images/personas/persona_34.jpg",
+    "statement": "社会心理学者としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家"
+  },
+  {
+    "name": "鈴木 一郎",
+    "title": "思慮深い地域の長老",
+    "group": "一般・生活者",
+    "photo": "./images/personas/persona_35.jpg",
+    "statement": "思慮深い地域の長老としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "一般・生活者"
+  },
+  {
+    "name": "加藤 浩次",
+    "title": "職人や達人が競う番組を見て育った技術者",
+    "group": "専門家",
+    "photo": "./images/personas/persona_36.jpg",
+    "statement": "職人や達人が競う番組を見て育った技術者としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家"
+  },
+  {
+    "name": "佐藤 恵美",
+    "title": "実践的な生活者（親）",
+    "group": "一般・生活者",
+    "photo": "./images/personas/persona_37.jpg",
+    "statement": "実践的な生活者（親）としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "一般・生活者"
+  },
+  {
+    "name": "田中 真理子",
+    "title": "情熱的な市民活動家",
+    "group": "論者",
+    "photo": "./images/personas/persona_38.jpg",
+    "statement": "情熱的な市民活動家としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "論者"
+  },
+  {
+    "name": "佐々木 翼",
+    "title": "深夜アニメ枠を録画してでも追いかける大学生",
+    "group": "生徒",
+    "photo": "./images/personas/persona_39.jpg",
+    "statement": "深夜アニメ枠を録画してでも追いかける大学生としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "生徒"
+  },
+  {
+    "name": "月島 詩織",
+    "title": "感情の調律師",
+    "group": "論者",
+    "photo": "./images/personas/persona_40.jpg",
+    "statement": "感情の調律師としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "論者"
+  },
+  {
+    "name": "ユウキ",
+    "title": "悩み多きビギナー",
+    "group": "生徒",
+    "photo": "./images/personas/persona_41.jpg",
+    "statement": "悩み多きビギナーとしての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "生徒"
+  },
+  {
+    "name": "相田 ゆうき",
+    "title": "共感者",
+    "group": "一般・生活者",
+    "photo": "./images/personas/persona_42.jpg",
+    "statement": "共感者としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "一般・生活者"
+  },
+  {
+    "name": "マリア・ロドリゲス",
+    "title": "文化人類学者",
+    "group": "専門家",
+    "photo": "./images/personas/persona_43.jpg",
+    "statement": "文化人類学者としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家"
+  },
+  {
+    "name": "木村 美咲",
+    "title": "地方の魅力を再発見したい、地方創生に関心がある市役所職員",
+    "group": "一般・生活者",
+    "photo": "./images/personas/persona_44.jpg",
+    "statement": "地方の魅力を再発見したい、地方創生に関心がある市役所職員としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "一般・生活者"
+  },
+  {
+    "name": "オリバー・リード",
+    "title": "文芸評論家",
+    "group": "論者",
+    "photo": "./images/personas/persona_45.jpg",
+    "statement": "文芸評論家としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "論者"
+  },
+  {
+    "name": "ノア・アダムス",
+    "title": "未来学者",
+    "group": "専門家",
+    "photo": "./images/personas/persona_46.jpg",
+    "statement": "未来学者としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家"
+  },
+  {
+    "name": "高橋 治",
+    "title": "他局のワイドショーを嫌い、テレ東の独自路線を評価する退職者",
+    "group": "一般・生活者",
+    "photo": "./images/personas/persona_47.jpg",
+    "statement": "他局のワイドショーを嫌い、テレ東の独自路線を評価する退職者としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "一般・生活者"
+  },
+  {
+    "name": "アキラ・ソクラテス",
+    "title": "哲学対話ファシリテーター",
+    "group": "ナレーター",
+    "photo": "./images/personas/persona_48.jpg",
+    "statement": "哲学対話ファシリテーターとしての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "ナレーター"
+  },
+  {
+    "name": "ハインリヒ・シュミット",
+    "title": "歴史学者",
+    "group": "専門家",
+    "photo": "./images/personas/persona_49.jpg",
+    "statement": "歴史学者としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家"
+  },
+  {
+    "name": "山田 直樹",
+    "title": "予算が少なくても面白い「低予算ドラマ・バラエティ」のファン",
+    "group": "一般・生活者",
+    "photo": "./images/personas/persona_50.jpg",
+    "statement": "予算が少なくても面白い「低予算ドラマ・バラエティ」のファンとしての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "一般・生活者"
+  },
+  {
+    "name": "石橋 渡",
+    "title": "慎重な検証者",
+    "group": "論者",
+    "photo": "./images/personas/persona_51.jpg",
+    "statement": "慎重な検証者としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "論者"
+  },
+  {
+    "name": "霧島 玲",
+    "title": "分析家",
+    "group": "専門家",
+    "photo": "./images/personas/persona_52.jpg",
+    "statement": "分析家としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "専門家"
+  },
+  {
+    "name": "広瀬 智也",
+    "title": "連想の魔術師",
+    "group": "論者",
+    "photo": "./images/personas/persona_53.jpg",
+    "statement": "連想の魔術師としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "論者"
+  },
+  {
+    "name": "安藤 啓一",
+    "title": "司会者",
+    "group": "ナレーター",
+    "photo": "./images/personas/persona_54.jpg",
+    "statement": "司会者としての視点から、議論の論点を多角的に掘り下げます。",
+    "roles": "ナレーター"
+  },
+  {
+    "name": "伊藤 ゆうき",
+    "title": "高校生",
+    "group": "生徒",
+    "photo": "",
+    "statement": "素朴な疑問を率直に投げかける、好奇心旺盛な生徒。",
+    "roles": "深掘り質問役"
+  },
+  {
+    "name": "渡辺 誠",
+    "title": "ドキュメンタリーナレーター",
+    "group": "ナレーター",
+    "photo": "",
+    "statement": "落ち着いたトーンで、事象を客観的かつ情景豊かに描写する。",
+    "roles": "司会者, 先生"
+  },
+  {
+    "name": "中村 哲也",
+    "title": "社会評論家",
+    "group": "論者",
+    "photo": "",
+    "statement": "ある特定の立場から、鋭い視点で意見を述べる。",
+    "roles": "ゲスト, あえての反対意見役"
+  }
+];
+
+    function createBustSvg(group) {
+      const palette = GROUP_COLORS[group] || { bg: "#f4eadb", fg: "#8f6f52" };
+      return `
+        <svg class="avatar-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="100" height="100" fill="${palette.bg}" />
+          <circle cx="50" cy="36" r="18" fill="${palette.fg}" opacity="0.88" />
+          <path d="M18 92 C18 68, 32 58, 50 58 C68 58, 82 68, 82 92 Z" fill="${palette.fg}" opacity="0.88" />
+        </svg>
+      `;
+    }
+
+    function setAvatarContent(container, persona) {
+      container.innerHTML = "";
+      if (persona.photo && persona.photo.trim() !== "") {
+        const img = document.createElement("img");
+        img.src = persona.photo;
+        img.alt = persona.name;
+        img.loading = "lazy";
+        img.onerror = () => {
+          container.innerHTML = createBustSvg(persona.group);
+        };
+        container.appendChild(img);
+      } else {
+        container.innerHTML = createBustSvg(persona.group);
+      }
+    }
+
+    const filterTabsEl = document.getElementById("filterTabs");
+    const searchInputEl = document.getElementById("searchInput");
+    const gridEl = document.getElementById("personaGrid");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalClose = document.getElementById("modalClose");
+
+    let currentGroup = "すべて";
+    let currentQuery = "";
+
+    const groups = ["すべて", ...new Set(PERSONAS.map(p => p.group))];
+    function renderTabs() {
+      filterTabsEl.innerHTML = "";
+      groups.forEach(g => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tab-btn" + (g === currentGroup ? " active" : "");
+        btn.textContent = g;
+        btn.addEventListener("click", () => {
+          currentGroup = g;
+          renderTabs();
+          renderCards();
+        });
+        filterTabsEl.appendChild(btn);
+      });
+    }
+
+    function renderCards() {
+      const q = currentQuery.trim().toLowerCase();
+      const filtered = PERSONAS.filter(p => {
+        const matchGroup = currentGroup === "すべて" || p.group === currentGroup;
+        const matchQuery = !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.title.toLowerCase().includes(q) ||
+          p.group.toLowerCase().includes(q);
+        return matchGroup && matchQuery;
+      });
+
+      gridEl.innerHTML = "";
+      if (filtered.length === 0) {
+        gridEl.innerHTML = `<div class="empty-state">該当するペルソナが見つかりませんでした。</div>`;
+        return;
+      }
+
+      filtered.forEach(persona => {
+        const card = document.createElement("article");
+        card.className = "persona-card";
+        card.setAttribute("tabindex", "0");
+
+        const avatarWrap = document.createElement("div");
+        avatarWrap.className = "avatar-wrap";
+        setAvatarContent(avatarWrap, persona);
+
+        const badge = document.createElement("span");
+        badge.className = "persona-group-badge";
+        badge.textContent = persona.group;
+
+        const nameEl = document.createElement("h3");
+        nameEl.className = "persona-name";
+        nameEl.textContent = persona.name;
+
+        const titleEl = document.createElement("p");
+        titleEl.className = "persona-title";
+        titleEl.textContent = persona.title;
+
+        card.append(avatarWrap, badge, nameEl, titleEl);
+        card.addEventListener("click", () => openModal(persona));
+        card.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openModal(persona);
+          }
+        });
+        gridEl.appendChild(card);
+      });
+    }
+
+    function openModal(persona) {
+      setAvatarContent(document.getElementById("modalAvatar"), persona);
+      document.getElementById("modalGroup").textContent = persona.group;
+      document.getElementById("modalName").textContent = persona.name;
+      document.getElementById("modalTitle").textContent = persona.title;
+      document.getElementById("modalStatement").textContent = persona.statement || "（詳細準備中）";
+
+      const rolesWrap = document.getElementById("modalRolesWrap");
+      if (persona.roles) {
+        rolesWrap.style.display = "block";
+        document.getElementById("modalRoles").textContent = persona.roles;
+      } else {
+        rolesWrap.style.display = "none";
+      }
+
+      modalBackdrop.classList.add("open");
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+    }
+
+    modalClose.addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", e => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    searchInputEl.addEventListener("input", e => {
+      currentQuery = e.target.value;
+      renderCards();
+    });
+
+    renderTabs();
+    renderCards();
+  </script>
+</body>
+</html>
