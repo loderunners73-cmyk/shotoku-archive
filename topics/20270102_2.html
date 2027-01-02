@@ -1,0 +1,2168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>「白い封筒」の重みを、誰が引き受けるのか ── お金を包む慣習をめぐる特別座談会</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: unbleached linen and river clay */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Semantic */
+      --positive: #4a5d46;
+      --warning: #8a6f48;
+      --focus: #1c1b18;
+
+      /* Fonts */
+      --font-headline: 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans JP', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.35rem + 3.1vw, 3.625rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.55vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 3px solid var(--secondary);
+      --rule-cinnabar-left: 3px solid var(--tertiary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.12em;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.04em;
+      margin: 0 0 var(--space-xs);
+      display: block;
+    }
+    .mono-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .prose-muted {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+
+    /* Seal stamp (Kiln signature treatment: once per page) */
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      line-height: 1.2;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    /* Masthead / Opening */
+    .masthead {
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+    }
+    .masthead-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-lg);
+    }
+    .masthead-titles {
+      max-width: 46rem;
+    }
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-sumi);
+      align-items: center;
+    }
+    .masthead-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .masthead-illustration {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .illustration-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+      line-height: 1.5;
+    }
+
+    /* Washi cards (Kiln signature treatment) */
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.2;
+      margin: var(--space-xs) 0;
+    }
+    .washi-card .note {
+      color: var(--secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    /* Two-option framing */
+    .framing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .option-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .option-card.is-option-b {
+      border-left: var(--rule-cinnabar-left);
+    }
+    .option-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      letter-spacing: 0.04em;
+    }
+    .option-card.is-option-b .option-tag {
+      color: var(--tertiary);
+    }
+    .option-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      margin: 0;
+      line-height: 1.35;
+    }
+
+    /* Roster grid */
+    .section-divider {
+      border-top: var(--rule-sumi);
+      padding-top: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .speaker-bio-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .speaker-bio-card:hover {
+      background: var(--surface-container);
+    }
+    .speaker-monogram {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      border-radius: var(--rounded);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+      flex-shrink: 0;
+    }
+    .speaker-bio-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      margin: 0;
+      line-height: 1.3;
+    }
+    .speaker-bio-role {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      font-weight: 500;
+      margin: var(--space-xs) 0 var(--space-sm);
+    }
+    .speaker-bio-desc {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* Navigation & Speaker Focus Strip */
+    .control-strip {
+      background: var(--surface-container);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-linen);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .strip-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .strip-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+      font-weight: 500;
+    }
+    .chapter-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-bottom: 1px solid transparent;
+      transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .chapter-link:hover {
+      color: var(--secondary);
+      border-bottom-color: var(--secondary);
+    }
+
+    .filter-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .filter-btn:hover {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+    .filter-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .focus-status {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 500;
+      margin: 0;
+    }
+
+    /* Chapter Structure */
+    .chapter-section {
+      border-top: var(--rule-sumi);
+      padding-top: var(--space-2xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+    }
+
+    /* Editor Prompt (論点提示) */
+    .editor-prompt {
+      background: var(--surface-container);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .editor-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .editor-question {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.325rem);
+      line-height: 1.55;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 62ch;
+    }
+
+    /* Dialogue entries */
+    .dialogue-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .dialogue-entry {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+      transition: opacity var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .dialogue-entry.is-dimmed {
+      opacity: 0.34;
+    }
+    .dialogue-entry.is-focused {
+      background: var(--surface-container);
+      border-left-color: var(--tertiary);
+    }
+    .speaker-aside {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border-right: var(--rule-linen);
+      padding-right: var(--space-md);
+    }
+    .speaker-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .speaker-mini-crest {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      border-radius: var(--rounded);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      flex-shrink: 0;
+    }
+    .speaker-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      margin: 0;
+      line-height: 1.3;
+    }
+    .speaker-title {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .stance-tag {
+      display: inline-block;
+      margin-top: var(--space-xs);
+      padding: 0.15rem 0.45rem;
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      border-radius: var(--rounded);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--secondary);
+      width: fit-content;
+    }
+    .stance-tag.is-reform {
+      color: var(--tertiary);
+    }
+    .stance-tag.is-nuanced {
+      color: var(--on-surface-variant);
+    }
+
+    .dialogue-quote {
+      margin: 0;
+      max-width: 65ch;
+      font-size: var(--body-size);
+      line-height: 1.78;
+      color: var(--on-surface);
+    }
+    .quote-lead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.08em;
+      color: var(--on-surface);
+      display: block;
+      margin-bottom: var(--space-sm);
+      line-height: 1.5;
+    }
+
+    /* Pull quote */
+    .pull-quote {
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      padding: var(--space-lg) var(--space-md);
+      margin: var(--space-md) 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .pull-quote blockquote {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+      line-height: 1.5;
+      color: var(--on-surface);
+      max-width: 44ch;
+    }
+    .pull-quote cite {
+      font-style: normal;
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Embedded Interactive Panel 1: Reality Cost Estimator */
+    .interactive-panel {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-xl) var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .panel-header {
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-md);
+    }
+    .panel-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.35rem;
+      margin: 0 0 var(--space-xs);
+    }
+    .sim-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: end;
+    }
+    .control-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .control-hint {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .range-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    input[type="number"] {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      text-align: right;
+    }
+    .sim-outputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .sim-metric {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .sim-metric.is-focal {
+      border-left-color: var(--tertiary);
+    }
+    .sim-metric.is-calm {
+      border-left-color: var(--secondary);
+    }
+    .sim-bar-wrap {
+      margin-top: var(--space-sm);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .bar-track {
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--tertiary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .bar-fill.is-moss {
+      background: var(--secondary);
+    }
+
+    /* Embedded Interactive Panel 2: 4-Layer Structural Trap */
+    .trap-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .trap-list {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .trap-btn {
+      width: 100%;
+      text-align: left;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-left: 3px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .trap-btn:hover {
+      background: var(--surface-container);
+    }
+    .trap-btn.is-active {
+      background: var(--surface-container);
+      border-color: var(--outline);
+      border-left: 3px solid var(--tertiary);
+      font-weight: 600;
+    }
+    .trap-detail {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      min-height: 210px;
+    }
+
+    /* Synthesis & Next Steps */
+    .axes-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    .axes-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      font-weight: 500;
+    }
+    .axes-table td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+      line-height: 1.65;
+    }
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Action Checklist & Stance Reflection */
+    .action-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .action-item {
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-start;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .action-item:hover {
+      background: var(--surface-container);
+    }
+    .action-item.is-checked {
+      border-left: var(--rule-moss-left);
+      background: var(--surface-container);
+    }
+    .action-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .stance-choices {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .stance-choice-btn {
+      min-height: 48px;
+      padding: var(--space-md);
+      text-align: left;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .stance-choice-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .stance-choice-btn.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .stance-feedback {
+      background: var(--background);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      line-height: 1.7;
+    }
+    .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+
+    .open-questions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Footer */
+    .colophon {
+      border-top: var(--rule-sumi);
+      padding-top: var(--space-lg);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Scroll reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 780px) {
+      .masthead-body {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .framing-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .dialogue-entry {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+      .speaker-aside {
+        border-right: 0;
+        border-bottom: var(--rule-linen);
+        padding-right: 0;
+        padding-bottom: var(--space-sm);
+      }
+      .trap-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .seal-stamp {
+        display: none;
+      }
+      .axes-table thead {
+        display: none;
+      }
+      .axes-table tr {
+        display: grid;
+        gap: var(--space-xs);
+        padding: var(--space-md) 0;
+        border-bottom: var(--rule-linen);
+      }
+      .axes-table td {
+        border-bottom: 0;
+        padding: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- MASTHEAD & PROLOGUE -->
+    <header class="masthead">
+      <div class="masthead-top">
+        <div class="masthead-titles">
+          <div class="masthead-meta">
+            <span class="kicker" style="margin:0;">特別座談会 ／ 人間関係・冠婚葬祭・家計のゆくえ</span>
+            <span class="mono-code">2026.12.28</span>
+          </div>
+          <h1 class="display">「白い封筒」の重みを、誰が引き受けるのか</h1>
+          <p class="subhead-moss">ご祝儀・お年玉・香典──「お金を包む慣習」は残すべきか、廃止・一律会費制にすべきか</p>
+        </div>
+        <div class="seal-stamp" aria-hidden="true">特別座談会・二〇二六</div>
+      </div>
+
+      <div class="masthead-body">
+        <div style="display: grid; gap: var(--space-md);">
+          <p class="prose">
+            結婚式のご祝儀、お正月のお年玉、葬儀の香典。人生の節目や季節の折々に「お金を包んで手渡す」慣習は、私たちの暮らしに深く根づいてきた。けれど物価高と収入のばらつき、そして人間関係の流動化が進むいま、その白い封筒はずっしりと家計に響き、ときに「祝いたい」「悼みたい」という素直な気持ちさえ萎縮させる。
+          </p>
+          <p class="prose">
+            一方で、すべてを一律会費制や割り勘に変えてしまったとき、私たちは言葉だけでは運べない感謝や哀悼、あるいは「お互いさま」という時間差の支え合いまで手放してしまうのではないか──。本座談会では、民俗学・経済学・社会心理学の研究者、子育て世代の生活者、落語家、そしてアルバイト暮らしの大学1年生という立場の異なる6名が集い、きれいごと抜きの本音と問いを交わした。
+          </p>
+        </div>
+
+        <figure class="masthead-illustration" style="margin:0;">
+          <svg viewBox="0 0 360 210" width="100%" height="auto" role="img" aria-label="和紙のご祝儀袋、紅白の水引、クラフト封筒と湯呑みが置かれた木製テーブルの線画">
+            <!-- Tabletop horizon and subtle wood grain -->
+            <line x1="16" y1="172" x2="344" y2="172" stroke="var(--outline)" stroke-width="1.2"/>
+            <line x1="34" y1="184" x2="180" y2="184" stroke="var(--outline-variant)" stroke-width="1"/>
+            <line x1="210" y1="188" x2="322" y2="188" stroke="var(--outline-variant)" stroke-width="1"/>
+            <!-- Craft envelope (pochibukuro / modern envelope) -->
+            <rect x="44" y="88" width="94" height="72" rx="2" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.2"/>
+            <polyline points="44,88 91,126 138,88" fill="none" stroke="var(--outline)" stroke-width="1.1"/>
+            <line x1="64" y1="140" x2="118" y2="140" stroke="var(--on-surface-variant)" stroke-width="1" stroke-dasharray="3 3"/>
+            <!-- Traditional Washi Shugi-bukuro -->
+            <rect x="158" y="34" width="92" height="134" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1.4"/>
+            <!-- Folded paper flap (orikata) -->
+            <line x1="158" y1="62" x2="250" y2="62" stroke="var(--outline-variant)" stroke-width="1"/>
+            <polygon points="222,40 242,40 242,56 232,52" fill="var(--tertiary)" opacity="0.88"/>
+            <!-- Mizuhiki cord (red & white) -->
+            <line x1="158" y1="104" x2="250" y2="104" stroke="var(--tertiary)" stroke-width="2"/>
+            <line x1="158" y1="109" x2="250" y2="109" stroke="var(--outline)" stroke-width="1"/>
+            <circle cx="204" cy="106" r="10" fill="var(--background)" stroke="var(--tertiary)" stroke-width="1.8"/>
+            <circle cx="204" cy="106" r="4.5" fill="none" stroke="var(--outline)" stroke-width="1.2"/>
+            <!-- Vertical label strip (tanzaku) -->
+            <rect x="193" y="48" width="22" height="44" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+            <line x1="204" y1="56" x2="204" y2="82" stroke="var(--outline)" stroke-width="1.2"/>
+            <!-- Simple ceramic teacup (yunomi) -->
+            <path d="M276,118 L280,164 C280,168 318,168 318,164 L322,118 Z" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.3"/>
+            <ellipse cx="299" cy="118" rx="23" ry="5" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.2"/>
+            <path d="M286,96 Q292,86 286,76" fill="none" stroke="var(--secondary)" stroke-width="1.1" stroke-linecap="round"/>
+            <path d="M304,98 Q310,88 304,78" fill="none" stroke="var(--secondary)" stroke-width="1.1" stroke-linecap="round"/>
+          </svg>
+          <figcaption class="illustration-caption">
+            和紙のご祝儀袋と紅白の水引、素朴な封筒と湯呑み。その重みをどう引き継ぐかが問われている。
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Framing the Two Options -->
+      <div class="framing-grid" aria-label="議論の出発点となる2つの選択肢">
+        <div class="option-card">
+          <span class="option-tag">選択肢 A ／ 慣習を残す立場</span>
+          <h2 class="option-title">「お互いさま」の相互扶助と、感情の器を守る</h2>
+          <p class="prose-muted" style="font-size:0.95rem;">
+            冠婚葬祭の突発的な出費を親族や周囲で支え合う「時間差の助け合い」として機能しており、関係性の深さや感謝を金額のグラデーションで表せる。新札や祝儀袋を整えて手渡す所作そのものが、言葉だけでは照れくさい祝福や哀悼を運ぶ大切な節目になっている。
+          </p>
+        </div>
+        <div class="option-card is-option-b">
+          <span class="option-tag">選択肢 B ／ 廃止・一律会費制へ切り替える立場</span>
+          <h2 class="option-title">暗黙の相場と見栄を解き、誰でも対等に祝える場へ</h2>
+          <p class="prose-muted" style="font-size:0.95rem;">
+            経済状況が異なる人同士での「相場プレッシャー」「見栄の張り合い」「半返し・内祝いなどの返礼の手間」が消え、家計や若年層への過度な負担を防げる。金額で関係性を測り合うストレスから解放され、誰でも対等かつ気兼ねなく節目に立ち会えるようになる。
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- PARTICIPANTS ROSTER -->
+    <section class="section-divider" aria-labelledby="roster-heading">
+      <div class="section-header">
+        <span class="kicker">出席者紹介</span>
+        <h2 id="roster-heading" class="headline">異なる世代と専門知から集まった6名の話し手</h2>
+      </div>
+      <div class="card-grid">
+        <article class="speaker-bio-card">
+          <div class="speaker-monogram" aria-hidden="true">倉</div>
+          <div>
+            <h3 class="speaker-bio-name">倉本 茂</h3>
+            <p class="speaker-bio-role">日本民俗学者</p>
+            <p class="speaker-bio-desc">全国の山村・漁村を歩き、お年寄りからの聞き書きを通じて葬送儀礼や地域の互助など「庶民の生活史」を紐解いてきた。</p>
+          </div>
+        </article>
+        <article class="speaker-bio-card">
+          <div class="speaker-monogram" aria-hidden="true">J</div>
+          <div>
+            <h3 class="speaker-bio-name">ジョン・スミス</h3>
+            <p class="speaker-bio-role">経済学者</p>
+            <p class="speaker-bio-desc">マクロ経済学と行動経済学の視点から、贈答に伴う取引コストやインセンティブ設計、情報の非対称性を明快に分析する。</p>
+          </div>
+        </article>
+        <article class="speaker-bio-card">
+          <div class="speaker-monogram" aria-hidden="true">佐</div>
+          <div>
+            <h3 class="speaker-bio-name">佐藤 恵美</h3>
+            <p class="speaker-bio-role">生活者・パート勤務・二児の母（42歳）</p>
+            <p class="speaker-bio-desc">物価高のなかで家計をやりくりしつつ、親戚づきあいやお年玉の相場、子どもたちへの影響を日々考える生活者の代弁者。</p>
+          </div>
+        </article>
+        <article class="speaker-bio-card">
+          <div class="speaker-monogram" aria-hidden="true">ユ</div>
+          <div>
+            <h3 class="speaker-bio-name">ユミ・タナカ</h3>
+            <p class="speaker-bio-role">社会心理学者</p>
+            <p class="speaker-bio-desc">元臨床心理士。現代社会の「空気」や集団力学、返報性の原理など、制度が人の心や人間関係に与える影響を観察する。</p>
+          </div>
+        </article>
+        <article class="speaker-bio-card">
+          <div class="speaker-monogram" aria-hidden="true">喜</div>
+          <div>
+            <h3 class="speaker-bio-name">扇亭 喜楽</h3>
+            <p class="speaker-bio-role">真打の落語家</p>
+            <p class="speaker-bio-desc">寄席で培った江戸前の粋と庶民の目線から、堅苦しい正論を軽妙な比喩でほぐし、人間の滑稽さと本音をすくい上げる。</p>
+          </div>
+        </article>
+        <article class="speaker-bio-card">
+          <div class="speaker-monogram" aria-hidden="true">由</div>
+          <div>
+            <h3 class="speaker-bio-name">ユウキ</h3>
+            <p class="speaker-bio-role">大学1年生・カフェ勤務（19歳）</p>
+            <p class="speaker-bio-desc">この春から一人暮らしを始めたばかり。時給1,100円のアルバイト生活で、初めて向き合う冠婚葬祭の出費と作法に戸惑う。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- NAVIGATION & SPEAKER HIGHLIGHT BAR -->
+    <nav class="control-strip" aria-label="目次と発言者ハイライト">
+      <div class="strip-row">
+        <span class="strip-label">章へ移動：</span>
+        <a class="chapter-link" href="#ch1">第1章 家計とリスク</a>
+        <a class="chapter-link" href="#ch2">第2章 倫理と人間関係</a>
+        <a class="chapter-link" href="#ch3">第3章 構造の深掘り</a>
+        <a class="chapter-link" href="#ch4">第4章 それぞれの手渡し方</a>
+        <a class="chapter-link" href="#summary">総括と次の一歩</a>
+      </div>
+      <div class="strip-row">
+        <span class="strip-label">発言者を強調：</span>
+        <button type="button" class="filter-btn is-active" data-speaker="all" onclick="focusSpeaker('all')">全員を表示</button>
+        <button type="button" class="filter-btn" data-speaker="kuramoto" onclick="focusSpeaker('kuramoto')">倉本 茂</button>
+        <button type="button" class="filter-btn" data-speaker="smith" onclick="focusSpeaker('smith')">ジョン・スミス</button>
+        <button type="button" class="filter-btn" data-speaker="sato" onclick="focusSpeaker('sato')">佐藤 恵美</button>
+        <button type="button" class="filter-btn" data-speaker="tanaka" onclick="focusSpeaker('tanaka')">ユミ・タナカ</button>
+        <button type="button" class="filter-btn" data-speaker="kiraku" onclick="focusSpeaker('kiraku')">扇亭 喜楽</button>
+        <button type="button" class="filter-btn" data-speaker="yuki" onclick="focusSpeaker('yuki')">ユウキ</button>
+      </div>
+      <p id="focus-status" class="focus-status" aria-live="polite">現在、全6名の発言を同じ重みで表示しています。気になる人物を選ぶと、各章での発言が浮かび上がります。</p>
+    </nav>
+
+    <!-- CHAPTER 1 -->
+    <section id="ch1" class="chapter-section reveal" aria-labelledby="ch1-heading">
+      <div class="section-header">
+        <span class="kicker">第1章 ／ 家計と暮らしの現実</span>
+        <h2 id="ch1-heading" class="headline">「見えない税金」か、「無利子の民間保険」か</h2>
+      </div>
+
+      <div class="editor-prompt">
+        <span class="editor-label">聞き手からの問いかけ</span>
+        <p class="editor-question">
+          年末年始のお年玉や冠婚葬祭のご祝儀・香典。いま「お金を包む慣習」をこのまま続けることで、私たちの家計や心にはどんな負担やリスクが生まれているのでしょうか？ 逆に、廃止して一律会費制にした場合に生じるリスクとは何でしょうか。
+        </p>
+      </div>
+
+      <div class="dialogue-list">
+        <article class="dialogue-entry" data-speaker="sato">
+          <div class="speaker-aside">
+            <div class="speaker-head">
+              <div class="speaker-mini-crest" aria-hidden="true">佐</div>
+              <h3 class="speaker-name">佐藤 恵美</h3>
+            </div>
+            <p class="speaker-title">生活者・二児の母</p>
+            <span class="stance-tag is-reform">負担と精神的摩耗を懸念</span>
+          </div>
+          <p class="dialogue-quote">
+            <span class="quote-lead">「物価が上がっても給料が追いつかない家庭には、見えない税金のような重荷です」</span>
+            まあ、まさに今の時期、お年玉の新札を銀行で両替してきたばかりなので、ひと事じゃありませんわ！ 正直なところ、お金を包む慣習をそのまま続けるのは、今の家計にはリスクが大きすぎると思います。物価がこんなに上がっているのに、ご祝儀は3万円が当たり前、親戚の子どもたちへのお年玉も年齢が上がれば1人5千円、1万円と膨らんでいくんですもの。しかも怖いのは、包んだ後に「相場より少なかったかしら」「半返しは何にしよう」と、お金だけじゃなくて神経まで削られることなんですよね。スミス先生、これって生活費を圧迫する見えない税金みたいなものじゃありません？ せめて一律会費制にしてくれたら、お財布も気持ちもどんなに楽になるかしらと思いますわ。
+          </p>
+        </article>
+
+        <article class="dialogue-entry" data-speaker="smith">
+          <div class="speaker-aside">
+            <div class="speaker-head">
+              <div class="speaker-mini-crest" aria-hidden="true">J</div>
+              <h3 class="speaker-name">ジョン・スミス</h3>
+            </div>
+            <p class="speaker-title">経済学者</p>
+            <span class="stance-tag is-reform">取引コストと逆進性を指摘</span>
+          </div>
+          <p class="dialogue-quote">
+            <span class="quote-lead">「返礼の強制と若年層へのキャッシュアウトは、所得構造と致命的にズレている」</span>
+            佐藤さんの直感は経済学的にも極めて正確です。数字は嘘をつきません。経済学では「贈答のデッドウェイト・ロス（死重損失）」という議論がありますが、日本の冠婚葬祭は現金そのものをやり取りするため、品物より効率的に見えます。しかし最大のリスクは「返礼の強制」と「流動性制約」です。3万円のご祝儀に対し、引き出物や料理、さらに内祝いや香典返しで半分を品物で返す往復運動は、膨大な取引コストと好みのミスマッチを生みます。しかも収入がまだ低い20代や子育て世帯に、突発的に数万円のキャッシュアウトを強いる構造は、明確に逆進的です。要するに、インセンティブ設計が現代の所得構造と致命的にズレているのです。一律会費制のほうが、予算の予測可能性と参加コストの透明性という点で圧倒的に合理的でしょう。
+          </p>
+        </article>
+
+        <article class="dialogue-entry" data-speaker="kuramoto">
+          <div class="speaker-aside">
+            <div class="speaker-head">
+              <div class="speaker-mini-crest" aria-hidden="true">倉</div>
+              <h3 class="speaker-name">倉本 茂</h3>
+            </div>
+            <p class="speaker-title">日本民俗学者</p>
+            <span class="stance-tag">相互保険の喪失を懸念</span>
+          </div>
+          <p class="dialogue-quote">
+            <span class="quote-lead">「結や香典は、大出費を時間差で支え合う無利子・無担保の民間保険だった」</span>
+            なるほどねえ、家計の厳しさも経済の理屈もよく分かります。ただ、私の立場から言わせてもらうと、この慣習をあっさり廃止してしまうことにも、別の大きなリスクがあるんですよ。昔の村じゃあね、祝言や葬式なんていうのは、一軒の家が一生に何度も経験しない大出費だったんです。だから親戚や近所が米や銭を持ち寄る「結（ゆい）」や「香典」は、言わば無利子・無担保の民間保険だったんですよ。今すぐ誰かが亡くなったとき、あるいは若い二人が所帯を持つときに、周囲が少しずつ出し合って支え、今度は自分が困った時に返してもらう。その「時間差の助け合い」を全部やめて一律会費制にしてしまうと、いざという時の出費を完全に個人や核家族だけで背負うことになる。便利でスッキリする代わりに、孤立するリスクを見落としてはいけませんよ。
+          </p>
+        </article>
+
+        <article class="dialogue-entry" data-speaker="tanaka">
+          <div class="speaker-aside">
+            <div class="speaker-head">
+              <div class="speaker-mini-crest" aria-hidden="true">ユ</div>
+              <h3 class="speaker-name">ユミ・タナカ</h3>
+            </div>
+            <p class="speaker-title">社会心理学者</p>
+            <span class="stance-tag is-nuanced">心理的回避と感情の行き場</span>
+          </div>
+          <p class="dialogue-quote">
+            <span class="quote-lead">「同調圧力による回避と、関係が事務的になるリスクはコインの裏表」</span>
+            倉本先生のおっしゃる「助け合いの安心感」と、佐藤さんの「神経を削られる苦しさ」は、実は同じコインの裏表なのかもしれませんね。社会心理学には「返報性の原理」という働きがありますが、かつては「お互いさま」という温かい連帯を生んでいた仕組みが、現代では「同調圧力」と「減点方式の不安」に傾きやすくなっています。一番のリスクは、本来はお祝いやお悔やみを伝えたいだけなのに、「いくら包むのが正解か」「マナーを間違えて陰で笑われないか」という不安が先に立って、人と会うこと自体を避けるようになることなんです。かといって、すべてを一律会費制にした場合にも、「親しい人にもっと気持ちを伝えたい」「お世話になった分を返したい」という感情の行き場が失われ、関係が事務的になるリスクは残りますね。
+          </p>
+        </article>
+
+        <article class="dialogue-entry" data-speaker="kiraku">
+          <div class="speaker-aside">
+            <div class="speaker-head">
+              <div class="speaker-mini-crest" aria-hidden="true">喜</div>
+              <h3 class="speaker-name">扇亭 喜楽</h3>
+            </div>
+            <p class="speaker-title">真打の落語家</p>
+            <span class="stance-tag">懐具合に応じた融通を擁護</span>
+          </div>
+          <p class="dialogue-quote">
+            <span class="quote-lead">「全員一律の明朗会計にしたら、本当に苦しい奴が逃げ場を失いませんかい？」</span>
+            おやおや、ご立派な理屈が並びましたね。デッドなんちゃらってのは長屋の八っつぁんには分かりませんが、要するに「半返しで要らねえタオルが増えて困る」って話でさぁ。でもね、あっしに言わせりゃ、一律会費制ってのも案外野暮なリスクがあるんですよ。たとえば落語の『長屋の花見』じゃ、金のある大家が酒を用意して、懐の寂しい店子は手ぶらで笑って飲む。包む文化の良さってのは、懐に余裕のある旦那が黙って多めに包んで、若い衆はちょいと少なめでも「まあいいじゃねえか」で丸く収まる融通にあるんでさぁ。そこを「はい全員一律1万円、領収書こちら」なんて明朗会計にしちまったら、本当に1万円が出せない奴が、かえって逃げ場を失って来られなくなるんじゃありませんかい？
+          </p>
+        </article>
+
+        <article class="dialogue-entry" data-speaker="yuki">
+          <div class="speaker-aside">
+            <div class="speaker-head">
+              <div class="speaker-mini-crest" aria-hidden="true">由</div>
+              <h3 class="speaker-name">ユウキ</h3>
+            </div>
+            <p class="speaker-title">大学1年生・カフェ勤務</p>
+            <span class="stance-tag is-reform">細かい作法への恐怖</span>
+          </div>
+          <p class="dialogue-quote">
+            <span class="quote-lead">「新札、偶数、袱紗の向き……初心者には何が正解か分からなくて怖い」</span>
+            あの、すみません…皆さんの話を聞いていて、すごくドキドキしてしまいました。僕、まだ19歳で、今年初めて一人暮らしを始めたばかりなんですけど、正直「お金を包む」って聞いただけで、すごく怖いんです。先輩の結婚式とか、親戚のお葬式とか、これから自分で包む日が来るんですよね…？ ネットで見ると「新札じゃなきゃダメ」「偶数枚はダメ」「袱紗（ふくさ）の包み方が慶事と弔事で逆」とかルールが多すぎて、僕みたいな初心者にはもう何が正解か分からなくて…。もし一律会費制になったら、そういう細かいマナーで失敗して嫌われるリスクはなくなるんでしょうか？ それとも、会費制でもやっぱり別の暗黙のルールがあったりするんですかね…？
+          </p>
+        </article>
+      </div>
+
+      <!-- Interactive Reality Check Calculator -->
+      <div class="interactive-panel" aria-labelledby="sim-heading">
+        <div class="panel-header">
+          <span class="kicker">暮らしの試算 ／ 慣習の重みを数字で確かめる</span>
+          <h3 id="sim-heading" class="panel-title">「包む負担」家計・労働時間リアリティ比較</h3>
+          <p class="prose-muted" style="font-size:0.9rem;">
+            座談会で語られた「ご祝儀3万円」「お年玉の膨張」「半返しの往復コスト」を、ご自身の時給や年間の回数に置き換えて比較できます（ご祝儀1回＝3万円、一律会費制モデル＝1万円／お年玉一律2,000円として試算）。
+          </p>
+        </div>
+
+        <div class="sim-controls">
+          <div class="control-field">
+            <label class="control-label" for="input-wage">時間あたりの収入目安（円）</label>
+            <span class="control-hint">参考：ユウキさんのカフェ時給 1,100円</span>
+            <div class="range-row">
+              <input type="range" id="slider-wage" min="900" max="5000" step="100" value="1100" oninput="syncWageFromSlider(this.value)">
+              <input type="number" id="input-wage" min="900" max="10000" step="100" value="1100" oninput="syncWageFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-field">
+            <label class="control-label" for="input-events">年間の結婚式・ご祝儀の回数</label>
+            <span class="control-hint">現行相場 30,000円 vs 会費制 10,000円</span>
+            <div class="range-row">
+              <input type="range" id="slider-events" min="0" max="6" step="1" value="2" oninput="syncEventsFromSlider(this.value)">
+              <input type="number" id="input-events" min="0" max="12" step="1" value="2" oninput="syncEventsFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-field">
+            <label class="control-label" for="input-otoshidama">お年玉を渡す子どもの人数</label>
+            <span class="control-hint">現行平均 5,000円 vs 一律上限 2,000円</span>
+            <div class="range-row">
+              <input type="range" id="slider-otoshidama" min="0" max="10" step="1" value="4" oninput="syncOtoshidamaFromSlider(this.value)">
+              <input type="number" id="input-otoshidama" min="0" max="20" step="1" value="4" oninput="syncOtoshidamaFromNumber(this.value)">
+            </div>
+          </div>
+        </div>
+
+        <div class="sim-outputs">
+          <div class="sim-metric is-focal">
+            <span class="mono-code">現行の相場モデル（年間合計）</span>
+            <div id="out-current-yen" class="value">80,000円</div>
+            <div id="out-current-hours" class="note">労働時間換算：約 72.7 時間分</div>
+            <div class="sim-bar-wrap">
+              <div class="bar-track"><div id="bar-current" class="bar-fill" style="width: 100%;"></div></div>
+            </div>
+          </div>
+
+          <div class="sim-metric is-calm">
+            <span class="mono-code">一律会費・上限ルールモデル</span>
+            <div id="out-flat-yen" class="value">28,000円</div>
+            <div id="out-flat-hours" class="note">労働時間換算：約 25.5 時間分</div>
+            <div class="sim-bar-wrap">
+              <div class="bar-track"><div id="bar-flat" class="bar-fill is-moss" style="width: 35%;"></div></div>
+            </div>
+          </div>
+
+          <div class="sim-metric">
+            <span class="mono-code">ご祝儀1回（3万円）の重み</span>
+            <div id="out-one-wedding" class="value">27.3 時間</div>
+            <div id="out-savings" class="note">会費制との年間差額：52,000円軽減</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2 -->
+    <section id="ch2" class="chapter-section reveal" aria-labelledby="ch2-heading">
+      <div class="section-header">
+        <span class="kicker">第2章 ／ 倫理と人間関係の揺らぎ</span>
+        <h2 id="ch2-heading" class="headline">暗黙の相場が「祝う資格・悼む資格」を測るとき</h2>
+      </div>
+
+      <div class="editor-prompt">
+        <span class="editor-label">聞き手からの問いかけ</span>
+        <p class="editor-question">
+          ここからは、家計や損得の先にある人間関係と尊厳について伺います。「お金を包む／包まない」という慣習は、経済格差の広がる現代において「誰が祝う資格・悼む資格を持つのか」という選別や、子どもたちの価値観にどんな影響を与えているのでしょうか。
+        </p>
+      </div>
+
+      <div class="pull-quote">
+        <blockquote>「本当は心からお祝いしたいのに、招待状が届いた瞬間に『嬉しい』より先に、通帳の残高を見て『どうしよう、断る理由を考えなきゃ』って思ってしまう自分がすごく嫌で…。」</blockquote>
+        <cite>── ユウキ（大学1年生・カフェ勤務）</cite>
+      </div>
+
+      <div class="dialogue-list">
+        <article class="dialogue-entry" data-speaker="yuki">
+          <div class="speaker-aside">
+            <div class="speaker-head">
+              <div class="speaker-mini-crest" aria-hidden="true">由</div>
+              <h3 class="speaker-name">ユウキ</h3>
+            </div>
+            <p class="speaker-title">大学1年生・カフェ勤務</p>
+            <span class="stance-tag is-reform">通帳を見て怯える現実</span>
+          </div>
+          <p class="dialogue-quote">
+            <span class="quote-lead">「ご祝儀3万円はバイト約30時間分。お金を包めない人は立ち会う資格がないの？」</span>
+            あの、ちょっと恥ずかしいんですけど、正直に言ってもいいでしょうか…。僕、カフェのアルバイトで時給1,100円くらいなんです。もし大学の先輩や地元の友達の結婚式に呼ばれて「ご祝儀は3万円が相場」って言われたら、それだけでバイト約30時間分なんです。交通費やスーツ代を入れたら1ヶ月分の生活費が飛んじゃいます…。本当は心からお祝いしたいのに、招待状が届いた瞬間に「嬉しい」より先に、通帳の残高を見て「どうしよう、断る理由を考えなきゃ」って思ってしまう自分がすごく嫌で…。お金を包めない人は、大切な人の人生の節目に立ち会う資格がないみたいな空気になるのって、社会としてちょっと残酷じゃないですかね…？
+          </p>
+        </article>
+
+        <article class="dialogue-entry" data-speaker="tanaka">
+          <div class="speaker-aside">
+            <div class="speaker-head">
+              <div class="speaker-mini-crest" aria-hidden="true">ユ</div>
+              <h3 class="speaker-name">ユミ・タナカ</h3>
+            </div>
+            <p class="speaker-title">社会心理学者</p>
+            <span class="stance-tag is-reform">無言の踏み絵による孤立</span>
+          </div>
+          <p class="dialogue-quote">
+            <span class="quote-lead">「善意の行為が、経済力で参加資格を測る『無言の踏み絵』に変質している」</span>
+            ユウキさん、そのお気持ち、本当に正直に話してくださってありがとうございます。まさにそこに、この慣習が持つ最も重い倫理的・社会的な影響があると感じます。「お金を包む」ことは本来、相手への祝福や哀悼を形にする善意の行為でした。けれど経済格差が広がった現代では、相場という見えない基準が「あなたの経済力で、この人間関係に参加する資格があるか」を測る無言の踏み絵になってしまっているんですね。集団力学の観点から見ても、経済的な理由で欠席を続ける人は、次第に親族や友人のネットワークから孤立していきます。つまり、お金を包む慣習を残すことは、意図せずして「経済的弱者から冠婚葬祭という社会的な繋がりの場そのものを奪う」という深刻な排除に繋がりかねないのです。
+          </p>
+        </article>
+
+        <article class="dialogue-entry" data-speaker="smith">
+          <div class="speaker-aside">
+            <div class="speaker-head">
+              <div class="speaker-mini-crest" aria-hidden="true">J</div>
+              <h3 class="speaker-name">ジョン・スミス</h3>
+            </div>
+            <p class="speaker-title">経済学者</p>
+            <span class="stance-tag is-reform">見栄のシグナリング競争</span>
+          </div>
+          <p class="dialogue-quote">
+            <span class="quote-lead">「記帳して比較する仕組みは、人間関係に市場の価格タグを貼り付けている」</span>
+            ユミさんの指摘を経済学の言葉に翻訳すると、「シグナリング競争による社会厚生の低下」です。お金の額で愛情や誠意を証明しようとする仕組みは、必ずインフレを起こします。「2万円は縁起が悪いから3万円」「親戚だから5万円、10万円」と基準が釣り上がり、誰もが得をしない見栄の消耗戦に陥るのです。一方で、先ほどの喜楽さんの反論にも答えておきましょう。一律会費制でも低所得者に負担は残りますが、決定的に違うのは「上限が明示され、比較と値踏みが消える」ことです。誰がいくら包んだかを記帳して比較する仕組み自体が、人間関係に市場の価格タグを貼り付けている。倫理的に見ても、経済力の差を人間関係の序列に直結させないためには、相場というブラックボックスを解体するほうが社会全体にとって健全です。
+          </p>
+        </article>
+
+        <article class="dialogue-entry" data-speaker="sato">
+          <div class="speaker-aside">
+            <div class="speaker-head">
+              <div class="speaker-mini-crest" aria-hidden="true">佐</div>
+              <h3 class="speaker-name">佐藤 恵美</h3>
+            </div>
+            <p class="speaker-title">生活者・二児の母</p>
+            <span class="stance-tag is-reform">子どもへの価値観を懸念</span>
+          </div>
+          <p class="dialogue-quote">
+            <span class="quote-lead">「親同士が裏で金額を探り合う姿を、子どもたちに見せてしまっていいのか」</span>
+            本当におっしゃる通りですわ！ 特に子どもへの影響を考えると、私、お年玉のあり方も気になって仕方がないんです。うちはパートと夫の給料でやりくりしていますけれど、親戚が集まったときに、あちらの叔父さんは1万円くれるのに、うちは3千円しか渡せない…なんてなると、子ども同士で「〇〇くんちはケチだ」なんて空気になったらどうしようって、毎年お正月が来るたびに胃が痛くなるんですよ。お祝い事なのに、親同士が裏で「お宅、今年いくらにする？」って探り合って、結局見栄を張って家計を削る。そんな姿を子どもたちに見せて、「人の気持ちはお金の額で決まる」みたいに学ばせてしまっていいのかしらって、親としてすごく引っかかるんです。
+          </p>
+        </article>
+
+        <article class="dialogue-entry" data-speaker="kuramoto">
+          <div class="speaker-aside">
+            <div class="speaker-head">
+              <div class="speaker-mini-crest" aria-hidden="true">倉</div>
+              <h3 class="speaker-name">倉本 茂</h3>
+            </div>
+            <p class="speaker-title">日本民俗学者</p>
+            <span class="stance-tag">儀礼が刻む「縁」の実感</span>
+          </div>
+          <p class="dialogue-quote">
+            <span class="quote-lead">「誰にも借りを作らない代わりに、誰にも頼れない乾いた社会になりませんか」</span>
+            耳が痛い話ばかりですが、あえてもう一方の倫理的側面も見ておきたいんですよ。現代の皆さんは「お金を包まないほうが純粋で平等だ」とお考えになる。けれど、お金を一切介さず「気持ちだけ・言葉だけ」あるいは「一律の会費だけ」になった社会で、本当に人は平等になれるでしょうかね？ たとえばお葬式の場で、長年の恩義がある人が亡くなったとき、言葉だけではとても言い表せない感謝や痛みを、人は白い封筒に託して差し出すんです。また、お年玉の起源は「年魂（としだま）」、つまり神様からいただいた魂を親から子へ分け与える儀礼でした。お金という目に見える重みを手渡す行為には、「あなたは一人じゃない、大勢の縁に支えられて生きているんだ」という実感を身体に刻む力がある。それを全部効率化して削ぎ落とした先にあるのは、誰にも借りを作らない代わりに、誰にも頼れない乾いた社会じゃないですかね。
+          </p>
+        </article>
+
+        <article class="dialogue-entry" data-speaker="kiraku">
+          <div class="speaker-aside">
+            <div class="speaker-head">
+              <div class="speaker-mini-crest" aria-hidden="true">喜</div>
+              <h3 class="speaker-name">扇亭 喜楽</h3>
+            </div>
+            <p class="speaker-title">真打の落語家</p>
+            <span class="stance-tag is-nuanced">世間体の物差しを問う</span>
+          </div>
+          <p class="dialogue-quote">
+            <span class="quote-lead">「お金をやめたら、今度は品物のセンスやSNSの見栄えで別の格付けを始める」</span>
+            いやあ、ユウキさんのバイト30時間って話には、さすがのあっしも胸がチクリときましたぜ。そりゃあ、お祝いに行くのに通帳見て震えるようじゃ本末転倒でさぁ。ただね、スミス先生の「価格タグを貼るな」って話も、ちょっと待ってくだせえ。人間ってのは欲張りで不器用な生き物ですからね、お金のやり取りをやめたら今度はお祝いの品物のセンスだの、SNSでの見栄えだの、別の「格付け」を勝手に始めやがるんでさぁ！ 落語の世界じゃ、懐が寂しい奴がご祝儀に小銭しか包めなくても、祝いの席でうまいこと一席ぶって笑わせりゃ、それで立派な祝儀になったもんです。問題は「お金を包むこと」そのものより、「いくら包まなきゃ恥だ」って世間体の物差しを、みんなが自分で自分の首に巻いちまってることじゃありませんかい？
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3 -->
+    <section id="ch3" class="chapter-section reveal" aria-labelledby="ch3-heading">
+      <div class="section-header">
+        <span class="kicker">第3章 ／ 構造の深掘り</span>
+        <h2 id="ch3-heading" class="headline">なぜ「お互いさま」は「降りられないメリーゴーランド」に変わったのか</h2>
+      </div>
+
+      <div class="editor-prompt">
+        <span class="editor-label">聞き手からの問いかけ</span>
+        <p class="editor-question">
+          もともとは助け合いや祝福の器だったはずの慣習が、なぜ現代では人を怯えさせ、排除し、見栄を競わせる仕組みへと反転してしまったのでしょうか。そして多くの人が「本当は苦しい」と感じているのに、なぜ誰も「やめよう」と言い出せないのでしょうか。
+        </p>
+      </div>
+
+      <div class="dialogue-list">
+        <article class="dialogue-entry" data-speaker="kuramoto">
+          <div class="speaker-aside">
+            <div class="speaker-head">
+              <div class="speaker-mini-crest" aria-hidden="true">倉</div>
+              <h3 class="speaker-name">倉本 茂</h3>
+            </div>
+            <p class="speaker-title">日本民俗学者</p>
+            <span class="stance-tag is-nuanced">共同体の寿命とのズレ</span>
+          </div>
+          <p class="dialogue-quote">
+            <span class="quote-lead">「循環の止まった池に水を注ぎ続けているから、誰もが重荷に感じる」</span>
+            なぜ昔の仕組みが、現代ではこんなに苦しいものになってしまったのか。根本的な原因はね、「共同体の寿命」と「人間関係の寿命」がズレてしまったことにあるんですよ。昔の村では、香典帳に書かれた名前と金額は、見栄を競うスコアボードじゃなかった。親の代、子の代、孫の代まで同じ土地で暮らし続けるからこそ、「あそこの家で葬式が出たら次はうちが返す」という50年単位の互助台帳として機能したんです。ところが現代はどうでしょう。転勤も転職もある、冠婚葬祭でしか会わない親戚も増えた。つまり「将来返ってくる」という長期の循環が切れてしまったのに、一回あたりの高額な支払いルールだけが化石のように残ってしまった。循環の止まった池に水を注ぎ続けているから、誰もが損をした気分になり、重荷に感じるんですよ。
+          </p>
+        </article>
+
+        <article class="dialogue-entry" data-speaker="smith">
+          <div class="speaker-aside">
+            <div class="speaker-head">
+              <div class="speaker-mini-crest" aria-hidden="true">J</div>
+              <h3 class="speaker-name">ジョン・スミス</h3>
+            </div>
+            <p class="speaker-title">経済学者</p>
+            <span class="stance-tag is-reform">高止まり均衡の罠</span>
+          </div>
+          <p class="dialogue-quote">
+            <span class="quote-lead">「基準がないため全員が『少し高め』を選び、誰も望まない高止まりに閉じ込められる」</span>
+            倉本先生の分析は見事です。経済学のゲーム理論で言えば、まさに「無限繰り返しゲーム」から「一回限り、あるいは有限回ゲーム」への構造変化です。無限に続くコミュニティなら協調（相互扶助）が均衡になりますが、関係が途切れる現代では、支払う側の期待回収率が大きく下がり、単なるサンクコスト（回収不能な埋没費用）になる。さらに根本的な欠陥がもう一つあります。それは「情報の非対称性」です。いくら包めば失礼にならないかの明確なルールがないため、人はリスク回避行動として常に「少し高め」を選ぶ。これが全員に連鎖して、誰も望まない高止まり均衡（ナッシュ均衡）に閉じ込められているのです。つまり、個人がどれだけ善意を持っていても、制度そのものを廃止・一律化してリセットしない限り、この罠からは抜け出せません。
+          </p>
+        </article>
+
+        <article class="dialogue-entry" data-speaker="tanaka">
+          <div class="speaker-aside">
+            <div class="speaker-head">
+              <div class="speaker-mini-crest" aria-hidden="true">ユ</div>
+              <h3 class="speaker-name">ユミ・タナカ</h3>
+            </div>
+            <p class="speaker-title">社会心理学者</p>
+            <span class="stance-tag is-nuanced">多元的無知という沈黙</span>
+          </div>
+          <p class="dialogue-quote">
+            <span class="quote-lead">「本当は苦しい人が多数派なのに、『ケチと思われる』と互いに沈黙し合っている」</span>
+            お二人の分析に、心理的なメカニズムを重ねてみると、さらに本質が見えてきますね。佐藤さんやユウキさんのように「本当は苦しい」「もっと気楽にしたい」と思っている人は実は多数派なのに、なぜ誰も「やめよう」と言い出せないのか。社会心理学ではこれを「多元的無知」と呼びます。心の中ではみんな負担に感じているのに、「周りの人はこの慣習を大切にしているはずだ」「自分から『お金はやめよう』と言ったら、ケチだと思われるかもしれない」と思い込んで、互いに沈黙を守り合っている状態なんです。つまり根本的な課題は、お金を包むこと自体よりも、「相手との関係が不安定だからこそ、金額という分かりやすい数字で『私はあなたを大切にしています』と証明し続けなければならない現代の不安」にあるのかもしれませんね。
+          </p>
+        </article>
+
+        <article class="dialogue-entry" data-speaker="sato">
+          <div class="speaker-aside">
+            <div class="speaker-head">
+              <div class="speaker-mini-crest" aria-hidden="true">佐</div>
+              <h3 class="speaker-name">佐藤 恵美</h3>
+            </div>
+            <p class="speaker-title">生活者・二児の母</p>
+            <span class="stance-tag is-nuanced">既払いコストのジレンマ</span>
+          </div>
+          <p class="dialogue-quote">
+            <span class="quote-lead">「今まで包んできた何十万円は一体何だったの！？ という本音も拭えない」</span>
+            ああ……ユミ先生の言葉、胸に刺さりましたわ。そうなんです、まさに「ケチだと思われたくない」の一言に尽きるんです！ 私だって本当は、義理の姉と「今年からお年玉は千円統一にしようよ」って言いたいんです。でも、もし向こうが「せっかくのお正月なのに寂しいじゃない」って思ったらどうしよう、って想像した瞬間に、もう口をつぐんでしまうんですよね。それに、もし「全部廃止します」って急に言われたら、それはそれで「じゃあうちが今まであちらの結婚式や法事で包んできた何十万円は一体何だったの！？」って、正直なところ損得勘定がモヤモヤしてしまうのも本音なんです。やめるにやめられない、続けるのも苦しい……これ、一度乗ってしまったら降りられないメリーゴーランドみたいですね。
+          </p>
+        </article>
+
+        <article class="dialogue-entry" data-speaker="kiraku">
+          <div class="speaker-aside">
+            <div class="speaker-head">
+              <div class="speaker-mini-crest" aria-hidden="true">喜</div>
+              <h3 class="speaker-name">扇亭 喜楽</h3>
+            </div>
+            <p class="speaker-title">真打の落語家</p>
+            <span class="stance-tag">「和紙で隠す」知恵の喪失</span>
+          </div>
+          <p class="dialogue-quote">
+            <span class="quote-lead">「和紙で包むのは、額の多寡をむき出しにしない心遣いだったはずなのに」</span>
+            はっはっは、奥さん、いいこと言った！「降りられないメリーゴーランド」とは名言でさぁ！ 古典落語の『替り目』じゃねえが、酔っ払って調子よく始めたお付き合いが、しらふになったら後戻りできなくなっちまったってわけだ。でもね、皆さんがそこまで見事に解剖してくれたなら、もう一つだけひっくり返させてくだせえ。人間が「お金を包む」ときに一番大事にしていたのは、中身のお札じゃなくて、実は「和紙で包んで見えなくする」って知恵じゃありませんかい？ 裸の現金を渡すのは商売、和紙で包むのは「額の多寡をむき出しにしない」って心遣いだったはずだ。ところが今は、受付で袋を開けてリストに金額を打ち込むわ、ネットで相場を検索するわで、和紙の意味が丸裸になっちまった。包む文化が死んだのは、現金のせいじゃなくて、中身を透かして見合う野暮な世の中になったからでさぁ。
+          </p>
+        </article>
+
+        <article class="dialogue-entry" data-speaker="yuki">
+          <div class="speaker-aside">
+            <div class="speaker-head">
+              <div class="speaker-mini-crest" aria-hidden="true">由</div>
+              <h3 class="speaker-name">ユウキ</h3>
+            </div>
+            <p class="speaker-title">大学1年生・カフェ勤務</p>
+            <span class="stance-tag is-nuanced">入口に立つ世代の葛藤</span>
+          </div>
+          <p class="dialogue-quote">
+            <span class="quote-lead">「僕がお祝いしたいのは、お金のやり取りの順番待ちじゃなくて、ただ『おめでとう』なのに」</span>
+            あの…僕、今すごくハッとしました。佐藤さんが「今まで払った分が…」っておっしゃったのを聞いて、僕みたいな19歳って、まだそのメリーゴーランドに乗る前の、入口に立ってる状態なんだなって思ったんです。これから先、もし僕が先輩の結婚式で無理して3万円を包んだら、今度は僕が「これだけ払ったんだから」って誰かに期待する側になっちゃうんでしょうか…？ それってすごく悲しいです。僕がお祝いしたいのは、お金のやり取りの順番待ちじゃなくて、ただ「おめでとう」って言いたいだけなのに…。でも、倉本先生や喜楽さんがおっしゃる「和紙に包む心遣い」とか「支え合いの温かさ」も、聞いていると全部なくしちゃうのは少し寂しい気もして…本当に、どっちを選んでも何か大事なものがこぼれ落ちちゃいますね。
+          </p>
+        </article>
+      </div>
+
+      <!-- Interactive 4-Layer Trap Explorer -->
+      <div class="interactive-panel" aria-labelledby="trap-heading">
+        <div class="panel-header">
+          <span class="kicker">構造の整理 ／ なぜ善意が苦しみに変わるのか</span>
+          <h3 id="trap-heading" class="panel-title">慣習を縛りつける「4層の構造要因」</h3>
+          <p class="prose-muted" style="font-size:0.9rem;">
+            第3章の議論で浮かび上がった4つの構造要因を選択すると、問題の背景と関係者の視点を確認できます。
+          </p>
+        </div>
+
+        <div class="trap-grid">
+          <div class="trap-list" role="tablist" aria-label="4層の構造要因">
+            <button type="button" class="trap-btn is-active" data-trap="0" onclick="selectTrap(0)">
+              <span>01. 共同体モデルの断絶</span>
+              <span class="mono-code">倉本 茂</span>
+            </button>
+            <button type="button" class="trap-btn" data-trap="1" onclick="selectTrap(1)">
+              <span>02. 情報の非対称性と高止まり均衡</span>
+              <span class="mono-code">ジョン・スミス</span>
+            </button>
+            <button type="button" class="trap-btn" data-trap="2" onclick="selectTrap(2)">
+              <span>03. 多元的無知と既払いコスト</span>
+              <span class="mono-code">ユミ ／ 佐藤</span>
+            </button>
+            <button type="button" class="trap-btn" data-trap="3" onclick="selectTrap(3)">
+              <span>04. 「包む」美意識の形骸化</span>
+              <span class="mono-code">喜楽 ／ ユウキ</span>
+            </button>
+          </div>
+
+          <div id="trap-detail" class="trap-detail" aria-live="polite">
+            <span class="kicker">要因 01 ／ 時間軸の変化</span>
+            <h4 style="font-family:var(--font-headline); font-size:1.25rem; margin:0 0 var(--space-sm);">共同体モデルの断絶（50年循環の崩壊）</h4>
+            <p class="prose" style="font-size:0.95rem;">
+              かつての香典帳は、同じ土地で親・子・孫の代まで暮らし続ける前提で機能する「50年単位の互助台帳」だった。転勤や転職で人間関係が流動化した現代では、「将来返ってくる」という循環が途切れているにもかかわらず、高額な支払いルールだけが化石のように残存している。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4 -->
+    <section id="ch4" class="chapter-section reveal" aria-labelledby="ch4-heading">
+      <div class="section-header">
+        <span class="kicker">第4章 ／ それぞれの手渡し方</span>
+        <h2 id="ch4-heading" class="headline">封筒を手に取る一瞬に、何を込めるのか</h2>
+      </div>
+
+      <div class="editor-prompt">
+        <span class="editor-label">聞き手からの問いかけ</span>
+        <p class="editor-question">
+          残せば若い世代や子育て世帯が負担と見栄の連鎖に巻き込まれ、廃止すれば和紙に託してきた時間差の支え合いや言葉にならない感謝の器が薄れていく──。この割り切れなさを抱えたまま、私たちは年末の銀行や祝いの席で「封筒」を手にする瞬間、どんな未来を描けるでしょうか。
+        </p>
+      </div>
+
+      <div class="dialogue-list">
+        <article class="dialogue-entry" data-speaker="kuramoto">
+          <div class="speaker-aside">
+            <div class="speaker-head">
+              <div class="speaker-mini-crest" aria-hidden="true">倉</div>
+              <h3 class="speaker-name">倉本 茂</h3>
+            </div>
+            <p class="speaker-title">日本民俗学者</p>
+            <span class="stance-tag">「お互いさま」の記憶のバトン</span>
+          </div>
+          <p class="dialogue-quote">
+            <span class="quote-lead">「私たちが手渡しているのは、お札ではなく『困ったときは声をかけ合おう』という約束」</span>
+            昔の農家の蔵から出てくる古い香典帳をめくるとね、筆の跡が何代にもわたって続いているんですよ。そこには「米一升」「銭五十文」と、決して豊かじゃない暮らしの中から差し出された小さな記録が並んでいる。あれはね、誰が偉いかを競う帳面じゃなかった。「あんたの家の悲しみや喜びを、うちも確かに覚えているよ」という、暮らしの記憶のバトンだったんです。時代が変わって、そのバトンをそのままの形では持てなくなったことは、私も認めましょう。けれど、形を会費制に変えるにしても、あるいは小さな封筒を残すにしても、その奥にあった「お互いさまの記憶」まで捨ててしまわないでほしい。私たちが手渡しているのは、お札そのものじゃなくて、「困ったときは声をかけ合おう」という静かな約束なんですから。
+          </p>
+        </article>
+
+        <article class="dialogue-entry" data-speaker="smith">
+          <div class="speaker-aside">
+            <div class="speaker-head">
+              <div class="speaker-mini-crest" aria-hidden="true">J</div>
+              <h3 class="speaker-name">ジョン・スミス</h3>
+            </div>
+            <p class="speaker-title">経済学者</p>
+            <span class="stance-tag is-reform">計算から解放する透明なルール</span>
+          </div>
+          <p class="dialogue-quote">
+            <span class="quote-lead">「透明なルールは人情の敵ではなく、時間と笑顔を純粋に持ち寄るための装置」</span>
+            経済学者は冷たいと言われがちですが、私が一律会費制や慣習の廃止を推すのは、人間関係を計算から解放したいからです。想像してみてください。結婚式の招待状に「ご祝儀は一切不要、会費1万円のみ」と書かれていたときの、若い友人のほっとした表情を。そこでは経済力による選別も、返礼の計算も、記帳された金額を気にする夜も消え去ります。透明なルールは、決して人情の敵ではありません。むしろ「いくら払えば恥ずかしくないか」という不毛なコストを取り除くことで、人は初めて自分の時間と笑顔を純粋に持ち寄れるようになるのです。古い相互保険の役割は現代の金融や公的制度に任せ、祝いの席はもっと軽やかで開かれた場へ書き換えるべき時が来ています。
+          </p>
+        </article>
+
+        <article class="dialogue-entry" data-speaker="sato">
+          <div class="speaker-aside">
+            <div class="speaker-head">
+              <div class="speaker-mini-crest" aria-hidden="true">佐</div>
+              <h3 class="speaker-name">佐藤 恵美</h3>
+            </div>
+            <p class="speaker-title">生活者・二児の母</p>
+            <span class="stance-tag is-nuanced">見栄のメリーゴーランドを降りる</span>
+          </div>
+          <p class="dialogue-quote">
+            <span class="quote-lead">「見栄を張る封筒は卒業して、無理のない範囲で顔を見て渡せる分だけを」</span>
+            私ね、今夜帰ったら、さっき銀行で下ろしてきたピン札とポチ袋を前に、もう一度ゆっくり考えてみようと思います。本当は「もう全部やめて一律にしようよ」って言ってしまいたい自分が半分。でも、お正月に姪っ子や甥っ子がポチ袋を受け取って、「おばちゃんありがとう！」って目を輝かせる顔を見ると、やっぱりこの小さな袋の中に詰まっているのは、お金だけじゃないんだなあって思ってしまう自分も半分いるんですよね。きっと、今まで払ってきた分を取り戻そうとするメリーゴーランドからは、私たちの世代が勇気を出して一歩降りなきゃいけないんでしょうね。見栄を張るための封筒は卒業して、「無理のない範囲で、ちゃんと顔を見て渡せる分だけ」を、まずは身近な親戚と笑いながら話してみようと思いますわ。
+          </p>
+        </article>
+
+        <article class="dialogue-entry" data-speaker="tanaka">
+          <div class="speaker-aside">
+            <div class="speaker-head">
+              <div class="speaker-mini-crest" aria-hidden="true">ユ</div>
+              <h3 class="speaker-name">ユミ・タナカ</h3>
+            </div>
+            <p class="speaker-title">社会心理学者</p>
+            <span class="stance-tag is-nuanced">意味を言葉で添え直す</span>
+          </div>
+          <p class="dialogue-quote">
+            <span class="quote-lead">「封筒を『便り』へ、会費制を『手ぶらで来てほしい招待状』へと言葉で編み直す」</span>
+            佐藤さんのその「半分ずつ揺れている気持ち」こそが、今の時代を生きる私たちのリアルな姿なのだと思います。私たちは今、「暗黙のルールに守られていた時代」と「一人ひとりが言葉で関係を選び直す時代」のちょうど境目に立っているんですね。お金を包む慣習を残す選択にも、廃止して一律会費制にする選択にも、それぞれが守りたい優しさがあります。大切なのは、どちらを選んだとしても、相手の「払えない事情」や「包みたい気持ち」を無言の空気で裁かないこと。もし封筒を差し出すなら、それは相手を縛る貸しではなく「あなたの節目を覚えていたい」という便りとして。もし会費制を選ぶなら、それは冷たい割り勘ではなく「誰でも手ぶらで来てほしい」という招待状として。その意味を言葉で添えられたとき、初めて慣習は私たちを縛る鎖から、人と人を結ぶ糸へ戻れるのではないでしょうか。
+          </p>
+        </article>
+
+        <article class="dialogue-entry" data-speaker="kiraku">
+          <div class="speaker-aside">
+            <div class="speaker-head">
+              <div class="speaker-mini-crest" aria-hidden="true">喜</div>
+              <h3 class="speaker-name">扇亭 喜楽</h3>
+            </div>
+            <p class="speaker-title">真打の落語家</p>
+            <span class="stance-tag">帳面に残らない「粋な隠し味」</span>
+          </div>
+          <p class="dialogue-quote">
+            <span class="quote-lead">「帳面にも残らねえ、お返しもいらねえ、そういう『粋な隠し味』でいい」</span>
+            いやあ、いい噺（はなし）になってきましたぜ！ 落語ってのはね、最後に綺麗事で丸く収めちゃあ、かえって野暮になるもんでさぁ。だからあっしは、どっちが正解なんて野暮なオチはつけませんよ。ただ、こんな景色を思い浮かべてくだせえ。会費制の気楽な祝いの席で、みんなが財布の心配をせずにバカ笑いして飲んでいる。その隅っこで、ちょっと懐に余裕のあるじいさんが、新郎のポケットに「これでうまいもんでも食いな」って、くしゃっと折ったポチ袋を誰にも見えねえようにそっと滑り込ませる。帳面にも残らねえ、お返しもいらねえ、見栄もへったくれもねえ。お金を包むってのは、本来そういう「粋な隠し味」でいいんじゃありませんかい？ さあ、今年の暮れ、あんたはその封筒に何を入れますかい？ ってね。お後がよろしいようで。
+          </p>
+        </article>
+
+        <article class="dialogue-entry" data-speaker="yuki">
+          <div class="speaker-aside">
+            <div class="speaker-head">
+              <div class="speaker-mini-crest" aria-hidden="true">由</div>
+              <h3 class="speaker-name">ユウキ</h3>
+            </div>
+            <p class="speaker-title">大学1年生・カフェ勤務</p>
+            <span class="stance-tag is-nuanced">身の丈に合った言葉と形へ</span>
+          </div>
+          <p class="dialogue-quote">
+            <span class="quote-lead">「震えながら相場を包むんじゃなく、身の丈に合った形で『おめでとう』を伝えたい」</span>
+            ありがとうございます……なんだか、最初に感じていた「間違えたらどうしよう」っていう怖さが、少しだけほどけた気がします。正直、今でも僕には、ご祝儀の3万円はすごく重たいし、一律会費制のほうがずっと安心できるなって思います。でも同時に、倉本先生の香典帳のお話や、喜楽さんの「誰にも見えないようにそっと渡すポチ袋」のお話を聞いて、封筒そのものが悪いわけじゃなかったんだなって分かりました。僕、まだメリーゴーランドの入口にいるからこそ、もしこれから誰かの節目に立ち会うときは、「相場だから」って震えながら包むんじゃなくて、自分の身の丈に合った形で、ちゃんと「おめでとう」や「ありがとう」を言葉にできる大人になりたいです。……って、まだ少し、新札の折り方はネットで調べちゃいそうですけどね。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SUMMARY & NEXT STEPS -->
+    <section id="summary" class="section-divider reveal" aria-labelledby="summary-heading">
+      <div class="section-header">
+        <span class="kicker">総括とネクストステップ</span>
+        <h2 id="summary-heading" class="headline">和紙の封筒に包まれていたのは、時間差の「お互いさま」だった</h2>
+        <p class="prose">
+          議論は「残すべきか、やめるべきか」という単純な二択を越え、真の対立軸を浮かび上がらせた。それは、<strong>「関係性の重みや感謝を金額のグラデーションに託して可視化する社会」</strong>と、<strong>「経済力の差を人間関係の入場券にさせず、誰でも対等に祝い・悼める社会」</strong>のどちらに信頼を置くかという問いである。
+        </p>
+      </div>
+
+      <!-- 3 Axes of Conflict Table -->
+      <div style="overflow-x:auto;">
+        <table class="axes-table" aria-label="議論で見えた3つの主要な対立軸">
+          <thead>
+            <tr>
+              <th style="width:24%;">対立軸</th>
+              <th style="width:38%;">慣習を残す側（選択肢Aの論拠）</th>
+              <th style="width:38%;">廃止・一律会費制側（選択肢Bの論拠）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 相互保険 vs 経済的踏み絵</strong></td>
+              <td>突発的な大出費を親族・地域で時間差分散する「無利子の民間保険（香典帳という長期クレジット）」。</td>
+              <td>現代の流動化・非正規雇用・物価高の下では「返る保証のない前払い」と化し、低所得・若年層ほど重い逆進的負担。</td>
+            </tr>
+            <tr>
+              <td><strong>2. 融通の余地 vs 排除の防止</strong></td>
+              <td>懐具合のある者が多めに包み、苦しい時は甘えられる融通。一律化すると本当に払えない人が逃げ場を失う恐れ。</td>
+              <td>暗黙の相場や新札・奇数などの作法が、祝いたい気持ちを萎縮させ「包めないなら欠席する」静かな排除を生む。</td>
+            </tr>
+            <tr>
+              <td><strong>3. 感情の翻訳装置 vs 取引コスト</strong></td>
+              <td>照れくささや悲しみが重すぎる節目で、言葉にならない感情を安全に運ぶ器（儀礼の防波堤）。</td>
+              <td>半返し・内祝い・引き出物という往復運動が膨大な取引コストと好みのミスマッチを生む非効率。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 4 Key Insights -->
+      <div>
+        <span class="kicker" style="margin-bottom:var(--space-sm);">座談会から浮かび上がった4つの気づき</span>
+        <div class="insight-grid">
+          <div class="washi-card">
+            <span class="mono-code">Insight 01</span>
+            <h3 style="font-family:var(--font-headline); font-size:1.125rem; margin:var(--space-xs) 0;">正体はマナーではなく民間保険</h3>
+            <p class="prose-muted" style="font-size:0.9rem;">
+              ご祝儀や香典は本来、定住共同体の長期的な貸し借りだった。一生続く地縁が解体されたのに高額な支払いルールだけが残存している「制度のミスマッチ」が苦しさの源にある。
+            </p>
+          </div>
+          <div class="washi-card">
+            <span class="mono-code">Insight 02</span>
+            <h3 style="font-family:var(--font-headline); font-size:1.125rem; margin:var(--space-xs) 0;">金額のグラデーションの二面性</h3>
+            <p class="prose-muted" style="font-size:0.9rem;">
+              関係性の深さを金額で表せる自由は、同時に「この人は自分にいくらの価値があるか」を値踏みし合う心理的コストを生む。特に若年層や子育て世帯ほど負担が重い。
+            </p>
+          </div>
+          <div class="washi-card">
+            <span class="mono-code">Insight 03</span>
+            <h3 style="font-family:var(--font-headline); font-size:1.125rem; margin:var(--space-xs) 0;">最大の摩擦源は「返礼の往復」</h3>
+            <p class="prose-muted" style="font-size:0.9rem;">
+              お金を受け取って半額相当の品物を返す習慣は、経済的ロスだけでなく、受け取る側の生活者に「感謝より先にリスト管理と予算合わせがよぎる」疲労をもたらしている。
+            </p>
+          </div>
+          <div class="washi-card">
+            <span class="mono-code">Insight 04</span>
+            <h3 style="font-family:var(--font-headline); font-size:1.125rem; margin:var(--space-xs) 0;">消えない「手渡しの重み」</h3>
+            <p class="prose-muted" style="font-size:0.9rem;">
+              合理的な一律会費制は参加のハードルを下げる一方、葬儀の場での言葉にならない哀悼や、お年玉で子どもの成長を喜ぶ「手渡しの手触り」まで消去しかねない危うさも孕む。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reader Next Steps & Stance Reflection (Persisted via notebookAppApi) -->
+      <div class="interactive-panel" aria-labelledby="nextstep-heading">
+        <div class="panel-header">
+          <span class="kicker">読者のためのネクストステップ</span>
+          <h3 id="nextstep-heading" class="panel-title">あなたの「手渡し方」を言葉にしてみる</h3>
+          <p class="prose-muted" style="font-size:0.9rem;">
+            制度が一夜で変わらなくても、身近な関係の中で空気をほどくことはできる。座談会で見えた「暮らしの中で試せる4つの小さな一歩」と、今のあなたの率直な立ち位置を書き留めておきましょう（選択内容は保存されます）。
+          </p>
+        </div>
+
+        <div style="display:grid; gap:var(--space-sm);">
+          <span class="control-label">1. 暮らしの中で試してみたい「小さな一歩」をチェック</span>
+          <div class="action-list">
+            <label class="action-item" id="act-label-0">
+              <input type="checkbox" id="act-0" onchange="toggleAction(0)">
+              <div>
+                <strong>「お返し不要・相場上限」を主催者や迎える側から先に宣言する</strong>
+                <div class="control-hint">「お祝い・香典返しは辞退します」「お年玉は学年に関わらず一律〇〇円にしよう」と先に開示し、暗黙の探り合いを解除する。</div>
+              </div>
+            </label>
+            <label class="action-item" id="act-label-1">
+              <input type="checkbox" id="act-1" onchange="toggleAction(1)">
+              <div>
+                <strong>「祝う・悼む」と「互助のお金」を頭の中で切り分ける</strong>
+                <div class="control-hint">金額の多寡をそのまま愛情や人間関係の評価とイコールにせず、自分の生活を守れる範囲を基準にする。</div>
+              </div>
+            </label>
+            <label class="action-item" id="act-label-2">
+              <input type="checkbox" id="act-2" onchange="toggleAction(2)">
+              <div>
+                <strong>初心者が迷う「形式の壁」を周囲が笑ってほどく</strong>
+                <div class="control-hint">新札や水引の細部で減点するのではなく、「来てくれたこと」「気にかけてくれたこと」自体を言葉にして受け取る空気をつくる。</div>
+              </div>
+            </label>
+            <label class="action-item" id="act-label-3">
+              <input type="checkbox" id="act-3" onchange="toggleAction(3)">
+              <div>
+                <strong>年に一度、親族や身近な仲間と「うちのルール」を雑談で更新する</strong>
+                <div class="control-hint">年末のお年玉シーズンや冠婚葬祭の直前ではなく、普段の食卓で「うちはこれからどうしようか」と軽やかに話しておく。</div>
+              </div>
+            </label>
+          </div>
+          <p id="action-progress" class="focus-status" style="margin-top:var(--space-xs);">まだ選択されていません。気になった一歩をひとつ選んでみてください。</p>
+        </div>
+
+        <div style="display:grid; gap:var(--space-sm); border-top:var(--rule-linen); padding-top:var(--space-lg);">
+          <span class="control-label">2. この座談会を読み終えて、今のあなたの気持ちに一番近いのはどれですか？</span>
+          <div class="stance-choices">
+            <button type="button" class="stance-choice-btn" data-stance="keep" onclick="selectStance('keep')">
+              <strong style="display:block; font-family:var(--font-headline); font-size:1.05rem;">やはり「包む慣習」を残したい</strong>
+              <span style="font-size:0.8125rem; opacity:0.85;">相互扶助や、言葉にならない想いを運ぶ器としての価値を守りたい。</span>
+            </button>
+            <button type="button" class="stance-choice-btn" data-stance="reform" onclick="selectStance('reform')">
+              <strong style="display:block; font-family:var(--font-headline); font-size:1.05rem;">一律会費制・廃止へ切り替えたい</strong>
+              <span style="font-size:0.8125rem; opacity:0.85;">暗黙の相場や返礼の負担をなくし、誰でも気兼ねなく祝える場をつくりたい。</span>
+            </button>
+            <button type="button" class="stance-choice-btn" data-stance="hybrid" onclick="selectStance('hybrid')">
+              <strong style="display:block; font-family:var(--font-headline); font-size:1.05rem;">割り切れなさを抱えつつ、言葉で編み直す</strong>
+              <span style="font-size:0.8125rem; opacity:0.85;">場面に応じて負担を軽くしながら、相手を裁かない渡し方を探したい。</span>
+            </button>
+          </div>
+          <div id="stance-feedback" class="stance-feedback" aria-live="polite">
+            上の3つから今の実感に近いものを選ぶと、座談会の文脈に沿った振り返りメモが表示されます。
+          </div>
+          <div style="display:flex; justify-content:flex-end;">
+            <button type="button" class="btn-secondary" id="reset-reflection-btn" onclick="resetReflection(this)">選択をリセット</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Open Questions for the Reader -->
+      <div>
+        <span class="kicker" style="margin-bottom:var(--space-sm);">あなたへ残された3つの探究の問い</span>
+        <div class="open-questions-grid">
+          <div class="washi-card" style="border-left-color:var(--secondary);">
+            <span class="mono-code">Question 01</span>
+            <h3 style="font-family:var(--font-headline); font-size:1.125rem; margin:var(--space-xs) 0;">デジタル送金時代の「気持ちの重み」とは？</h3>
+            <p class="prose-muted" style="font-size:0.9rem;">
+              ご祝儀やお年玉がスマホの送金アプリで数秒で完結するようになったとき、「手間をかけて新札を折り、封筒に包む」という身体的なコストの消滅は、関係性を自由にするのか、それとも希薄にするのか。
+            </p>
+          </div>
+          <div class="washi-card" style="border-left-color:var(--secondary);">
+            <span class="mono-code">Question 02</span>
+            <h3 style="font-family:var(--font-headline); font-size:1.125rem; margin:var(--space-xs) 0;">突発的な出費を、誰が支えるのか？</h3>
+            <p class="prose-muted" style="font-size:0.9rem;">
+              冠婚葬祭の相互扶助が消えたあと、公的制度や民間保険だけで「困った時のちょっとした支え合い」は本当に代替できるのか。
+            </p>
+          </div>
+          <div class="washi-card" style="border-left-color:var(--secondary);">
+            <span class="mono-code">Question 03</span>
+            <h3 style="font-family:var(--font-headline); font-size:1.125rem; margin:var(--space-xs) 0;">格差を越えて集うための新しい礼儀とは？</h3>
+            <p class="prose-muted" style="font-size:0.9rem;">
+              収入や家族構成が大きく異なる友人・親族同士が、見栄も負い目も抱えずに人生の節目を祝い合うために、お金以外のどんな「共通言語」を育てられるのか。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="colophon">
+      <span>編集・構成：特別座談会「お金を包む慣習は残すべきか、廃止すべきか」（2026年12月28日記録より再構成）</span>
+      <span class="mono-code">Kiln Monograph Layout</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const state = {
+      focusedSpeaker: 'all',
+      wage: 1100,
+      events: 2,
+      otoshidama: 4,
+      actions: [false, false, false, false],
+      stance: ''
+    };
+
+    const speakerNames = {
+      all: `全6名`,
+      kuramoto: `倉本 茂（日本民俗学者）`,
+      smith: `ジョン・スミス（経済学者）`,
+      sato: `佐藤 恵美（生活者・二児の母）`,
+      tanaka: `ユミ・タナカ（社会心理学者）`,
+      kiraku: `扇亭 喜楽（真打の落語家）`,
+      yuki: `ユウキ（大学1年生・カフェ勤務）`
+    };
+
+    const trapDetails = [
+      {
+        kicker: `要因 01 ／ 時間軸の変化`,
+        title: `共同体モデルの断絶（50年循環の崩壊）`,
+        body: `かつての香典帳は、同じ土地で親・子・孫の代まで暮らし続ける前提で機能する「50年単位の互助台帳」だった。転勤や転職で人間関係が流動化した現代では、「将来返ってくる」という循環が途切れているにもかかわらず、高額な支払いルールだけが化石のように残存している。`
+      },
+      {
+        kicker: `要因 02 ／ 情報の構造`,
+        title: `情報の非対称性と高止まり均衡`,
+        body: `「いくら包めば失礼にならないか」の明確なルールがないため、当事者はリスク回避行動として常に「少し高め」を選び続ける。結果として全員が望まない高止まりに閉じ込められ、個人の善意だけでは自力で降りられない構造になっている。`
+      },
+      {
+        kicker: `要因 03 ／ 集合心理と埋没費用`,
+        title: `多元的無知と「既払いコスト」の葛藤`,
+        body: `多数派が内心では負担に感じているにもかかわらず、「ケチだと思われたくない」と互いに沈黙を守り合ってしまう。さらに「これまで包んできた何十万円がどうなるのか」という既払いコストへの名残惜しさが、慣習からの移行をいっそう難しくしている。`
+      },
+      {
+        kicker: `要因 04 ／ 儀礼の意味の反転`,
+        title: `「包む」という美意識の形骸化`,
+        body: `本来、現金を和紙で包むのは「額の多寡をむき出しにしない」ための心遣いだった。しかし相場検索や受付での記帳によって中身が透けて見られる「値踏み」へと変質したことで、若い世代ほど「間違える怖さ」を抱えて入口で立ちすくむようになっている。`
+      }
+    ];
+
+    const stanceFeedbackMap = {
+      keep: `<strong>「残す」を選んだあなたへ：</strong>倉本茂さんが語った「お互いさまの記憶のバトン」や、扇亭喜楽さんの「粋な隠し味」に共鳴されたのかもしれません。その温もりを次の世代へ手渡すためにも、「返礼は不要」「無理のない額でよい」と受け取る側から言葉を添えておくことが、若い世代が恐れずに参加できる鍵になりそうです。`,
+      reform: `<strong>「一律会費制・廃止」を選んだあなたへ：</strong>ジョン・スミスさんの「透明なルールによる解放」や、ユウキさんの「通帳を見て怯えたくない」という切実な声に深く頷かれたのではないでしょうか。会費制を「冷たい割り勘」ではなく「誰でも手ぶらで来てほしいという招待状」として言葉で届ける工夫が、新しい祝いの場をひらきます。`,
+      hybrid: `<strong>「割り切れなさを抱えつつ編み直す」を選んだあなたへ：</strong>佐藤恵美さんの「半分ずつ揺れる気持ち」や、ユミ・タナカさんの「言葉で関係を選び直す境目」という視点に近い立場です。場面ごとに形式を軽くしつつ、相手を無言の空気で裁かない「うちのルール」を身近な人との雑談から育ててみてください。`
+    };
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            focusedSpeaker: state.focusedSpeaker,
+            wage: state.wage,
+            events: state.events,
+            otoshidama: state.otoshidama,
+            actions: state.actions,
+            stance: state.stance
+          });
+        } catch (err) {
+          // Ignore persistence errors outside sandbox host
+        }
+      }
+    }
+
+    function focusSpeaker(speakerKey) {
+      state.focusedSpeaker = speakerKey;
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(function (btn) {
+        if (btn.dataset.speaker === speakerKey) {
+          btn.classList.add('is-active');
+        } else {
+          btn.classList.remove('is-active');
+        }
+      });
+
+      const entries = document.querySelectorAll('.dialogue-entry');
+      entries.forEach(function (entry) {
+        entry.classList.remove('is-dimmed', 'is-focused');
+        if (speakerKey !== 'all') {
+          if (entry.dataset.speaker === speakerKey) {
+            entry.classList.add('is-focused');
+          } else {
+            entry.classList.add('is-dimmed');
+          }
+        }
+      });
+
+      const statusEl = document.getElementById('focus-status');
+      if (statusEl) {
+        if (speakerKey === 'all') {
+          statusEl.textContent = `現在、全6名の発言を同じ重みで表示しています。気になる人物を選ぶと、各章での発言が浮かび上がります。`;
+        } else {
+          statusEl.textContent = `${speakerNames[speakerKey] || speakerKey} の発言を各章でハイライト表示しています（「全員を表示」で元に戻ります）。`;
+        }
+      }
+      persistState();
+    }
+
+    function clampNumber(val, min, max, fallback) {
+      const parsed = Number(val);
+      if (Number.isNaN(parsed)) return fallback;
+      return Math.min(max, Math.max(min, parsed));
+    }
+
+    function updateSimulator() {
+      const wage = clampNumber(state.wage, 900, 10000, 1100);
+      const events = clampNumber(state.events, 0, 12, 2);
+      const otoshidama = clampNumber(state.otoshidama, 0, 20, 4);
+
+      const currentTotal = events * 30000 + otoshidama * 5000;
+      const flatTotal = events * 10000 + otoshidama * 2000;
+      const currentHours = currentTotal / wage;
+      const flatHours = flatTotal / wage;
+      const oneWeddingHours = 30000 / wage;
+      const diffYen = Math.max(0, currentTotal - flatTotal);
+
+      const outCurrentYen = document.getElementById('out-current-yen');
+      const outCurrentHours = document.getElementById('out-current-hours');
+      const outFlatYen = document.getElementById('out-flat-yen');
+      const outFlatHours = document.getElementById('out-flat-hours');
+      const outOneWedding = document.getElementById('out-one-wedding');
+      const outSavings = document.getElementById('out-savings');
+      const barCurrent = document.getElementById('bar-current');
+      const barFlat = document.getElementById('bar-flat');
+
+      if (outCurrentYen) outCurrentYen.textContent = `${currentTotal.toLocaleString('ja-JP')}円`;
+      if (outCurrentHours) outCurrentHours.textContent = `労働時間換算：約 ${currentHours.toFixed(1)} 時間分`;
+      if (outFlatYen) outFlatYen.textContent = `${flatTotal.toLocaleString('ja-JP')}円`;
+      if (outFlatHours) outFlatHours.textContent = `労働時間換算：約 ${flatHours.toFixed(1)} 時間分`;
+      if (outOneWedding) outOneWedding.textContent = `${oneWeddingHours.toFixed(1)} 時間`;
+      if (outSavings) outSavings.textContent = `会費制との年間差額：${diffYen.toLocaleString('ja-JP')}円軽減`;
+
+      const maxVal = Math.max(currentTotal, 1);
+      if (barCurrent) barCurrent.style.width = `${currentTotal > 0 ? 100 : 0}%`;
+      if (barFlat) barFlat.style.width = `${Math.round((flatTotal / maxVal) * 100)}%`;
+    }
+
+    function syncWageFromSlider(val) {
+      state.wage = clampNumber(val, 900, 5000, 1100);
+      const inputEl = document.getElementById('input-wage');
+      if (inputEl) inputEl.value = state.wage;
+      updateSimulator();
+      persistState();
+    }
+
+    function syncWageFromNumber(val) {
+      state.wage = clampNumber(val, 900, 10000, 1100);
+      const sliderEl = document.getElementById('slider-wage');
+      if (sliderEl) sliderEl.value = Math.min(5000, state.wage);
+      updateSimulator();
+      persistState();
+    }
+
+    function syncEventsFromSlider(val) {
+      state.events = clampNumber(val, 0, 6, 2);
+      const inputEl = document.getElementById('input-events');
+      if (inputEl) inputEl.value = state.events;
+      updateSimulator();
+      persistState();
+    }
+
+    function syncEventsFromNumber(val) {
+      state.events = clampNumber(val, 0, 12, 2);
+      const sliderEl = document.getElementById('slider-events');
+      if (sliderEl) sliderEl.value = Math.min(6, state.events);
+      updateSimulator();
+      persistState();
+    }
+
+    function syncOtoshidamaFromSlider(val) {
+      state.otoshidama = clampNumber(val, 0, 10, 4);
+      const inputEl = document.getElementById('input-otoshidama');
+      if (inputEl) inputEl.value = state.otoshidama;
+      updateSimulator();
+      persistState();
+    }
+
+    function syncOtoshidamaFromNumber(val) {
+      state.otoshidama = clampNumber(val, 0, 20, 4);
+      const sliderEl = document.getElementById('slider-otoshidama');
+      if (sliderEl) sliderEl.value = Math.min(10, state.otoshidama);
+      updateSimulator();
+      persistState();
+    }
+
+    function selectTrap(index) {
+      const idx = clampNumber(index, 0, trapDetails.length - 1, 0);
+      const buttons = document.querySelectorAll('.trap-btn');
+      buttons.forEach(function (btn) {
+        if (Number(btn.dataset.trap) === idx) {
+          btn.classList.add('is-active');
+        } else {
+          btn.classList.remove('is-active');
+        }
+      });
+
+      const detailEl = document.getElementById('trap-detail');
+      const item = trapDetails[idx];
+      if (detailEl && item) {
+        detailEl.innerHTML = `<span class="kicker">${item.kicker}</span><h4 style="font-family:var(--font-headline); font-size:1.25rem; margin:0 0 var(--space-sm);">${item.title}</h4><p class="prose" style="font-size:0.95rem;">${item.body}</p>`;
+      }
+    }
+
+    function renderActionsUI() {
+      let checkedCount = 0;
+      for (let i = 0; i < 4; i += 1) {
+        const cb = document.getElementById(`act-${i}`);
+        const lbl = document.getElementById(`act-label-${i}`);
+        const isChecked = Boolean(state.actions[i]);
+        if (cb) cb.checked = isChecked;
+        if (lbl) {
+          if (isChecked) {
+            lbl.classList.add('is-checked');
+          } else {
+            lbl.classList.remove('is-checked');
+          }
+        }
+        if (isChecked) checkedCount += 1;
+      }
+
+      const progEl = document.getElementById('action-progress');
+      if (progEl) {
+        if (checkedCount === 0) {
+          progEl.textContent = `まだ選択されていません。気になった一歩をひとつ選んでみてください。`;
+        } else {
+          progEl.textContent = `4つのうち ${checkedCount} つを「試してみたい一歩」として選びました。`;
+        }
+      }
+    }
+
+    function toggleAction(index) {
+      const cb = document.getElementById(`act-${index}`);
+      if (!cb) return;
+      state.actions[index] = cb.checked;
+      renderActionsUI();
+      persistState();
+    }
+
+    function selectStance(stanceKey) {
+      state.stance = stanceKey;
+      const btns = document.querySelectorAll('.stance-choice-btn');
+      btns.forEach(function (btn) {
+        if (btn.dataset.stance === stanceKey) {
+          btn.classList.add('is-selected');
+        } else {
+          btn.classList.remove('is-selected');
+        }
+      });
+
+      const fbEl = document.getElementById('stance-feedback');
+      if (fbEl) {
+        if (stanceKey && stanceFeedbackMap[stanceKey]) {
+          fbEl.innerHTML = stanceFeedbackMap[stanceKey];
+        } else {
+          fbEl.textContent = `上の3つから今の実感に近いものを選ぶと、座談会の文脈に沿った振り返りメモが表示されます。`;
+        }
+      }
+      persistState();
+    }
+
+    function resetReflection(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `もう一度押すとリセット`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `選択をリセット`;
+      state.actions = [false, false, false, false];
+      state.stance = '';
+      renderActionsUI();
+      selectStance('');
+      persistState();
+    }
+
+    function setupScrollReveal() {
+      const targets = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        targets.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      targets.forEach(function (el) { observer.observe(el); });
+    }
+
+    function applySavedInputsToDom() {
+      const sliderWage = document.getElementById('slider-wage');
+      const inputWage = document.getElementById('input-wage');
+      const sliderEvents = document.getElementById('slider-events');
+      const inputEvents = document.getElementById('input-events');
+      const sliderOtoshi = document.getElementById('slider-otoshidama');
+      const inputOtoshi = document.getElementById('input-otoshidama');
+
+      if (sliderWage) sliderWage.value = Math.min(5000, state.wage);
+      if (inputWage) inputWage.value = state.wage;
+      if (sliderEvents) sliderEvents.value = Math.min(6, state.events);
+      if (inputEvents) inputEvents.value = state.events;
+      if (sliderOtoshi) sliderOtoshi.value = Math.min(10, state.otoshidama);
+      if (inputOtoshi) inputOtoshi.value = state.otoshidama;
+
+      updateSimulator();
+      focusSpeaker(state.focusedSpeaker || 'all');
+      renderActionsUI();
+      selectStance(state.stance || '');
+    }
+
+    async function initApp() {
+      setupScrollReveal();
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (typeof saved.focusedSpeaker === 'string') state.focusedSpeaker = saved.focusedSpeaker;
+            if (typeof saved.wage === 'number') state.wage = saved.wage;
+            if (typeof saved.events === 'number') state.events = saved.events;
+            if (typeof saved.otoshidama === 'number') state.otoshidama = saved.otoshidama;
+            if (Array.isArray(saved.actions) && saved.actions.length === 4) state.actions = saved.actions;
+            if (typeof saved.stance === 'string') state.stance = saved.stance;
+          }
+        } catch (err) {
+          // Proceed with defaults if host state is unavailable
+        }
+      }
+
+      applySavedInputsToDom();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

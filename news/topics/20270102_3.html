@@ -1,0 +1,2656 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>特別座談会：AIデータセンターの送電網コストは誰が負担すべきか</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing Style Core Tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Speaker & Badge Surface Tints (text-safe pairings) */
+      --tag-warm-bg: #f5e6c4;
+      --tag-cool-bg: #e3edf0;
+      --tag-pine-bg: #e4efe9;
+      --tag-brick-bg: #f6e6e3;
+      --tag-neutral-bg: #eceae2;
+      --spotlight-tint: #fffdf4;
+
+      /* Fonts (Japanese families listed first per Non-Latin guideline) */
+      --font-headline: 'Noto Serif JP', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans JP', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --subtle-rule: 1px solid var(--outline-variant);
+      --accent-rule-left: 3px solid var(--secondary);
+      --gold-rule-left: 4px solid var(--primary-container);
+      --badge-radius: 2px;
+      --heading-tracking: 0.01em;
+      --label-tracking: 0.08em;
+
+      /* 2. Shared Foundation Tokens */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Type scale tailored for Japanese editorial readability */
+      --display-size: clamp(1.75rem, 1.15rem + 2.2vw, 2.75rem);
+      --headline-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
+      --subhead-size: clamp(1.0625rem, 0.98rem + 0.4vw, 1.25rem);
+      --body-size: clamp(0.98rem, 0.94rem + 0.18vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout Container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1100px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Treatment 1: Dossier Bar */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+      line-height: 1.2;
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+
+    .dossier-jp-note {
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    /* Masthead / Hero */
+    .hero-block {
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--subtle-rule);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .hero-title-accent {
+      display: inline;
+      box-shadow: inset 0 -0.35em 0 var(--primary-container);
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      line-height: 1.6;
+      color: var(--secondary);
+      max-width: 62ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+
+    /* Key Figures Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .kpi-label {
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.2;
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .kpi-unit {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--secondary);
+    }
+
+    .kpi-note {
+      font-size: 0.8125rem;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Editorial Intro */
+    .editorial-lead {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      margin-top: var(--space-lg);
+    }
+
+    .editorial-lead-tag {
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs) 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .editorial-lead p {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+
+    /* Participant Roster & Spotlight Filter */
+    .roster-section {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .roster-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .roster-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .roster-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .roster-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+    }
+
+    .roster-card:hover {
+      background: var(--surface-container);
+      box-shadow: 0 0 0 1px var(--outline);
+    }
+
+    .roster-card.is-selected {
+      background: var(--spotlight-tint);
+      box-shadow: inset 4px 0 0 var(--primary-container), 0 0 0 1.5px var(--outline);
+    }
+
+    .roster-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .speaker-identity {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .avatar-badge {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      flex-shrink: 0;
+    }
+
+    .avatar-ohashi { background: var(--tag-cool-bg); color: var(--secondary); }
+    .avatar-tanaka { background: var(--tag-warm-bg); color: var(--tertiary); }
+    .avatar-morikawa { background: var(--tag-pine-bg); color: var(--positive); }
+    .avatar-sawatari { background: var(--surface-container-high); color: var(--on-surface); }
+    .avatar-kimura { background: var(--tag-cool-bg); color: var(--secondary); }
+    .avatar-yamada { background: var(--tag-brick-bg); color: var(--error); }
+
+    .speaker-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .speaker-role {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .stance-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      white-space: nowrap;
+    }
+
+    .tag-warm { background: var(--tag-warm-bg); color: var(--tertiary); }
+    .tag-cool { background: var(--tag-cool-bg); color: var(--secondary); }
+    .tag-pine { background: var(--tag-pine-bg); color: var(--positive); }
+    .tag-brick { background: var(--tag-brick-bg); color: var(--error); }
+    .tag-neutral { background: var(--tag-neutral-bg); color: var(--on-surface); }
+
+    .roster-summary {
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    /* Sticky-free Inline Navigation & Spotlight Status Bar */
+    .control-strip {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .nav-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+
+    .jump-btn {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .jump-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .spotlight-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--subtle-rule);
+    }
+
+    .spotlight-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .filter-btn {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .filter-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .spotlight-status {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    /* Chapters */
+    .chapter-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+    }
+
+    .chapter-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .chapter-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .chapter-deck {
+      font-size: 0.96rem;
+      color: var(--secondary);
+      font-weight: 600;
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    /* Moderator Question Box */
+    .moderator-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-left: var(--gold-rule-left);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .moderator-kicker {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+
+    .moderator-badge {
+      background: var(--tag-warm-bg);
+      color: var(--tertiary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .moderator-question {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .moderator-context {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    /* Roundtable Dialogue Cards */
+    .dialogue-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .speech-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      transition: opacity var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .speech-card.is-dimmed {
+      opacity: 0.38;
+    }
+
+    .speech-card.is-spotlight {
+      background: var(--spotlight-tint);
+      box-shadow: inset 4px 0 0 var(--primary-container), 0 0 0 1px var(--outline);
+      opacity: 1;
+    }
+
+    .speech-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--subtle-rule);
+    }
+
+    .speech-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .speech-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+
+    .speech-quote-lead {
+      font-family: var(--font-headline);
+      font-size: clamp(1.02rem, 0.96rem + 0.25vw, 1.15rem);
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--secondary);
+      margin: 0;
+      padding-left: var(--space-md);
+      border-left: var(--accent-rule-left);
+    }
+
+    .speech-body {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+      line-height: 1.75;
+    }
+
+    .speech-evidence {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+
+    .evidence-chip {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    /* Visual / Data Anchor Cards */
+    .visual-figure {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .figure-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: var(--subtle-rule);
+      padding-bottom: var(--space-sm);
+    }
+
+    .figure-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .figure-subtitle {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .toggle-pill {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .toggle-pill:hover {
+      background: var(--surface-container-high);
+    }
+
+    .toggle-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .chart-panel {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .chart-panel.is-hidden {
+      display: none;
+    }
+
+    .svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .svg-diagram {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .source-line {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      border-top: var(--subtle-rule);
+      padding-top: var(--space-sm);
+      margin: 0;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      min-width: 580px;
+    }
+
+    .dossier-table th {
+      text-align: left;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--section-rule);
+    }
+
+    .dossier-table td {
+      vertical-align: top;
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: var(--subtle-rule);
+      line-height: 1.65;
+    }
+
+    .dossier-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .axis-cell {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-surface);
+      width: 20%;
+    }
+
+    /* Bottleneck 3-Column Summary */
+    .bottleneck-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .bottleneck-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--data-4);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .bottleneck-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--error);
+    }
+
+    .bottleneck-card h3 {
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .bottleneck-card p {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* Interactive 4-Safeguard Simulator */
+    .simulator-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .sim-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .sim-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .preset-btn {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .preset-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .preset-btn.is-primary-preset {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .switch-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .safeguard-toggle {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .safeguard-toggle:hover {
+      background: var(--surface-container-high);
+    }
+
+    .safeguard-toggle[aria-checked="true"] {
+      background: var(--spotlight-tint);
+      box-shadow: inset 4px 0 0 var(--positive), 0 0 0 1px var(--positive);
+    }
+
+    .toggle-text {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .toggle-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+
+    .toggle-desc {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    .toggle-pill-state {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+
+    .safeguard-toggle[aria-checked="true"] .toggle-pill-state {
+      background: var(--positive);
+      color: var(--on-error);
+    }
+
+    .meter-panel {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .meter-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .meter-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .meter-score {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--secondary);
+    }
+
+    .meter-track {
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      background: var(--data-1);
+      border-radius: var(--rounded);
+      transition: width var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .meter-fill.is-good { background: var(--data-3); }
+    .meter-fill.is-mid { background: var(--data-2); }
+    .meter-fill.is-low { background: var(--data-4); }
+
+    .sim-verdict {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.875rem;
+      line-height: 1.65;
+    }
+
+    .sim-verdict-title {
+      font-weight: 700;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    /* Epilogue & Reader Next Steps */
+    .watchlist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .watch-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    .watch-card h3 {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .watch-card p {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .reader-prompt-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .choice-btn {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .choice-btn:hover {
+      background: var(--spotlight-tint);
+      box-shadow: 0 0 0 1px var(--outline);
+    }
+
+    .choice-btn.is-chosen {
+      background: var(--spotlight-tint);
+      box-shadow: inset 4px 0 0 var(--primary-container), 0 0 0 1.5px var(--outline);
+    }
+
+    .choice-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .choice-label {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--on-surface);
+    }
+
+    .choice-sub {
+      font-size: 0.825rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    .reader-feedback {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: var(--accent-rule-left);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .reader-feedback h4 {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--secondary);
+    }
+
+    .reader-feedback p {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      max-width: 65ch;
+    }
+
+    /* Footer Sources */
+    .article-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.84rem;
+    }
+
+    .article-footer h2 {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .article-footer p {
+      margin: 0;
+      max-width: 72ch;
+      line-height: 1.65;
+    }
+
+    /* Mobile Responsive Breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .speech-card,
+      .visual-figure,
+      .simulator-box,
+      .moderator-box,
+      .reader-prompt-box {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- Masthead & Hero -->
+    <header class="hero-block">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">ROUNDTABLE</span>
+          <span class="dossier-meta">ENERGY &amp; AI INFRASTRUCTURE · 2027.01</span>
+        </div>
+        <span class="dossier-jp-note">政策・暮らし特別座談会（全5章）</span>
+      </div>
+
+      <h1 class="hero-title">
+        急増するAIデータセンターの送電網コストは、<br>
+        <span class="hero-title-accent">「家庭の電気代」</span>で支えるべきか、<br>
+        「事業者全額負担」にすべきか
+      </h1>
+
+      <p class="standfirst">
+        政府が掲げる「5年間で10GW超」のAI計算基盤確保と、千葉県印西・白井エリアで表面化した2,000億円超の送電網増強問題。託送料金の引き上げが暮らしと町工場を直撃するなか、都市設計・商社・環境・IT・自治体・製造業の6名が立場を超えて議論した。
+      </p>
+
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <p class="kpi-label">政府の5年間電力確保目標</p>
+          <p class="kpi-value">10<span class="kpi-unit"> GW超</span></p>
+          <p class="kpi-note">2026年12月公表パッケージ。原発約10基分に相当するAIデータセンター向け電源・系統整備。</p>
+        </div>
+        <div class="figure-card">
+          <p class="kpi-label">印西・白井エリア送電網増強費</p>
+          <p class="kpi-value">2,000<span class="kpi-unit"> 億円超</span></p>
+          <p class="kpi-note">DC密集地での系統増強費用。現行制度では管内の一般家庭・既存企業を含む利用者全体で回収。</p>
+        </div>
+        <div class="figure-card">
+          <p class="kpi-label">電力使用計画の後ろ倒し実態</p>
+          <p class="kpi-value">104<span class="kpi-unit"> / 264件</span></p>
+          <p class="kpi-note">約39%が計画を遅延。複数地点への「空押さえ」を背景に、2026年10月から30MW以上の規律強化を開始。</p>
+        </div>
+        <div class="figure-card">
+          <p class="kpi-label">2026年11月改定・低圧託送料金</p>
+          <p class="kpi-value">9.04–13.52<span class="kpi-unit"> 円/kWh</span></p>
+          <p class="kpi-note">一般送配電9社で全電圧単価が上昇（高圧は3.93〜7.36円/kWh）。家計・中小企業への影響が焦点に。</p>
+        </div>
+      </div>
+
+      <div class="editorial-lead">
+        <p class="editorial-lead-tag">編集部・進行役より</p>
+        <p>
+          生成AIの普及に伴い、日本国内でも2.3兆円規模を超えるデータセンター投資が動き出しています。一方で、2026年11月の託送料金改定を機に、「巨大IT企業が使う送電線の増強費を、なぜ家庭や既存企業の電気代で広く支えるのか」という疑問が噴出しました。米国では2026年12月下旬、住民の反発を受けて送電網増強費をデータセンター事業者負担とする超党派の法制化が進むなど、世界のルールも大きく揺れています。本座談会では、異なる現場に立つ6名の有識者・当事者に集まっていただき、対立の根源と「日本が採るべき現実的な着地点」を5つのテーマで徹底的に掘り下げました。
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <!-- Participant Roster -->
+      <section class="roster-section" aria-label="座談会出席者">
+        <div class="roster-header">
+          <h2 class="roster-title">座談会出席者（6名）</h2>
+          <p class="roster-hint">出席者カードをクリックすると、記事全体でその方の発言をハイライト表示できます。</p>
+        </div>
+
+        <div class="roster-grid">
+          <button type="button" class="roster-card" id="roster-ohashi" onclick="toggleSpotlight('ohashi')">
+            <div class="roster-top">
+              <div class="speaker-identity">
+                <span class="avatar-badge avatar-ohashi" aria-hidden="true">大</span>
+                <div>
+                  <p class="speaker-name">大橋 賢吾</p>
+                  <p class="speaker-role">都市インフラ設計者（建築・都市工学）</p>
+                </div>
+              </div>
+              <span class="stance-tag tag-cool">骨格設計・ゾーニング</span>
+            </div>
+            <p class="roster-summary">送電網・変電所の長期維持や物理的制約を踏まえ、「昭和の全員割り勘モデル」からの制度転換を論じる。</p>
+          </button>
+
+          <button type="button" class="roster-card" id="roster-tanaka" onclick="toggleSpotlight('tanaka')">
+            <div class="roster-top">
+              <div class="speaker-identity">
+                <span class="avatar-badge avatar-tanaka" aria-hidden="true">田</span>
+                <div>
+                  <p class="speaker-name">田中 健太</p>
+                  <p class="speaker-role">中堅商社マン（エネルギー・投資分析）</p>
+                </div>
+              </div>
+              <span class="stance-tag tag-warm">経済合理性・国内誘致</span>
+            </div>
+            <p class="roster-summary">デジタル赤字回避と2.3兆円規模のAI投資誘致の観点から、送電網の公共性と投資の予見可能性を重視。</p>
+          </button>
+
+          <button type="button" class="roster-card" id="roster-morikawa" onclick="toggleSpotlight('morikawa')">
+            <div class="roster-top">
+              <div class="speaker-identity">
+                <span class="avatar-badge avatar-morikawa" aria-hidden="true">森</span>
+                <div>
+                  <p class="speaker-name">森川 さとみ</p>
+                  <p class="speaker-role">サステナブル消費探求者（環境・倫理）</p>
+                </div>
+              </div>
+              <span class="stance-tag tag-pine">脱炭素・地域環境</span>
+            </div>
+            <p class="roster-summary">2050年カーボンニュートラルとの両立、冷却水や排熱の負荷、生活者への透明な情報開示を厳しく問う。</p>
+          </button>
+
+          <button type="button" class="roster-card" id="roster-sawatari" onclick="toggleSpotlight('sawatari')">
+            <div class="roster-top">
+              <div class="speaker-identity">
+                <span class="avatar-badge avatar-sawatari" aria-hidden="true">沢</span>
+                <div>
+                  <p class="speaker-name">沢渡 公生</p>
+                  <p class="speaker-role">プログラマー（IT計算基盤・技術評価）</p>
+                </div>
+              </div>
+              <span class="stance-tag tag-neutral">学習vs推論・技術要件</span>
+            </div>
+            <p class="roster-summary">AI「学習」と「推論」の遅延要件の違いを切り分け、空押さえのゲーム理論と将来の需要下振れリスクを指摘。</p>
+          </button>
+
+          <button type="button" class="roster-card" id="roster-kimura" onclick="toggleSpotlight('kimura')">
+            <div class="roster-top">
+              <div class="speaker-identity">
+                <span class="avatar-badge avatar-kimura" aria-hidden="true">木</span>
+                <div>
+                  <p class="speaker-name">木村 美咲</p>
+                  <p class="speaker-role">地方市役所職員（地方創生・行政実務）</p>
+                </div>
+              </div>
+              <span class="stance-tag tag-cool">自治体誘致・住民合意</span>
+            </div>
+            <p class="roster-summary">苫小牧や宇都宮の誘致事例と印西・日野の住民摩擦の双方を見つめ、地元に実利が落ちる協定の必要性を訴える。</p>
+          </button>
+
+          <button type="button" class="roster-card" id="roster-yamada" onclick="toggleSpotlight('yamada')">
+            <div class="roster-top">
+              <div class="speaker-identity">
+                <span class="avatar-badge avatar-yamada" aria-hidden="true">山</span>
+                <div>
+                  <p class="speaker-name">山田 剛</p>
+                  <p class="speaker-role">町工場二代目社長（製造業・生活者代表）</p>
+                </div>
+              </div>
+              <span class="stance-tag tag-brick">中小企業・家計防衛</span>
+            </div>
+            <p class="roster-summary">1円単位で電気代を削る町工場の現場から、託送料金への無原則な転嫁に「筋が通らない」と真っ向から異議を唱える。</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- Navigation & Spotlight Controls -->
+      <nav class="control-strip" aria-label="章ナビゲーションと発言ハイライト">
+        <div class="chapter-nav">
+          <span class="nav-label">CHAPTER JUMP:</span>
+          <button type="button" class="jump-btn" onclick="scrollToSection('ch1')">01 仕組みと数字</button>
+          <button type="button" class="jump-btn" onclick="scrollToSection('ch2')">02 正面衝突</button>
+          <button type="button" class="jump-btn" onclick="scrollToSection('ch3')">03 構造の解剖</button>
+          <button type="button" class="jump-btn" onclick="scrollToSection('ch4')">04 3つの障壁</button>
+          <button type="button" class="jump-btn" onclick="scrollToSection('ch5')">05 4大安全弁</button>
+          <button type="button" class="jump-btn" onclick="scrollToSection('epilogue')">総括・問いかけ</button>
+        </div>
+
+        <div class="spotlight-bar">
+          <div class="spotlight-buttons">
+            <button type="button" class="filter-btn is-active" id="btn-all" onclick="toggleSpotlight('all')">全員表示</button>
+            <button type="button" class="filter-btn" id="btn-ohashi" onclick="toggleSpotlight('ohashi')">大橋</button>
+            <button type="button" class="filter-btn" id="btn-tanaka" onclick="toggleSpotlight('tanaka')">田中</button>
+            <button type="button" class="filter-btn" id="btn-morikawa" onclick="toggleSpotlight('morikawa')">森川</button>
+            <button type="button" class="filter-btn" id="btn-sawatari" onclick="toggleSpotlight('sawatari')">沢渡</button>
+            <button type="button" class="filter-btn" id="btn-kimura" onclick="toggleSpotlight('kimura')">木村</button>
+            <button type="button" class="filter-btn" id="btn-yamada" onclick="toggleSpotlight('yamada')">山田</button>
+          </div>
+          <p class="spotlight-status" id="spotlight-status">現在：全出席者の発言を表示中</p>
+        </div>
+      </nav>
+
+      <!-- CHAPTER 1 -->
+      <section class="chapter-section" id="ch1">
+        <div class="chapter-header">
+          <div class="dossier-bar">
+            <div class="dossier-left">
+              <span class="dossier-pill">CHAPTER 01</span>
+              <span class="dossier-meta">PREMISES &amp; GRID ECONOMICS</span>
+            </div>
+            <span class="dossier-jp-note">第1章：前提・財源・仕組みの分解</span>
+          </div>
+          <h2 class="chapter-title">「2,000億円の送電網」はなぜ家庭の電気代と結びつくのか</h2>
+          <p class="chapter-deck">政府の10GW超計画、2026年11月の託送料金改定、そして「空押さえ」の実態を整理する。</p>
+        </div>
+
+        <div class="moderator-box">
+          <div class="moderator-kicker">
+            <span class="moderator-badge">進行役からの問いかけ</span>
+            <span>論点1：現行制度の仕組みと確定データの確認</span>
+          </div>
+          <p class="moderator-question">
+            「政府は2026年12月2日に『電力インフラ確保加速化パッケージ』を公表し、今後5年間で10GW超のAIデータセンターへ電力を届ける方針を掲げました。一方で、同年11月には一般送配電9社の託送料金が引き上げられ、千葉県印西・白井エリアの送電網増強費2,000億円超をめぐる負担構造が問われています。まずは皆さんが立つ現場から、前提となる仕組みと数字をどう見ていますか。」
+          </p>
+        </div>
+
+        <!-- Visual Data Anchor 1 -->
+        <div class="visual-figure">
+          <div class="figure-top">
+            <div>
+              <h3 class="figure-title">議論の前提となる2つの確定データ</h3>
+              <p class="figure-subtitle">2026年10月〜12月公表データに基づく構造比較（クリックで表示切替）</p>
+            </div>
+            <div class="tab-row">
+              <button type="button" class="toggle-pill is-active" id="ch1-tab-backlog" onclick="switchCh1View('backlog')">計画後ろ倒し実態（264件）</button>
+              <button type="button" class="toggle-pill" id="ch1-tab-tariff" onclick="switchCh1View('tariff')">託送料金単価レンジ（2026年11月）</button>
+            </div>
+          </div>
+
+          <div class="chart-panel" id="ch1-panel-backlog">
+            <div class="svg-wrap">
+              <svg class="svg-diagram" viewBox="0 0 720 210" role="img" aria-label="データセンター264件のうち104件が電力使用計画を後ろ倒ししている内訳グラフ">
+                <text x="0" y="22" font-size="13" font-weight="700" fill="var(--on-surface)" font-family="var(--font-body)">国内データセンター接続案件の計画進捗（経済産業省調査ベース：計264件）</text>
+                <!-- Stacked horizontal bar -->
+                <rect x="0" y="42" width="283" height="44" rx="3" fill="var(--data-4)" />
+                <rect x="287" y="42" width="433" height="44" rx="3" fill="var(--data-1)" />
+                <text x="14" y="69" font-size="14" font-weight="700" fill="var(--on-error)" font-family="var(--font-label)">104件（39.4%）後ろ倒し</text>
+                <text x="302" y="69" font-size="14" font-weight="700" fill="var(--on-primary)" font-family="var(--font-label)">160件（60.6%）計画通り・手続進行中</text>
+
+                <!-- Divider & Schematic of Training vs Inference -->
+                <line x1="0" y1="108" x2="720" y2="108" stroke="var(--outline-variant)" stroke-width="1" />
+                <text x="0" y="132" font-size="13" font-weight="700" fill="var(--on-surface)" font-family="var(--font-body)">技術要件による立地分離の可能性（AI学習 vs AI推論）</text>
+
+                <rect x="0" y="146" width="348" height="54" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" />
+                <text x="14" y="168" font-size="13" font-weight="700" fill="var(--secondary)" font-family="var(--font-body)">AI学習用（トレーニング）</text>
+                <text x="14" y="188" font-size="12" fill="var(--on-surface-variant)" font-family="var(--font-body)">数ミリ秒の遅延許容 → 北海道等・再エネ余力地へ分散可</text>
+
+                <rect x="372" y="146" width="348" height="54" rx="4" fill="var(--tag-warm-bg)" stroke="var(--outline-variant)" />
+                <text x="386" y="168" font-size="13" font-weight="700" fill="var(--tertiary)" font-family="var(--font-body)">AI推論用（リアルタイム応答）</text>
+                <text x="386" y="188" font-size="12" fill="var(--on-surface)" font-family="var(--font-body)">低遅延が必須 → 印西・白井など首都圏近郊に集中しやすい</text>
+              </svg>
+            </div>
+            <p class="source-line">出典：経済産業省調査（30MW以上規律強化は2026年10月開始）、座談会での技術整理</p>
+          </div>
+
+          <div class="chart-panel is-hidden" id="ch1-panel-tariff">
+            <div class="svg-wrap">
+              <svg class="svg-diagram" viewBox="0 0 720 200" role="img" aria-label="2026年11月1日適用の一般送配電9社の託送料金平均単価レンジ比較">
+                <text x="0" y="22" font-size="13" font-weight="700" fill="var(--on-surface)" font-family="var(--font-body)">2026年11月1日改定 一般送配電9社・新託送料金（需要側平均単価：円/kWh）</text>
+
+                <!-- Scale 0 to 15 -->
+                <line x1="160" y1="45" x2="160" y2="165" stroke="var(--outline)" stroke-width="1" />
+                <line x1="340" y1="45" x2="340" y2="165" stroke="var(--outline-variant)" stroke-dasharray="2 3" />
+                <line x1="520" y1="45" x2="520" y2="165" stroke="var(--outline-variant)" stroke-dasharray="2 3" />
+                <line x1="700" y1="45" x2="700" y2="165" stroke="var(--outline-variant)" stroke-dasharray="2 3" />
+
+                <text x="160" y="184" font-size="11" fill="var(--on-surface-variant)" font-family="var(--font-label)">0</text>
+                <text x="334" y="184" font-size="11" fill="var(--on-surface-variant)" font-family="var(--font-label)">5円</text>
+                <text x="510" y="184" font-size="11" fill="var(--on-surface-variant)" font-family="var(--font-label)">10円</text>
+                <text x="686" y="184" font-size="11" fill="var(--on-surface-variant)" font-family="var(--font-label)">15円</text>
+
+                <!-- Low voltage bar: 9.04 to 13.52 -> x = 160 + val*36 -->
+                <text x="0" y="75" font-size="13" font-weight="700" fill="var(--on-surface)" font-family="var(--font-body)">低圧（一般家庭等）</text>
+                <rect x="160" y="56" width="325" height="26" fill="var(--data-context)" opacity="0.45" />
+                <rect x="485" y="56" width="162" height="26" fill="var(--data-4)" rx="2" />
+                <text x="492" y="74" font-size="12" font-weight="700" fill="var(--on-error)" font-family="var(--font-label)">9.04–13.52 円</text>
+
+                <!-- High voltage bar: 3.93 to 7.36 -->
+                <text x="0" y="120" font-size="13" font-weight="700" fill="var(--on-surface)" font-family="var(--font-body)">高圧（町工場・企業）</text>
+                <rect x="160" y="101" width="141" height="26" fill="var(--data-context)" opacity="0.45" />
+                <rect x="301" y="101" width="124" height="26" fill="var(--data-1)" rx="2" />
+                <text x="432" y="119" font-size="12" font-weight="700" fill="var(--secondary)" font-family="var(--font-label)">3.93–7.36 円/kWh</text>
+
+                <!-- Generator charge -->
+                <text x="0" y="155" font-size="12" fill="var(--on-surface-variant)" font-family="var(--font-body)">発電側課金：0.49–0.79 円/kWh（全社・全電圧で需要側単価が上昇）</text>
+              </svg>
+            </div>
+            <p class="source-line">出典：一般送配電事業者9社 2026年11月1日適用 新託送料金データ</p>
+          </div>
+        </div>
+
+        <!-- 6 Speakers in Chapter 1 -->
+        <div class="dialogue-list">
+          <article class="speech-card" data-speaker="ohashi">
+            <div class="speech-header">
+              <div class="speech-meta">
+                <span class="speech-index">01</span>
+                <span class="avatar-badge avatar-ohashi" aria-hidden="true">大</span>
+                <div>
+                  <p class="speaker-name">大橋 賢吾</p>
+                  <p class="speaker-role">都市インフラ設計者</p>
+                </div>
+              </div>
+              <span class="stance-tag tag-cool">送電網・回収制度の構造</span>
+            </div>
+            <p class="speech-quote-lead">「印西・白井エリアの増強費2,000億円超が、東電管内の家庭や既存企業を含む利用者全体で薄く広く回収される仕組みになっています」</p>
+            <p class="speech-body">
+              まず、今回の議論の前提となる電力インフラの仕組みと数字を正確に分解しましょう。2026年12月2日に政府が示した「電力インフラ確保加速化パッケージ」は、今後5年間で10GW超――原発10基分に相当する膨大な電力をAIデータセンターへ届けるための大規模計画です。問題は、発電所だけでなく、電気を運ぶ「送電網・変電所」の整備費を誰がどう回収するかという仕組みにあります。2026年11月1日に一般送配電事業者9社が託送料金を引き上げ、全社・全電圧で単価が上がりました。特にデータセンターが密集する千葉県印西・白井エリアの送電網増強費用2,000億円超は、現行の託送料金制度では、特定のデータセンターだけでなく東電管内の一般家庭や既存企業を含む利用者全体で薄く広く回収する仕組みになっているのです。
+            </p>
+            <div class="speech-evidence">
+              <span class="evidence-chip">5年で10GW超（原発約10基分）</span>
+              <span class="evidence-chip">印西・白井 2,000億円超</span>
+            </div>
+          </article>
+
+          <article class="speech-card" data-speaker="tanaka">
+            <div class="speech-header">
+              <div class="speech-meta">
+                <span class="speech-index">02</span>
+                <span class="avatar-badge avatar-tanaka" aria-hidden="true">田</span>
+                <div>
+                  <p class="speaker-name">田中 健太</p>
+                  <p class="speaker-role">中堅商社マン</p>
+                </div>
+              </div>
+              <span class="stance-tag tag-warm">投資規模・需要想定</span>
+            </div>
+            <p class="speech-quote-lead">「AIデータセンター投資は2.3兆円超へ拡大する一方、264件中104件が計画を後ろ倒しする『空押さえ』も顕在化しています」</p>
+            <p class="speech-body">
+              大橋さんのインフラ構造に加えて、経済と市場のファクトも整理しておきます。日本のAIデータセンター投資はすでに2.3兆円超の規模へ拡大しており、ソフトバンクの北海道苫小牧計画や千歳市のラピダスと連動する形で、国内に計算資源と半導体エコシステムを確保する国家レベルの成長戦略が動いています。電力広域的運営推進機関（OCCTO）の2026年度需要想定でも、人口減少で基礎需要が伸び悩む中、北海道と東京エリアでデータセンターや半導体工場による最大需要電力の急増が明確に計上されている。一方で、経済産業省の調査では、データセンター264件のうち104件が電力使用計画を後ろ倒しにしており、複数地点へ申し込む「空押さえ」が問題化したため、2026年10月から30MW以上の需要家に対する手続き規律が始まっています。
+            </p>
+            <div class="speech-evidence">
+              <span class="evidence-chip">投資規模 2.3兆円超</span>
+              <span class="evidence-chip">264件中104件後ろ倒し</span>
+              <span class="evidence-chip">30MW以上規律強化</span>
+            </div>
+          </article>
+
+          <article class="speech-card" data-speaker="sawatari">
+            <div class="speech-header">
+              <div class="speech-meta">
+                <span class="speech-index">03</span>
+                <span class="avatar-badge avatar-sawatari" aria-hidden="true">沢</span>
+                <div>
+                  <p class="speaker-name">沢渡 公生</p>
+                  <p class="speaker-role">プログラマー</p>
+                </div>
+              </div>
+              <span class="stance-tag tag-neutral">学習と推論の技術差</span>
+            </div>
+            <p class="speech-quote-lead">「地方分散できる『学習用』と、都市近郊に集中したがる『推論用』を混ぜたまま申し込むから2,000億円の混雑が起きている」</p>
+            <p class="speech-body">
+              技術面の前提も正確に切り分けておく必要があります。一口にデータセンターと言っても、実は「AIの学習（トレーニング）」と「AIの推論（リアルタイム応答）」では電力と立地の要件が全く違うんです。生成AIで大量のGPUと液冷設備を24時間フル稼働させる「学習用」は、通信遅延（レイテンシ）が数ミリ秒増えても問題ないため、北海道のような寒冷地や再エネ余剰地へ分散できます。ところが、金融取引やアプリ応答を捌く「推論用」は人口密集地に近い首都圏――まさに印西・白井エリアのような場所――に集中したがる。この二つを混ぜたまま「全部首都圏の送電網を増強しろ」と申し込むから、供給可能量を超える混雑と2,000億円超の増強コストが発生しているわけです。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="kimura">
+            <div class="speech-header">
+              <div class="speech-meta">
+                <span class="speech-index">04</span>
+                <span class="avatar-badge avatar-kimura" aria-hidden="true">木</span>
+                <div>
+                  <p class="speaker-name">木村 美咲</p>
+                  <p class="speaker-role">地方市役所職員</p>
+                </div>
+              </div>
+              <span class="stance-tag tag-cool">自治体現場の温度差</span>
+            </div>
+            <p class="speech-quote-lead">「電気が余っている工業地帯と、人が暮らす駅前・住宅街では、住民受け入れの前提がまるで違います」</p>
+            <p class="speech-body">
+              自治体の現場から見えている前提もお伝えします。データセンター誘致は、地方自治体にとっては莫大な固定資産税収と地域のデジタル産業育成に繋がる大きなチャンスなんです。実際、宇都宮市のように東京電力パワーグリッドと連携して「系統余力がある変電所周辺」へ自治体が主体的にデータセンターを誘導する先進事例も出ています。ただ、一方で千葉県印西市や東京都日野市のように、駅前や住宅地に近いエリアへ巨大な施設が計画されたケースでは、景観や排熱、騒音、冷却水への懸念から住民の反対運動が起きているのも事実です。「電気が余っている工業地帯」と「人が暮らす生活圏」では、受け入れの前提がまるで違うんです。
+            </p>
+            <div class="speech-evidence">
+              <span class="evidence-chip">宇都宮市：系統余力エリア誘導</span>
+              <span class="evidence-chip">印西・日野：住宅地近接で摩擦</span>
+            </div>
+          </article>
+
+          <article class="speech-card" data-speaker="morikawa">
+            <div class="speech-header">
+              <div class="speech-meta">
+                <span class="speech-index">05</span>
+                <span class="avatar-badge avatar-morikawa" aria-hidden="true">森</span>
+                <div>
+                  <p class="speaker-name">森川 さとみ</p>
+                  <p class="speaker-role">サステナブル消費探求者</p>
+                </div>
+              </div>
+              <span class="stance-tag tag-pine">脱炭素・米国新法</span>
+            </div>
+            <p class="speech-quote-lead">「米国では電気代上昇への反発から2026年12月下旬に事業者負担の新法が進展。日本の制度は環境コストを織り込めていません」</p>
+            <p class="speech-body">
+              環境とエネルギーの前提も忘れてはいけません。10GW超という途方もない電力需要が5年で立ち上がるということは、私たちが目指している2050年カーボンニュートラルと正面からぶつかる可能性があるということです。政府の政策でも、再エネだけでなく原子力や火力発電・CCSまで総動員して供給基盤を整備する方向が示されています。また、大量のGPUを冷やすための水資源の消費や、地域へ吐き出される排熱の問題もあります。米国では2026年春に「AIデータセンターのせいで電気代が急上昇した」という反発が広がり、2026年12月下旬には送電網の増強費用をデータセンター事業者持ちにする新法が成立する動きまで起きました。日本の仕組みは、その環境コストと住民負担をまだ織り込めていません。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="yamada">
+            <div class="speech-header">
+              <div class="speech-meta">
+                <span class="speech-index">06</span>
+                <span class="avatar-badge avatar-yamada" aria-hidden="true">山</span>
+                <div>
+                  <p class="speaker-name">山田 剛</p>
+                  <p class="speaker-role">町工場二代目社長</p>
+                </div>
+              </div>
+              <span class="stance-tag tag-brick">町工場・家計の実感</span>
+            </div>
+            <p class="speech-quote-lead">「夜中の安い時間帯を狙って1円単位で電気代を削っている俺たちの財布から、外資ITの電線代を先払いさせるのか」</p>
+            <p class="speech-body">
+              へっ、難しい言葉が並んだが、要はこういうことだろ？ 2026年11月に俺の町工場の高圧電気代も、自宅の低圧電気代も託送料金が値上がりした。高圧で最大7.36円、低圧で最大13.52円だってな。それで今度は「印西のAIデータセンターのために送電線を2,000億円かけて増強します、その大半はみんなの電気代で払ってね」って仕組みになってるわけだ。しかも264件のうち104件も計画を後ろ倒しにしてるっていうじゃねえか。俺たちは旋盤1台動かすのにも、夜中の安い時間帯を狙って1円単位で電気代を削ってんだよ。その俺たちの財布から、外資の巨大IT企業がAIを回すための電線代を先払いさせられるってのか？ まずはそこの筋が通ってんのか、はっきりさせようじゃねえか。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- CHAPTER 2 -->
+      <section class="chapter-section" id="ch2">
+        <div class="chapter-header">
+          <div class="dossier-bar">
+            <div class="dossier-left">
+              <span class="dossier-pill">CHAPTER 02</span>
+              <span class="dossier-meta">INTERESTS &amp; TRADE-OFFS</span>
+            </div>
+            <span class="dossier-jp-note">第2章：推進と慎重の利害対立</span>
+          </div>
+          <h2 class="chapter-title">「デジタル赤字の回避」か、「町工場と暮らしの防衛」か</h2>
+          <p class="chapter-deck">国内産業競争力・地方税収を重視する視点と、原因者負担・地域保護を求める視点が正面から衝突する。</p>
+        </div>
+
+        <div class="moderator-box">
+          <div class="moderator-kicker">
+            <span class="moderator-badge">進行役からの問いかけ</span>
+            <span>論点2：コスト負担と地域受け入れの対立軸</span>
+          </div>
+          <p class="moderator-question">
+            「国内にAI計算基盤を確保しなければ国際競争に遅れるという産業・自治体の危機感と、利益を上げる巨大事業者のインフラ費を生活者や既存工場が肩代わりするのは不公正だという反発。この対立を前に、皆さんはどちらの原則を優先すべきだと考えますか。」
+          </p>
+        </div>
+
+        <!-- 4-Axis Comparison Table -->
+        <div class="table-wrap">
+          <table class="dossier-table">
+            <thead>
+              <tr>
+                <th>対立する論点軸</th>
+                <th>国内誘致・先行投資の視点</th>
+                <th>負担警戒・原因者負担・地域保護の視点</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="axis-cell">送電網コスト（2,000億円超）の負担</td>
+                <td>AI計算基盤は次世代の産業インフラ。送電網増強は地域全体の供給力底上げに繋がるため、一定の全体負担で迅速に整備しなければ投資が海外へ流出する（田中・大橋）。</td>
+                <td>巨大IT企業が巨額利益を上げるための専用インフラ費を、託送料金へ転嫁するのは不公正。米国の新法同様、原則は原因者負担にすべき（山田・森川）。</td>
+              </tr>
+              <tr>
+                <td class="axis-cell">立地選択と地域の暮らし</td>
+                <td>苫小牧市や宇都宮市のように系統余力のある工業地帯へ計画的に誘導すれば、莫大な固定資産税収と高度IT人材育成の拠点になる（木村・田中）。</td>
+                <td>印西市や日野市のように駅前や住宅地近くに巨大な無窓建築が建ち、冷却水・排熱・騒音のリスクを負う割に稼働後の地元雇用は極めて少ない（森川・木村・山田）。</td>
+              </tr>
+              <tr>
+                <td class="axis-cell">AI需要の確実性と「空押さえ」</td>
+                <td>5年で10GW超の需要が見込まれる一方、送電線建設には5〜10年かかるため、需要確定を待っていては間に合わない（田中・大橋）。</td>
+                <td>264件中104件が計画を後ろ倒しにしている現実を見れば、需要の過大見積もり・空押さえが明白。バブル崩壊時の座礁資産を家庭が穴埋めする恐れがある（沢渡・山田）。</td>
+              </tr>
+              <tr>
+                <td class="axis-cell">脱炭素と電源構成のジレンマ</td>
+                <td>24時間365日の安定電源が不可欠であり、再エネだけでなく原子力や火力・CCSも総動員して供給力を確保するしかない（田中・大橋）。</td>
+                <td>急増するDC電力のために火力延命や無理な電源確保が進めば、2050年目標と地域環境が犠牲になる。省エネ・循環冷却・再エネ立地を義務付けるべき（森川・沢渡）。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="dialogue-list">
+          <article class="speech-card" data-speaker="tanaka">
+            <div class="speech-header">
+              <div class="speech-meta">
+                <span class="speech-index">01</span>
+                <span class="avatar-badge avatar-tanaka" aria-hidden="true">田</span>
+                <div>
+                  <p class="speaker-name">田中 健太</p>
+                  <p class="speaker-role">中堅商社マン</p>
+                </div>
+              </div>
+              <span class="stance-tag tag-warm">国益・ROIの視点</span>
+            </div>
+            <p class="speech-quote-lead">「厳しい条件で投資が海外へ逃げれば、日本は毎年何兆円ものクラウド利用料を払い続ける『デジタル赤字』の奴隷になります」</p>
+            <p class="speech-body">
+              山田社長の怒りは分かりますが、感情論ではなく経済全体のROI（投資対効果）で見てください。もし日本が「送電網の増強費2,000億円は全額データセンター事業者持ち、住民合意が取れるまで何年も待て」と厳しい条件を突きつけたらどうなるか。外資のハイパースケーラーも国内大手も、迷わずシンガポールやマレーシア、米国へ投資を逃がします。その結果、日本企業は海外のデータセンターへ毎年何兆円ものクラウド利用料を払い続ける「デジタル赤字」の奴隷になる。しかも、送電網というのはデータセンターだけのものではありません。一度太い送電線と変電所を整備すれば、地域の電力安定供給や災害時のバックアップ、将来の再エネ受け入れにも使える公共インフラなのです。スピード整備のために一定割合を利用者全体で広く薄く支えるのは、国益として極めて合理的です。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="yamada">
+            <div class="speech-header">
+              <div class="speech-meta">
+                <span class="speech-index">02</span>
+                <span class="avatar-badge avatar-yamada" aria-hidden="true">山</span>
+                <div>
+                  <p class="speaker-name">山田 剛</p>
+                  <p class="speaker-role">町工場二代目社長</p>
+                </div>
+              </div>
+              <span class="stance-tag tag-brick">商売の基本・米国事例</span>
+            </div>
+            <p class="speech-quote-lead">「アメリカでさえ住民が反発して『事業者負担』の法律を進めた。儲ける者が自分のインフラ代を払う、商売の基本だろう」</p>
+            <p class="speech-body">
+              おい田中さん、綺麗に「国益だ」「広く薄くだ」と言うがね、薄くたってチリも積もれば町工場は潰れるんだよ！ あんた「デジタル赤字」って言うが、ウチの工場で作ってる精密部品の原価に電気代がじわじわ乗っかって、海外の安い工場に発注を取られたら、そっちの方がよっぽど日本の製造業の赤字だろうが。それにさ、アメリカを見てみろよ。世界一AIに投資してるあのアメリカでさえ、一般家庭の電気代が跳ね上がって住民がブチ切れて、2026年12月に「送電線の増強費はデータセンター事業者が払え」って法律を通したんだろ？ アメリカにできて、なんで日本は「外資が逃げるから一般家庭で払え」って卑屈になるんだよ。儲ける奴が自分のインフラ代を払う、商売の基本じゃねえか！
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="morikawa">
+            <div class="speech-header">
+              <div class="speech-meta">
+                <span class="speech-index">03</span>
+                <span class="avatar-badge avatar-morikawa" aria-hidden="true">森</span>
+                <div>
+                  <p class="speaker-name">森川 さとみ</p>
+                  <p class="speaker-role">サステナブル消費探求者</p>
+                </div>
+              </div>
+              <span class="stance-tag tag-pine">見えない地域・環境コスト</span>
+            </div>
+            <p class="speech-quote-lead">「稼働後の常時雇用は驚くほど少ないのに、生活圏の近くに巨大な壁が建ち、水・排熱・騒音リスクだけを地元が引き受けています」</p>
+            <p class="speech-body">
+              山田社長の「商売の基本」という言葉、本当にその通りだと思います。さらに私が看過できないのは、地域社会と環境への「見えないコストの押し付け」です。AIデータセンターは建設時こそ工事関係者が来ますが、稼働してしまえば中はほとんど無人で、地元の常時雇用は工場に比べて驚くほど少ないんです。それなのに、印西市や日野市のように生活圏の近くに窓のない巨大なコンクリートの壁が建ち、膨大な電気と冷却水を使い、排熱と非常用発電機の騒音リスクだけを地元が引き受ける。しかも、その莫大な電力を賄うために脱炭素の歩みが遅れ、火力発電の延命や再エネ出力制御の歪みが進めば、5年後、10年後の子どもたちにツケを回すことになります。経済成長の美名のもとで、暮らしと環境を犠牲にするやり方はもう終わりにすべきです。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="kimura">
+            <div class="speech-header">
+              <div class="speech-meta">
+                <span class="speech-index">04</span>
+                <span class="avatar-badge avatar-kimura" aria-hidden="true">木</span>
+                <div>
+                  <p class="speaker-name">木村 美咲</p>
+                  <p class="speaker-role">地方市役所職員</p>
+                </div>
+              </div>
+              <span class="stance-tag tag-cool">地方財政と雇用育成</span>
+            </div>
+            <p class="speech-quote-lead">「苫小牧市のように地元人材育成と連動し、数十億円の固定資産税収で福祉や学校を守れる地方の視点も聞いてほしい」</p>
+            <p class="speech-body">
+              森川さんのおっしゃる都市近郊での摩擦は本当に深刻ですが、一方で人口減少と税収減に苦しむ地方自治体の本音も聞いていただきたいんです。たとえば北海道の苫小牧市では、データセンター誘致と合わせて地元人材育成プログラムの連携協定を結び、千歳市のラピダスとも連動して「若い人が地元で高度ITの仕事に就ける未来」を描こうとしています。固定資産税が何十億円も入れば、その財源で地元の学校や子育て支援、お年寄りの福祉を守れるんです。もし「事業者全額負担・厳格規制」で誘致計画そのものが白紙になってしまったら、地方にとっては数少ない起死回生のチャンスが消えてしまいます。頭ごなしに反対するのではなく、地域にとってプラスになる受け入れ方を考えるべきではないでしょうか。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="ohashi">
+            <div class="speech-header">
+              <div class="speech-meta">
+                <span class="speech-index">05</span>
+                <span class="avatar-badge avatar-ohashi" aria-hidden="true">大</span>
+                <div>
+                  <p class="speaker-name">大橋 賢吾</p>
+                  <p class="speaker-role">都市インフラ設計者</p>
+                </div>
+              </div>
+              <span class="stance-tag tag-cool">昭和モデルの制度限界</span>
+            </div>
+            <p class="speech-quote-lead">「1施設で中規模都市1つ分の電気を食うAIデータセンターを、一般家庭と同じ『全員割り勘』ルールに放り込んだこと自体に無理がある」</p>
+            <p class="speech-body">
+              田中さんの「公共インフラとしての側面」と、山田社長・森川さんの「原因者負担と地域保護」――実はインフラ設計の視点から見れば、どちらも一理あるからこそ対立が解けないのです。確かに、変電所や基幹送電線の建設には用地買収から着工まで5年から10年かかります。需要が確定するまで1円も投資しない完全な後追い方式では、永遠に系統が間に合いません。しかし同時に、現行の託送料金制度は「電力需要が右肩上がりに増え、みんなが同じように電気を使っていた昭和のモデル」のままなのです。1施設で中規模都市1つ分の電気を食うAIデータセンターという異質の需要家を、一般家庭と同じ「全員割り勘」のルールに放り込んだこと自体に、構造的な無理が生じています。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="sawatari">
+            <div class="speech-header">
+              <div class="speech-meta">
+                <span class="speech-index">06</span>
+                <span class="avatar-badge avatar-sawatari" aria-hidden="true">沢</span>
+                <div>
+                  <p class="speaker-name">沢渡 公生</p>
+                  <p class="speaker-role">プログラマー</p>
+                </div>
+              </div>
+              <span class="stance-tag tag-neutral">スピードの真因</span>
+            </div>
+            <p class="speech-quote-lead">「米国で事業者負担のルールが通ってもIT大手は撤退していない。彼らにとって最大の制約は金額より『接続までの時間』です」</p>
+            <p class="speech-body">
+              対立の構図がはっきりしましたね。ただ、一つ事実として確認しておきたいのは、米国で事業者負担のルールが通っても、GoogleやMicrosoftが米国から撤退したわけではないということです。なぜなら、彼らにとって最大のボトルネックは「送電線のお金」よりも「いつ電気が繋がるかという時間（スピード）」だからです。つまり、「事業者負担にしたら外資が全部逃げる」というのは、少し過大な脅しではないでしょうか。むしろ本当に問題なのは、誰が払うかを曖昧にしたまま、264件中104件も後ろ倒しになっている不確かな計画に合わせて2,000億円の工事を始めてしまう、要件定義の甘さそのものです。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- CHAPTER 3 -->
+      <section class="chapter-section" id="ch3">
+        <div class="chapter-header">
+          <div class="dossier-bar">
+            <div class="dossier-left">
+              <span class="dossier-pill">CHAPTER 03</span>
+              <span class="dossier-meta">STRUCTURAL INCENTIVES</span>
+            </div>
+            <span class="dossier-jp-note">第3章：構造的インセンティブの仮説と検証</span>
+          </div>
+          <h2 class="chapter-title">悪意ではなく「合理性」と「古いルール」が生む歪み</h2>
+          <p class="chapter-deck">なぜ託送料金の前倒し回収に傾き、なぜ「空押さえ」が繰り返されるのか。各プレイヤーの力学と実務の壁を解剖する。</p>
+        </div>
+
+        <div class="moderator-box">
+          <div class="moderator-kicker">
+            <span class="moderator-badge">進行役からの問いかけ</span>
+            <span>論点3：制度の裏にある合理的インセンティブと実務上の制約</span>
+          </div>
+          <p class="moderator-question">
+            「単なる善悪の批判を超えて、なぜ一般送配電事業者は規制料金である託送料金での確実な回収を好み、なぜデータセンター事業者は264件中104件も後ろ倒しになるほど複数地点へ申し込むのでしょうか。それぞれの立場における『合理的な行動仮説』と、それに対する『現場実務からの見解』を聞かせてください。」
+          </p>
+        </div>
+
+        <!-- Structural Diagram -->
+        <div class="visual-figure">
+          <div class="figure-top">
+            <div>
+              <h3 class="figure-title">構造分析：合理的行動の仮説 vs 物理・実務上の制約</h3>
+              <p class="figure-subtitle">確定事実（30MW以上規律強化・前倒し回収検討）を背景に浮かび上がった2つの視点</p>
+            </div>
+          </div>
+          <div class="svg-wrap">
+            <svg class="svg-diagram" viewBox="0 0 720 190" role="img" aria-label="プレイヤー別の合理的インセンティブ仮説と現場実務からの反証・制約の対比図">
+              <!-- Left column: Incentive hypotheses -->
+              <rect x="0" y="10" width="345" height="170" rx="4" fill="var(--tag-warm-bg)" stroke="var(--outline-variant)" />
+              <text x="16" y="36" font-size="13" font-weight="700" fill="var(--tertiary)" font-family="var(--font-body)">構造的インセンティブの仮説（経済・ゲーム理論）</text>
+              <line x1="16" y1="48" x2="329" y2="48" stroke="var(--outline-variant)" />
+              <text x="16" y="72" font-size="12" font-weight="700" fill="var(--on-surface)" font-family="var(--font-body)">● 送配電側の防衛本能（座礁資産の回避）</text>
+              <text x="26" y="92" font-size="11.5" fill="var(--on-surface-variant)" font-family="var(--font-body)">個別契約の回収不能リスクを避け、国の認可料金である</text>
+              <text x="26" y="108" font-size="11.5" fill="var(--on-surface-variant)" font-family="var(--font-body)">「託送料金」へ乗せて前倒し回収する方が経営上確実。</text>
+              <text x="16" y="134" font-size="12" font-weight="700" fill="var(--on-surface)" font-family="var(--font-body)">● 事業者側の「空押さえ」最適戦略</text>
+              <text x="26" y="154" font-size="11.5" fill="var(--on-surface-variant)" font-family="var(--font-body)">ペナルティが軽いため複数地点に申請し、顧客がついた</text>
+              <text x="26" y="170" font-size="11.5" fill="var(--on-surface-variant)" font-family="var(--font-body)">場所だけ着工するのが民間として合理的になってしまう。</text>
+
+              <!-- Right column: Practical constraints -->
+              <rect x="375" y="10" width="345" height="170" rx="4" fill="var(--tag-cool-bg)" stroke="var(--outline-variant)" />
+              <text x="391" y="36" font-size="13" font-weight="700" fill="var(--secondary)" font-family="var(--font-body)">現場実務からの反証・物理的制約</text>
+              <line x1="391" y1="48" x2="704" y2="48" stroke="var(--outline-variant)" />
+              <text x="391" y="72" font-size="12" font-weight="700" fill="var(--on-surface)" font-family="var(--font-body)">● 網目状系統の会計分離の難しさ</text>
+              <text x="401" y="92" font-size="11.5" fill="var(--on-surface-variant)" font-family="var(--font-body)">変電所・基幹送電線は地域防災や既存工場・再エネと</text>
+              <text x="401" y="108" font-size="11.5" fill="var(--on-surface-variant)" font-family="var(--font-body)">共用される網目構造であり、厳密な線引きが技術的に難題。</text>
+              <text x="391" y="134" font-size="12" font-weight="700" fill="var(--on-surface)" font-family="var(--font-body)">● ルール更新の遅れと交渉力格差</text>
+              <text x="401" y="154" font-size="11.5" fill="var(--on-surface-variant)" font-family="var(--font-body)">悪意の癒着というより、昭和の制度がAIの速度に追いつかず、</text>
+              <text x="401" y="170" font-size="11.5" fill="var(--on-surface-variant)" font-family="var(--font-body)">結果として明細がブラックボックス化し市民に不透明感。</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="dialogue-list">
+          <article class="speech-card" data-speaker="tanaka">
+            <div class="speech-header">
+              <div class="speech-meta">
+                <span class="speech-index">01</span>
+                <span class="avatar-badge avatar-tanaka" aria-hidden="true">田</span>
+                <div>
+                  <p class="speaker-name">田中 健太</p>
+                  <p class="speaker-role">中堅商社マン</p>
+                </div>
+              </div>
+              <span class="stance-tag tag-warm">仮説① 送配電の防衛本能</span>
+            </div>
+            <p class="speech-quote-lead">「もしAIブームが冷えて撤退されたら2,000億円が座礁資産になる。だから規制料金である託送料金で確実に回収したい力学が働く」</p>
+            <p class="speech-body">
+              ここからは確定した事実に基づく「構造的インセンティブの仮説」として、プレイヤーごとの合理性を読み解きましょう。政府が「託送料金の前倒し回収」を検討している背景には、一般送配電事業者の極めて合理的な防衛本能があります。送配電会社は規制産業であり、もし2,000億円かけて印西・白井の送電網を増強した後に、AIブームが冷え込んだり外資DCが計画を撤回したりすれば、莫大な設備が回収不能の「座礁資産」となり経営が傾く。だから送配電会社としては、特定の民間企業との個別契約で回収リスクを負うより、国の認可を受けた「託送料金」という確実な規制料金の枠に乗せて、管内全員から前倒しで確実に回収したいというインセンティブが強く働くわけです。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="sawatari">
+            <div class="speech-header">
+              <div class="speech-meta">
+                <span class="speech-index">02</span>
+                <span class="avatar-badge avatar-sawatari" aria-hidden="true">沢</span>
+                <div>
+                  <p class="speaker-name">沢渡 公生</p>
+                  <p class="speaker-role">プログラマー</p>
+                </div>
+              </div>
+              <span class="stance-tag tag-neutral">仮説② 空押さえの最適戦略</span>
+            </div>
+            <p class="speech-quote-lead">「一番価値があるのは『30MW以上の電力接続枠』。ペナルティが軽ければ複数地域に申し込むのが最適戦略になってしまう」</p>
+            <p class="speech-body">
+              DC事業者側――特に外資クラウドや開発デベロッパー――の「空押さえ」も、実は同じくらい合理的なゲーム理論の結果という仮説が成り立ちます。今、データセンター開発で一番価値が高いのは土地でも建物でもなく「30MW以上の電力接続枠」です。ところが従来の日本の接続手続きでは、複数エリアへ同時に申し込んで枠を押さえておいても、キャンセルや後ろ倒しに対する重いペナルティがなかった。だから事業者からすれば「とりあえず印西にも苫小牧にも宇都宮にも申し込んで枠を確保し、資金調達や顧客がついた場所だけ建てて、残りは後ろ倒しにする」のが最もリスクの低い最適戦略になってしまう。結果として264件中104件が後ろ倒しになり、見かけ上の電力需要が水膨れしている仮説が濃厚です。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="ohashi">
+            <div class="speech-header">
+              <div class="speech-meta">
+                <span class="speech-index">03</span>
+                <span class="avatar-badge avatar-ohashi" aria-hidden="true">大</span>
+                <div>
+                  <p class="speaker-name">大橋 賢吾</p>
+                  <p class="speaker-role">都市インフラ設計者</p>
+                </div>
+              </div>
+              <span class="stance-tag tag-cool">反証：網目状系統の難しさ</span>
+            </div>
+            <p class="speech-quote-lead">「どこまでがDC専用で、どこからが地域共用の公共インフラなのか。技術的・会計的な切り分けの難しさが根底にあります」</p>
+            <p class="speech-body">
+              田中さんと沢渡さんのインセンティブ分析は鋭いですが、インフラ設計の現場を知る者としては少し穿ちすぎではないかとも感じます。送配電会社が「リスクを家庭に押し付けて楽をしようとしている」わけではありません。物理的に、超高圧の変電所や基幹送電線は「A社のデータセンター専用」と「周辺の住宅・工場・再エネ用」に綺麗に分けて電線を引くことができないのです。電力網は網目状に繋がった一つの巨大なシステムですから、印西の系統を太くすれば周辺地域全体の停電リスクも下がる。どこまでをDC事業者に請求し、どこからを公共の託送料金とするかの線引きが技術的・会計的に極めて難しいからこそ、現行制度の延長で処理せざるを得ない実務上の制約が大きいのです。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="kimura">
+            <div class="speech-header">
+              <div class="speech-meta">
+                <span class="speech-index">04</span>
+                <span class="avatar-badge avatar-kimura" aria-hidden="true">木</span>
+                <div>
+                  <p class="speaker-name">木村 美咲</p>
+                  <p class="speaker-role">地方市役所職員</p>
+                </div>
+              </div>
+              <span class="stance-tag tag-cool">反証：制度遅れと自治体の弱さ</span>
+            </div>
+            <p class="speech-quote-lead">「経産省も2026年10月から規律強化を始めています。ただ、自治体には外資と対等に交渉する法務ノウハウが足りません」</p>
+            <p class="speech-body">
+              大橋さんのおっしゃる通りです。自治体の現場から見ても、誰かが悪意で庶民にツケを回しているというより、「制度のアップデートがAIのスピードに追いついていない」というのが実態に近いと感じます。実際、経産省も空押さえを放置しているわけではなく、2026年10月から30MW以上の需要家に手続きの規律を導入し始めましたし、電力システム改革の検証の場でも「上位系統の費用負担を既存需要家へこれ以上負わせていいのか」という議論がまさに進んでいます。ただ、地方自治体としては、外資のデベロッパーと交渉するノウハウや法務人材が足りないため、どうしても「誘致したい一心で事業者に有利な条件を飲んでしまう」という構造的な弱さは否定できません。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="morikawa">
+            <div class="speech-header">
+              <div class="speech-meta">
+                <span class="speech-index">05</span>
+                <span class="avatar-badge avatar-morikawa" aria-hidden="true">森</span>
+                <div>
+                  <p class="speaker-name">森川 さとみ</p>
+                  <p class="speaker-role">サステナブル消費探求者</p>
+                </div>
+              </div>
+              <span class="stance-tag tag-pine">不透明なブラックボックス</span>
+            </div>
+            <p class="speech-quote-lead">「悪意がなくても、電気代を払う生活者には『何円がAIデータセンターの送電線代なのか』全く見えないまま負担が進んでいます」</p>
+            <p class="speech-body">
+              悪意がなくても、ルールが古いまま放置されれば、結果として一番交渉力の弱い一般家庭と地域環境が割を食うことになります。特に見落とせないのは、2026年10月以降の規律強化や前倒し回収の議論が、経産省の専門的な審議会の中で進み、一般の電気代を払う生活者には「なぜ11月から託送料金が上がったのか」「そのうち何円がAIデータセンターの送電線代なのか」が全く見えないブラックボックスになっている点です。透明性のないまま「公共インフラだからみんなで負担しましょう」と言われても、市民の納得感は決して得られません。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="yamada">
+            <div class="speech-header">
+              <div class="speech-meta">
+                <span class="speech-index">06</span>
+                <span class="avatar-badge avatar-yamada" aria-hidden="true">山</span>
+                <div>
+                  <p class="speaker-name">山田 剛</p>
+                  <p class="speaker-role">町工場二代目社長</p>
+                </div>
+              </div>
+              <span class="stance-tag tag-brick">町工場の自腹と不公平感</span>
+            </div>
+            <p class="speech-quote-lead">「ウチは大型機械を入れるとき自腹でキュービクルを増設する。空押さえしてる連中に保証金を積ませりゃいいだけの話だ」</p>
+            <p class="speech-body">
+              なるほどな、悪巧みってより「古いルールのまんま、デカすぎる客が押し寄せた」ってことか。だがな、大橋さん、電線が網目状に繋がってるって理屈は分かるが、それでも「印西にDCが集中したから2,000億かかった」って事実は動かしようがねえだろ。俺たちの町工場だって、大型の工作機械を入れるときは自腹でキュービクル（変電設備）を増設するんだ。しかも、送配電会社が座礁資産を恐れて前倒し回収したいんなら、なおさら「計画を後ろ倒しにして枠だけ押さえてる連中」にちゃんと保証金を積ませりゃいいだけの話じゃねえか。そこを曖昧にしたまま、俺たちの電気代に混ぜ込むのはやっぱり納得できねえよ。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- CHAPTER 4 -->
+      <section class="chapter-section" id="ch4">
+        <div class="chapter-header">
+          <div class="dossier-bar">
+            <div class="dossier-left">
+              <span class="dossier-pill">CHAPTER 04</span>
+              <span class="dossier-meta">HIDDEN BOTTLENECKS</span>
+            </div>
+            <span class="dossier-jp-note">第4章：隠れたボトルネックの深掘り</span>
+          </div>
+          <h2 class="chapter-title">費用負担の奥に潜む「3つの決定的な障壁」</h2>
+          <p class="chapter-deck">需要の蒸発リスク、電気と立地のミスマッチ、そして地域への還元不足――放置すれば破綻する構造課題を掘り下げる。</p>
+        </div>
+
+        <div class="moderator-box">
+          <div class="moderator-kicker">
+            <span class="moderator-badge">進行役からの問いかけ</span>
+            <span>論点4：お金の議論の先にある物理・技術・合意形成の壁</span>
+          </div>
+          <p class="moderator-question">
+            「『家庭か事業者か』という負担割合を決めるだけでは解決しない、さらに根深いボトルネックが隠れているように見えます。今後5年、10年の時間軸で見たとき、このインフラ計画を頓挫させかねない最大の障壁は何でしょうか。」
+          </p>
+        </div>
+
+        <!-- 3 Bottleneck Cards -->
+        <div class="bottleneck-grid">
+          <div class="bottleneck-card">
+            <span class="bottleneck-num">BOTTLENECK 01</span>
+            <h3>40年残る固定資産と「AI需要の蒸発」リスク</h3>
+            <p>半導体やアルゴリズムの急速な省エネ化、あるいはAI投資の調整が起きれば、10GW想定が下振れし、前倒しで引いた送電線が巨大な負の遺産になる。</p>
+          </div>
+          <div class="bottleneck-card">
+            <span class="bottleneck-num">BOTTLENECK 02</span>
+            <h3>「ワット・ビット連携」を阻む立地と電源の壁</h3>
+            <p>北海道等の再エネを東京へ運ぶには兆円単位と10年がかかる一方、地方では24時間非化石電源（PPA）の調達が難しく、外資が首都圏へ殺到する。</p>
+          </div>
+          <div class="bottleneck-card">
+            <span class="bottleneck-num">BOTTLENECK 03</span>
+            <h3>「無人の箱」への住民反発と環境・雇用のミスマッチ</h3>
+            <p>土地と電気の安さだけを競う誘致では、地元に雇用も排熱・水の恩恵も落ちず、DC特化型の環境アセス基準もないため駅前・住宅地で紛争化する。</p>
+          </div>
+        </div>
+
+        <div class="dialogue-list">
+          <article class="speech-card" data-speaker="sawatari">
+            <div class="speech-header">
+              <div class="speech-meta">
+                <span class="speech-index">01</span>
+                <span class="avatar-badge avatar-sawatari" aria-hidden="true">沢</span>
+                <div>
+                  <p class="speaker-name">沢渡 公生</p>
+                  <p class="speaker-role">プログラマー</p>
+                </div>
+              </div>
+              <span class="stance-tag tag-neutral">障壁① 需要予測と座礁資産</span>
+            </div>
+            <p class="speech-quote-lead">「半導体の省エネ化やAIバブルの調整で需要が半分になれば、40年維持費がかかる送電線が一般家庭に負の遺産として残る」</p>
+            <p class="speech-body">
+              費用負担の議論の裏にある一番ヤバいボトルネックは、「AIの消費電力予測そのものが、5年後には大きく外れる可能性がある」という技術的リスクです。今、10GW超の送電線を引こうとしていますが、半導体やAIアルゴリズムの省エネ化は凄まじいスピードで進んでいますし、仮にAI投資の収益化が追いつかず「AIバブルの調整」が起きれば、264件中104件の後ろ倒しどころか、計画の半分が蒸発してもおかしくありません。送電線は一度建てたら40年維持費がかかる固定資産です。もし需要が想定の半分しか来なかったとき、その維持費と減価償却を誰が払うのか。ここを設計しないまま「前倒し回収」を始めれば、将来の一般家庭に巨大な負の遺産（座礁資産）が残ります。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="ohashi">
+            <div class="speech-header">
+              <div class="speech-meta">
+                <span class="speech-index">02</span>
+                <span class="avatar-badge avatar-ohashi" aria-hidden="true">大</span>
+                <div>
+                  <p class="speaker-name">大橋 賢吾</p>
+                  <p class="speaker-role">都市インフラ設計者</p>
+                </div>
+              </div>
+              <span class="stance-tag tag-cool">障壁② 地理的ミスマッチ</span>
+            </div>
+            <p class="speech-quote-lead">「電気を東京へ運ぶ海底ケーブルは兆円単位と10年かかる。計算（ビット）を電気（ワット）へ動かす連携がまだ進んでいません」</p>
+            <p class="speech-body">
+              もう一つの隠れたボトルネックは、「電気がある場所（地方）と、データセンターが建ちたがる場所（首都圏）の地理的ミスマッチ」です。北海道や東北には洋上風力や太陽光などの再エネポテンシャルと土地がありますが、それを東京へ運ぶ長距離の海底ケーブルや広域送電線を引くには兆円単位のコストと10年近い歳月がかかります。逆に印西・白井エリアのように東京に近い場所へDCが集中すれば、供給可能量を超えて2,000億円超の局地的な増強が必要になり、さらに駅前・住宅地との摩擦が起きる。つまり、電気を東京へ運ぶのではなく「計算（ビット）を電気（ワット）のある場所へ動かす」というワット・ビット連携が、口で言うほど簡単には進んでいないのです。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="kimura">
+            <div class="speech-header">
+              <div class="speech-meta">
+                <span class="speech-index">03</span>
+                <span class="avatar-badge avatar-kimura" aria-hidden="true">木</span>
+                <div>
+                  <p class="speaker-name">木村 美咲</p>
+                  <p class="speaker-role">地方市役所職員</p>
+                </div>
+              </div>
+              <span class="stance-tag tag-cool">障壁③ 合意と環境基準の欠如</span>
+            </div>
+            <p class="speech-quote-lead">「『税収は市に入るが、私たちの電気代は上がり雇用は増えない』という住民の疑問に、DC特化型の環境アセス基準すら未整備です」</p>
+            <p class="speech-body">
+              ワット・ビット連携で地方へ分散しようとしても、自治体側には「誘致しても地元の暮らしが豊かになる実感が湧きにくい」という合意形成のボトルネックがあります。宇都宮市のように系統余力がある工業団地へ誘導できればトラブルは減りますが、多くの自治体では住民から「巨大な無人の箱が建って、固定資産税は市役所に入るかもしれないけど、私たちの電気代は上がって、地域の雇用も増えないなら意味がない」と反発を受けます。しかも、冷却水の取水や排熱が地元の農業や河川に影響しないかという環境アセスメントの基準も、データセンターに特化した分かりやすいルールがまだ十分に整っていないのが実情です。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="morikawa">
+            <div class="speech-header">
+              <div class="speech-meta">
+                <span class="speech-index">04</span>
+                <span class="avatar-badge avatar-morikawa" aria-hidden="true">森</span>
+                <div>
+                  <p class="speaker-name">森川 さとみ</p>
+                  <p class="speaker-role">サステナブル消費探求者</p>
+                </div>
+              </div>
+              <span class="stance-tag tag-pine">冷却水と排熱の資源化</span>
+            </div>
+            <p class="speech-quote-lead">「閉鎖型・液冷で水の消費を抑え、排熱を地域の農業ハウスや暖房へ供給すれば、地元の直接メリットに変えられます」</p>
+            <p class="speech-body">
+              木村さんの挙げた「冷却水と排熱」は、実は技術次第でボトルネックから資源へ変えられるのに、今のままでは環境負荷として垂れ流されている点がもったいないんです。たとえば蒸発式冷却ではなく水を循環させて排熱する閉鎖型・液冷システムを使えば水の消費は大幅に減らせますし、北欧のようにデータセンターの莫大な排熱を地域の暖房や農業用ビニールハウスへ供給すれば、地元の農家や住民にとって直接のメリットになります。今の日本の誘致合戦は「土地と電気の安さ」ばかりを競って、こうした環境・地域還元の条件を交渉テーブルに載せていないことが、住民反発を招く隠れた原因ではないでしょうか。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="tanaka">
+            <div class="speech-header">
+              <div class="speech-meta">
+                <span class="speech-index">05</span>
+                <span class="avatar-badge avatar-tanaka" aria-hidden="true">田</span>
+                <div>
+                  <p class="speaker-name">田中 健太</p>
+                  <p class="speaker-role">中堅商社マン</p>
+                </div>
+              </div>
+              <span class="stance-tag tag-warm">非化石電源PPAの壁</span>
+            </div>
+            <p class="speech-quote-lead">「外資が地方分散をためらう最大の理由は、24時間365日の再エネ長期調達契約（PPA）の組みにくさと系統情報の不透明さです」</p>
+            <p class="speech-body">
+              ビジネス側の隠れたボトルネックも正直に言いましょう。外資のハイパースケーラーが地方分散（北海道苫小牧など）をためらう最大の理由は、通信遅延だけでなく「再エネ100％（24時間365日の非化石電源）の長期調達契約（PPA）が日本では組みにくい」ことです。彼らはグローバルな脱炭素公約を背負っているので、ただ電気が余っているだけでは投資できない。また、系統の空き容量や増強コストの情報が不透明なため、確実性の高い首都圏の既設変電所周辺に申し込みが殺到し、それが「空押さえ」をさらに悪化させている。情報の非対称性と、脱炭素電源の調達難が、首都圏一極集中を固定化しているのです。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="yamada">
+            <div class="speech-header">
+              <div class="speech-meta">
+                <span class="speech-index">06</span>
+                <span class="avatar-badge avatar-yamada" aria-hidden="true">山</span>
+                <div>
+                  <p class="speaker-name">山田 剛</p>
+                  <p class="speaker-role">町工場二代目社長</p>
+                </div>
+              </div>
+              <span class="stance-tag tag-brick">3つの穴を塞ぐ条件へ</span>
+            </div>
+            <p class="speech-quote-lead">「座礁資産・立地ミスマッチ・還元ゼロの3つの穴を塞ぐ『安全弁』を法と契約に書き込めるなら、日本のAI産業自体に反対はしねえ」</p>
+            <p class="speech-body">
+              話を聞いててハッキリしたぜ。要するに、①計画が蒸発したときの「座礁資産の尻拭い」、②電気のある地方じゃなく首都圏の住宅地近くへ押し寄せる「立地のミスマッチ」、③地元に雇用も排熱の恩恵も落ちない「還元のなさ」、この3つの穴を塞がないまま「とりあえずみんなの電気代から前倒しで集めます」ってやるから、俺たちみたいな現場も住民も怒るんだよ。逆に言えば、この3つのボトルネックをきっちり縛る条件――安全弁――を法律と契約に書き込めるなら、俺だって日本のAI産業が育つこと自体に反対してるわけじゃねえんだ。どうだ、ここで全員が納得できる「受け入れの必須条件」を決めようじゃねえか！
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- CHAPTER 5 -->
+      <section class="chapter-section" id="ch5">
+        <div class="chapter-header">
+          <div class="dossier-bar">
+            <div class="dossier-left">
+              <span class="dossier-pill">CHAPTER 05</span>
+              <span class="dossier-meta">CONDITIONAL CONSENSUS</span>
+            </div>
+            <span class="dossier-jp-note">第5章：共存のための4大安全弁</span>
+          </div>
+          <h2 class="chapter-title">全員が合意した「4大安全弁付き・共存ルール」</h2>
+          <p class="chapter-deck">単純な全員負担でも投資排除でもない。6つの立場を統合して導き出された、4つの必須制度設計。</p>
+        </div>
+
+        <div class="moderator-box">
+          <div class="moderator-kicker">
+            <span class="moderator-badge">進行役からの問いかけ</span>
+            <span>論点5：導入と受け入れを可能にする必須条件の合意</span>
+          </div>
+          <p class="moderator-question">
+            「対立と3つのボトルネックを踏まえ、日本がAIインフラの競争力を失わずに、一般家庭・中小企業の電気代と地域の暮らしを守り抜くためには、どのようなルールが不可欠でしょうか。それぞれの専門・現場から必須条件を出し合い、合意点を探ります。」
+          </p>
+        </div>
+
+        <!-- Interactive 4-Safeguard Policy Simulator -->
+        <div class="simulator-box" id="safeguard-simulator">
+          <div class="sim-header">
+            <div>
+              <h3 class="figure-title">制度設計シミュレーター：4つの安全弁の効果を検証する</h3>
+              <p class="figure-subtitle">各条件をオン／オフにして、リスクと誘致スピードのバランスを確認できます</p>
+            </div>
+            <div class="sim-presets">
+              <button type="button" class="preset-btn" onclick="applyPreset('none')">現行モデル（すべてOFF）</button>
+              <button type="button" class="preset-btn" onclick="applyPreset('partial')">部分導入（安全弁1・3のみ）</button>
+              <button type="button" class="preset-btn is-primary-preset" onclick="applyPreset('all')">座談会合意案（4つすべてON）</button>
+            </div>
+          </div>
+
+          <div class="sim-grid">
+            <div class="switch-list">
+              <button type="button" class="safeguard-toggle" id="sg-1" role="switch" aria-checked="true" onclick="toggleSafeguard(1)">
+                <div class="toggle-text">
+                  <span class="toggle-title">安全弁1：30MW超の「原因者負担」＆空押さえデポジット</span>
+                  <span class="toggle-desc">局地増強費はTake-or-Pay付き長期契約で回収し、申請時保証金で後ろ倒し（104件）を根絶。</span>
+                </div>
+                <span class="toggle-pill-state" id="sg-state-1">ON</span>
+              </button>
+
+              <button type="button" class="safeguard-toggle" id="sg-2" role="switch" aria-checked="true" onclick="toggleSafeguard(2)">
+                <div class="toggle-text">
+                  <span class="toggle-title">安全弁2：「学習＝地方／推論＝都市」の立地分離＆ゾーニング</span>
+                  <span class="toggle-desc">学習用は苫小牧・宇都宮など系統余力地へ誘導し、駅前・住宅地での巨大建築を条例制限。</span>
+                </div>
+                <span class="toggle-pill-state" id="sg-state-2">ON</span>
+              </button>
+
+              <button type="button" class="safeguard-toggle" id="sg-3" role="switch" aria-checked="true" onclick="toggleSafeguard(3)">
+                <div class="toggle-text">
+                  <span class="toggle-title">安全弁3：託送料金の会計分離・開示＆一般転嫁キャップ</span>
+                  <span class="toggle-desc">老朽化・防災分とDC増強分を明記し、家庭（低圧）・町工場（高圧）への転嫁上限を法制化。</span>
+                </div>
+                <span class="toggle-pill-state" id="sg-state-3">ON</span>
+              </button>
+
+              <button type="button" class="safeguard-toggle" id="sg-4" role="switch" aria-checked="true" onclick="toggleSafeguard(4)">
+                <div class="toggle-text">
+                  <span class="toggle-title">安全弁4：循環型冷却・排熱還元＆地域計算資源・人材協定</span>
+                  <span class="toggle-desc">液冷と排熱の農業・暖房利用、地元中小企業・学校のAI計算枠やIT人材育成を標準協定化。</span>
+                </div>
+                <span class="toggle-pill-state" id="sg-state-4">ON</span>
+              </button>
+            </div>
+
+            <div class="meter-panel">
+              <div class="meter-row">
+                <div class="meter-top">
+                  <span>家計・中小企業への転嫁抑制</span>
+                  <span class="meter-score" id="score-bill">95 / 100</span>
+                </div>
+                <div class="meter-track"><div class="meter-fill is-good" id="bar-bill" style="width: 95%;"></div></div>
+              </div>
+
+              <div class="meter-row">
+                <div class="meter-top">
+                  <span>空押さえ・座礁資産リスクの排除</span>
+                  <span class="meter-score" id="score-stranded">95 / 100</span>
+                </div>
+                <div class="meter-track"><div class="meter-fill is-good" id="bar-stranded" style="width: 95%;"></div></div>
+              </div>
+
+              <div class="meter-row">
+                <div class="meter-top">
+                  <span>地域合意・環境負荷の改善</span>
+                  <span class="meter-score" id="score-local">95 / 100</span>
+                </div>
+                <div class="meter-track"><div class="meter-fill is-good" id="bar-local" style="width: 95%;"></div></div>
+              </div>
+
+              <div class="meter-row">
+                <div class="meter-top">
+                  <span>投資の予見可能性・紛争なき誘致速度</span>
+                  <span class="meter-score" id="score-speed">90 / 100</span>
+                </div>
+                <div class="meter-track"><div class="meter-fill is-good" id="bar-speed" style="width: 90%;"></div></div>
+              </div>
+
+              <div class="sim-verdict" id="sim-verdict">
+                <p class="sim-verdict-title">評価：6名全員が合意できる「信頼の設計図」</p>
+                <p id="sim-verdict-body">
+                  空押さえの排除と原因者負担（安全弁1・3）により家庭・町工場の防衛が成立し、立地分離と排熱・人材還元（安全弁2・4）により自治体・住民・投資家すべての予見可能性が高まります。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dialogue-list">
+          <article class="speech-card" data-speaker="ohashi">
+            <div class="speech-header">
+              <div class="speech-meta">
+                <span class="speech-index">01</span>
+                <span class="avatar-badge avatar-ohashi" aria-hidden="true">大</span>
+                <div>
+                  <p class="speaker-name">大橋 賢吾</p>
+                  <p class="speaker-role">都市インフラ設計者</p>
+                </div>
+              </div>
+              <span class="stance-tag tag-cool">安全弁1：原因者負担と保証金</span>
+            </div>
+            <p class="speech-quote-lead">「30MW超の局地増強費はTake-or-Pay付き長期契約で回収し、申請時のデポジットで空押さえと座礁資産を断ち切ります」</p>
+            <p class="speech-body">
+              では、インフラ設計の骨格として第1の安全弁「30MW超の原因者負担原則と空押さえ防止デポジット」を提案します。DC密集によって局地的に発生する上位送電網の増強費用は、米国の新法動向も踏まえ、原則として事業者側がTake-or-Pay（最低利用料金保証）付きの専用託送料金または長期契約で負担する仕組みへ改めます。そして接続申請時には相応の保証金（デポジット）を預託させ、正当な理由なく計画を後ろ倒し・撤回した場合は没収して系統整備費へ充当する。これで「264件中104件後ろ倒し」の空押さえと、座礁資産を家庭へツケ回すリスクを構造的に断ち切れます。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="sawatari">
+            <div class="speech-header">
+              <div class="speech-meta">
+                <span class="speech-index">02</span>
+                <span class="avatar-badge avatar-sawatari" aria-hidden="true">沢</span>
+                <div>
+                  <p class="speaker-name">沢渡 公生</p>
+                  <p class="speaker-role">プログラマー</p>
+                </div>
+              </div>
+              <span class="stance-tag tag-neutral">安全弁2：学習と推論の立地分離</span>
+            </div>
+            <p class="speech-quote-lead">「学習用は系統余力のある地方工業用地へ、都市近郊は小型の推論用エッジに限定し、住宅地建設を条例で制限すべきです」</p>
+            <p class="speech-body">
+              技術要件の観点から、第2の安全弁「学習用と推論用の立地分離＆住宅地ゾーニング」をセットで合意しましょう。低遅延が不要なAI学習用データセンターについては、北海道苫小牧や宇都宮市のように系統余力と再エネがある工業用地・寒冷地へ立地を誘導し、接続審査の優先権や税制優遇を「系統余力エリア」へ集中させる。逆に首都圏の住宅地や駅前に巨大な無人の箱を建てることは、自治体の都市計画・ゾーニング条例で明確に制限し、都市近郊は小型・高効率な推論用エッジ施設に限定する。これで印西・日野型の住民摩擦と2,000億円の局地増強を同時に抑えられます。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="yamada">
+            <div class="speech-header">
+              <div class="speech-meta">
+                <span class="speech-index">03</span>
+                <span class="avatar-badge avatar-yamada" aria-hidden="true">山</span>
+                <div>
+                  <p class="speaker-name">山田 剛</p>
+                  <p class="speaker-role">町工場二代目社長</p>
+                </div>
+              </div>
+              <span class="stance-tag tag-brick">安全弁3：会計分離と転嫁上限</span>
+            </div>
+            <p class="speech-quote-lead">「公共の防災コストとDC増強コストを分けて公開し、家庭・中小企業へ転嫁できる上限（キャップ）を法律で設けることだ」</p>
+            <p class="speech-body">
+              俺からは、電気代を払う家庭と町工場を守るための第3の安全弁「託送料金の会計分離・透明開示と一般転嫁キャップ（上限）」を絶対に条件へ入れてもらうぜ。毎月の電気代明細や送配電会社の決算で、「老朽化した電線の更新・防災のための公共コスト」と「AIデータセンター向けの増強コスト」をきっちり分けて公開すること。その上で、一般家庭の低圧と中小企業の高圧の託送料金へDC起因のコストを転嫁できる上限（キャップ）を法律で設ける。これなら「見えないところで外資の電線代を払わされてる」って不信感も消えるし、俺たちも納得して応援できるんだよ。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="morikawa">
+            <div class="speech-header">
+              <div class="speech-meta">
+                <span class="speech-index">04</span>
+                <span class="avatar-badge avatar-morikawa" aria-hidden="true">森</span>
+                <div>
+                  <p class="speaker-name">森川 さとみ</p>
+                  <p class="speaker-role">サステナブル消費探求者</p>
+                </div>
+              </div>
+              <span class="stance-tag tag-pine">安全弁4-A：循環冷却と排熱還元</span>
+            </div>
+            <p class="speech-quote-lead">「循環型冷却と段階的な非化石電源の義務化、そして排熱を地域の農業ハウスや地域暖房へ還元する仕組みをセットに」</p>
+            <p class="speech-body">
+              環境と地域社会を守る第4の安全弁「循環型冷却・排熱の地元還元と環境基準の義務化」を加えます。新規の大型データセンターには、水を蒸発させて大量消費する方式を避けた循環型冷却・液冷の採用と、段階的な非化石電源（再エネ等）の調達比率を立地条件として義務づける。さらに、施設から出る莫大な排熱を近隣の農業用ハウスや地域の温水施設・地域暖房へ無償または格安で供給する仕組みをセットにすれば、「地域に熱と騒音だけを押し付ける箱」から「地域の暮らしと農業を支える共生インフラ」へ変えることができます。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="kimura">
+            <div class="speech-header">
+              <div class="speech-meta">
+                <span class="speech-index">05</span>
+                <span class="avatar-badge avatar-kimura" aria-hidden="true">木</span>
+                <div>
+                  <p class="speaker-name">木村 美咲</p>
+                  <p class="speaker-role">地方市役所職員</p>
+                </div>
+              </div>
+              <span class="stance-tag tag-cool">安全弁4-B：地域還元標準協定</span>
+            </div>
+            <p class="speech-quote-lead">「地域の学校・中小企業が使える計算資源枠や若者のIT人材育成、騒音・排熱データの公開を標準テンプレートにすべきです」</p>
+            <p class="speech-body">
+              森川さんの排熱還元に加えて、自治体現場からは「常時雇用の薄さを補う地元還元パッケージ」を第4の安全弁へ織り込ませてください。苫小牧市の地元人材育成協定のように、進出するデータセンター事業者に対して、①地元の中小企業や学校・自治体が防災やAI学習に使える「地域計算資源枠」の提供、②地元若者向けの保守・セキュリティ人材育成プログラム、③建設前の段階からの住民説明と騒音・排熱モニタリングデータの公開、を立地協定の標準テンプレートとして国が整備し、交渉力の弱い地方自治体でも対等に条件を引き出せるようにしてほしいです。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="tanaka">
+            <div class="speech-header">
+              <div class="speech-meta">
+                <span class="speech-index">06</span>
+                <span class="avatar-badge avatar-tanaka" aria-hidden="true">田</span>
+                <div>
+                  <p class="speaker-name">田中 健太</p>
+                  <p class="speaker-role">中堅商社マン</p>
+                </div>
+              </div>
+              <span class="stance-tag tag-warm">投資側からの最終合意</span>
+            </div>
+            <p class="speech-quote-lead">「4大安全弁は投資を追い払う壁ではなく、空押さえと住民紛争をなくし、予見可能性とスピードを得る『信頼の設計図』です」</p>
+            <p class="speech-body">
+              正直、事業者にとってはこれまでより厳しい条件になりますが、商社・投資側の視点から見ても、この4つの安全弁には大きなメリットがあります。それは「予見可能性とスピードの獲得」です。空押さえがデポジットで一掃されれば、本気の事業者は何年も待たされずに系統余力エリアへ即座に接続できる。原因者負担と地域還元ルールが全国標準で明確になっていれば、着工後に住民反対で計画が頓挫する最大のリスクも回避できる。つまり、この4大安全弁はAI投資を追い払う壁ではなく、日本が世界で最もクリーンかつ紛争なくAIインフラを稼働させるための「信頼の設計図」として、全員で合意できる現実解です。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- EPILOGUE & NEXT STEPS -->
+      <section class="chapter-section" id="epilogue">
+        <div class="chapter-header">
+          <div class="dossier-bar">
+            <div class="dossier-left">
+              <span class="dossier-pill">EPILOGUE</span>
+              <span class="dossier-meta">SYNTHESIS &amp; NEXT STEPS</span>
+            </div>
+            <span class="dossier-jp-note">総括と読者への問いかけ</span>
+          </div>
+          <h2 class="chapter-title">「昭和の全員割り勘モデル」からの脱皮をどう見届けるか</h2>
+          <p class="chapter-deck">座談会全体の振り返りと、2027年以降のニュースを読み解くための5つの注目ポイント。</p>
+        </div>
+
+        <div class="editorial-lead">
+          <p class="editorial-lead-tag">座談会の総括（編集部まとめ）</p>
+          <p>
+            5つのテーマを通じた検証で見えてきたのは、「一般家庭や中小企業の電気代で無条件に支える」ことも、「すべての負担と手続きを事業者に押し付けて国内誘致を頓挫させる」ことも、どちらも持続可能ではないという現実です。2026年11月の託送料金改定と12月の政府パッケージ、そして米国の事業者負担新法の動きは、日本の電力制度が「みんなが同じように電気を使う前提の昭和モデル」から脱皮できるかを問う分水嶺と言えます。今回6名が合意した「4大安全弁」は、AI産業の成長と暮らし・地域の納得感を両立させるための具体的な条件リストとなりました。
+          </p>
+        </div>
+
+        <h3 class="roster-title">これからニュースを追うときの5つの注目点</h3>
+        <div class="watchlist-grid">
+          <div class="watch-card">
+            <span class="index-num">POINT 01</span>
+            <h3>託送料金の前倒し回収と電気料金明細</h3>
+            <p>政府の加速化パッケージが具体化する中で、DC向けの送電網コストがどの程度、家庭の低圧・中小企業の高圧単価へ上乗せされるのか。</p>
+          </div>
+          <div class="watch-card">
+            <span class="index-num">POINT 02</span>
+            <h3>経産省「30MW以上の規律強化」の実効性</h3>
+            <p>2026年10月開始の手続き規律によって、264件中104件に上った計画後ろ倒しや「空押さえ」が本当に整理され、実需ベースへ修正されるか。</p>
+          </div>
+          <div class="watch-card">
+            <span class="index-num">POINT 03</span>
+            <h3>米国型の「事業者負担義務化」は日本に波及するか</h3>
+            <p>米国での超党派法制化を受け、日本の国会や審議会でも家庭電気代への転嫁制限・原因者負担へ舵が切られるか。</p>
+          </div>
+          <div class="watch-card">
+            <span class="index-num">POINT 04</span>
+            <h3>地方拠点（苫小牧・宇都宮）と首都圏（印西・日野）の明暗</h3>
+            <p>系統余力のある工業地帯への分散（ワット・ビット連携）が本当に進むのか、それとも通信遅延を理由に首都圏集中が続くのか。</p>
+          </div>
+          <div class="watch-card">
+            <span class="index-num">POINT 05</span>
+            <h3>AI需要の「実需とバブルの境界」</h3>
+            <p>2027〜2028年にかけてAIの収益化とチップ省エネ化が進む中、10GW超の需要予測が現実となるか、過剰投資が顕在化するか。</p>
+          </div>
+        </div>
+
+        <!-- Reader Next Step Interactive Reflection -->
+        <div class="reader-prompt-box">
+          <div class="moderator-kicker">
+            <span class="moderator-badge">読者への問いかけ（ネクストステップ）</span>
+            <span>あなたの一票と視点の整理</span>
+          </div>
+          <p class="moderator-question">
+            もしあなたが地域の住民や電気代の支払い者、あるいは政策を決める立場だとしたら、次の3つのアプローチのうちどれを最も重視しますか？ 選択すると、その立場に対する座談会メンバーからの視点と「次に確認すべき問い」が表示されます。
+          </p>
+
+          <div class="choice-grid">
+            <button type="button" class="choice-btn" id="choice-a" onclick="selectReaderChoice('a')">
+              <span class="choice-tag">OPTION A</span>
+              <span class="choice-label">原則・事業者負担を徹底する</span>
+              <span class="choice-sub">米国の新法のように、家庭や中小企業の電気代への転嫁は認めず、事業者が送電増強費を負うべき。</span>
+            </button>
+
+            <button type="button" class="choice-btn" id="choice-b" onclick="selectReaderChoice('b')">
+              <span class="choice-tag">OPTION B</span>
+              <span class="choice-label">「4大安全弁」付きで共存を図る</span>
+              <span class="choice-sub">転嫁上限キャップと空押さえ防止デポジット、地方分散、排熱還元をセットにして国内AI基盤も育てる。</span>
+            </button>
+
+            <button type="button" class="choice-btn" id="choice-c" onclick="selectReaderChoice('c')">
+              <span class="choice-tag">OPTION C</span>
+              <span class="choice-label">地方分散と需要精査を先行する</span>
+              <span class="choice-sub">104件もの計画遅延がある以上、首都圏の2,000億円増強は凍結し、系統余力地への誘導を最優先にする。</span>
+            </button>
+          </div>
+
+          <div class="reader-feedback" id="reader-feedback">
+            <h4 id="feedback-title">選択肢を選んで、議論の視点と次のステップを確認しましょう</h4>
+            <p id="feedback-body">
+              上の3つの選択肢からご自身の考えに最も近いものをクリックすると、その立場を支える根拠と、一方で直面するトレードオフ（他の出席者からの問いかけ）を確認できます。
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="article-footer">
+      <h2>出典・参考データ（すべて一般公開資料・座談会資料に基づく）</h2>
+      <p>
+        政府「電力インフラ確保加速化パッケージ」（2026年12月2日公表）／ 一般送配電事業者9社 託送料金改定資料（2026年11月1日適用）／ 経済産業省 データセンター接続手続き・30MW以上規律強化資料（2026年10月開始）／ 電力広域的運営推進機関（OCCTO）2026年度需要想定（2026年1月公表）／ 米国におけるデータセンター送電網負担に関する法制化動向（2026年12月）／ 北海道苫小牧市・栃木県宇都宮市・千葉県印西市・東京都日野市などの地域事例。
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    const spotlightLabels = {
+      all: `現在：全出席者の発言を表示中`,
+      ohashi: `「大橋 賢吾（都市インフラ設計者）」の発言をハイライト中（全5章）`,
+      tanaka: `「田中 健太（中堅商社マン）」の発言をハイライト中（全5章）`,
+      morikawa: `「森川 さとみ（サステナブル消費探求者）」の発言をハイライト中（全5章）`,
+      sawatari: `「沢渡 公生（プログラマー）」の発言をハイライト中（全5章）`,
+      kimura: `「木村 美咲（地方市役所職員）」の発言をハイライト中（全5章）`,
+      yamada: `「山田 剛（町工場二代目社長）」の発言をハイライト中（全5章）`
+    };
+
+    let currentSpeaker = 'all';
+
+    function toggleSpotlight(speaker) {
+      if (speaker !== 'all' && currentSpeaker === speaker) {
+        currentSpeaker = 'all';
+      } else {
+        currentSpeaker = speaker;
+      }
+
+      const speakerKeys = ['ohashi', 'tanaka', 'morikawa', 'sawatari', 'kimura', 'yamada'];
+
+      const allBtn = document.getElementById('btn-all');
+      if (allBtn) {
+        if (currentSpeaker === 'all') {
+          allBtn.classList.add('is-active');
+        } else {
+          allBtn.classList.remove('is-active');
+        }
+      }
+
+      speakerKeys.forEach(function (key) {
+        const btn = document.getElementById('btn-' + key);
+        if (btn) {
+          if (currentSpeaker === key) {
+            btn.classList.add('is-active');
+          } else {
+            btn.classList.remove('is-active');
+          }
+        }
+        const roster = document.getElementById('roster-' + key);
+        if (roster) {
+          if (currentSpeaker === key) {
+            roster.classList.add('is-selected');
+          } else {
+            roster.classList.remove('is-selected');
+          }
+        }
+      });
+
+      const cards = document.querySelectorAll('.speech-card');
+      cards.forEach(function (card) {
+        const cardSpeaker = card.getAttribute('data-speaker');
+        if (currentSpeaker === 'all') {
+          card.classList.remove('is-dimmed');
+          card.classList.remove('is-spotlight');
+        } else if (cardSpeaker === currentSpeaker) {
+          card.classList.remove('is-dimmed');
+          card.classList.add('is-spotlight');
+        } else {
+          card.classList.add('is-dimmed');
+          card.classList.remove('is-spotlight');
+        }
+      });
+
+      const statusEl = document.getElementById('spotlight-status');
+      if (statusEl) {
+        statusEl.textContent = spotlightLabels[currentSpeaker] || spotlightLabels.all;
+      }
+    }
+
+    function scrollToSection(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function switchCh1View(viewName) {
+      const tabBacklog = document.getElementById('ch1-tab-backlog');
+      const tabTariff = document.getElementById('ch1-tab-tariff');
+      const panelBacklog = document.getElementById('ch1-panel-backlog');
+      const panelTariff = document.getElementById('ch1-panel-tariff');
+
+      if (!tabBacklog || !tabTariff || !panelBacklog || !panelTariff) return;
+
+      if (viewName === 'backlog') {
+        tabBacklog.classList.add('is-active');
+        tabTariff.classList.remove('is-active');
+        panelBacklog.classList.remove('is-hidden');
+        panelTariff.classList.add('is-hidden');
+      } else {
+        tabTariff.classList.add('is-active');
+        tabBacklog.classList.remove('is-active');
+        panelTariff.classList.remove('is-hidden');
+        panelBacklog.classList.add('is-hidden');
+      }
+    }
+
+    const safeguardState = {
+      1: true,
+      2: true,
+      3: true,
+      4: true
+    };
+
+    function toggleSafeguard(num) {
+      safeguardState[num] = !safeguardState[num];
+      renderSimulator();
+    }
+
+    function applyPreset(mode) {
+      if (mode === 'none') {
+        safeguardState[1] = false;
+        safeguardState[2] = false;
+        safeguardState[3] = false;
+        safeguardState[4] = false;
+      } else if (mode === 'partial') {
+        safeguardState[1] = true;
+        safeguardState[2] = false;
+        safeguardState[3] = true;
+        safeguardState[4] = false;
+      } else {
+        safeguardState[1] = true;
+        safeguardState[2] = true;
+        safeguardState[3] = true;
+        safeguardState[4] = true;
+      }
+      renderSimulator();
+    }
+
+    function updateMeter(barId, scoreId, value) {
+      const bar = document.getElementById(barId);
+      const score = document.getElementById(scoreId);
+      if (score) {
+        score.textContent = value + ` / 100`;
+      }
+      if (bar) {
+        bar.style.width = value + '%';
+        bar.classList.remove('is-good', 'is-mid', 'is-low');
+        if (value >= 75) {
+          bar.classList.add('is-good');
+        } else if (value >= 45) {
+          bar.classList.add('is-mid');
+        } else {
+          bar.classList.add('is-low');
+        }
+      }
+    }
+
+    function renderSimulator() {
+      [1, 2, 3, 4].forEach(function (n) {
+        const btn = document.getElementById('sg-' + n);
+        const pill = document.getElementById('sg-state-' + n);
+        const active = safeguardState[n];
+        if (btn) btn.setAttribute('aria-checked', active ? 'true' : 'false');
+        if (pill) pill.textContent = active ? 'ON' : 'OFF';
+      });
+
+      const s1 = safeguardState[1];
+      const s2 = safeguardState[2];
+      const s3 = safeguardState[3];
+      const s4 = safeguardState[4];
+
+      const billScore = 20 + (s1 ? 30 : 0) + (s3 ? 40 : 0) + (s2 ? 5 : 0);
+      const strandedScore = 15 + (s1 ? 55 : 0) + (s2 ? 20 : 0) + (s3 ? 5 : 0);
+      const localScore = 15 + (s2 ? 35 : 0) + (s4 ? 45 : 0);
+      const speedScore = 30 + (s1 ? 25 : 0) + (s2 ? 20 : 0) + (s4 ? 15 : 0);
+
+      updateMeter('bar-bill', 'score-bill', billScore);
+      updateMeter('bar-stranded', 'score-stranded', strandedScore);
+      updateMeter('bar-local', 'score-local', localScore);
+      updateMeter('bar-speed', 'score-speed', speedScore);
+
+      const titleEl = document.querySelector('#sim-verdict .sim-verdict-title');
+      const bodyEl = document.getElementById('sim-verdict-body');
+      if (!titleEl || !bodyEl) return;
+
+      const activeCount = [s1, s2, s3, s4].filter(Boolean).length;
+
+      if (activeCount === 4) {
+        titleEl.textContent = `評価：6名全員が合意できる「信頼の設計図」`;
+        bodyEl.textContent = `空押さえの排除と原因者負担（安全弁1・3）により家庭・町工場の防衛が成立し、立地分離と排熱・人材還元（安全弁2・4）により自治体・住民・投資家すべての予見可能性が高まります。`;
+      } else if (activeCount === 0) {
+        titleEl.textContent = `評価：現行の「全員割り勘モデル」（対立・リスク最大）`;
+        bodyEl.textContent = `264件中104件の計画遅延が示す空押さえが止まらず、印西・白井のような2,000億円超の局地増強費が託送料金へ転嫁される恐れが高い状態です。山田・森川・沢渡から強い反対が残ります。`;
+      } else if (s1 && s3 && !s2 && !s4) {
+        titleEl.textContent = `評価：電気代防衛は前進するも、地域の環境・立地摩擦が未解決`;
+        bodyEl.textContent = `家計と町工場への転嫁は抑えられますが、住宅地近接の無窓建築や冷却水・排熱・雇用の薄さという問題が残り、印西・日野型の住民反対で着工が遅れるリスクが残ります（木村・森川・沢渡が懸念）。`;
+      } else {
+        const missing = [];
+        if (!s1) missing.push(`原因者負担・デポジット`);
+        if (!s2) missing.push(`学習・推論の立地分離`);
+        if (!s3) missing.push(`会計分離・転嫁キャップ`);
+        if (!s4) missing.push(`排熱・地域還元協定`);
+        titleEl.textContent = `評価：一部条件が未整備（不足：${missing.join('／')}）`;
+        bodyEl.textContent = `${missing.join('と')}が欠けているため、特定のステークホルダーに負担や不透明さが残ります。4つの安全弁をセットで運用することで、初めて全体の合意ラインに到達します。`;
+      }
+    }
+
+    const readerChoices = {
+      a: {
+        title: `Option A を選んだあなたへ：公正さを貫く「原因者負担」の視点`,
+        body: `山田剛（町工場社長）や森川さとみ（サステナブル消費探求者）、そして2026年12月の米国新法と同じ問題意識に立っています。電気料金の上昇に苦しむ生活者・中小企業から見れば最も筋の通った原則です。一方で、田中健太（商社）や大橋賢吾（都市設計）からは「網目状の共用送電網をどう厳密に切り分けるか」「5〜10年かかる基幹系統の先行整備をどう資金繰りするか」という実務上の問いが投げかけられます。次は経産省の審議会で「どこまでを専用設備と定義するか」の線引きに注目してみてください。`
+      },
+      b: {
+        title: `Option B を選んだあなたへ：合意形成と実装を重視する「4大安全弁」の視点`,
+        body: `本座談会の6名全員が最終的に到達した「条件付き共存」の立場です。デポジットで空押さえ（104件遅延）を一掃しつつ、会計分離と転嫁上限キャップで家庭・町工場を守り、さらに学習用DCを地方の系統余力地へ誘導して排熱・計算資源を地元へ還元します。この選択肢を絵に描いた餅にしない鍵は、「自治体が外資事業者と対等に結べる標準協定テンプレートを国が整備できるか（木村美咲）」「転嫁上限キャップを法的に担保できるか（山田剛）」にあります。`
+      },
+      c: {
+        title: `Option C を選んだあなたへ：リスク管理と物理合理性を優先する「地方分散・精査」の視点`,
+        body: `沢渡公生（プログラマー）や木村美咲（市役所職員）が重視した「技術要件と系統余力のマッチング」に重心を置く立場です。AIバブルの調整やチップ省エネ化で将来の需要が下振れすれば、40年残る送電網が座礁資産になるリスクを最小限に抑えられます。一方で、田中健太（商社）が指摘する「地方での24時間非化石電源PPAの組みにくさ」や、推論用DCに求められる低遅延要件をどう満たすかが次の課題になります。苫小牧市や宇都宮市の先行モデルが全国へ広がるかに注目しましょう。`
+      }
+    };
+
+    function selectReaderChoice(key) {
+      ['a', 'b', 'c'].forEach(function (k) {
+        const btn = document.getElementById('choice-' + k);
+        if (btn) {
+          if (k === key) {
+            btn.classList.add('is-chosen');
+          } else {
+            btn.classList.remove('is-chosen');
+          }
+        }
+      });
+
+      const titleEl = document.getElementById('feedback-title');
+      const bodyEl = document.getElementById('feedback-body');
+      const data = readerChoices[key];
+      if (data && titleEl && bodyEl) {
+        titleEl.textContent = data.title;
+        bodyEl.textContent = data.body;
+      }
+    }
+
+    renderSimulator();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2416 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>市街地のクマ対策は「駆除徹底」か「共生・棲み分け」か — 6人の視点が導く現実解</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-button: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --tag-amber-bg: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* 3-Layer Zoning & Speaker Semantic Tints (all >= 4.5:1 contrast) */
+      --zone-red-bg: #f9ecea;
+      --zone-red-ink: #8f2d1e;
+      --zone-red-border: #b84a39;
+      --zone-yellow-bg: #fbf3dd;
+      --zone-yellow-ink: #785008;
+      --zone-yellow-border: #d99000;
+      --zone-green-bg: #eaf3ee;
+      --zone-green-ink: #1e523c;
+      --zone-green-border: #2b6e52;
+      --zone-slate-bg: #e8eff2;
+      --zone-slate-ink: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif JP', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans JP', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+
+      /* Shared tokens */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(1.875rem, 1.35rem + 2.1vw, 3rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 1vw, 1.95rem);
+      --subhead-size: clamp(1.0625rem, 0.98rem + 0.4vw, 1.25rem);
+      --body-size: clamp(1rem, 0.96rem + 0.15vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page layout */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Dossier bar & editorial header */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      line-height: 1.3;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.03em;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background-color: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Typography */
+    h1.article-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.2;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.6;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 62ch;
+    }
+    .editorial-lead {
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    h3.sub-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    /* KPI Figure Strip */
+    .figure-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+      line-height: 1.2;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-note {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    .figure-note--alert {
+      color: var(--zone-red-ink);
+    }
+
+    /* Table of Contents Nav */
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background-color: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .toc-num {
+      font-family: var(--font-label);
+      color: var(--secondary);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    /* Participant Directory & Highlight Filter */
+    .participants-section {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background-color: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      border: var(--card-border);
+    }
+    .filter-toolbar-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+    .filter-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-button);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .filter-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .filter-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .filter-status {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .speakers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .speaker-bio-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: box-shadow var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .speaker-bio-card.is-highlighted {
+      box-shadow: 0 0 0 2px var(--secondary);
+    }
+    .speaker-bio-card.is-dimmed {
+      opacity: 0.48;
+    }
+    .speaker-bio-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .speaker-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .speaker-role {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      font-weight: 600;
+      margin: 0;
+    }
+    .speaker-stance-tag {
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--tag-amber-bg);
+      color: var(--tertiary);
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    .speaker-bio-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+      line-height: 1.6;
+    }
+
+    /* Section wrapper */
+    .theme-section {
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    /* Moderator Inquiry / Prompt Box */
+    .prompt-box {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .prompt-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin-bottom: var(--space-sm);
+    }
+    .prompt-question {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    /* Speaker Quote Cards in Roundtable */
+    .dialogue-stream {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quote-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      transition: opacity var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      container-type: inline-size;
+    }
+    .quote-card[data-speaker="sakai"] { border-left-color: var(--data-4); }
+    .quote-card[data-speaker="morikawa"] { border-left-color: var(--data-3); }
+    .quote-card[data-speaker="kirishima"] { border-left-color: var(--data-1); }
+    .quote-card[data-speaker="hirose"] { border-left-color: var(--data-2); }
+    .quote-card[data-speaker="kimura"] { border-left-color: var(--secondary); }
+    .quote-card[data-speaker="sato"] { border-left-color: var(--tertiary); }
+
+    .quote-card.is-highlighted {
+      box-shadow: 0 0 0 2px var(--secondary);
+    }
+    .quote-card.is-dimmed {
+      opacity: 0.42;
+    }
+
+    .quote-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-md);
+    }
+    .quote-speaker-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .quote-speaker-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+    }
+    .quote-speaker-role {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .quote-focus-tag {
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .quote-lead {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+      line-height: 1.6;
+    }
+    .quote-body {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      line-height: 1.8;
+      max-width: 68ch;
+    }
+    .quote-body + .quote-body {
+      margin-top: var(--space-sm);
+    }
+
+    /* Editorial Takeaways / Synthesis Box */
+    .synthesis-box {
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .synthesis-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .synthesis-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .synthesis-item {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .synthesis-item-head {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .synthesis-item-text {
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    /* Interactive Data Evidence Card (Theme 1) */
+    .evidence-panel {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .evidence-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .evidence-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .tab-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-button);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .tab-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .chart-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .chart-box {
+      position: relative;
+      min-height: 310px;
+      width: 100%;
+    }
+    .chart-insight-box {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .chart-insight-title {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--secondary);
+      margin: 0;
+    }
+    .chart-insight-text {
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.65;
+    }
+    .chart-source-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-sm);
+    }
+
+    /* Theme 2 Dilemma Contrast Grid */
+    .contrast-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .contrast-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .contrast-card--a {
+      border-top: 4px solid var(--zone-red-border);
+    }
+    .contrast-card--b {
+      border-top: 4px solid var(--zone-green-border);
+    }
+    .contrast-badge {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .contrast-badge--a {
+      background-color: var(--zone-red-bg);
+      color: var(--zone-red-ink);
+    }
+    .contrast-badge--b {
+      background-color: var(--zone-green-bg);
+      color: var(--zone-green-ink);
+    }
+    .contrast-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Theme 3 Interactive 3-Layer Zoning Diagram */
+    .zoning-explorer {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .zoning-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .zoning-mode-toggle {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .zoning-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .zoning-svg-wrap {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .zoning-svg {
+      width: 100%;
+      height: auto;
+      min-height: 250px;
+      display: block;
+    }
+    .zone-btn-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .zone-select-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-button);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .zone-select-btn[data-zone="red"].is-active {
+      background-color: var(--zone-red-bg);
+      color: var(--zone-red-ink);
+      border-color: var(--zone-red-border);
+      box-shadow: 0 0 0 1px var(--zone-red-border);
+    }
+    .zone-select-btn[data-zone="yellow"].is-active {
+      background-color: var(--zone-yellow-bg);
+      color: var(--zone-yellow-ink);
+      border-color: var(--zone-yellow-border);
+      box-shadow: 0 0 0 1px var(--zone-yellow-border);
+    }
+    .zone-select-btn[data-zone="green"].is-active {
+      background-color: var(--zone-green-bg);
+      color: var(--zone-green-ink);
+      border-color: var(--zone-green-border);
+      box-shadow: 0 0 0 1px var(--zone-green-border);
+    }
+    .zone-detail-card {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      border-left: 4px solid var(--zone-red-border);
+    }
+    .zone-detail-card.is-yellow { border-left-color: var(--zone-yellow-border); }
+    .zone-detail-card.is-green { border-left-color: var(--zone-green-border); }
+    .zone-detail-tag {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .zone-detail-tag.is-red { background-color: var(--zone-red-bg); color: var(--zone-red-ink); }
+    .zone-detail-tag.is-yellow { background-color: var(--zone-yellow-bg); color: var(--zone-yellow-ink); }
+    .zone-detail-tag.is-green { background-color: var(--zone-green-bg); color: var(--zone-green-ink); }
+    .zone-spec-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+    }
+    .zone-spec-item {
+      background-color: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+    }
+    .zone-spec-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Theme 4 Roadmap Interactive & Table */
+    .roadmap-panel {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .stage-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .stage-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-button);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .stage-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .stage-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .stage-btn-period {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      opacity: 0.85;
+    }
+    .stage-btn-title {
+      font-weight: 700;
+      font-size: 0.9375rem;
+    }
+    .stage-detail-box {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .stage-detail-col {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .stage-detail-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Clean Data Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-top: var(--section-rule);
+      border-bottom: var(--section-rule);
+      background-color: var(--surface-container-low);
+    }
+    table.editorial-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      text-align: left;
+    }
+    table.editorial-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      padding: var(--space-md) var(--space-sm);
+      border-bottom: var(--section-rule);
+      background-color: var(--surface-container);
+      white-space: nowrap;
+    }
+    table.editorial-table td {
+      padding: var(--space-md) var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      line-height: 1.6;
+    }
+    table.editorial-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Next Steps & Reader Reflection */
+    .issues-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .issue-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .reflection-widget {
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .reflection-choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .reflection-output {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Footer Sources */
+    .article-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .sources-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.7;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .chart-layout,
+      .zoning-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .quote-card,
+      .evidence-panel,
+      .zoning-explorer,
+      .roadmap-panel,
+      .prompt-box,
+      .synthesis-box {
+        padding: var(--space-md);
+      }
+      .zone-btn-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- OPENING MASTHEAD & HERO -->
+    <header id="intro">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">SPECIAL ROUNDTABLE</span>
+          <span class="dossier-meta">2026年12月26日 収録 ／ 地域安全・野生動物管理・生態系</span>
+        </div>
+        <span class="dossier-meta">6名の当事者・専門家による誌上座談会</span>
+      </div>
+
+      <h1 class="article-title">市街地のクマ対策は「迅速な駆除徹底」か、「共生・棲み分け」か</h1>
+      <p class="standfirst">過去最悪の被害と「緊急銃猟112件」の現実から問い直す——対立の果てに6人が見出した「3層ゾーニング × 広域機動ハンター × 里山経済化」という現実解</p>
+
+      <p class="editorial-lead">
+        2025年度、北海道を除く全国のクマ出没件数は50,801件、人身被害の死者は13人に達し、いずれも統計史上最悪を記録した。これを受けて全国で14,618頭が捕殺され、2025年9月には改正鳥獣保護管理法に基づく市街地での「緊急銃猟」も解禁された。しかし、翌2026年度の4〜6月には直近5年で最多の出没が起き、4〜11月の死亡事故6人全員がこの春期に集中、さらに近畿・中国地方へと出没域が広がった。「数を減らせば安全になる」という単純な図式が揺らぐいま、データ分析、危機管理、自治体行政、環境持続性、企画構想、そして子育て世代の生活者という6つの異なる立場から、日本のクマ対策を根底から問い直す座談会を開いた。
+      </p>
+
+      <!-- KEY DATA STRIP -->
+      <section aria-label="議論の前提となる主要統計">
+        <div class="figure-grid">
+          <div class="figure-card">
+            <div class="figure-label">2025年度 出没件数（北海道除く）</div>
+            <div class="figure-value">50,801件</div>
+            <div class="figure-note">2026年版環境白書でも「深刻な事態」と明記</div>
+          </div>
+          <div class="figure-card">
+            <div class="figure-label">2025年度 許可捕獲のうち捕殺数</div>
+            <div class="figure-value">14,618頭</div>
+            <div class="figure-note">前年度比 約2.85倍（99%超が捕殺）</div>
+          </div>
+          <div class="figure-card">
+            <div class="figure-label">緊急銃猟 発砲実績（累計）</div>
+            <div class="figure-value">112件</div>
+            <div class="figure-note">2025年9月施行〜2026年12月7日時点</div>
+          </div>
+          <div class="figure-card">
+            <div class="figure-label">2026年度 死亡事故の春期集中</div>
+            <div class="figure-value">6人全員</div>
+            <div class="figure-note figure-note--alert">4〜11月の死者6人がすべて4〜6月に発生</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TABLE OF CONTENTS -->
+      <nav class="toc-nav" aria-label="記事目次">
+        <a class="toc-link" href="#speakers"><span class="toc-num">00</span>登壇者紹介</a>
+        <a class="toc-link" href="#theme-1"><span class="toc-num">01</span>問題の構造を分解する</a>
+        <a class="toc-link" href="#theme-2"><span class="toc-num">02</span>譲れない対立軸と現場の限界</a>
+        <a class="toc-link" href="#theme-3"><span class="toc-num">03</span>二択を超える統合モデル</a>
+        <a class="toc-link" href="#theme-4"><span class="toc-num">04</span>2030年度への実行計画</a>
+        <a class="toc-link" href="#summary"><span class="toc-num">05</span>総括と読者への問い</a>
+      </nav>
+    </header>
+
+    <!-- PARTICIPANTS & PERSPECTIVE HIGHLIGHTER -->
+    <section id="speakers" class="participants-section" aria-labelledby="speakers-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">00</span>
+          <span class="dossier-meta">PARTICIPANTS &amp; READING GUIDE</span>
+        </div>
+        <span class="dossier-meta">6名のプロフィールと視点</span>
+      </div>
+      <h2 id="speakers-heading" class="section-title">本座談会の登壇者——異なる6つの現場から</h2>
+
+      <div class="filter-toolbar" role="region" aria-label="発言ハイライト切替">
+        <span class="filter-toolbar-label">発言ハイライト：</span>
+        <button type="button" class="filter-btn is-active" data-filter-speaker="all" onclick="highlightSpeaker('all')">全員を表示（標準）</button>
+        <button type="button" class="filter-btn" data-filter-speaker="kirishima" onclick="highlightSpeaker('kirishima')">霧島 玲（データ）</button>
+        <button type="button" class="filter-btn" data-filter-speaker="sakai" onclick="highlightSpeaker('sakai')">坂井 権三（危機管理）</button>
+        <button type="button" class="filter-btn" data-filter-speaker="kimura" onclick="highlightSpeaker('kimura')">木村 美咲（自治体）</button>
+        <button type="button" class="filter-btn" data-filter-speaker="morikawa" onclick="highlightSpeaker('morikawa')">森川 さとみ（環境）</button>
+        <button type="button" class="filter-btn" data-filter-speaker="hirose" onclick="highlightSpeaker('hirose')">広瀬 智也（企画）</button>
+        <button type="button" class="filter-btn" data-filter-speaker="sato" onclick="highlightSpeaker('sato')">佐藤 恵美（生活者）</button>
+      </div>
+      <p id="speaker-filter-status" class="filter-status" aria-live="polite">現在、6名全員の発言を等しく表示しています。特定の人物を選ぶと、議論全体を通じたその人の主張の変遷を強調して追えます。</p>
+
+      <div class="speakers-grid">
+        <article class="speaker-bio-card" data-speaker-card="kirishima">
+          <div class="speaker-bio-head">
+            <div>
+              <h3 class="speaker-name">霧島 玲</h3>
+              <p class="speaker-role">データサイエンティスト</p>
+            </div>
+            <span class="speaker-stance-tag">統計・予測モデル</span>
+          </div>
+          <p class="speaker-bio-desc">感情や主観を取り除き、統計データから因果の飛躍や隠れた構造（シグナル）を抽出する分析家。</p>
+        </article>
+
+        <article class="speaker-bio-card" data-speaker-card="sakai">
+          <div class="speaker-bio-head">
+            <div>
+              <h3 class="speaker-name">坂井 権三</h3>
+              <p class="speaker-role">元特殊部隊指揮官・危機管理実務家</p>
+            </div>
+            <span class="speaker-stance-tag">人命防衛・現場即応</span>
+          </div>
+          <p class="speaker-bio-desc">机上の空論を排し、有事の現場指揮系統、実行者の安全、生存率を最優先する現実主義者。</p>
+        </article>
+
+        <article class="speaker-bio-card" data-speaker-card="kimura">
+          <div class="speaker-bio-head">
+            <div>
+              <h3 class="speaker-name">木村 美咲</h3>
+              <p class="speaker-role">地方自治体職員（地域政策担当）</p>
+            </div>
+            <span class="speaker-stance-tag">行政実務・合意形成</span>
+          </div>
+          <p class="speaker-bio-desc">「自分の町で実行できるか」を基準に、首長の責任、猟友会の高齢化、財源と住民合意の壁を代弁する。</p>
+        </article>
+
+        <article class="speaker-bio-card" data-speaker-card="morikawa">
+          <div class="speaker-bio-head">
+            <div>
+              <h3 class="speaker-name">森川 さとみ</h3>
+              <p class="speaker-role">サステナブル消費・環境倫理の探求者</p>
+            </div>
+            <span class="speaker-stance-tag">生態系・10年後の責任</span>
+          </div>
+          <p class="speaker-bio-desc">目先の対症療法に隠れた環境コストを問い、人間側の誘引構造と長期的な生態系保全を訴える。</p>
+        </article>
+
+        <article class="speaker-bio-card" data-speaker-card="hirose">
+          <div class="speaker-bio-head">
+            <div>
+              <h3 class="speaker-name">広瀬 智也</h3>
+              <p class="speaker-role">コンテンツプランナー・企画構想家</p>
+            </div>
+            <span class="speaker-stance-tag">異分野アナロジー</span>
+          </div>
+          <p class="speaker-bio-desc">治水やセキュリティなど異分野の仕組みを結びつけ、行き詰まった二項対立を構造ごと組み替える。</p>
+        </article>
+
+        <article class="speaker-bio-card" data-speaker-card="sato">
+          <div class="speaker-bio-head">
+            <div>
+              <h3 class="speaker-name">佐藤 恵美</h3>
+              <p class="speaker-role">スーパー勤務・二児の母（生活者代表）</p>
+            </div>
+            <span class="speaker-stance-tag">通学路・家計の視点</span>
+          </div>
+          <p class="speaker-bio-desc">「明日の通学路の安全」と「物価高のなかでの家計・税負担」という市民の切実な本音を問いかける。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- THEME 1 -->
+    <section id="theme-1" class="theme-section" aria-labelledby="theme-1-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">01</span>
+          <span class="dossier-meta">THEME 01 — 問題の構造を分解する</span>
+        </div>
+        <span class="dossier-meta">データ・空間・誘引構造・現場ボトルネック</span>
+      </div>
+
+      <h2 id="theme-1-heading" class="section-title">「1万4,618頭捕殺」の翌年に、なぜ春期の死亡事故は止まらなかったのか</h2>
+
+      <div class="prompt-box">
+        <div class="prompt-kicker">
+          <i data-lucide="message-square" aria-hidden="true"></i>
+          <span>編集部からの問いかけ（論点提示 01）</span>
+        </div>
+        <p class="prompt-question">
+          市街地や生活圏に出没するクマに対し、「迅速な駆除・頭数削減」を軸にすべきか、あるいは「誘引物除去やゾーニングによる棲み分け」を軸にすべきか。「かわいそう／怖い」という感情論を一度脇に置き、この問題を構成している要素を最小単位まで分解すると、何が本当の課題として浮かび上がるでしょうか。
+        </p>
+      </div>
+
+      <!-- INTERACTIVE DATA EVIDENCE -->
+      <div class="evidence-panel" aria-label="2025〜2026年度 クマ出没・被害データ比較">
+        <div class="evidence-header">
+          <div>
+            <h3 class="sub-title">議論の出発点となった一次統計（2025〜2026年度）</h3>
+            <p class="dossier-meta" style="margin:0;">グラフを切り替えて「季節集中」と「西日本シフト」の実態を確認できます</p>
+          </div>
+          <div class="evidence-controls">
+            <button type="button" class="tab-btn is-active" data-chart-mode="seasonal" onclick="switchEvidenceChart('seasonal')">2026年度 春期集中と秋期比較</button>
+            <button type="button" class="tab-btn" data-chart-mode="west" onclick="switchEvidenceChart('west')">西日本への出没シフト</button>
+            <button type="button" class="tab-btn" data-chart-mode="tohoku" onclick="switchEvidenceChart('tohoku')">2025年度 東北6県捕獲内訳</button>
+          </div>
+        </div>
+
+        <div class="chart-layout">
+          <div class="chart-box">
+            <canvas id="bearEvidenceChart" aria-label="クマ出没および捕獲統計の比較チャート"></canvas>
+          </div>
+          <div class="chart-insight-box">
+            <h4 id="chart-insight-title" class="chart-insight-title">2026年度：4〜6月の出没は直近5年で最多、死者6人全員が集中</h4>
+            <p id="chart-insight-text" class="chart-insight-text">
+              2026年4〜10月の出没総数は24,004件（前年同期37,549件）へ減少した一方、4月（1,793件）、5月（4,600件）、6月（6,278件）と春期は直近5年で最多を記録しました。10月は2,338件（前年同期15,998件の約7分の1）へ落ち着きましたが、4〜11月の死者6人はすべて冬眠明けと山菜採り期が重なる4〜6月に集中しています。
+            </p>
+            <p id="chart-source-note" class="chart-source-note">出典：環境省公表速報値（2026年12月4日公表）・リサーチコーディネート分析資料より構成</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- DIALOGUE STREAM 1 -->
+      <div class="dialogue-stream">
+        <article class="quote-card" data-speaker="kirishima">
+          <div class="quote-header">
+            <div class="quote-speaker-meta">
+              <span class="quote-speaker-name">霧島 玲</span>
+              <span class="quote-speaker-role">データサイエンティスト</span>
+            </div>
+            <span class="quote-focus-tag">データからの問題定義</span>
+          </div>
+          <p class="quote-lead">「大量捕殺すれば翌年は安全になる」という単純な因果仮説には論理的な飛躍がある。</p>
+          <p class="quote-body">
+            ……少し、よろしいですか。議論の前提を整理するため、感情というノイズを除いた直近のデータを提示します。2025年度のクマ出没件数は北海道を除き50,801件、人身被害は216件・238人、うち死亡13人といずれも過去最悪でした。これに対し許可捕獲は14,741頭、うち捕殺が14,618頭と99%超を占め、前年度（5,136頭）の約2.85倍に急増しています。
+          </p>
+          <p class="quote-body">
+            しかし、ここが重要なシグナルです。翌2026年度、4〜10月の出没は24,004件へ全体では減少したものの、4〜6月の春期に限れば直近5年で最多を記録し、4〜11月の死者6人は全員が4〜6月に集中しています。さらに東北で減る一方、京都・島根・兵庫・広島といった西日本で出没が急増しました。「大量捕殺すれば翌年は安全になる」という単純な仮説は成り立ちません。まずは「なぜ出るのか」「なぜ死に至るのか」を季節・地域・行動要因に分解して定義すべきです。
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="sakai">
+          <div class="quote-header">
+            <div class="quote-speaker-meta">
+              <span class="quote-speaker-name">坂井 権三</span>
+              <span class="quote-speaker-role">元特殊部隊指揮官・危機管理実務家</span>
+            </div>
+            <span class="quote-focus-tag">平時と有事の切り分け</span>
+          </div>
+          <p class="quote-lead">住宅街に入った瞬間、それは生態学のテーマではなく秒単位の「有事の防衛戦」だ。</p>
+          <p class="quote-body">
+            数字は分かった。だがな、地図の上では綺麗に見えるが、現場はそうじゃない。まず第一に分解すべきは、「平時の野生動物管理」と「生活圏に侵入した後の危機対応」を同じ鍋で煮込むな、ということだ。住宅街や通学路にクマが入った瞬間、それは生態学のテーマじゃない。住民の命が秒単位で脅かされる「有事の防衛戦」だ。
+          </p>
+          <p class="quote-body">
+            2025年9月から改正鳥獣保護管理法で「緊急銃猟」が解禁され、すでに累計112件の発砲実績が出ている。これは現場がそれだけギリギリの局面を迎えている証拠だ。山奥の個体数管理の話と、市街地で目の前にいる脅威を止める話を混ぜるから、判断が遅れて人が死ぬ。時間軸と空間の境界線を最初に切り分けろ。理屈はそれからだ。
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="kimura">
+          <div class="quote-header">
+            <div class="quote-speaker-meta">
+              <span class="quote-speaker-name">木村 美咲</span>
+              <span class="quote-speaker-role">地方自治体職員</span>
+            </div>
+            <span class="quote-focus-tag">自治体現場の3つの詰まり</span>
+          </div>
+          <p class="quote-lead">権限・担い手・誘引物管理の主体を分解しないと、どちらの案もうちの町では回らない。</p>
+          <p class="quote-body">
+            坂井さんのおっしゃる通り、現場の自治体としても「平時」と「緊急時」がごちゃ混ぜになっている苦しさは痛感しています。ただ、うちの町のような地方自治体の目線でさらに分解すると、現場には三つの大きな詰まりがあるんです。
+          </p>
+          <p class="quote-body">
+            一つ目は、緊急銃猟の発砲判断が市町村長に委ねられている重圧です。二つ目は、実際に銃を握る猟友会の高齢化と、遠い射撃場での実弾訓練など担い手の限界。そして三つ目が、過疎化で手入れできなくなった放棄果樹や空き家、草刈りされない河川敷といった「クマを呼ぶ環境」を誰が管理するのかという問題です。住民の幸せと安全が第一ですが、駆除か共生かを選ぶ前に、「誰が・どの権限と予算で・どこまで責任を負うのか」を分解しないと、どちらの案も回りません。
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="morikawa">
+          <div class="quote-header">
+            <div class="quote-speaker-meta">
+              <span class="quote-speaker-name">森川 さとみ</span>
+              <span class="quote-speaker-role">サステナブル消費・環境倫理の探求者</span>
+            </div>
+            <span class="quote-focus-tag">人間側の土地利用と環境コスト</span>
+          </div>
+          <p class="quote-lead">「クマが凶暴化した」の裏で、人と自然の境界線が消滅した構造から目を逸らしていないか。</p>
+          <p class="quote-body">
+            木村さんの挙げた三つ目の視点こそ、5年後、10年後を見据えたときに絶対に外せない根本原因だと思います。私たちは「クマが増えた」「クマが凶暴化した」と動物側にばかり原因を求めがちですが、その裏で人間側の土地利用や暮らし方の変化が引き起こした環境コストから目を逸らしていませんか。
+          </p>
+          <p class="quote-body">
+            かつて人と森の緩衝帯だった里山から人が撤退し、収穫されない柿や栗の木が放置され、生ごみや農作物がクマに「人の近くは簡単に餌が手に入る」と学習させてしまった構造があります。それに、本州の一部や北海道のように個体数が増えている地域と、絶滅が懸念されて指定管理鳥獣から外れている四国個体群のように守らなければならない地域では前提がまったく異なります。問題を「脅威の排除」だけに矮小化せず、「境界線が消滅した構造問題」として分解する必要があります。
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="hirose">
+          <div class="quote-header">
+            <div class="quote-speaker-meta">
+              <span class="quote-speaker-name">広瀬 智也</span>
+              <span class="quote-speaker-role">コンテンツプランナー</span>
+            </div>
+            <span class="quote-focus-tag">空港の鳥害・治水のアナロジー</span>
+          </div>
+          <p class="quote-lead">「駆除か共生か」という二択は、「防波堤を直す話」と「浸水した水を汲み出す話」を比べているようなもの。</p>
+          <p class="quote-body">
+            今みなさんの話を聞いていて一気に繋がったんですが、これって「空港のバードストライク対策」や「河川の治水」とまったく同じ構造ですよね。飛行機を守るために空の鳥を全部撃ち落とそうとしても無理だけれど、滑走路の芝生の長さを調整して鳥が寄らない緩衝地帯を作って、それでも滑走路に入り込んだ個体だけは即座に排除するわけです。
+          </p>
+          <p class="quote-body">
+            つまりクマ対策も、①「山の中の生態系」、②「人とクマの境界線（バッファ）」、③「市街地という絶対防衛ライン」の3つのレイヤーに分解できるのに、今は②のバッファが空洞化しているから、③の市街地でいきなり①と正面衝突しているんです。だから「駆除か共生か」という二択自体が、実は「防波堤を直す話」と「浸水した水を汲み出す話」を比べてしまっているようなものなんですよ。
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="sato">
+          <div class="quote-header">
+            <div class="quote-speaker-meta">
+              <span class="quote-speaker-name">佐藤 恵美</span>
+              <span class="quote-speaker-role">生活者代表（二児の母）</span>
+            </div>
+            <span class="quote-focus-tag">住民の不安と費用への疑問</span>
+          </div>
+          <p class="quote-lead">どの時期に、どの場所が危なくて、誰が守ってくれるのか。そして、それってお高いんでしょう？</p>
+          <p class="quote-body">
+            広瀬さんの「防波堤」の例え、すごく分かりやすいですね。ニュースを見ていると「1万4千頭も捕殺してかわいそう」という声と、「13人も亡くなっているんだからどんどん駆除すべき」という声がぶつかり合っていて、どれが本当なのか分からなくて不安だったんです。でも、子どもたちの通学路や、夕方にパートから帰る道でバッタリ出くわしたらと思うと、親としてはやっぱりゾッとします。
+          </p>
+          <p class="quote-body">
+            それで素朴な疑問なんですけど、2026年に亡くなった6人の方が全員4月から6月に集中しているって霧島さんがおっしゃいましたよね。秋のどんぐり不足だけじゃなく春もそんなに危ないのなら、私たち普通の住民は「どの時期に、どの場所が危なくて、誰が守ってくれるのか」がまず見えていないと、駆除でも共生でも安心できないんじゃないかしら。それに、対策を増やすとなったら、結局それってお高いんでしょう？
+          </p>
+        </article>
+      </div>
+
+      <!-- CHAPTER 1 SYNTHESIS -->
+      <aside class="synthesis-box" aria-label="論点01の整理">
+        <h3 class="synthesis-title">
+          <i data-lucide="layers" aria-hidden="true"></i>
+          <span>論点整理：分解から見えた4つの基礎要素</span>
+        </h3>
+        <ul class="synthesis-list">
+          <li class="synthesis-item">
+            <div class="synthesis-item-head">01. 統計が示す時間と地域のズレ</div>
+            <p class="synthesis-item-text">大量捕殺の翌年に春期出没・死亡集中と西日本シフトが起きており、一律の頭数削減だけでは解決しない。</p>
+          </li>
+          <li class="synthesis-item">
+            <div class="synthesis-item-head">02. 空間3層と時間軸の混同</div>
+            <p class="synthesis-item-text">奥山（生態系）、里山（空洞化した緩衝帯）、市街地（有事防衛）を同じ枠組みで語るため判断が遅れる。</p>
+          </li>
+          <li class="synthesis-item">
+            <div class="synthesis-item-head">03. 人間側の誘引構造と地域差</div>
+            <p class="synthesis-item-text">放棄果樹・生ごみの誘引と、個体数増加地域・四国個体群など保護地域との前提の違いを見落とせない。</p>
+          </li>
+          <li class="synthesis-item">
+            <div class="synthesis-item-head">04. 実行ボトルネックと家計の現実</div>
+            <p class="synthesis-item-text">市町村長の判断重圧、猟友会の高齢化、放棄地管理の主体不在に加え、住民の安全可視化と費用負担が問われる。</p>
+          </li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- THEME 2 -->
+    <section id="theme-2" class="theme-section" aria-labelledby="theme-2-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">02</span>
+          <span class="dossier-meta">THEME 02 — 譲れない対立軸と現場の板挟み</span>
+        </div>
+        <span class="dossier-meta">人命防衛の即時性 vs 10年後の生態系と現場の限界</span>
+      </div>
+
+      <h2 id="theme-2-heading" class="section-title">「今月の死者ゼロ」か、「10年後の生態系」か——限られた資源をどこに投じるか</h2>
+
+      <div class="prompt-box">
+        <div class="prompt-kicker">
+          <i data-lucide="scale" aria-hidden="true"></i>
+          <span>編集部からの問いかけ（論点提示 02）</span>
+        </div>
+        <p class="prompt-question">
+          理想論として「駆除も共生も両方大事」と言うことは簡単です。しかし、地方の自治体では予算も人手も時間も限られています。もし今ある限られた資源の優先軸を決めなければならないとしたら、「人命最優先で迅速な駆除・頭数削減（A）」と「誘引構造を断つ棲み分け・共生（B）」のどちらを据えるべきでしょうか。妥協のない立場から、両者のトレードオフを突き合わせます。
+        </p>
+      </div>
+
+      <!-- DILEMMA CONTRAST -->
+      <div class="contrast-grid" aria-label="2つの立場の対比">
+        <div class="contrast-card contrast-card--a">
+          <span class="contrast-badge contrast-badge--a">選択肢A：迅速な駆除・頭数削減を優先</span>
+          <ul class="contrast-list">
+            <li>住宅街・通学路に出た学習個体（アーバンベア）は追い払っても戻ってくる</li>
+            <li>2026年3月策定の政府目標（本州2026年度暫定8,800頭、北海道10年12,540頭）に沿った個体数抑制が急務</li>
+            <li>緊急銃猟の即応体制を固めなければ、目の前の人命が奪われる</li>
+          </ul>
+        </div>
+        <div class="contrast-card contrast-card--b">
+          <span class="contrast-badge contrast-badge--b">選択肢B：誘引物除去・棲み分けを優先</span>
+          <ul class="contrast-list">
+            <li>14,618頭を捕殺しても春期被害と西日本拡大が止まらなかった現実</li>
+            <li>餌と通り道を残した駆除は、空いた縄張りに別個体が入る「バケツの穴」</li>
+            <li>無計画な削減はシカ・イノシシ激増を招き、10年後の森の保水力低下・土砂災害につながる</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- DIALOGUE STREAM 2 -->
+      <div class="dialogue-stream">
+        <article class="quote-card" data-speaker="sakai">
+          <div class="quote-header">
+            <div class="quote-speaker-meta">
+              <span class="quote-speaker-name">坂井 権三</span>
+              <span class="quote-speaker-role">元特殊部隊指揮官・危機管理実務家</span>
+            </div>
+            <span class="quote-focus-tag">選択肢A：即断即決の人命防衛</span>
+          </div>
+          <p class="quote-lead">火事が起きている最中に「建築基準法を見直しましょう」と語れば、目の前の人間が焼け死ぬ。</p>
+          <p class="quote-body">
+            綺麗事を並べるな。予算も人手も限られているなら、優先順位は一つしかない。人命を守るための「迅速な駆除と計画的な頭数削減」に資源を集中しろ。森川さんは「5年後、10年後の里山」と言うが、2026年の春だけで6人の命が奪われているんだぞ。一度でも市街地で餌の味を覚えた学習個体、いわゆるアーバンベアは、追い払っても必ず戻ってくる。
+          </p>
+          <p class="quote-body">
+            政府が2026年3月に決めたロードマップでも、2026年度の本州暫定捕獲目標は8,800頭、北海道は10年で12,540頭と明確に数を切っている。緊急銃猟の即応体制を固め、市街地に出た個体も、増えすぎた周辺個体群も、まずは徹底的に数を抑え込むのが先決だ。火事が起きている最中に「建築基準法を見直しましょう」と悠長なことを言っていれば、目の前の人間が焼け死ぬ。この状況で最も大事なのは、住民を生きて帰すことだ。以上。
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="morikawa">
+          <div class="quote-header">
+            <div class="quote-speaker-meta">
+              <span class="quote-speaker-name">森川 さとみ</span>
+              <span class="quote-speaker-role">サステナブル消費・環境倫理の探求者</span>
+            </div>
+            <span class="quote-focus-tag">選択肢B：バケツの穴と10年後のツケ</span>
+          </div>
+          <p class="quote-lead">誘引物を放置した大量捕殺は「バケツの穴」。10年後に災害という形で人間へツケが返ってくる。</p>
+          <p class="quote-body">
+            坂井さんのお言葉の重みは受け止めますが、私はあえて真っ向から反対します。その「まず撃って数を減らせ」という対症療法に資源を集中した先に、本当に住民の安全はありますか。2025年度に私たちは14,618頭もの命を奪いました。それでも2026年の春に6人の方が亡くなり、西日本では出没が倍増している地域さえあるのです。
+          </p>
+          <p class="quote-body">
+            なぜでしょうか。放棄果樹や生ごみという「ごちそう」と、薮化した河川敷という「通り道」をそのままにしておけば、1頭を駆除して縄張りが空いた瞬間に、奥山から別の個体が入り込んでくる「バケツの穴」状態が永遠に続くからです。しかも、生態系の頂点にいるクマを無計画に減らし続ければ、シカやイノシシの激増で森の保水力が落ち、土砂災害や農林業被害という形で10年後に必ず私たち人間へツケが返ってきます。目先の安心のために未来の環境コストを先送りする駆除偏重こそ、最も持続不可能な選択ではないでしょうか。
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="kirishima">
+          <div class="quote-header">
+            <div class="quote-speaker-meta">
+              <span class="quote-speaker-name">霧島 玲</span>
+              <span class="quote-speaker-role">データサイエンティスト</span>
+            </div>
+            <span class="quote-focus-tag">時間軸とリスクの非対称性</span>
+          </div>
+          <p class="quote-lead">どちらも部分的に正しく、かつ決定的な盲点を抱えている。このまま二択では議論が行き詰まる。</p>
+          <p class="quote-body">
+            ……両者の主張は、どちらも部分的に正しく、かつ決定的な盲点を抱えています。対立の正体は「時間軸」と「リスクの非対称性」です。坂井さんのA案（駆除徹底）は、市街地侵入個体に対する即時の致死リスク低減には高い効果を持ちますが、2025年度の14,618頭捕殺後に2026年4〜6月の出没が直近5年最多となり、京都946件→1,468件、兵庫446件→900件と西日本へ拡散したデータが示す通り、「捕獲圧の強化だけでは出没分布の拡大と春期の突発被害を止められない」という構造的限界があります。
+          </p>
+          <p class="quote-body">
+            一方、森川さんのB案（棲み分け優先）は中長期の出没頻度を下げる合理的アプローチですが、放棄果樹や緩衝帯の整備には数年単位のタイムラグがあり、その移行期間中に発生する「今月の死者」をゼロにする保証がありません。このまま二択で押し問答を続ければ、議論は確実に行き詰まるでしょう。
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="kimura">
+          <div class="quote-header">
+            <div class="quote-speaker-meta">
+              <span class="quote-speaker-name">木村 美咲</span>
+              <span class="quote-speaker-role">地方自治体職員</span>
+            </div>
+            <span class="quote-focus-tag">市役所現場の板挟みと限界</span>
+          </div>
+          <p class="quote-lead">「撃てば抗議、撃たねば責任追及」。現行の自治体の枠組み自体がもうパンク寸前。</p>
+          <p class="quote-body">
+            霧島さんがおっしゃる通りで、今まさに坂井さんと森川さんの間で引き裂かれているのが、私たち地方の市役所なんです。正直に言いますね。坂井さんのように「すぐ撃て」と言われても、緊急銃猟で発砲すれば市役所には全国から何百件もの抗議電話が鳴りやまず、逆に慎重になって被害が出れば「なぜ市長は撃たせなかった」と責任を問われます。しかも猟友会の皆さんは高齢化していて、遠方の射撃場まで実弾訓練に行くだけで大変な負担です。
+          </p>
+          <p class="quote-body">
+            かといって森川さんのように「里山の緩衝帯を整備しよう」と言っても、人口が減り続けるうちの町に、何千本もの空き家の柿の木を切って草を刈り続ける予算も人手もありません。Aを選べば担い手と世論で潰れ、Bを選べば予算と時間切れで住民の命を守れない。現場はもう「どちらか一方」どころか、現行の自治体の枠組み自体がパンク寸前なんです。
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="sato">
+          <div class="quote-header">
+            <div class="quote-speaker-meta">
+              <span class="quote-speaker-name">佐藤 恵美</span>
+              <span class="quote-speaker-role">生活者代表（二児の母）</span>
+            </div>
+            <span class="quote-focus-tag">通学路の切実さと空き家の柿の木</span>
+          </div>
+          <p class="quote-lead">明日の朝、無事に学校から帰ってくることが切実。でも空き家の木も増税も、個人ではどうにもならない。</p>
+          <p class="quote-body">
+            木村さんのお話を聞いていて、なんだか胸が苦しくなりました。でも、親としての本音を言わせてもらうと、森川さんの「10年後の森のバランス」も大事だとは思うんですけど、やっぱり私にとっては「明日の朝、うちの子が無事に学校から帰ってくること」のほうがずっと切実なんです。クマが近くにいると分かったら、まずは怖いからすぐに駆除してほしいって思ってしまうのが正直な気持ちです。
+          </p>
+          <p class="quote-body">
+            ただ、その一方で、うちの近所にも持ち主が都会に出てしまって放置された空き家の柿の木があって、毎年実がボトボト落ちてるんですよ。あれを放っておいたら来年も来るんだろうなとは思うんですけど、よそのお宅の木を勝手に切るわけにもいかないし、かといって「じゃあ町内会費や住民税を上げてみんなで負担しましょう」と言われたら、物価も上がっている今、家計的にもう精一杯なんですよね……。
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="hirose">
+          <div class="quote-header">
+            <div class="quote-speaker-meta">
+              <span class="quote-speaker-name">広瀬 智也</span>
+              <span class="quote-speaker-role">コンテンツプランナー</span>
+            </div>
+            <span class="quote-focus-tag">単独自治体モデルの「バグ」</span>
+          </div>
+          <p class="quote-lead">1つの市町村がボランティア頼みで「ウイルス駆除」も「OS修正」も抱えている前提自体がバグだ。</p>
+          <p class="quote-body">
+            待ってください、今すごくはっきりとした構造が見えました。坂井さんのA案と森川さんのB案が真っ向からぶつかっていますが、これってパソコンのセキュリティで言えば、坂井さんが「今感染しているウイルスを即駆除しろ！」と言っていて、森川さんが「いや、OSのセキュリティホールを塞がないと何度でも感染する！」と言っているのとまったく同じじゃないですか。
+          </p>
+          <p class="quote-body">
+            どちらも100%正論なのに、なんで現場の木村さんと佐藤さんが詰んでいるかというと、「1つの市町村が、自前の予算と高齢化したボランティア（猟友会）だけで、ウイルス駆除もOS修正も全部やろうとしている」からなんです。つまり対立の本質は「駆除 vs 共生」ではなく、「限界を迎えた単独自治体・善意依存モデル」のままAかBかを奪い合っていること自体がバグなんですよ。だとしたら、その前提ごとひっくり返す仕組みを作れば一気に景色が変わるはずです。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- THEME 3 -->
+    <section id="theme-3" class="theme-section" aria-labelledby="theme-3-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">03</span>
+          <span class="dossier-meta">THEME 03 — 二項対立を超える構造転換</span>
+        </div>
+        <span class="dossier-meta">3層ゾーニング × 広域機動ハンター × 里山経済化</span>
+      </div>
+
+      <h2 id="theme-3-heading" class="section-title">単独自治体と善意の依存を断ち切り、駆除と共生を両立させる仕組みとは</h2>
+
+      <div class="prompt-box">
+        <div class="prompt-kicker">
+          <i data-lucide="compass" aria-hidden="true"></i>
+          <span>編集部からの問いかけ（論点提示 03）</span>
+        </div>
+        <p class="prompt-question">
+          「単独自治体の財政・人手不足」「今月の死者ゼロと10年後の生態系の時間軸ギャップ」「空き家・放棄果樹の経済コスト」——これら3つの壁を同時に打ち破るためには、これまでの延長線上にない仕組みの組み替えが必要です。異分野の知恵や制度を組み合わせた新しいモデルを提示し、各立場から実行可能性を検証してください。
+        </p>
+      </div>
+
+      <!-- INTERACTIVE 3-LAYER ZONING MODEL EXPLORER -->
+      <div class="zoning-explorer" aria-label="3層ゾーニング統合モデル図解">
+        <div class="zoning-top-bar">
+          <div>
+            <h3 class="sub-title" style="margin-bottom:var(--space-xs);">対立を統合する「3層ゾーニング × 広域機動 × 経済化」モデル</h3>
+            <p class="dossier-meta" style="margin:0;">各ゾーンを選択すると、空間ルール・担当部隊・財源メカニズムを確認できます</p>
+          </div>
+          <div class="zoning-mode-toggle" role="group" aria-label="構造比較切替">
+            <button type="button" class="tab-btn is-active" data-zoning-mode="integrated" onclick="setZoningMode('integrated')">新モデル：3層統合型</button>
+            <button type="button" class="tab-btn" data-zoning-mode="legacy" onclick="setZoningMode('legacy')">従来型：単独自治体依存</button>
+          </div>
+        </div>
+
+        <div class="zoning-grid">
+          <div class="zoning-svg-wrap">
+            <!-- Vector Landscape Schematic -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="zoning-svg" viewBox="0 0 640 270" role="img" aria-label="奥山グリーンゾーン、里山イエローゾーン、市街地レッドゾーンの空間断面図">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" style="stop-color:var(--surface-container);"/>
+                  <stop offset="100%" style="stop-color:var(--background);"/>
+                </linearGradient>
+              </defs>
+              <rect x="0" y="0" width="640" height="270" fill="url(#skyGrad)"/>
+
+              <!-- Zone Columns -->
+              <rect id="svg-zone-green" x="12" y="16" width="196" height="218" rx="4" style="fill:var(--zone-green-bg); stroke:var(--zone-green-border);" stroke-width="1.5" opacity="0.9"/>
+              <rect id="svg-zone-yellow" x="218" y="16" width="204" height="218" rx="4" style="fill:var(--zone-yellow-bg); stroke:var(--zone-yellow-border);" stroke-width="1.5" opacity="0.9"/>
+              <rect id="svg-zone-red" x="432" y="16" width="196" height="218" rx="4" style="fill:var(--zone-red-bg); stroke:var(--zone-red-border);" stroke-width="2" opacity="1"/>
+
+              <!-- Mountain & Forest (Green) -->
+              <path d="M18 190 L74 88 L130 144 L172 102 L204 190 Z" style="fill:var(--zone-green-border);" opacity="0.28"/>
+              <circle cx="52" cy="158" r="14" style="fill:var(--zone-green-border);" opacity="0.7"/>
+              <circle cx="76" cy="150" r="18" style="fill:var(--zone-green-ink);" opacity="0.8"/>
+              <circle cx="145" cy="156" r="15" style="fill:var(--zone-green-border);" opacity="0.75"/>
+              <text x="110" y="42" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--zone-green-ink);">GREEN：奥山</text>
+              <text x="110" y="59" text-anchor="middle" font-size="10" style="fill:var(--zone-green-ink);">原則保全・生態モニタリング</text>
+
+              <!-- Satoyama Buffer (Yellow) -->
+              <path d="M222 190 Q275 168 320 185 T418 190 L418 205 L222 205 Z" style="fill:var(--zone-yellow-border);" opacity="0.25"/>
+              <!-- Persimmon tree / AI camera -->
+              <line x1="274" y1="186" x2="274" y2="146" style="stroke:var(--zone-yellow-ink);" stroke-width="3"/>
+              <circle cx="274" cy="136" r="16" style="fill:var(--zone-yellow-border);" opacity="0.45"/>
+              <circle cx="268" cy="132" r="3" style="fill:var(--zone-red-border);"/>
+              <circle cx="280" cy="138" r="3" style="fill:var(--zone-red-border);"/>
+              <!-- AI Sensor pole -->
+              <line x1="368" y1="188" x2="368" y2="128" style="stroke:var(--secondary);" stroke-width="2.5"/>
+              <rect x="358" y="120" width="20" height="11" rx="2" style="fill:var(--secondary);"/>
+              <circle cx="368" cy="125" r="2.5" style="fill:var(--primary-container);"/>
+              <text x="320" y="42" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--zone-yellow-ink);">YELLOW：里山・緩衝帯</text>
+              <text x="320" y="59" text-anchor="middle" font-size="10" style="fill:var(--zone-yellow-ink);">放棄果樹除去・AI検知・追い払い</text>
+
+              <!-- Town & School Route (Red) -->
+              <rect x="436" y="190" width="188" height="15" style="fill:var(--on-surface-variant);" opacity="0.25"/>
+              <line x1="436" y1="186" x2="624" y2="186" style="stroke:var(--on-surface);" stroke-width="2"/>
+              <rect x="464" y="142" width="44" height="44" style="fill:var(--surface-container-low); stroke:var(--on-surface);" stroke-width="1.5"/>
+              <polygon points="460,142 486,120 512,142" style="fill:var(--zone-red-border);"/>
+              <rect x="530" y="128" width="66" height="58" style="fill:var(--surface-container-low); stroke:var(--on-surface);" stroke-width="1.5"/>
+              <rect x="542" y="142" width="12" height="12" style="fill:var(--secondary);" opacity="0.35"/>
+              <rect x="568" y="142" width="12" height="12" style="fill:var(--secondary);" opacity="0.35"/>
+              <text x="530" y="42" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--zone-red-ink);">RED：市街地・通学路</text>
+              <text x="530" y="59" text-anchor="middle" font-size="10" style="fill:var(--zone-red-ink);">事前合意に基づく即時排除</text>
+
+              <!-- Ground baseline -->
+              <line x1="12" y1="205" x2="628" y2="205" style="stroke:var(--on-surface);" stroke-width="1.5"/>
+
+              <!-- Legend / Flow indicator -->
+              <text id="svg-mode-caption" x="320" y="254" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--secondary);">
+                統合型：緩衝帯(YELLOW)で誘引を断ち、侵入時のみ広域ハンターがREDで即応
+              </text>
+            </svg>
+
+            <div class="zone-btn-row" role="tablist" aria-label="ゾーン選択">
+              <button type="button" class="zone-select-btn is-active" data-zone="red" onclick="selectZone('red')">RED：市街地・通学路</button>
+              <button type="button" class="zone-select-btn" data-zone="yellow" onclick="selectZone('yellow')">YELLOW：里山・緩衝帯</button>
+              <button type="button" class="zone-select-btn" data-zone="green" onclick="selectZone('green')">GREEN：奥山・保全域</button>
+            </div>
+          </div>
+
+          <div id="zone-detail-card" class="zone-detail-card">
+            <span id="zone-detail-tag" class="zone-detail-tag is-red">RED ZONE ／ 絶対防衛ライン</span>
+            <h4 id="zone-detail-title" class="sub-title" style="margin:0;">住宅街・通学路：事前合意による即時排除と緊急銃猟</h4>
+            <p id="zone-detail-desc" style="margin:0; font-size:0.9rem; line-height:1.65;">
+              市街地への侵入を「有事」と明確に定義し、あらかじめ議会・住民と合意した条文トリガーに基づき、躊躇なく緊急銃猟や捕獲を実行するエリアです。
+            </p>
+            <ul class="zone-spec-list">
+              <li class="zone-spec-item">
+                <span class="zone-spec-label">主な実行主体と体制</span>
+                <span id="zone-spec-actor">都道府県・広域連合の「広域機動ガバメントハンター隊」＋ 警察・市町村長の直結指揮系統</span>
+              </li>
+              <li class="zone-spec-item">
+                <span class="zone-spec-label">経済・データ連携</span>
+                <span id="zone-spec-system">捕獲個体のDNA・胃内容物を全件解析して侵入経路を特定・公開。春の「春クマ防災訓練」で住民の退避行動を標準化。</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- DIALOGUE STREAM 3 -->
+      <div class="dialogue-stream">
+        <article class="quote-card" data-speaker="hirose">
+          <div class="quote-header">
+            <div class="quote-speaker-meta">
+              <span class="quote-speaker-name">広瀬 智也</span>
+              <span class="quote-speaker-role">コンテンツプランナー</span>
+            </div>
+            <span class="quote-focus-tag">3本の統合アイデア提案</span>
+          </div>
+          <p class="quote-lead">「3層ゾーニング」「広域機動ガバメントハンター隊」「里山メンテナンス・ポイント」の3本柱で組み替える。</p>
+          <p class="quote-body">
+            ここからは常識の斜め上から3つ一気に提案します。1つ目は<strong>「流域治水×防波堤の3層ゾーニング」</strong>。町を赤（市街地＝問答無用の即時排除・緊急銃猟）、黄（里山・河川敷・放棄果樹帯＝物理的緩衝帯と学習追い払い）、緑（奥山＝原則保全と生態系モニタリング）の3色に地図で固定して、「赤に入ったら自動発動」という事前合意トリガーを住民とルール化しちゃうんです。
+          </p>
+          <p class="quote-body">
+            2つ目は<strong>「消防の緊急援助隊モデル×広域機動ガバメントハンター隊」</strong>。1つの市町村で専任ハンターを雇うのは無理でも、都道府県や広域連合で公務員ハンターをチーム雇用して、春の東北や秋の西日本みたいにピーク地域へ季節移動・広域派遣します。3つ目が佐藤さんの言った空き家の柿の木問題！ これを<strong>「里山メンテナンス・ポイント＆地域収穫ファンド」</strong>に変えます。放置果樹の伐採・収穫作業を地元企業・学生・加工業者と組み、地域通貨やふるさと納税の返礼品（干し柿・ジビエ加工品）、所有者の固定資産税減免に繋げる。「厄介なコスト」を「地域が回る仕組み」に変えれば、駆除も共生も同時に動き出します。
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="sakai">
+          <div class="quote-header">
+            <div class="quote-speaker-meta">
+              <span class="quote-speaker-name">坂井 権三</span>
+              <span class="quote-speaker-role">元特殊部隊指揮官・危機管理実務家</span>
+            </div>
+            <span class="quote-focus-tag">戦術的検証：プロの部隊と指揮系統</span>
+          </div>
+          <p class="quote-lead">素人に近い高齢の猟友会に近接作戦と法的リスクを押し付ける時代は、ここで終わらせるべきだ。</p>
+          <p class="quote-body">
+            ほう、広瀬の1つ目と2つ目は戦術的に筋が通っている。特に「広域機動ガバメントハンター隊」だ。俺が一番危惧していたのは、素人に近い高齢の猟友会メンバーに、市街地での緊急銃猟という極めて危険な近接作戦と法的リスクを押し付けている現状だ。
+          </p>
+          <p class="quote-body">
+            都道府県や広域連合が正規の公務員ハンターを専任採用し、平時は射撃訓練・AIカメラやドローンによる監視・イエローゾーンの緩衝帯整備に当たらせ、レッドゾーン侵入の警報が出た瞬間に警察・首長と直結した指揮系統で迷わず展開する。これなら「誰が実行するんだ」という問いにプロの部隊で答えられる。しかも3層マップで「レッドゾーンは例外なく排除」と事前合意が取れていれば、現場の指揮官が世論の顔色を窺って引き金を躊躇う隙も消える。アマチュアの善意に頼る時代はここで終わらせるべきだ。
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="morikawa">
+          <div class="quote-header">
+            <div class="quote-speaker-meta">
+              <span class="quote-speaker-name">森川 さとみ</span>
+              <span class="quote-speaker-role">サステナブル消費・環境倫理の探求者</span>
+            </div>
+            <span class="quote-focus-tag">倫理的検証：地域経済と科学データの公開</span>
+          </div>
+          <p class="quote-lead">「出ていくだけの防御コスト」から地域循環へ。捕獲個体のDNA・胃内容物データの公開も欠かせない。</p>
+          <p class="quote-body">
+            広瀬さんのアイデア、とても希望を感じます。特に私が評価したいのは、「緑（奥山）は原則保全し、黄（里山）のメンテナンスを地域経済に組み込む」という発想の転換です。これまでクマ対策は「お金が出ていくだけの防御コスト」でしたが、放棄果樹の収穫や伐採、薮の整備を地域通貨やふるさと納税、里山資源の活用と結びつければ、若い世代や都市部の関係人口も巻き込んだ持続可能な循環が生まれます。
+          </p>
+          <p class="quote-body">
+            さらに一つ付け加えたいのは、赤や黄でやむを得ず捕獲した個体のDNAや胃内容物をすべて科学的に分析し、「どの地域の、何が原因で出てきたのか」をデータとして公開することです。そうすれば「ただ闇雲に殺している」のではなく、「グリーンゾーンの生態系（四国個体群などの絶滅懸念地域を含む）を守りながら、科学的に境界を維持している」という倫理的な納得感と、5年後・10年後の未来への責任が両立できます。
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="kimura">
+          <div class="quote-header">
+            <div class="quote-speaker-meta">
+              <span class="quote-speaker-name">木村 美咲</span>
+              <span class="quote-speaker-role">地方自治体職員</span>
+            </div>
+            <span class="quote-focus-tag">行政的検証：交付金と事前合意トリガー</span>
+          </div>
+          <p class="quote-lead">単独の市役所では無理でも、「広域連合＋指定管理鳥獣交付金＋ふるさと納税」の掛け算なら動く。</p>
+          <p class="quote-body">
+            広瀬さんの3本柱、うちの町で応用できるか真剣に考えてみましたが……これ、単独の市役所では絶対に無理でも、「広域連合＋国の指定管理鳥獣交付金＋ふるさと納税」の掛け算なら一気に現実味が出ます。
+          </p>
+          <p class="quote-body">
+            市役所職員として一番ありがたいのは、3層ゾーニングの「事前合意トリガー」です。あらかじめ議会と住民説明会で「この赤い線を超えたら緊急銃猟、この黄色い帯では放棄果樹を優先除去する」とルール化しておけば、首長や担当職員が緊急時に孤立して抗議の矢面に立たされるのを防げます。それに、空き家の柿の木も「所有者が同意すれば自治体が費用助成して地域団体が伐採・収穫し、固定資産税の一部を減免する」というインセンティブ設計にできれば、住民の合意形成もしやすくなります。これなら地方創生の文脈にも乗せられますね。
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="kirishima">
+          <div class="quote-header">
+            <div class="quote-speaker-meta">
+              <span class="quote-speaker-name">霧島 玲</span>
+              <span class="quote-speaker-role">データサイエンティスト</span>
+            </div>
+            <span class="quote-focus-tag">予測最適化：発生前の事前配備</span>
+          </div>
+          <p class="quote-lead">広域ハンター隊の真価は「発生後の急行」ではなく、堅果類豊凶とAI監視による「事前配備」にある。</p>
+          <p class="quote-body">
+            ……非常に合理的なシステム設計です。データサイエンスの観点から一つ重要な最適化を加えます。広域機動ガバメントハンター隊の真価は、「発生後の急行」ではなく「発生前の事前配備」にあります。
+          </p>
+          <p class="quote-body">
+            2026年度の統計が示した通り、死亡事故は4〜6月の冬眠明けと山菜採りが重なる時期に集中し、秋の出没は堅果類（ブナ・ナラ）の豊凶によって東北から京都・島根・兵庫・広島など西日本へ大きくシフトしました。したがって、前年の出没履歴、積雪・融雪時期、堅果類の豊凶予測、さらにイエローゾーンのAIカメラ検知データを都道府県横断で統合し、リスクスコアが閾値を超えた地域へ広域ハンター隊を先行配置する予測運用を組み込むべきです。これにより、限られた専任人員で最大の抑止効果と初動スピードを引き出せます。
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="sato">
+          <div class="quote-header">
+            <div class="quote-speaker-meta">
+              <span class="quote-speaker-name">佐藤 恵美</span>
+              <span class="quote-speaker-role">生活者代表（二児の母）</span>
+            </div>
+            <span class="quote-focus-tag">生活者の納得：スマホ通知と地域ポイント</span>
+          </div>
+          <p class="quote-lead">地域の作業でスーパーで使えるポイントがもらえるなら嬉しい。あとは学区の危険度がスマホで分かれば安心。</p>
+          <p class="quote-body">
+            わあ、話が一気に具体的で明るくなってきましたね！ 地図で赤・黄・緑と色分けされていて、「赤いエリアに入ったらプロの公務員ハンターさんがすぐ動いてくれる」って決まっているなら、親としてすごく安心感があります。それに、空き家の柿の木を放置していた持ち主さんも、税金が少し安くなったり町の人が代わりに片付けてくれたりするなら、「切ってもいいですよ」って言いやすくなりますよね。
+          </p>
+          <p class="quote-body">
+            私たち住民も、週末の地域作業に参加してスーパーや地元のお店で使えるポイントがもらえるなら、家計の足しにもなるし喜んで協力したいって思う人が増えるはずですよ！ ただ、私みたいな普通の主婦でも「今うちの学区はどのくらい危ないのか」がスマホでパッと見られるようにしてほしいのと、最初はやっぱりお金がかかるでしょうから、地方の町だけに負担が偏らない仕組みにしてほしいですね。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- THEME 4 -->
+    <section id="theme-4" class="theme-section" aria-labelledby="theme-4-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">04</span>
+          <span class="dossier-meta">THEME 04 — 2030年度に向けた実行計画</span>
+        </div>
+        <span class="dossier-meta">4段階の工程表・KPI・住民参加の定着</span>
+      </div>
+
+      <h2 id="theme-4-heading" class="section-title">「机上の計画」で終わらせないために——2030年までの工程表と役割分担</h2>
+
+      <div class="prompt-box">
+        <div class="prompt-kicker">
+          <i data-lucide="calendar-check" aria-hidden="true"></i>
+          <span>編集部からの問いかけ（論点提示 04）</span>
+        </div>
+        <p class="prompt-question">
+          2026年3月に政府が決定した「2030年度までのクマ被害対策ロードマップ」とも連動させながら、ここまで議論してきた統合モデルを現場で動かすには、時間軸ごとの明確な手順と測定可能な目標（KPI）が必要です。明日から3ヶ月、1年、2年、そして5年後までに、誰が何を動かすべきか——それぞれの視点から具体的な行動計画を詰めていきます。
+        </p>
+      </div>
+
+      <!-- DIALOGUE STREAM 4 -->
+      <div class="dialogue-stream">
+        <article class="quote-card" data-speaker="sakai">
+          <div class="quote-header">
+            <div class="quote-speaker-meta">
+              <span class="quote-speaker-name">坂井 権三</span>
+              <span class="quote-speaker-role">元特殊部隊指揮官・危機管理実務家</span>
+            </div>
+            <span class="quote-focus-tag">第1段階：即時（0〜3ヶ月）</span>
+          </div>
+          <p class="quote-lead">次の冬眠明け、3月末までに初動体制を完成させろ。市街地合同実地訓練を年内に最低1回。</p>
+          <p class="quote-body">
+            まず最優先の即時対応（0〜3ヶ月）だ。2026年度の死者6人は全員が4〜6月に集中した。つまり次の冬眠明け、3月末までに初動体制を完成させなければ意味がない。全国の対象市町村は直ちに「レッドゾーン（市街地・通学路）」の境界線を地図上に確定し、緊急銃猟の発砲判断から現場封鎖、住民退避、射撃実行までの指揮系統（首長・警察・ハンター）を1枚のプロトコルに落とせ。
+          </p>
+          <p class="quote-body">
+            そして机上ではなく、市街地を想定した合同実地訓練を年内に最低1回は実施しろ。同時に、現行の猟友会への危険手当・実弾訓練費・遠方射撃場への移動補助を緊急拡充し、プロの広域部隊が立ち上がるまでの空白期間を絶対に作るな。達成指標は「対象市町村の緊急銃猟プロトコル整備率100%」と「現場展開時間の短縮」だ。現場で迷うな。以上。
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="kimura">
+          <div class="quote-header">
+            <div class="quote-speaker-meta">
+              <span class="quote-speaker-name">木村 美咲</span>
+              <span class="quote-speaker-role">地方自治体職員</span>
+            </div>
+            <span class="quote-focus-tag">第2段階：短期（3〜12ヶ月）</span>
+          </div>
+          <p class="quote-lead">広域協議会と共同採用枠を立ち上げ、事前同意付きの放棄果樹除去率50%以上を目指す。</p>
+          <p class="quote-body">
+            続いて短期整備（3〜12ヶ月）として、自治体と広域連携の仕組みを動かします。市町村単独では予算も人も足りないので、都道府県と近隣市町村で広域協議会を立ち上げ、国の指定管理鳥獣交付金を活用して「広域機動ガバメントハンター隊」の共同採用・研修枠を新設します。
+          </p>
+          <p class="quote-body">
+            同時に、空き家・放棄果樹の所有者へ「事前同意書」を郵送し、同意いただいた物件は自治体の補助金と地域団体で伐採・収穫して固定資産税の一部を減免する「里山メンテナンス・ポイント制度」のモデル地区を立ち上げます。そして住民説明会で3層ゾーニングマップを丁寧に共有し、「なぜ赤い線では撃つのか、なぜ黄色い帯を整えるのか」の合意形成を図ります。短期の目標は「広域専任ハンターの配置開始」と「重点イエローゾーン内の放棄果樹除去率50%以上」を掲げたいです。
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="kirishima">
+          <div class="quote-header">
+            <div class="quote-speaker-meta">
+              <span class="quote-speaker-name">霧島 玲</span>
+              <span class="quote-speaker-role">データサイエンティスト</span>
+            </div>
+            <span class="quote-focus-tag">第3段階：中期（1〜2年）</span>
+          </div>
+          <p class="quote-lead">県境を超えたデータ統合と予測運用へ。市街地レッドゾーンの人身被害ゼロを評価軸に。</p>
+          <p class="quote-body">
+            次に中期高度化（1〜2年）は、データ基盤と予測運用の確立です。環境省・都道府県・研究機関が連携し、出没目撃情報、緊急銃猟を含む捕獲データ、胃内容物・DNA解析結果、さらにブナ・ナラ等の堅果類豊凶調査とAI監視カメラの検知ログを都道府県横断の共通フォーマットで統合します。
+          </p>
+          <p class="quote-body">
+            これにより、たとえば「来春は東北の融雪が早く危険度が高い」「秋は近畿・中国地方で凶作が見込まれる」といったリスク予測に基づき、広域機動ガバメントハンター隊と広報警戒を先回り配備する運用へ移行します。中期の達成指標は明確に「市街地レッドゾーンでの人身被害件数ゼロ」「侵入検知から初動展開までの平均時間短縮」「予測モデルに基づく事前配備の的中率向上」の3点で評価・改善を回すべきです。
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="morikawa">
+          <div class="quote-header">
+            <div class="quote-speaker-meta">
+              <span class="quote-speaker-name">森川 さとみ</span>
+              <span class="quote-speaker-role">サステナブル消費・環境倫理の探求者</span>
+            </div>
+            <span class="quote-focus-tag">第4段階：長期（2〜5年）</span>
+          </div>
+          <p class="quote-lead">緩衝帯管理の地域経済化と、絶滅懸念地域を守る科学的な個体群管理の毎年更新を定着させる。</p>
+          <p class="quote-body">
+            そして長期定着（2〜5年、2030年度ロードマップ完了まで）で、一過性の緊急対策から持続可能な共生インフラへ定着させます。イエローゾーンの草刈りや放棄果樹管理を補助金頼みに終わらせず、収穫物の加工品・ジビエ利活用・企業版ふるさと納税・小中学校の環境教育と結びつけて、地域に人と資金が循環する仕組みとして自立させます。
+          </p>
+          <p class="quote-body">
+            同時に、グリーンゾーン（奥山）では継続的な個体群モニタリングを行い、四国個体群のような絶滅懸念地域の厳格な保護と、増加地域の科学的な個体数管理（順応的管理）をデータに基づいて毎年更新していきます。長期の達成指標は「イエローゾーン緩衝帯の継続維持率80%以上」と「科学的データに基づく年間管理目標の毎年更新・公開」です。これなら10年後の子どもたちにも胸を張って渡せる森と町が残せます。
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="hirose">
+          <div class="quote-header">
+            <div class="quote-speaker-meta">
+              <span class="quote-speaker-name">広瀬 智也</span>
+              <span class="quote-speaker-role">コンテンツプランナー</span>
+            </div>
+            <span class="quote-focus-tag">文化定着の仕掛け</span>
+          </div>
+          <p class="quote-lead">毎年3月、冬眠明け直前に「全国いっせい春クマ防災訓練」を学校と町内会の定番にする。</p>
+          <p class="quote-body">
+            最高に筋の通った4段階ロードマップになりましたね！ じゃあ最後に、この計画を「お役所の分厚いファイル」で終わらせないための仕掛けを1つだけ足させてください。毎年3月、冬眠明けの直前に<strong>「全国いっせい春クマ防災訓練」</strong>を、学校や町内会の地震・火災避難訓練とセットで定番イベントにしちゃうんです。
+          </p>
+          <p class="quote-body">
+            子どもたちが3層マップを見て「ここは黄色だから夕方ひとりで近づかない」「見かけたらこう動く」を体で覚えて、大人たちは同じ日に地域の柿の木チェックとスマホ通知のテストをする。クマ対策を「怖いから隠すニュース」ではなく、日本ならではの「季節の防災インフラ」として文化に組み込めば、住民も行政もハンターもずっと意識を保ち続けられます。
+          </p>
+        </article>
+
+        <article class="quote-card" data-speaker="sato">
+          <div class="quote-header">
+            <div class="quote-speaker-meta">
+              <span class="quote-speaker-name">佐藤 恵美</span>
+              <span class="quote-speaker-role">生活者代表（二児の母）</span>
+            </div>
+            <span class="quote-focus-tag">住民の協力と国・自治体への要望</span>
+          </div>
+          <p class="quote-lead">生ごみや果樹の管理は住民も協力できる。だからこそ、空き家法整備と地方財源は国が支え続けてほしい。</p>
+          <p class="quote-body">
+            「春クマ防災訓練」、それすごくいいですね！ 地震の避難訓練みたいに学校と町内会で毎年やってもらえるなら、子どもたちにも自然と身を守る意識がつくし、私みたいな親も「今年はこの道が要注意なんだな」ってスマホの警戒マップを見ながら確認できます。私たち住民も、生ごみを外に放置しない、庭の果樹はちゃんと収穫する、地域の草刈りやポイント活動にできる範囲で参加するっていう形で、行政まかせにせず一緒に動いていけそうです。
+          </p>
+          <p class="quote-body">
+            ただ最後に一つだけお願いしたいのは、所有者不明の空き家の法的な手続きや、人口の少ない地方の財源だけは、住民の努力ではどうにもならない部分なので、国と自治体が責任を持って支え続けてほしいということです。それがあれば、駆除か共生かで言い争うよりずっと安心できる未来が見えてきました。
+          </p>
+        </article>
+      </div>
+
+      <!-- INTERACTIVE ROADMAP EXPLORER -->
+      <div class="roadmap-panel" aria-label="4段階アクションプラン">
+        <div>
+          <h3 class="sub-title" style="margin-bottom:var(--space-xs);">2026〜2030年度 段階別アクションプラン（詳細切替）</h3>
+          <p class="dossier-meta" style="margin:0;">各段階を選択すると、最優先アクション・担当主体・達成指標（KPI）を確認できます</p>
+        </div>
+
+        <div class="stage-tabs" role="tablist" aria-label="実行段階の選択">
+          <button type="button" class="stage-btn is-active" data-stage="1" onclick="selectStage(1)">
+            <span class="stage-btn-period">0〜3ヶ月（翌年3月末まで）</span>
+            <span class="stage-btn-title">第1段階：即時対応</span>
+          </button>
+          <button type="button" class="stage-btn" data-stage="2" onclick="selectStage(2)">
+            <span class="stage-btn-period">3〜12ヶ月</span>
+            <span class="stage-btn-title">第2段階：短期整備</span>
+          </button>
+          <button type="button" class="stage-btn" data-stage="3" onclick="selectStage(3)">
+            <span class="stage-btn-period">1〜2年</span>
+            <span class="stage-btn-title">第3段階：中期高度化</span>
+          </button>
+          <button type="button" class="stage-btn" data-stage="4" onclick="selectStage(4)">
+            <span class="stage-btn-period">2〜5年（〜2030年度）</span>
+            <span class="stage-btn-title">第4段階：長期定着</span>
+          </button>
+        </div>
+
+        <div class="stage-detail-box" id="stage-detail-box">
+          <div class="stage-detail-col">
+            <div class="stage-detail-kicker">最優先アクション</div>
+            <p id="stage-action-text" style="margin:0; font-size:0.9375rem; line-height:1.65;">
+              市街地レッドゾーンの境界確定と緊急銃猟の実働指揮系統（首長・警察・ハンター）のプロトコル化。年内の市街地合同実地訓練、現行猟友会への危険手当・訓練移動補助の緊急拡充、および3月の「春クマ防災訓練」導入。
+            </p>
+          </div>
+          <div class="stage-detail-col">
+            <div class="stage-detail-kicker">主な担当主体</div>
+            <p id="stage-actors-text" style="margin:0; font-size:0.9375rem; line-height:1.65;">
+              市町村・警察・猟友会・教育委員会（町内会・学校と連携）
+            </p>
+          </div>
+          <div class="stage-detail-col">
+            <div class="stage-detail-kicker">達成指標（KPI）</div>
+            <p id="stage-kpi-text" style="margin:0; font-size:0.9375rem; font-weight:700; color:var(--secondary); line-height:1.65;">
+              対象市町村の緊急銃猟プロトコル整備率 100% ／ 現場展開時間の短縮 ／ 春期通学路警戒マップの全戸配布
+            </p>
+          </div>
+        </div>
+
+        <!-- FULL SCANNABLE TABLE -->
+        <div class="table-wrap">
+          <table class="editorial-table">
+            <thead>
+              <tr>
+                <th>段階</th>
+                <th>期間目安</th>
+                <th>最優先アクション</th>
+                <th>主な担当主体</th>
+                <th>達成指標（KPI）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>第1段階：即時対応</strong></td>
+                <td>0〜3ヶ月<br>（冬眠明け前）</td>
+                <td>レッドゾーン線引きと緊急銃猟の指揮系統確立、合同実地訓練、春の「クマ防災訓練」導入</td>
+                <td>市町村・警察・猟友会・教育委員会</td>
+                <td>初動プロトコル整備率100%、通学路警戒マップ全戸配布</td>
+              </tr>
+              <tr>
+                <td><strong>第2段階：短期整備</strong></td>
+                <td>3〜12ヶ月</td>
+                <td>広域機動ガバメントハンター隊の共同雇用開始、事前同意付き放棄果樹の伐採支援と地域ポイント制度試行</td>
+                <td>都道府県・広域連合・市町村・地域企業</td>
+                <td>広域専任ハンター配置開始、重点放棄果樹の除去率50%以上</td>
+              </tr>
+              <tr>
+                <td><strong>第3段階：中期高度化</strong></td>
+                <td>1〜2年</td>
+                <td>出没・捕獲・胃内容物・DNA・堅果類豊凶データの広域統合、AIカメラと予測モデルによる事前配備</td>
+                <td>国（環境省）・都道府県・研究機関</td>
+                <td>市街地での人身被害件数ゼロ、初動展開までの平均時間短縮</td>
+              </tr>
+              <tr>
+                <td><strong>第4段階：長期定着</strong></td>
+                <td>2〜5年<br>（〜2030年度）</td>
+                <td>緩衝帯管理をジビエ加工・環境教育・ふるさと納税と連動し自立運用、奥山個体群保全と科学的管理定着</td>
+                <td>国・自治体・地域コミュニティ・住民</td>
+                <td>緩衝帯の継続維持率80%以上、年間管理目標の毎年更新</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUMMARY & NEXT STEPS -->
+    <section id="summary" class="theme-section" aria-labelledby="summary-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">05</span>
+          <span class="dossier-meta">CONCLUSION &amp; NEXT STEPS</span>
+        </div>
+        <span class="dossier-meta">議論の総括と読者への問いかけ</span>
+      </div>
+
+      <h2 id="summary-heading" class="section-title">座談会の総括——「駆除か共生か」を超えて問われる、3つの宿題</h2>
+
+      <div class="synthesis-box">
+        <h3 class="synthesis-title">
+          <i data-lucide="check-square" aria-hidden="true"></i>
+          <span>6人の合意：統合モデルが示す現実解</span>
+        </h3>
+        <p style="margin:0 0 var(--space-md) 0; max-width:68ch; line-height:1.8;">
+          4つのテーマを通じた議論が辿り着いた結論は明快です。<strong>「駆除か共生か」という二者択一は、空間軸と時間軸を混同した偽の対立であり、両者を統合する「3層ゾーニング × 広域機動ガバメントハンター × 里山バッファ経済化」への転換こそが現実解である</strong>という点に、立場の異なる6人全員の視点が重なりました。
+        </p>
+        <p style="margin:0; max-width:68ch; line-height:1.8;">
+          生活圏（レッドゾーン）での即断即決による人命防衛、緩衝帯（イエローゾーン）での誘引物除去と地域経済の連動、そして奥山（グリーンゾーン）での科学的モニタリングと絶滅懸念地域の保全。単独の市町村とアマチュアの善意に依存してきた限界を認め、広域連携と予測データ、そして住民の日常的な防災文化を組み合わせることで、初めて「明日の安全」と「10年後の森」が同じ地図の上に描けるようになります。
+        </p>
+      </div>
+
+      <!-- REMAINING CHALLENGES / READER QUESTIONS -->
+      <div>
+        <h3 class="sub-title">議論の先に残された3つの課題——読者へのネクストステップ</h3>
+        <p style="margin:0 0 var(--space-md) 0; color:var(--on-surface-variant); max-width:65ch;">
+          一方で、仕組みを描いただけでは解決しきれない課題も残っています。この記事を読み終えたあなたが、自分の暮らす地域や社会全体の問題として考えるための3つの問いを置きます。
+        </p>
+
+        <div class="issues-grid">
+          <article class="issue-card">
+            <span class="index-num">問い 01</span>
+            <h4 class="sub-title" style="margin:0;">財源の持続性と地域間格差をどう支えるか</h4>
+            <p style="margin:0; font-size:0.9375rem; line-height:1.7;">
+              人口減少が進む中山間地域の自治体ほどクマの被害が深刻であり、地元税収だけでは緩衝帯維持や専任雇用を賄えません。都市部からのふるさと納税や国の交付金配分など、全国規模の支え合いをどこまで制度化すべきでしょうか。
+            </p>
+          </article>
+
+          <article class="issue-card">
+            <span class="index-num">問い 02</span>
+            <h4 class="sub-title" style="margin:0;">所有者不明の空き家・放棄果樹へどこまで介入できるか</h4>
+            <p style="margin:0; font-size:0.9375rem; line-height:1.7;">
+              クマの誘引源となる未収穫の柿や栗の多くが、連絡の取れない所有者の土地や空き家に残されています。私有財産への配慮と住民の生命保護のあいだで、迅速な伐採・草刈りを可能にする条例や行政代執行の簡素化を地域で合意できるでしょうか。
+            </p>
+          </article>
+
+          <article class="issue-card">
+            <span class="index-num">問い 03</span>
+            <h4 class="sub-title" style="margin:0;">発砲の公的補償と世論との対話をどう築くか</h4>
+            <p style="margin:0; font-size:0.9375rem; line-height:1.7;">
+              緊急銃猟における万一の物損や跳弾リスクに対する公的補償・免責を徹底するとともに、地域外からの感情的な抗議に対して「事前合意の3層ルールと科学的データ」で説明責任を果たす土壌をどう作っていくべきでしょうか。
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE READER REFLECTION WIDGET -->
+      <div class="reflection-widget" aria-label="読者の視点整理チェック">
+        <div>
+          <h3 class="sub-title" style="margin-bottom:var(--space-xs);">あなたの視点から、最初の一歩を考える</h3>
+          <p style="margin:0; font-size:0.875rem; color:var(--on-surface-variant);">
+            いま最も気がかりな関心軸を1つ選ぶと、今回の議論を踏まえた具体的な確認ポイントが表示されます。
+          </p>
+        </div>
+
+        <div class="reflection-choices" role="group" aria-label="関心軸の選択">
+          <button type="button" class="filter-btn is-active" data-reflect="safety" onclick="selectReflection('safety')">通学路・暮らしの安全を守りたい</button>
+          <button type="button" class="filter-btn" data-reflect="community" onclick="selectReflection('community')">空き家・放棄果樹や地域負担が気になる</button>
+          <button type="button" class="filter-btn" data-reflect="ecology" onclick="selectReflection('ecology')">奥山の生態系やデータ公開を重視したい</button>
+          <button type="button" class="filter-btn" data-reflect="policy" onclick="selectReflection('policy')">自治体・広域連携の仕組みを知りたい</button>
+        </div>
+
+        <div id="reflection-output" class="reflection-output" aria-live="polite">
+          <strong id="reflection-heading" style="color:var(--secondary);">視点：暮らしと通学路の即時安全</strong>
+          <p id="reflection-body" style="margin:0; font-size:0.9375rem; line-height:1.7;">
+            まずはお住まいの自治体が公開している最新の出没マップ・通知サービスを確認し、特に被害が集中しやすい春期（4〜6月）と秋期の時間帯・ルートを家族で共有しておくことが出発点になります。また、自宅周辺の生ごみや未収穫の果樹が誘引源になっていないかを点検することも、地域の防衛ラインを守る具体的な一歩です。
+          </p>
+        </div>
+      </div>
+
+      <!-- FOOTER / SOURCES -->
+      <footer class="article-footer">
+        <div class="dossier-meta">PRIMARY DATA &amp; REFERENCE SOURCES（出典・参照資料）</div>
+        <ul class="sources-list">
+          <li>環境省公表資料：2026年版環境白書（2026年6月閣議決定）、2026年度クマ類出没・人身被害・許可捕獲速報値（2026年12月4日公表）、「2030年度までのクマ被害対策ロードマップ」（2026年3月決定）、緊急銃猟に関する協力要請資料（2025年9月施行改正鳥獣保護管理法に基づく累計実績112件を含む）</li>
+          <li>調査・報道分析：リサーチコーディネート「2026年のクマ出没・人身被害を数字で振り返る」、REVA JAPAN「2026年度のクマ被害速報・過去データ比較」、Japan.co.jp「クマ1万4618頭を捕殺 記録的被害の後」</li>
+          <li>現場課題・制度動向：リスク対策.com「クマ出没最多『深刻な事態』＝緊急銃猟へハンター育成を―環境白書」、FNNプライムオンライン「『誰でも撃てるもんじゃない』市街地でクマ…猟銃の使用可能に」、カリウド「ガバメントハンターとは？公務員ハンターの役割と課題」</li>
+        </ul>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    // Helper to read CSS custom properties so no inline hex colors live in JS
+    function cssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    // 1. Speaker highlight controller
+    function highlightSpeaker(speakerKey) {
+      const buttons = document.querySelectorAll('[data-filter-speaker]');
+      buttons.forEach(function (btn) {
+        const isTarget = btn.getAttribute('data-filter-speaker') === speakerKey;
+        btn.classList.toggle('is-active', isTarget);
+      });
+
+      const bioCards = document.querySelectorAll('[data-speaker-card]');
+      bioCards.forEach(function (card) {
+        const key = card.getAttribute('data-speaker-card');
+        if (speakerKey === 'all') {
+          card.classList.remove('is-highlighted', 'is-dimmed');
+        } else {
+          card.classList.toggle('is-highlighted', key === speakerKey);
+          card.classList.toggle('is-dimmed', key !== speakerKey);
+        }
+      });
+
+      const quoteCards = document.querySelectorAll('.quote-card[data-speaker]');
+      quoteCards.forEach(function (card) {
+        const key = card.getAttribute('data-speaker');
+        if (speakerKey === 'all') {
+          card.classList.remove('is-highlighted', 'is-dimmed');
+        } else {
+          card.classList.toggle('is-highlighted', key === speakerKey);
+          card.classList.toggle('is-dimmed', key !== speakerKey);
+        }
+      });
+
+      const speakerNames = {
+        all: `現在、6名全員の発言を等しく表示しています。特定の人物を選ぶと、議論全体を通じたその人の主張の変遷を強調して追えます。`,
+        kirishima: `「霧島 玲（データサイエンティスト）」の発言を強調表示中です。統計から問題の構造と予測運用の道筋を読み解く視点を確認できます。`,
+        sakai: `「坂井 権三（元特殊部隊指揮官）」の発言を強調表示中です。有事の人命防衛と現場の指揮系統にこだわる一貫した主張を追えます。`,
+        kimura: `「木村 美咲（地方自治体職員）」の発言を強調表示中です。基礎自治体の板挟みから広域連携・合意形成へと至る視点を確認できます。`,
+        morikawa: `「森川 さとみ（環境倫理の探求者）」の発言を強調表示中です。誘引構造への問いから、科学的管理と地域循環の提案までを追えます。`,
+        hirose: `「広瀬 智也（コンテンツプランナー）」の発言を強調表示中です。異分野アナロジーで対立をほぐし、統合モデルを組み立てる軌跡を追えます。`,
+        sato: `「佐藤 恵美（生活者代表・二児の母）」の発言を強調表示中です。通学路へのリアルな不安と家計目線からの納得条件を確認できます。`
+      };
+
+      const statusEl = document.getElementById('speaker-filter-status');
+      if (statusEl) {
+        statusEl.textContent = speakerNames[speakerKey] || speakerNames.all;
+      }
+    }
+
+    // 2. Evidence Chart.js controller
+    var evidenceChartInstance = null;
+
+    var chartConfigs = {
+      seasonal: {
+        title: `2026年度：4〜6月の出没は直近5年で最多、死者6人全員が集中`,
+        text: `2026年4〜10月の出没総数は24,004件（前年同期37,549件）へ減少した一方、4月（1,793件）、5月（4,600件）、6月（6,278件）と春期は直近5年で最多を記録しました。10月は2,338件（前年同期15,998件の約7分の1）へ落ち着きましたが、4〜11月の死者6人はすべて冬眠明けと山菜採り期が重なる4〜6月に集中しています。`,
+        source: `出典：環境省公表速報値（2026年12月4日公表）・リサーチコーディネート分析資料より構成`,
+        type: 'bar',
+        labels: [`2026年4月`, `2026年5月`, `2026年6月`, `2026年10月`, `2025年10月(参考)`],
+        datasets: [
+          {
+            label: `出没件数（北海道除く）`,
+            data: [1793, 4600, 6278, 2338, 15998],
+            colorVar: ['--data-4', '--data-4', '--data-4', '--data-1', '--data-context']
+          }
+        ]
+      },
+      west: {
+        title: `西日本への出没シフト：東北で減る一方、近畿・中国で急増`,
+        text: `2025年度（4〜10月期等との対比）から2026年度にかけて東北各県で出没が減った一方、京都（946件→1,468件）、島根（676件→1,108件）、兵庫（446件→900件）、広島（400件→648件）など近畿・中国地方で急増。全国一律ではなく、地域動態に応じた柔軟な対応が必要であることを示しています。`,
+        source: `出典：環境省2026年度速報値（4〜10月比較）より構成`,
+        type: 'bar',
+        labels: [`京都府`, `島根県`, `兵庫県`, `広島県`],
+        datasets: [
+          {
+            label: `前年同期（2025年度）`,
+            data: [946, 676, 446, 400],
+            colorVar: '--data-context'
+          },
+          {
+            label: `2026年度（4〜10月）`,
+            data: [1468, 1108, 900, 648],
+            colorVar: '--data-2'
+          }
+        ]
+      },
+      tohoku: {
+        title: `2025年度 東北6県の捕獲実績：計8,849頭（全国捕殺14,618頭のうち大半）`,
+        text: `過去最悪の被害となった2025年度は、全国で14,741頭が許可捕獲され、99%超にあたる14,618頭（ツキノワグマ12,479頭、ヒグマ2,139頭）が捕殺されました。なかでも東北6県の合計は8,849頭に上り、猟友会の現場負担が限界に達した背景を物語っています。`,
+        source: `出典：2025年度 環境省・各県集計データより構成`,
+        type: 'bar',
+        labels: [`秋田県`, `福島県`, `山形県`, `青森県`, `岩手県`, `宮城県`],
+        datasets: [
+          {
+            label: `2025年度 許可捕獲数（頭）`,
+            data: [2691, 1684, 1591, 1265, 1153, 505],
+            colorVar: '--data-1'
+          }
+        ]
+      }
+    };
+
+    function renderEvidenceChart(mode) {
+      var canvas = document.getElementById('bearEvidenceChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      var cfg = chartConfigs[mode];
+      if (!cfg) return;
+
+      if (evidenceChartInstance) {
+        evidenceChartInstance.destroy();
+      }
+
+      var builtDatasets = cfg.datasets.map(function (ds) {
+        var bg = Array.isArray(ds.colorVar)
+          ? ds.colorVar.map(function (v) { return cssVar(v); })
+          : cssVar(ds.colorVar);
+        return {
+          label: ds.label,
+          data: ds.data,
+          backgroundColor: bg,
+          borderRadius: 2,
+          borderWidth: 0
+        };
+      });
+
+      evidenceChartInstance = new Chart(canvas.getContext('2d'), {
+        type: cfg.type,
+        data: {
+          labels: cfg.labels,
+          datasets: builtDatasets
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: cfg.datasets.length > 1,
+              position: 'top',
+              labels: {
+                color: cssVar('--on-surface'),
+                font: { family: cssVar('--font-body'), size: 12, weight: '600' }
+              }
+            },
+            tooltip: {
+              backgroundColor: cssVar('--on-surface'),
+              titleColor: cssVar('--on-primary'),
+              bodyColor: cssVar('--on-primary'),
+              padding: 10
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: {
+                color: cssVar('--on-surface-variant'),
+                font: { family: cssVar('--font-body'), size: 12 }
+              }
+            },
+            y: {
+              beginAtZero: true,
+              grid: { color: cssVar('--outline-variant') },
+              ticks: {
+                color: cssVar('--on-surface-variant'),
+                font: { family: cssVar('--font-label'), size: 11 }
+              }
+            }
+          }
+        }
+      });
+
+      var titleEl = document.getElementById('chart-insight-title');
+      var textEl = document.getElementById('chart-insight-text');
+      var sourceEl = document.getElementById('chart-source-note');
+      if (titleEl) titleEl.textContent = cfg.title;
+      if (textEl) textEl.textContent = cfg.text;
+      if (sourceEl) sourceEl.textContent = cfg.source;
+    }
+
+    function switchEvidenceChart(mode) {
+      var btns = document.querySelectorAll('[data-chart-mode]');
+      btns.forEach(function (b) {
+        b.classList.toggle('is-active', b.getAttribute('data-chart-mode') === mode);
+      });
+      renderEvidenceChart(mode);
+    }
+
+    // 3. 3-Layer Zoning Interactive Explorer
+    var currentZone = 'red';
+    var currentZoningMode = 'integrated';
+
+    var zoneData = {
+      red: {
+        tagClass: 'is-red',
+        cardClass: '',
+        tagText: `RED ZONE ／ 絶対防衛ライン`,
+        title: `住宅街・通学路：事前合意による即時排除と緊急銃猟`,
+        desc: `市街地への侵入を「有事」と明確に定義し、あらかじめ議会・住民と合意した条文トリガーに基づき、躊躇なく緊急銃猟や捕獲を実行するエリアです。`,
+        actor: `都道府県・広域連合の「広域機動ガバメントハンター隊」＋ 警察・市町村長の直結指揮系統`,
+        system: `捕獲個体のDNA・胃内容物を全件解析して侵入経路を特定・公開。毎年3月の「春クマ防災訓練」で住民の退避行動を標準化。`,
+        legacyDesc: `従来型では、緊急銃猟の発砲判断を市町村長一人が背負い、高齢化した地元の猟友会が危険と法的リスクを引き受けるため、発砲の遅れや抗議対応の疲弊が起きやすい状態でした。`,
+        legacyActor: `単独市町村長 ＋ 高齢化した地元猟友会（善意・ボランティア依存）`,
+        legacySystem: `事前合意ルールが曖昧なため、撃てば全国から抗議電話、撃たねば責任追及という板挟みに陥りやすい。`
+      },
+      yellow: {
+        tagClass: 'is-yellow',
+        cardClass: 'is-yellow',
+        tagText: `YELLOW ZONE ／ 里山・緩衝帯`,
+        title: `里山・河川敷・放棄果樹帯：誘引物を断つ経済循環エリア`,
+        desc: `人と森の境界を取り戻すため、未収穫の柿や栗の木、薮化した河川敷を重点的に整備し、AIカメラによる侵入検知と学習追い払いを行うエリアです。`,
+        actor: `地域団体・地元企業・学生・加工業者 ＋ 自治体（広域連携と交付金で支援）`,
+        system: `「里山メンテナンス・ポイント制度」と地域収穫ファンドを連動。作業参加者に地域通貨やふるさと納税返礼品を還元し、同意した空き家所有者の固定資産税を減免。`,
+        legacyDesc: `従来型では、空き家の持ち主や過疎自治体の自己責任に委ねられ、「切る予算も人手もない」まま餌と通り道が放置されていました。`,
+        legacyActor: `過疎地の自治体・町内会・不在の土地所有者`,
+        legacySystem: `誘引物を残したまま駆除だけを繰り返すため、空いた縄張りに別個体が入る「バケツの穴」状態が継続。`
+      },
+      green: {
+        tagClass: 'is-green',
+        cardClass: 'is-green',
+        tagText: `GREEN ZONE ／ 奥山・生態系保全域`,
+        title: `奥山：原則保全とデータに基づく科学的管理`,
+        desc: `クマの本来の生息域として原則保全し、積雪・融雪時期や堅果類（ブナ・ナラ等）の豊凶調査、DNA解析などを通じて個体群の動態を継続監視するエリアです。`,
+        actor: `国（環境省）・都道府県・研究機関・専門調査員`,
+        system: `増加地域の科学的な個体数管理（順応的管理）と、四国個体群のような絶滅懸念地域の厳格な保護を両立。豊凶データから広域ハンター隊の事前配備先を算出。`,
+        legacyDesc: `従来型では、科学的データの都道府県横断統合が不十分で、西日本シフトや春期集中リスクを先読みした人員配置が困難でした。`,
+        legacyActor: `各自治体・研究機関（地域間でデータ分断）`,
+        legacySystem: `出没後の後追い対応が中心となり、中長期の生態系保全（シカ・イノシシ急増による森の保水力低下の防止）と両立しにくい。`
+      }
+    };
+
+    function updateZoningUI() {
+      var info = zoneData[currentZone];
+      if (!info) return;
+
+      var btns = document.querySelectorAll('.zone-select-btn');
+      btns.forEach(function (b) {
+        b.classList.toggle('is-active', b.getAttribute('data-zone') === currentZone);
+      });
+
+      var card = document.getElementById('zone-detail-card');
+      var tag = document.getElementById('zone-detail-tag');
+      var title = document.getElementById('zone-detail-title');
+      var desc = document.getElementById('zone-detail-desc');
+      var actor = document.getElementById('zone-spec-actor');
+      var system = document.getElementById('zone-spec-system');
+      var caption = document.getElementById('svg-mode-caption');
+
+      if (card) {
+        card.className = 'zone-detail-card ' + info.cardClass;
+      }
+      if (tag) {
+        tag.className = 'zone-detail-tag ' + info.tagClass;
+        tag.textContent = info.tagText;
+      }
+      if (title) title.textContent = info.title;
+      if (desc) desc.textContent = currentZoningMode === 'integrated' ? info.desc : info.legacyDesc;
+      if (actor) actor.textContent = currentZoningMode === 'integrated' ? info.actor : info.legacyActor;
+      if (system) system.textContent = currentZoningMode === 'integrated' ? info.system : info.legacySystem;
+
+      if (caption) {
+        caption.textContent = currentZoningMode === 'integrated'
+          ? `統合型：緩衝帯(YELLOW)で誘引を断ち、侵入時のみ広域ハンターがREDで即応`
+          : `従来型：境界(YELLOW)が空洞化し、単独市町村と猟友会がREDで孤軍奮闘`;
+      }
+
+      // Update SVG zone opacity/stroke emphasis
+      var zones = ['red', 'yellow', 'green'];
+      zones.forEach(function (z) {
+        var rect = document.getElementById('svg-zone-' + z);
+        if (rect) {
+          rect.setAttribute('opacity', z === currentZone ? '1' : '0.45');
+          rect.setAttribute('stroke-width', z === currentZone ? '2.5' : '1');
+        }
+      });
+    }
+
+    function selectZone(zone) {
+      currentZone = zone;
+      updateZoningUI();
+    }
+
+    function setZoningMode(mode) {
+      currentZoningMode = mode;
+      var modeBtns = document.querySelectorAll('[data-zoning-mode]');
+      modeBtns.forEach(function (b) {
+        b.classList.toggle('is-active', b.getAttribute('data-zoning-mode') === mode);
+      });
+      updateZoningUI();
+    }
+
+    // 4. Roadmap Stage Selector
+    var stages = {
+      1: {
+        action: `市街地レッドゾーンの境界確定と緊急銃猟の実働指揮系統（首長・警察・ハンター）のプロトコル化。年内の市街地合同実地訓練、現行猟友会への危険手当・訓練移動補助の緊急拡充、および3月の「春クマ防災訓練」導入。`,
+        actors: `市町村・警察・猟友会・教育委員会（町内会・学校と連携）`,
+        kpi: `対象市町村の緊急銃猟プロトコル整備率 100% ／ 現場展開時間の短縮 ／ 春期通学路警戒マップの全戸配布`
+      },
+      2: {
+        action: `都道府県・広域連合による「広域機動ガバメントハンター隊」の共同採用・研修枠新設。空き家・放棄果樹所有者への事前同意書送付と、固定資産税減免・地域ポイント制度を連動させたモデル地区の試行、住民説明会での合意形成。`,
+        actors: `都道府県・広域連合・市町村・地域企業・加工業者`,
+        kpi: `広域専任ハンターの配置開始 ／ 重点イエローゾーン内の放棄果樹除去率 50%以上`
+      },
+      3: {
+        action: `出没目撃、捕獲個体（DNA・胃内容物）、堅果類（ブナ・ナラ等）の豊凶調査、AIカメラ検知ログを都道府県横断で共通統合。融雪や凶作予測に基づき、春期・西日本シフト地域へ広域ハンター隊を先行配備する運用へ移行。`,
+        actors: `国（環境省）・都道府県・研究機関`,
+        kpi: `市街地レッドゾーンでの人身被害件数 ゼロ ／ 侵入検知から初動展開までの平均時間短縮 ／ 事前配備の的中率向上`
+      },
+      4: {
+        action: `イエローゾーンの草刈り・果実管理を加工品・ジビエ・企業版ふるさと納税・環境教育と結びつけて自立運用化。奥山グリーンゾーンでは四国個体群など絶滅懸念地域の保護と科学的な順応的管理を定着。`,
+        actors: `国・自治体・地域コミュニティ・住民・教育機関`,
+        kpi: `イエローゾーン緩衝帯の継続維持率 80%以上 ／ 科学的データに基づく年間管理目標の毎年更新・公開`
+      }
+    };
+
+    function selectStage(stageNum) {
+      var data = stages[stageNum];
+      if (!data) return;
+
+      var btns = document.querySelectorAll('.stage-btn[data-stage]');
+      btns.forEach(function (b) {
+        b.classList.toggle('is-active', Number(b.getAttribute('data-stage')) === stageNum);
+      });
+
+      var actionEl = document.getElementById('stage-action-text');
+      var actorsEl = document.getElementById('stage-actors-text');
+      var kpiEl = document.getElementById('stage-kpi-text');
+      if (actionEl) actionEl.textContent = data.action;
+      if (actorsEl) actorsEl.textContent = data.actors;
+      if (kpiEl) kpiEl.textContent = data.kpi;
+    }
+
+    // 5. Reader Reflection Widget
+    var reflectionData = {
+      safety: {
+        heading: `視点：暮らしと通学路の即時安全`,
+        body: `まずはお住まいの自治体が公開している最新の出没マップ・通知サービスを確認し、特に被害が集中しやすい春期（4〜6月）と秋期の時間帯・ルートを家族で共有しておくことが出発点になります。また、自宅周辺の生ごみや未収穫の果樹が誘引源になっていないかを点検することも、地域の防衛ラインを守る具体的な一歩です。`
+      },
+      community: {
+        heading: `視点：空き家・放棄果樹と地域負担の軽減`,
+        body: `地域の放棄果樹や薮の問題は、個人の善意や町内会費だけで抱え込むと破綻します。自治体が「所有者の事前同意に基づく伐採助成」や「固定資産税の減免・地域ポイント制度」などのインセンティブ設計を検討しているか、あるいは所有者不明土地への法的対応をどう進めているかに注目してみてください。`
+      },
+      ecology: {
+        heading: `視点：奥山の生態系と科学的データ公開`,
+        body: `単なる捕殺数の増減だけでなく、捕獲された個体の胃内容物・DNA解析結果や、堅果類の豊凶予測が公開されているかどうかが、科学的な境界管理を見極める鍵になります。増加地域での管理と、四国個体群のような絶滅懸念地域の保護を切り分けて考える視点が欠かせません。`
+      },
+      policy: {
+        heading: `視点：自治体・広域連携と財源の持続性`,
+        body: `基礎自治体単独での対応には人手・予算・責任の限界があります。都道府県や広域連合による「ガバメントハンター（公務員ハンター）」の共同雇用や、国の指定管理鳥獣交付金・ふるさと納税の活用によって、中山間地域だけに負担が偏らない仕組みづくりがどこまで進んでいるかが問われています。`
+      }
+    };
+
+    function selectReflection(key) {
+      var data = reflectionData[key];
+      if (!data) return;
+
+      var btns = document.querySelectorAll('[data-reflect]');
+      btns.forEach(function (b) {
+        b.classList.toggle('is-active', b.getAttribute('data-reflect') === key);
+      });
+
+      var h = document.getElementById('reflection-heading');
+      var b = document.getElementById('reflection-body');
+      if (h) h.textContent = data.heading;
+      if (b) b.textContent = data.body;
+    }
+
+    // Initialize on DOMContentLoaded
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      renderEvidenceChart('seasonal');
+      updateZoningUI();
+      selectStage(1);
+    });
+  </script>
+</body>
+</html>

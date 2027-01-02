@@ -1,0 +1,2282 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>特別座談会：3月開始「OTC類似薬の約5割負担」は現役世代の保険料を救うのか、医療と薬局の現場を混乱させるのか</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Noto+Sans+JP:wght@400;600;700&family=Noto+Serif+JP:wght@400;600;700;900&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Broadsheet) */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts (Japanese families first + Broadsheet faces) */
+      --font-headline: 'Noto Serif JP', 'Bitter', serif;
+      --font-body: 'Noto Serif JP', 'Source Serif 4', serif;
+      --font-label: 'Noto Sans JP', 'Source Sans 3', sans-serif;
+
+      /* Shape (Square broadsheet rules) */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Shared semantic & focus tokens */
+      --positive: #0d7680;
+      --warning: #9a6312;
+      --focus: #990f3d;
+
+      /* Narrative type scale */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.35vw, 2.15rem);
+      --subhead-size: clamp(1.15rem, 1.02rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      font-optical-sizing: auto;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Masthead */
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm) var(--space-lg);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .masthead-desk {
+      color: var(--primary);
+    }
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg) var(--space-xl);
+    }
+    .masthead h1 {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.2;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .masthead .standfirst {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.225rem);
+      line-height: 1.7;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: 0;
+    }
+
+    /* Key figures row (Broadsheet hairline columns) */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+    }
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .columns > :last-child {
+      padding-right: 0;
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem);
+      line-height: 1.2;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value.is-claret {
+      color: var(--primary);
+    }
+    .figure-delta {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      line-height: 1.45;
+    }
+
+    /* Editorial figures & illustrations */
+    .editorial-figure {
+      margin: 0;
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-sm);
+    }
+    .editorial-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border: var(--rule-column);
+      background-color: var(--surface-container-low);
+    }
+    .editorial-figure figcaption {
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+    }
+
+    /* TOC & Perspective Filter Bar */
+    .chapter-nav {
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .chapter-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .chapter-links a {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      text-decoration: underline;
+      text-decoration-color: var(--outline-variant);
+      text-underline-offset: 4px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color var(--dur-micro) var(--ease-out), text-decoration-color var(--dur-micro) var(--ease-out);
+    }
+    .chapter-links a:hover {
+      color: var(--primary);
+      text-decoration-color: var(--primary);
+      text-decoration-thickness: 2px;
+    }
+
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-column);
+    }
+    .filter-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+    .filter-btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .filter-btn:hover {
+      background-color: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+    .filter-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Speakers Directory */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    .speakers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .speaker-profile {
+      padding: var(--space-md) var(--space-lg);
+      border-left: var(--rule-column);
+      border-bottom: var(--rule-column);
+    }
+    .speaker-profile:nth-child(3n+1) {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .speaker-profile:nth-last-child(-n+3) {
+      border-bottom: 0;
+    }
+    .speaker-role {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .speaker-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .speaker-bio {
+      font-size: 0.925rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Chapter Layout: Moderator Prompt + Dialogue + Companion Module */
+    .chapter-section {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      border-top: var(--rule-section);
+      padding-top: var(--space-lg);
+    }
+    .chapter-header {
+      max-width: 68ch;
+    }
+    .chapter-standfirst {
+      font-size: 1.05rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.65;
+      max-width: 65ch;
+    }
+
+    .moderator-prompt {
+      background-color: var(--surface-container-low);
+      border-left: 4px solid var(--primary);
+      border-top: var(--rule-column);
+      border-right: var(--rule-column);
+      border-bottom: var(--rule-column);
+      padding: var(--space-md) var(--space-lg);
+      max-width: 68ch;
+    }
+    .moderator-tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .moderator-prompt p {
+      margin: 0;
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.7;
+    }
+
+    .chapter-body-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .chapter-body-single {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    /* Dialogue stream */
+    .dialogue-stream {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .utterance {
+      border-top: var(--rule-column);
+      padding-top: var(--space-md);
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .utterance.is-dimmed {
+      opacity: 0.28;
+    }
+    .utterance.is-highlighted {
+      border-top: 2px solid var(--primary);
+      padding-left: var(--space-md);
+      border-left: 3px solid var(--primary);
+    }
+    .utterance-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-xs) var(--space-md);
+      margin-bottom: var(--space-sm);
+    }
+    .utterance-speaker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .utterance-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.075rem;
+      color: var(--on-surface);
+    }
+    .utterance-role {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    .utterance-stance {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .utterance-quote {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+      line-height: 1.8;
+    }
+    .utterance-quote strong {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    /* Pull quote between ink rules */
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+      margin: var(--space-sm) 0;
+      max-width: 62ch;
+    }
+    .pull-quote p {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.2rem;
+      line-height: 1.55;
+      color: var(--primary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .pull-quote cite {
+      font-family: var(--font-label);
+      font-style: normal;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    /* Companion Aside / Interactive Desk Module */
+    .desk-aside {
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+      background-color: var(--background);
+    }
+    .desk-aside-filled {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-top: var(--rule-section);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .desk-aside-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .desk-aside-desc {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    /* Simulator & Interactive Controls */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      display: block;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .choice-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .choice-btn[aria-pressed="true"] {
+      background-color: var(--on-surface);
+      color: var(--background);
+    }
+
+    .sim-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    .sim-select:focus {
+      border-color: var(--primary);
+    }
+
+    .sim-slider-wrap {
+      display: flex;
+      align-items: end;
+      gap: var(--space-md);
+    }
+    .sim-slider {
+      flex: 1;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .sim-num-input {
+      width: 96px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sim-output-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      margin-block: var(--space-md);
+    }
+    .sim-metric {
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+    }
+    .sim-metric + .sim-metric {
+      border-left: var(--rule-column);
+      padding-left: var(--space-md);
+      padding-right: 0;
+    }
+    .sim-metric-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .sim-metric-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.5rem;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .sim-metric-val.is-alert {
+      color: var(--primary);
+    }
+    .sim-note {
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Tables (Broadsheet rule table) */
+    .table-wrap {
+      overflow-x: auto;
+      margin-block: var(--space-sm);
+    }
+    table.broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-section);
+      font-size: 0.9375rem;
+    }
+    .broadsheet-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-ink);
+      color: var(--on-surface);
+      background: transparent;
+    }
+    .broadsheet-table th:first-child,
+    .broadsheet-table td:first-child {
+      padding-left: 0;
+    }
+    .broadsheet-table th:last-child,
+    .broadsheet-table td:last-child {
+      padding-right: 0;
+    }
+    .broadsheet-table td {
+      padding: var(--space-md);
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+      line-height: 1.65;
+    }
+    .broadsheet-table tr:last-child td {
+      border-bottom: 0;
+    }
+    .broadsheet-table .num {
+      text-align: right;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-weight: 700;
+    }
+
+    /* SVG chart container */
+    .chart-box {
+      min-height: 240px;
+      width: 100%;
+    }
+    .chart-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+      line-height: 1.5;
+    }
+
+    /* Triage / Cost Comparison Panel */
+    .triage-result {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    .triage-verdict {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    .triage-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .triage-detail {
+      font-size: 0.925rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .triage-caution {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      border-left: 2px solid var(--outline);
+      padding-left: var(--space-sm);
+      margin: 0;
+    }
+
+    /* Action Checklist */
+    .checklist-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .checklist-items {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: var(--rule-ink);
+    }
+    .checklist-item {
+      border-bottom: var(--rule-column);
+      padding: var(--space-sm) 0;
+    }
+    .checklist-label {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      cursor: pointer;
+      min-height: 44px;
+      padding-block: var(--space-xs);
+    }
+    .checklist-checkbox {
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .checklist-text {
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+    .checklist-item.is-done .checklist-text {
+      text-decoration: line-through;
+      color: var(--on-surface-variant);
+    }
+    .checklist-timing {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-right: var(--space-xs);
+    }
+    .checklist-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .checklist-progress {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .btn-secondary {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border: 1px solid var(--outline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container);
+    }
+
+    /* Conclusion & Next Steps */
+    .watchpoints-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      margin-block: var(--space-lg);
+    }
+    .watchpoint-col {
+      border-left: var(--rule-column);
+      padding: var(--space-md);
+    }
+    .watchpoint-col:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .watchpoint-col:last-child {
+      padding-right: 0;
+    }
+    .watchpoint-num {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: var(--primary);
+      line-height: 1;
+      margin-bottom: var(--space-xs);
+    }
+    .watchpoint-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+      line-height: 1.4;
+    }
+    .watchpoint-desc {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .next-steps-box {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg);
+    }
+    .questions-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .question-card {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-sm);
+    }
+    .question-kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    .question-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      line-height: 1.45;
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .question-body {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    /* Footer */
+    .article-footer {
+      border-top: var(--rule-masthead);
+      padding-block: var(--space-lg) var(--space-2xl);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.7;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 1;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 960px) {
+      .columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-md) 0;
+      }
+      .columns > :nth-child(3) {
+        border-left: 0;
+        padding-left: 0;
+      }
+      .speakers-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .speaker-profile:nth-child(3n+1) {
+        border-left: var(--rule-column);
+        padding-left: var(--space-lg);
+      }
+      .speaker-profile:nth-child(2n+1) {
+        border-left: 0;
+        padding-left: 0;
+      }
+      .speaker-profile:nth-last-child(-n+3) {
+        border-bottom: var(--rule-column);
+      }
+      .speaker-profile:nth-last-child(-n+2) {
+        border-bottom: 0;
+      }
+      .chapter-body-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .watchpoints-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .watchpoint-col:nth-child(2n+1) {
+        border-left: 0;
+        padding-left: 0;
+      }
+      .questions-list {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .columns > * {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-sm) 0;
+      }
+      .columns > :first-child {
+        border-top: 0;
+      }
+      .speakers-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .speaker-profile,
+      .speaker-profile:nth-child(3n+1),
+      .speaker-profile:nth-child(2n+1) {
+        border-left: 0;
+        padding-left: 0;
+        padding-right: 0;
+        border-bottom: var(--rule-column);
+      }
+      .speaker-profile:last-child {
+        border-bottom: 0;
+      }
+      .watchpoints-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .watchpoint-col {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-md) 0;
+      }
+      .watchpoint-col:first-child {
+        border-top: 0;
+      }
+      .sim-output-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .sim-metric + .sim-metric {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding-left: 0;
+        padding-top: var(--space-sm);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- Masthead -->
+    <header>
+      <div class="masthead-line">
+        <span class="masthead-desk">特別座談会 ｜ 医療・社会保障・家計の現場</span>
+        <div class="masthead-meta">
+          <span>2027年1月1日 公開</span>
+          <span>施行まであと2か月</span>
+          <span>全5章・6名による徹底討論</span>
+        </div>
+      </div>
+
+      <div class="masthead">
+        <h1>3月開始「OTC類似薬の約5割負担」は現役世代の保険料を救うのか、医療と薬局の現場を混乱させるのか</h1>
+        <p class="standfirst">
+          2026年6月に公布された改正健康保険法に基づき、いよいよ2027年3月1日から「OTC類似薬の保険給付見直し（一部保険外療養）」が全国一律で施行される。市販薬と成分・投与経路・1日最大用量が同一の医療用医薬品77成分・1,042品目について、薬剤費の4分の1（25％）を保険外の「特別の料金」（消費税課税）として別途負担する新たな仕組みだ。医療、金融、法務、介護、そして現役世代と生活者——立場の異なる6名が、施行を目前に控えた現実と暮らしの備えを語り合った。
+        </p>
+      </div>
+
+      <!-- Key figures row -->
+      <div class="columns" aria-label="制度の主要指標">
+        <div>
+          <div class="figure-label">見直し対象の範囲</div>
+          <div class="figure-value">77成分・1,042品目</div>
+          <div class="figure-delta">花粉症薬・湿布・鎮痛薬・保湿剤等</div>
+        </div>
+        <div>
+          <div class="figure-label">3割負担層の実質負担</div>
+          <div class="figure-value is-claret">約47.5％</div>
+          <div class="figure-delta">薬剤費25％の特別料金＋残75％に3割</div>
+        </div>
+        <div>
+          <div class="figure-label">低薬価品での試算歪み</div>
+          <div class="figure-value is-claret">70％強が5割超</div>
+          <div class="figure-delta">728品目中607品目が薬価15円以下</div>
+        </div>
+        <div>
+          <div class="figure-label">保険料軽減の政府試算</div>
+          <div class="figure-value">年約4,500円</div>
+          <div class="figure-delta">高額療養費見直し合算（健保組合1人あたり）</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Lead editorial photograph -->
+    <figure class="editorial-figure">
+      <img src="[SOURCE_IMAGE_2]" width="800" height="450" alt="早春の光が差し込む街角と、かかりつけ調剤薬局の入口">
+      <figcaption>
+        <span>早春の街角と町のかかりつけ調剤薬局。2027年3月1日、日常の受診と薬代のルールが全国一律で切り替わる。</span>
+        <span class="tag">制度施行：2027年3月1日</span>
+      </figcaption>
+    </figure>
+
+    <!-- Navigation & Perspective Filter -->
+    <nav class="chapter-nav" aria-label="記事目次と視点フィルター">
+      <ul class="chapter-links">
+        <li><a href="#speakers">登壇者紹介</a></li>
+        <li><a href="#chapter-1">第1章 現場と暮らしの実感</a></li>
+        <li><a href="#chapter-2">第2章 現場の4つの連鎖リスク</a></li>
+        <li><a href="#chapter-3">第3章 制度設計の背景と対立</a></li>
+        <li><a href="#chapter-4">第4章 逆転の工夫と使い分け</a></li>
+        <li><a href="#chapter-5">第5章 3月までの行動計画</a></li>
+        <li><a href="#conclusion">総括とネクストステップ</a></li>
+      </ul>
+
+      <div class="filter-toolbar" role="group" aria-label="発言者ハイライト切り替え">
+        <span class="filter-label">視点で追う：</span>
+        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" onclick="filterSpeaker('all')">全員の発言を表示</button>
+        <button type="button" class="filter-btn" data-filter="shiraishi" aria-pressed="false" onclick="filterSpeaker('shiraishi')">白石（内科医）</button>
+        <button type="button" class="filter-btn" data-filter="omae" aria-pressed="false" onclick="filterSpeaker('omae')">大前（金融）</button>
+        <button type="button" class="filter-btn" data-filter="ishibashi" aria-pressed="false" onclick="filterSpeaker('ishibashi')">石橋（法務）</button>
+        <button type="button" class="filter-btn" data-filter="matsunaga" aria-pressed="false" onclick="filterSpeaker('matsunaga')">松永（介護）</button>
+        <button type="button" class="filter-btn" data-filter="kenta" aria-pressed="false" onclick="filterSpeaker('kenta')">ケンタ（会社員）</button>
+        <button type="button" class="filter-btn" data-filter="suzuki" aria-pressed="false" onclick="filterSpeaker('suzuki')">鈴木（主婦）</button>
+      </div>
+    </nav>
+
+    <!-- Speakers Directory -->
+    <section id="speakers" class="section-open">
+      <div class="section-label">登壇者プロフィール</div>
+      <h2>6つの立場から現実を問い直す</h2>
+      <div class="speakers-grid">
+        <article class="speaker-profile">
+          <div class="speaker-role">医療・臨床の視点</div>
+          <h3 class="speaker-name">白石 恵（内科医）</h3>
+          <p class="speaker-bio">科学的根拠と患者の生活の質（QOL）を重視する町のかかりつけ医。受診控えによる重症化リスクや、診察現場での免除判定・説明負荷を見つめる。</p>
+        </article>
+        <article class="speaker-profile">
+          <div class="speaker-role">経済・社会保障財政の視点</div>
+          <h3 class="speaker-name">大前 智也（金融アナリスト）</h3>
+          <p class="speaker-bio">公的医療保険の持続可能性とデータ分析を専門とする。保険料軽減試算の実効性や、処方シフト・地域薬局への経済的影響を冷静に評価する。</p>
+        </article>
+        <article class="speaker-profile">
+          <div class="speaker-role">法制度・リスク管理の視点</div>
+          <h3 class="speaker-name">石橋 渡（法務・コンプライアンス）</h3>
+          <p class="speaker-bio">大手企業の法務・リスク管理部門に所属。制度の計算上の歪みや医療DXの未整備、窓口トラブルや疑義照会の構造的リスクを精査する。</p>
+        </article>
+        <article class="speaker-profile">
+          <div class="speaker-role">在宅介護・高齢者生活の視点</div>
+          <h3 class="speaker-name">松永 澄江（ベテラン訪問介護士）</h3>
+          <p class="speaker-bio">在宅介護と看取りの現場に25年立つ。書類手続きや数百円の負担増をきっかけに高齢者が薬を我慢してしまう「現場のリアル」を代弁する。</p>
+        </article>
+        <article class="speaker-profile">
+          <div class="speaker-role">現役世代・家計効率の視点</div>
+          <h3 class="speaker-name">ケンタ（38歳・会社員SE）</h3>
+          <p class="speaker-bio">妻と5歳の息子と暮らすシステムエンジニア。給与天引きされる保険料の重さと、処方薬とジェネリック市販薬のシビアな費用対効果を問う。</p>
+        </article>
+        <article class="speaker-profile">
+          <div class="speaker-role">暮らし・家族の当事者視点</div>
+          <h3 class="speaker-name">鈴木 恵美（主婦）</h3>
+          <p class="speaker-bio">家族の花粉症や高齢の親の通院を支える生活者。合理性だけでなく、薬局窓口での気まずさや地域の安心感を大切にした現実的な折り合いを探る。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Chapter 1 -->
+    <section id="chapter-1" class="chapter-section">
+      <div class="chapter-header">
+        <div class="section-label">第1章 ｜ 現場と暮らしの実感</div>
+        <h2>「花粉症の3月1日」に何が起きるのか —— 公平性への期待と低薬価品の歪み</h2>
+        <p class="chapter-standfirst">
+          2027年3月1日の施行を控え、対象薬を日常的に使う生活者、外来を担う医師、在宅介護の現場、そして保険料を負担する現役世代には、まったく異なる景色が見えている。
+        </p>
+      </div>
+
+      <figure class="editorial-figure">
+        <img src="[SOURCE_IMAGE_3]" width="800" height="450" alt="テーブルに並んだ処方箋の薬袋と市販薬のパッケージ">
+        <figcaption>
+          <span>処方薬と市販薬の境界。同じ成分・用量でも、3月からは保険適用と「特別の料金」が組み合わさる。</span>
+          <span class="tag">対象：77成分・1,042品目</span>
+        </figcaption>
+      </figure>
+
+      <div class="moderator-prompt">
+        <span class="moderator-tag">進行役（編集部）の問いかけ</span>
+        <p>
+          2027年3月1日から、市販薬と成分や用量が同じ医療用医薬品77成分・1,042品目について、薬剤費の4分の1（25％）を保険外の「特別の料金」として患者が負担する新制度が始まります。3割負担の現役世代では実質約47.5％の負担になります。ちょうど花粉症シーズンの真っ只中にあたるこの改正について、それぞれの立場から率直な実感をお聞かせください。
+        </p>
+      </div>
+
+      <div class="chapter-body-grid">
+        <div class="dialogue-stream">
+          <article class="utterance" data-speaker="suzuki">
+            <div class="utterance-head">
+              <div class="utterance-speaker">
+                <span class="utterance-name">鈴木 恵美</span>
+                <span class="utterance-role">主婦・生活者</span>
+              </div>
+              <span class="utterance-stance">窓口での戸惑いへの不安</span>
+            </div>
+            <p class="utterance-quote">
+              年が明けてもう2027年ですね。正直、3月1日から「OTC類似薬の特別負担」が始まるってニュースを聞いて、一番に浮かんだのが「えっ、ちょうど花粉症の薬をもらいに病院へ行く時期じゃない！」っていう驚きなんです。湿布とかアレルギー薬とか保湿剤とか、普段の暮らしで一番お世話になるお薬が77成分・1,042品目も対象になって、3割負担の現役世代だとお薬代が実質約5割負担になるんですよね。薬局の窓口でいつも通りお財布を出して、「今日から特別の料金が上乗せされます」って急に言われたら、きっと私みたいに戸惑う人が多いと思うんです。薬剤師さんも一人ひとりに説明するの大変だろうなって心配になりますし、実際、我が家の花粉症シーズンのお薬代ってどれくらい変わるんでしょうね。
+            </p>
+          </article>
+
+          <article class="utterance" data-speaker="shiraishi">
+            <div class="utterance-head">
+              <div class="utterance-speaker">
+                <span class="utterance-name">白石 恵</span>
+                <span class="utterance-role">内科医</span>
+              </div>
+              <span class="utterance-stance">1剤ずつの仕分けと外来時間</span>
+            </div>
+            <p class="utterance-quote">
+              鈴木さんのおっしゃる通り、施行日が3月1日というのは、私たち臨床現場にとってもまさに花粉症のピークと重なる一番慌ただしい時期なんです。今回の制度では、子どもやがん患者さん、指定難病、アトピー性皮膚炎の保湿剤、あるいは医師が長期使用を必要と判断した場合などは免除対象として配慮されています。それは大変ありがたいのですが、診察室で「あなたのアレルギー症状は免除対象ですが、こちらの湿布は特別負担になります」と1剤ずつ仕分けして説明するのは、1人5〜10分の外来では本当に至難の業です。特に患者さんとの関係性を大切にしたい町のかかりつけ医ほど、「同じ薬なのに、なんで急に高くなったの？」という不安に寄り添う時間が必要になり、待ち時間がさらに延びてしまう実感を強く抱いています。
+            </p>
+          </article>
+
+          <article class="utterance" data-speaker="matsunaga">
+            <div class="utterance-head">
+              <div class="utterance-speaker">
+                <span class="utterance-name">松永 澄江</span>
+                <span class="utterance-role">ベテラン訪問介護士</span>
+              </div>
+              <span class="utterance-stance">高齢者の自己中断を懸念</span>
+            </div>
+            <p class="utterance-quote">
+              綺麗事はいいけどさ、在宅の現場で一番ヒヤヒヤしてるのは、お年寄りたちの「ちょっとした我慢」なのよ。厚労省は「低所得者や難病、長期使用は免除します」って言うけどね、あたしが回ってるお宅のおばあちゃんたちは、制度の細かい例外なんて理解できないのよ。テレビで「湿布や便秘薬、保湿剤が高くなる」って聞いただけで、「お金がかかるから、もう先生に頼むのやめとくわ」って勝手に薬を切っちゃう人が絶対に出るの。年寄りの乾燥肌を放置すればすぐ掻きむしって化膿するし、便秘を我慢させたら腸閉塞で救急車よ。窓口で数百円浮かせたつもりで、夜中に苦しむのは現場のお年寄りと家族なのよ。
+            </p>
+          </article>
+
+          <article class="utterance" data-speaker="kenta">
+            <div class="utterance-head">
+              <div class="utterance-speaker">
+                <span class="utterance-name">ケンタ</span>
+                <span class="utterance-role">会社員SE</span>
+              </div>
+              <span class="utterance-stance">自腹購入層との公平感</span>
+            </div>
+            <p class="utterance-quote">
+              なるほど、現場の不安はよく分かりました。ただ、僕のように毎月給与明細から健康保険料をガッツリ天引きされている現役会社員の感覚も、ちゃんとテーブルに乗せておきたいです。正直、市販の湿布やロキソニン、花粉症薬をドラッグストアで全額自腹で買っている人間からすると、「時間がある人が病院へ行って、保険を使って激安で大量に湿布や保湿剤をもらっている」現状にはずっと不公平感がありました。今回の見直しと高額療養費の改正で、健保組合の被保険者1人あたり年約4,500円の保険料が浮くという試算ですよね。うちは5歳の息子がいるので子どもは免除対象ですし、僕自身の軽い花粉症なら「病院の待ち時間＋診察料＋調剤料＋薬代47.5％」と「ドラッグストアのジェネリック市販薬」をシビアに比較して、安い方を選ぶだけです。
+            </p>
+          </article>
+
+          <article class="utterance" data-speaker="ishibashi">
+            <div class="utterance-head">
+              <div class="utterance-speaker">
+                <span class="utterance-name">石橋 渡</span>
+                <span class="utterance-role">法務・コンプライアンス</span>
+              </div>
+              <span class="utterance-stance">実額計算でも残る7割超の歪み</span>
+            </div>
+            <p class="utterance-quote">
+              少々お待ちください。ケンタさんのご指摘のような公平性の議論は理解しますが、制度の実務運用を精査すると、現場が耐えきれない重大な瑕疵が見えます。第一に、今回の対象1,042品目について、神奈川県保険医協会が2026年9月に実額計算方式で試算した結果、なんと<strong>70％強にあたる728品目で実質5割負担を超え、そのうち83.3％（607品目）が薬価15円以下の低薬価品</strong>であることが判明しています。約5％では10割負担超すら残るのです。「4分の1上乗せで約47.5％」という広報と実態のズレは、窓口でのクレームの温床になります。第二に、紙カルテの診療所に対して猶予措置が認められず、簡易チェックシートだけで全国一律施行となる点も、判断のばらつきというコンプライアンス上のリスクを現場へ押し付けています。
+            </p>
+          </article>
+
+          <article class="utterance" data-speaker="omae">
+            <div class="utterance-head">
+              <div class="utterance-speaker">
+                <span class="utterance-name">大前 智也</span>
+                <span class="utterance-role">金融アナリスト</span>
+              </div>
+              <span class="utterance-stance">公的保険財政の持続可能性</span>
+            </div>
+            <p class="utterance-quote">
+              当事者の実感と実務の歪みが出揃いましたが、ここで冷徹な数字の前提を押さえておきましょう。日本の医療用医薬品の生産金額は約9.3兆円にのぼる一方、市販薬（OTC）はその10分の1の約9,300億円に過ぎません。高齢化と高額新薬の登場で医療給付費が膨張し続ける中、公的医療保険という限られた財布で「市販薬で代替できる77成分」まで無制限に7〜9割給付し続ける持続可能性は、すでに限界に達しています。年約4,500円という軽減額は小さく見えるかもしれませんが、社会保障負担率の上昇に歯止めをかける第一歩としての意味は重い。ただし、現場の混乱コストや代替薬へのシフトが財政効果を食い潰すリスクも同時に検証しなければなりません。
+            </p>
+          </article>
+        </div>
+
+        <!-- Embedded Calculator: Special Co-pay Mechanics -->
+        <aside class="desk-aside-filled" aria-label="特別負担の仕組みシミュレーター">
+          <div class="section-label">制度メカニズム試算</div>
+          <h3 class="desk-aside-title">薬剤費「実質約47.5％」と低薬価品の歪み</h3>
+          <p class="desk-aside-desc">
+            薬剤費の25％が保険外の「特別の料金」（消費税課税）、残る75％に通常の保険自己負担（1〜3割）がかかる計算式を確認できます。
+          </p>
+
+          <div class="control-group">
+            <label class="control-label" for="sim-preset">典型的な処方ケース</label>
+            <select id="sim-preset" class="sim-select" onchange="applySimPreset(this.value)">
+              <option value="pollen">花粉症の内服薬（例：薬価合計 1,200円）</option>
+              <option value="lowprice">低薬価の湿布・胃薬（例：1単位あたり薬価 15円）</option>
+              <option value="moisturizer">保湿剤・鎮痛剤の中価格帯（例：薬価合計 600円）</option>
+              <option value="exempt">免除対象（子ども・がん・難病・長期必要判断）</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="sim-price-num">対象薬剤費（円・1回分または1単位）</label>
+            <div class="sim-slider-wrap">
+              <input type="range" id="sim-price-slider" class="sim-slider" min="10" max="3000" step="5" value="1200" oninput="syncPriceFromSlider(this.value)">
+              <input type="number" id="sim-price-num" class="sim-num-input" min="10" max="3000" step="5" value="1200" oninput="syncPriceFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">通常の保険自己負担割合</span>
+            <div class="btn-row" role="group" aria-label="自己負担割合の選択">
+              <button type="button" class="choice-btn" data-rate="0.3" aria-pressed="true" onclick="setBurdenRate(0.3)">3割（現役世代）</button>
+              <button type="button" class="choice-btn" data-rate="0.2" aria-pressed="false" onclick="setBurdenRate(0.2)">2割</button>
+              <button type="button" class="choice-btn" data-rate="0.1" aria-pressed="false" onclick="setBurdenRate(0.1)">1割</button>
+              <button type="button" class="choice-btn" data-rate="0" aria-pressed="false" onclick="setBurdenRate(0)">免除対象</button>
+            </div>
+          </div>
+
+          <div class="sim-output-grid" aria-live="polite">
+            <div class="sim-metric">
+              <div class="sim-metric-label">従来の窓口負担（薬剤費分）</div>
+              <div class="sim-metric-val" id="out-before">360円</div>
+            </div>
+            <div class="sim-metric">
+              <div class="sim-metric-label">3月以降の実質負担（特別料金込）</div>
+              <div class="sim-metric-val is-alert" id="out-after">600円（50.0%）</div>
+            </div>
+          </div>
+
+          <p class="sim-note" id="out-explain">
+            内訳：保険分（75%×3割＝270円）＋特別料金（25%＝300円）＋特別料金への消費税10%（30円）。薬価15円以下の低薬価品では、調剤・請求上の最低計算単位や端数処理の影響により実質5割超〜10割超へ跳ね上がる品目が70%強に上ります。
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Chapter 2 -->
+    <section id="chapter-2" class="chapter-section">
+      <div class="chapter-header">
+        <div class="section-label">第2章 ｜ 現場に降りかかる4つの連鎖リスク</div>
+        <h2>見逃し・不動在庫・DXの壁 —— 準備不足のまま始まる全国一律施行</h2>
+        <p class="chapter-standfirst">
+          単なる窓口の値上がりにとどまらない。自己判断による重症化、電子処方箋の未整備、薬局の経営圧迫、そして市販薬市場の需給逼迫まで、4つのリスクが連鎖する。
+        </p>
+      </div>
+
+      <figure class="editorial-figure">
+        <img src="[SOURCE_IMAGE_4]" width="800" height="450" alt="調剤薬局のカウンター越しに向き合う薬剤師と患者の後ろ姿">
+        <figcaption>
+          <span>調剤薬局の窓口カウンター。免除区分の照合と特別料金の説明、処方辞退による在庫管理が現場の負担となる。</span>
+          <span class="tag">疑義照会・不動在庫の懸念</span>
+        </figcaption>
+      </figure>
+
+      <div class="moderator-prompt">
+        <span class="moderator-tag">進行役（編集部）の問いかけ</span>
+        <p>
+          第1章では低薬価品の歪みや高齢者の我慢への懸念が浮かび上がりました。さらに一歩踏み込み、3月1日の施行によって医療安全、クリニックと薬局の実務、そしてドラッグストアの市場にはどのような具体的リスクが降りかかると見ていますか。
+        </p>
+      </div>
+
+      <div class="chapter-body-grid">
+        <div class="dialogue-stream">
+          <article class="utterance" data-speaker="shiraishi">
+            <div class="utterance-head">
+              <div class="utterance-speaker">
+                <span class="utterance-name">白石 恵</span>
+                <span class="utterance-role">内科医</span>
+              </div>
+              <span class="utterance-stance">疾患の見逃しと処方シフト</span>
+            </div>
+            <p class="utterance-quote">
+              医学的な観点から最も深刻なリスクを二つお伝えします。一つは「セルフケアによる重大疾患の見逃し」です。過去にスイッチOTC化された胃薬の長期服用でスキルス胃がんの発見が遅れた事例や、風邪薬による重篤な皮膚障害、鎮痛剤の漫然服用による腎機能悪化が実際に問題化してきました。数百円を惜しんで受診を控え、市販薬で症状を抑え続けた結果、重症化して入院すれば医療費はかえって何十倍にも膨らみます。もう一つは「処方シフト」の罠です。患者さんの負担増を気の毒に思った医師が、77成分の対象薬を避けて、保険適用内で済む「より薬価の高い新薬」へ処方を切り替えてしまう。そうなれば患者さんの自己負担は抑えられても、国の医療費総額は逆に増えてしまうのです。
+            </p>
+          </article>
+
+          <article class="utterance" data-speaker="ishibashi">
+            <div class="utterance-head">
+              <div class="utterance-speaker">
+                <span class="utterance-name">石橋 渡</span>
+                <span class="utterance-role">法務・コンプライアンス</span>
+              </div>
+              <span class="utterance-stance">DX未整備と不動在庫リスク</span>
+            </div>
+            <p class="utterance-quote">
+              クリニックと調剤薬局の連携現場に降りかかる実務リスクも、極めて深刻です。今回の運用では、処方箋に免除区分を示す「○」や「―」の記載が必要になりますが、記載漏れが1件あるたびに、薬局から処方医へ「疑義照会」の電話が殺到します。しかも、厚労省の2026年8月のデータによれば、<strong>電子処方箋管理サービスに院外処方箋を登録していない医科診療所が41.6％、重複投薬チェック実績がない診療所が52.5％</strong>も残っているのです。さらに薬局側では、窓口で特別料金を説明された患者が「それなら高いからいらない」と処方を辞退するケースが増えれば、すでに仕入れた対象薬が大量の「不動在庫（デッドストック）」として薬局経営を直撃します。
+            </p>
+          </article>
+
+          <article class="utterance" data-speaker="matsunaga">
+            <div class="utterance-head">
+              <div class="utterance-speaker">
+                <span class="utterance-name">松永 澄江</span>
+                <span class="utterance-role">ベテラン訪問介護士</span>
+              </div>
+              <span class="utterance-stance">手続きの壁と判定のばらつき</span>
+            </div>
+            <p class="utterance-quote">
+              あたしが現場で一番怖いのは、「免除されるはずの人が、手続きの壁で免除されない」リスクよ。指定難病の人は受給者証か登録者証が必要で、令和9年度末までは別の客観的書類でも認めるって話だけどね、独居の認知症気味のお年寄りや、仕事と介護でヘトヘトの家族が、毎回ちゃんと書類を揃えて薬局に出せると思う？紙カルテの町のクリニックだって猶予なしで「簡易チェックシートで判定しろ」って言われてるんでしょ。A病院では「長期使用だから免除」になったのに、B病院では「特別負担です」って言われたら、お年寄りもヘルパーも大混乱よ。結局、説明を聞く気力のない人から順番に、必要な薬を手放していくのよ。
+            </p>
+          </article>
+
+          <article class="utterance" data-speaker="kenta">
+            <div class="utterance-head">
+              <div class="utterance-speaker">
+                <span class="utterance-name">ケンタ</span>
+                <span class="utterance-role">会社員SE</span>
+              </div>
+              <span class="utterance-stance">市販薬の値上げ・品薄リスク</span>
+            </div>
+            <p class="utterance-quote">
+              システムエンジニアの目線から見ても、電子処方箋の登録未実施が医科診療所で4割超、薬局の重複チェック未実施が約2割という状態で、1,042品目・例外区分だらけの「一部保険外療養」を全国一律スタートさせるのは、正直バグだらけのシステムを本番リリースするようなものです。しかも、僕ら消費者の側から見ても厄介なリスクがあります。それは「ドラッグストア側の値上げと品薄」です。3月から花粉症薬や湿布を市販薬で買う人が一気に増えたら、メーカーやドラッグストアが強気の価格設定に出たり、安価なジェネリック市販薬が棚から消えたりする可能性がある。そうなると、病院でも高く、ドラッグストアでも高いという「逃げ場なし」の状態になりかねません。
+            </p>
+          </article>
+
+          <article class="utterance" data-speaker="omae">
+            <div class="utterance-head">
+              <div class="utterance-speaker">
+                <span class="utterance-name">大前 智也</span>
+                <span class="utterance-role">金融アナリスト</span>
+              </div>
+              <span class="utterance-stance">中小薬局の淘汰と財政相殺</span>
+            </div>
+            <p class="utterance-quote">
+              白石先生とケンタさんの指摘は、経済・財政分析の観点からも極めて重要です。第一に、医師による「非対象の高薬価薬への処方シフト」が想定以上に起きれば、政府が見込んだ健保組合1人年約4,500円の保険料軽減効果そのものが絵に描いた餅になります。第二に、中小調剤薬局の収益圧迫です。説明コストの増大と処方辞退による不動在庫リスクは、資本力のある大手ドラッグストア併設薬局には吸収できても、地域密着型の個人薬局にとっては死活問題になります。つまり、医療費適正化を狙った政策が、意図せずして地域薬局の淘汰と高薬価薬へのシフトを引き起こすリスクを織り込んでおく必要があります。
+            </p>
+          </article>
+
+          <article class="utterance" data-speaker="suzuki">
+            <div class="utterance-head">
+              <div class="utterance-speaker">
+                <span class="utterance-name">鈴木 恵美</span>
+                <span class="utterance-role">主婦・生活者</span>
+              </div>
+              <span class="utterance-stance">傷つき合う窓口への切なさ</span>
+            </div>
+            <p class="utterance-quote">
+              お話を聞いていて、なんだかすごく切なくなってきました。だって、お医者さんも薬剤師さんも、別に意地悪で高くしてるわけじゃないんですよね。なのに薬局のカウンターで、後ろに行列ができている中で「なんで15円の薬なのに5割以上払うの？」「この前までは安かったのに！」って気まずいやり取りが毎日起きるなんて、患者も薬剤師さんも傷つくだけじゃないですか。それに、もしドラッグストアの市販薬まで品薄になったり高くなったりしたら、普段から節約してる家庭はどこで家族の薬を揃えればいいんでしょう。みんなが損をしないための工夫って、本当にないんでしょうか……。
+            </p>
+          </article>
+        </div>
+
+        <!-- Data visualization: Medical DX readiness gap -->
+        <aside class="desk-aside" aria-label="医療DX整備の現状データ">
+          <div class="section-label">2026年8月 社保審資料</div>
+          <h3 class="desk-aside-title">電子処方箋・重複チェックの未整備率</h3>
+          <p class="desk-aside-desc">
+            制度運用を支えるデジタル基盤が未定着のまま、1,042品目の免除判定と特別負担計算が始まる。
+          </p>
+
+          <div class="chart-box">
+            <svg viewBox="0 0 420 275" width="100%" role="img" aria-label="医療機関と薬局における電子処方箋未登録率および重複チェック未実施率の棒グラフ">
+              <!-- Horizontal gridlines -->
+              <line x1="120" y1="20" x2="380" y2="20" stroke="var(--outline-variant)" stroke-width="1" />
+              <line x1="120" y1="230" x2="380" y2="230" stroke="var(--on-surface)" stroke-width="1" />
+              <!-- Vertical gridlines for scale (0%, 25%, 50%, 75%) -->
+              <line x1="120" y1="20" x2="120" y2="230" stroke="var(--on-surface)" stroke-width="1" />
+              <line x1="185" y1="20" x2="185" y2="230" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="2,2" />
+              <line x1="250" y1="20" x2="250" y2="230" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="2,2" />
+              <line x1="315" y1="20" x2="315" y2="230" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="2,2" />
+
+              <!-- Scale labels -->
+              <text x="120" y="248" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">0%</text>
+              <text x="185" y="248" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">25%</text>
+              <text x="250" y="248" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">50%</text>
+              <text x="315" y="248" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">75%</text>
+
+              <!-- Group 1: 院外処方箋登録実績なし -->
+              <text x="8" y="42" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-1)">院外処方箋 登録なし</text>
+              <text x="112" y="62" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)" text-anchor="end">病院</text>
+              <rect x="120" y="50" width="61.6" height="14" fill="var(--data-1)" />
+              <text x="187" y="62" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-1)">23.7%</text>
+
+              <text x="112" y="84" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)" text-anchor="end">医科診療所</text>
+              <rect x="120" y="72" width="108.2" height="14" fill="var(--data-1)" />
+              <text x="234" y="84" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-1)">41.6%</text>
+
+              <text x="112" y="106" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)" text-anchor="end">歯科診療所</text>
+              <rect x="120" y="94" width="188.5" height="14" fill="var(--data-1)" />
+              <text x="314" y="106" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-1)">72.5%</text>
+
+              <!-- Divider -->
+              <line x1="8" y1="124" x2="380" y2="124" stroke="var(--outline-variant)" stroke-width="1" />
+
+              <!-- Group 2: 重複投薬チェック未実施 -->
+              <text x="8" y="144" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-2)">重複投薬チェック未実施</text>
+              <text x="112" y="166" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)" text-anchor="end">病院</text>
+              <rect x="120" y="154" width="71" height="14" fill="var(--data-2)" />
+              <text x="197" y="166" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-2)">27.3%</text>
+
+              <text x="112" y="188" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)" text-anchor="end">医科診療所</text>
+              <rect x="120" y="176" width="136.5" height="14" fill="var(--data-2)" />
+              <text x="262" y="188" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-2)">52.5%</text>
+
+              <text x="112" y="210" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)" text-anchor="end">調剤薬局</text>
+              <rect x="120" y="198" width="50.2" height="14" fill="var(--data-2)" />
+              <text x="176" y="210" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--data-2)">19.3%</text>
+            </svg>
+          </div>
+          <p class="chart-source">
+            出典：社会保障審議会医療保険部会資料（2026年8月）。紙カルテ医療機関への猶予措置は見送られ、簡易チェックシート配布による全国一律施行とされた。
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Chapter 3 -->
+    <section id="chapter-3" class="chapter-section">
+      <div class="chapter-header">
+        <div class="section-label">第3章 ｜ 立場と思惑の交錯</div>
+        <h2>なぜ「一部保険外療養」だったのか —— 政治的妥協と皆保険維持のせめぎ合い</h2>
+        <p class="chapter-standfirst">
+          高齢者の原則3割負担が見送られる一方で先行したOTC類似薬の見直し。この制度設計をどう見るかについて、構造分析と医療・介護現場の視点が正面からぶつかり合う。
+        </p>
+      </div>
+
+      <figure class="editorial-figure">
+        <img src="[SOURCE_IMAGE_5]" width="800" height="450" alt="和室のテーブルに置かれた常備薬や保湿剤、お薬手帳">
+        <figcaption>
+          <span>在宅介護や日常の暮らしを支える常備薬。必要な人の手からこぼれ落ちないための配慮措置がせめぎ合った。</span>
+          <span class="tag">パブコメ897件と免除規定</span>
+        </figcaption>
+      </figure>
+
+      <div class="moderator-prompt">
+        <span class="moderator-tag">進行役（編集部）の問いかけ</span>
+        <p>
+          ここで制度の成り立ちに目を向けます。今回の改正は、高齢者窓口負担の原則3割化が見送られた一方で先行した点、そして完全な保険外しではなく健康保険法63条に「一部保険外療養」という新枠組みを設けた点が特徴です。この背景にある政治・行政上の力学と、現場の受け止め方をどう整理すべきでしょうか。
+        </p>
+      </div>
+
+      <div class="chapter-body-single">
+        <div class="dialogue-stream">
+          <article class="utterance" data-speaker="omae">
+            <div class="utterance-head">
+              <div class="utterance-speaker">
+                <span class="utterance-name">大前 智也</span>
+                <span class="utterance-role">金融アナリスト</span>
+              </div>
+              <span class="utterance-stance">政治的均衡点としての仮説</span>
+            </div>
+            <p class="utterance-quote">
+              ここからは確認された事実に基づく「構造的インセンティブの仮説」として申し上げます。2025年末から2026年にかけて、自民党と日本維新の会の連立合意では社会保障改革13項目が議論されましたが、高齢者の窓口負担の「原則3割化」は自民党の慎重姿勢で見送られました。高齢者は投票率が高く、選挙への直接的ダメージが大きいためです。そこで政治的に先行しやすかったのが「湿布や花粉症薬などのOTC類似薬」でした。現役世代に「保険料を年約4,500円下げます、社会保障負担率を抑えます」と分かりやすく示しつつ、高齢者の全面的な反発を避ける――その政治的均衡点として、この77成分が選ばれたという仮説が極めて強く成り立ちます。
+            </p>
+          </article>
+
+          <article class="utterance" data-speaker="ishibashi">
+            <div class="utterance-head">
+              <div class="utterance-speaker">
+                <span class="utterance-name">石橋 渡</span>
+                <span class="utterance-role">法務・コンプライアンス</span>
+              </div>
+              <span class="utterance-stance">告示委任という制度構造の仮説</span>
+            </div>
+            <p class="utterance-quote">
+              大前さんの政治力学の仮説に、法制度設計の観点からも踏み込みます。2026年6月公布の改正健康保険法第63条に新設された「一部保険外療養」は、対象薬剤や負担の基準を厚生労働大臣の告示に委ねる構造になっています。これは仮説ですが、最初から「完全保険外」にすれば医師会や患者団体の猛反発で法案が通らないため、まずは「4分の1負担・充実した免除規定」というソフトな入口で新枠組みを法制化し、将来的には法改正を経ずに大臣告示で対象成分の拡大や負担割合の引き上げを行いやすくした――そう読むと、なぜこれほど複雑な「4分の1＋実額計算」という歪な制度を無理に通したのか、行政側の長期的インセンティブの辻褄が合います。
+            </p>
+          </article>
+
+          <article class="utterance" data-speaker="shiraishi">
+            <div class="utterance-head">
+              <div class="utterance-speaker">
+                <span class="utterance-name">白石 恵</span>
+                <span class="utterance-role">内科医</span>
+              </div>
+              <span class="utterance-stance">弱者配慮と財源危機の実務的折衷</span>
+            </div>
+            <p class="utterance-quote">
+              大前さんと石橋さんの分析は鋭いですが、医療政策の審議過程を見てきた医師としては、少し穿ちすぎではないかとも感じます。もし厚労省や政権が「皆保険をなし崩しにするための布石」として強引に進めたのであれば、パブリックコメント897件の声を受けて、がんの緩和ケアやアトピー性皮膚炎の保湿剤、乾癬のステロイド外用薬、さらには長期使用の医師判断までここまで細かく免除対象へ組み込むでしょうか。実態は「限られた保険財源を命に関わる高額治療へ回さなければ本当に破綻する」という切実な危機感と、「でも慢性疾患の患者さんを見捨ててはいけない」という良心がせめぎ合った結果、やむなく複雑な例外だらけの制度になってしまったと見る方がフェアだと思います。
+            </p>
+          </article>
+
+          <article class="utterance" data-speaker="matsunaga">
+            <div class="utterance-head">
+              <div class="utterance-speaker">
+                <span class="utterance-name">松永 澄江</span>
+                <span class="utterance-role">ベテラン訪問介護士</span>
+              </div>
+              <span class="utterance-stance">「タンスの肥やし」と現場のねじれ</span>
+            </div>
+            <p class="utterance-quote">
+              白石先生の言う通りよ。誰かが裏でニヤニヤしながら年寄りや病人をいじめてるわけじゃないのよ。あたしだって現場で見てるけどさ、確かに「ちょっと腰が張るから湿布を10袋ちょうだい」ってタンスの肥やしにしてるお年寄りもゼロじゃないの。そういうのを見てる現役世代が「ふざけるな、俺たちの保険料だぞ」って怒る気持ちも、あたしはすごく分かるのよ。ただね、その「タンスの肥やし」を減らしたいっていう真っ当な目的を、現場の紙カルテや窓口の計算システムが追いつかないまま一律スタートさせちゃったから、真面目に薬が必要な人まで巻き込まれそうになってる。そこが一番のねじれなのよ。
+            </p>
+          </article>
+
+          <article class="utterance" data-speaker="kenta">
+            <div class="utterance-head">
+              <div class="utterance-speaker">
+                <span class="utterance-name">ケンタ</span>
+                <span class="utterance-role">会社員SE</span>
+              </div>
+              <span class="utterance-stance">現役世代の財布の限界とコスト意識</span>
+            </div>
+            <p class="utterance-quote">
+              松永さんが「タンスの肥やし」を認めてくれたのは大きいです。僕ら現役世代からすると、年4,500円なんて微々たる額に見えるかもしれませんけど、「現役世代の保険料はこれ以上上げない」という歯止めをどこかで掛けなければ、10年後に公的医療保険そのものが潰れます。それに、白石先生がさっき言われた「医師が特別負担を避けるために高い新薬へ処方シフトする」って話、保険料を払っている側からすれば正直ムッとしますよ。患者思いなのは分かりますけど、それで医療費が逆に増えたら本末転倒じゃないですか。現役世代の財布の限界と、患者の安心のバランスをどう取るか、現場の医師にもコスト意識を持ってもらわないと納得できません。
+            </p>
+          </article>
+
+          <article class="utterance" data-speaker="suzuki">
+            <div class="utterance-head">
+              <div class="utterance-speaker">
+                <span class="utterance-name">鈴木 恵美</span>
+                <span class="utterance-role">主婦・生活者</span>
+              </div>
+              <span class="utterance-stance">対立を超えて動くべき2か月</span>
+            </div>
+            <p class="utterance-quote">
+              ケンタさんの「現役世代の保険料を守りたい」っていう気持ちも、松永さんの「お年寄りに我慢させたくない」っていう気持ちも、白石先生の「本当に病気の人を見逃したくない」っていう気持ちも、どれも本当のことなんですよね。だからこそ、誰かを悪者にしてケンカしていても、3月1日は容赦なくやってきちゃうんだなって気づきました。制度が完璧じゃないとしても、あと2か月で始まる現実を前にして、私たち生活者や病院・薬局が「どうすれば無駄な出費も、危険な我慢も、窓口での気まずさも避けられるのか」、具体的な知恵を出し合うしかありませんよね。
+            </p>
+          </article>
+        </div>
+
+        <blockquote class="pull-quote">
+          <p>「誰かを悪者にしてケンカしていても、3月1日は容赦なくやってくる。どうすれば無駄な出費も、危険な我慢も、窓口での気まずさも避けられるのか、具体的な知恵を出し合うしかない」</p>
+          <cite>—— 鈴木 恵美（主婦・生活者）</cite>
+        </blockquote>
+
+        <!-- Comparison table -->
+        <div class="table-wrap" aria-label="6つの視点から見えた論点マップ">
+          <table class="broadsheet-table">
+            <thead>
+              <tr>
+                <th style="width: 22%;">論点軸</th>
+                <th style="width: 39%;">制度推進・現役世代・財政持続の視点</th>
+                <th style="width: 39%;">慎重・医療安全・現場負担の視点</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>家計と社会保険料の損得</strong></td>
+                <td>医療費膨張を抑えなければ現役世代の天引きは増え続ける。年約4,500円の保険料軽減に加え、「軽症は市販薬でセルフケア」という公平なルールが必要。</td>
+                <td>年約4,500円（月約375円）の軽減と引き換えに、花粉症や慢性腰痛の患者は窓口負担が急増。低薬価品7割超で実質5割超負担となる計算上の歪みも残る。</td>
+              </tr>
+              <tr>
+                <td><strong>医療安全と重症化リスク</strong></td>
+                <td>がん・難病・子ども・アトピー保湿剤・長期使用など必要な患者は免除対象として整理されており、軽症の「念のため処方」を適正化する意義は大きい。</td>
+                <td>市販薬の自己判断による長期服用はスキルス胃がんの隠蔽や腎機能悪化を招く。在宅高齢者は数百円の値上がりでも服薬を我慢し、結果的に重症化しやすい。</td>
+              </tr>
+              <tr>
+                <td><strong>クリニック・薬局の実務</strong></td>
+                <td>厚労省は簡易チェックシートや電子カルテ改修情報を公開し、施行後に受療行動や処方シフトを検証して見直す方針を示している。</td>
+                <td>花粉症ピーク直撃に加え、紙カルテ診療所にも猶予なし。免除記載漏れによる疑義照会、長時間の窓口説明、処方辞退による不動在庫が現場を圧迫する。</td>
+              </tr>
+              <tr>
+                <td><strong>処方シフトと選び分け</strong></td>
+                <td>診察料＋調剤料＋約5割の薬代を考えれば、軽症の花粉症薬や湿布はドラッグストアのジェネリック市販薬の方が時間もお金も合理的になる場面が増える。</td>
+                <td>患者負担を避けるため、医師が「対象外のより高価な新薬」へ処方を切り替えるインセンティブが働き、医療費総額がかえって膨らむ逆転現象の恐れがある。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 4 -->
+    <section id="chapter-4" class="chapter-section">
+      <div class="chapter-header">
+        <div class="section-label">第4章 ｜ 逆転の工夫と使い分け</div>
+        <h2>制度に振り回されない知恵 —— ハイブリッド受診と「調剤前」の確認フロー</h2>
+        <p class="chapter-standfirst">
+          3月1日の施行を前提に置いたとき、暮らし・介護・クリニック・薬局・企業はどのような工夫で「損」「事故」「混乱」を回避できるのか。具体的な知恵が出揃った。
+        </p>
+      </div>
+
+      <figure class="editorial-figure">
+        <img src="[SOURCE_IMAGE_6]" width="800" height="450" alt="明るく整理されたドラッグストアの市販薬陳列棚">
+        <figcaption>
+          <span>ドラッグストアの市販薬棚。同一成分のジェネリック市販薬と税制活用、そして「受診すべき症状」の線引きが鍵になる。</span>
+          <span class="tag">セルフケアと安全ライン</span>
+        </figcaption>
+      </figure>
+
+      <div class="moderator-prompt">
+        <span class="moderator-tag">進行役（編集部）の問いかけ</span>
+        <p>
+          鈴木さんから「制度が完璧でないとしても、具体的な知恵を出し合おう」という提案がありました。施行そのものを止められない現実の中で、無駄な出費や危険な自己判断、薬局でのトラブルや不動在庫を防ぐために、制度を逆手に取るような実践的な工夫を挙げていただけますか。
+        </p>
+      </div>
+
+      <div class="chapter-body-grid">
+        <div class="dialogue-stream">
+          <article class="utterance" data-speaker="kenta">
+            <div class="utterance-head">
+              <div class="utterance-speaker">
+                <span class="utterance-name">ケンタ</span>
+                <span class="utterance-role">会社員SE</span>
+              </div>
+              <span class="utterance-stance">総コスト比較による二刀流</span>
+            </div>
+            <p class="utterance-quote">
+              理屈をこねても3月1日は来るので、生活者としての「コスパ最適化」を整理しましょう。まず、自分の常用薬が77成分に入っているか確認した上で、<strong>「初再診料＋調剤基本料＋薬代約47.5％＋通院時間」と「ドラッグストアの同一成分ジェネリックOTC（PB商品など）」の損益分岐点</strong>を一度計算することです。たとえば軽い花粉症薬や数枚の湿布なら、病院へ行って1時間待って約5割の薬代と診察・調剤料を払うより、ドラッグストアのジェネリック市販薬を「セルフメディケーション税制（年1.2万円超で所得控除）」の対象レシートとして貯めて買った方が、実はトータルで安くて速いケースが多い。逆に長期服用が必要な持病なら、堂々と医師に免除要件を確認する――この「二刀流の線引き」が一番合理的です。
+            </p>
+          </article>
+
+          <article class="utterance" data-speaker="shiraishi">
+            <div class="utterance-head">
+              <div class="utterance-speaker">
+                <span class="utterance-name">白石 恵</span>
+                <span class="utterance-role">内科医</span>
+              </div>
+              <span class="utterance-stance">初回受診＋安定軽症のハイブリッド</span>
+            </div>
+            <p class="utterance-quote">
+              ケンタさんの二刀流に、医学的な「安全ライン」をセットにすれば、とても良い備えになります。私が患者さんにおすすめしたい工夫は、<strong>「初回は必ず医師の診断を受け、2回目以降の安定した軽症フォローだけ市販薬を相談する」</strong>というハイブリッド受診です。これならスキルス胃がんや別の病気を見逃すリスクを最小限に抑えられます。また、クリニックと薬局側の工夫としては、3月を待たずに「地域のクリニックと門前薬局で、対象77成分の『代替・説明シート』を共通化する」ことです。診察室で医師が「これは3月から特別負担対象ですが、あなたは長期使用なので免除です／対象なので市販薬という選択肢もあります」と30秒だけ先回りして伝えれば、薬局の会計トラブルも不動在庫も劇的に減らせます。
+            </p>
+          </article>
+
+          <article class="utterance" data-speaker="matsunaga">
+            <div class="utterance-head">
+              <div class="utterance-speaker">
+                <span class="utterance-name">松永 澄江</span>
+                <span class="utterance-role">ベテラン訪問介護士</span>
+              </div>
+              <span class="utterance-stance">お薬手帳の2月確認メモ術</span>
+            </div>
+            <p class="utterance-quote">
+              介護と高齢者の現場で今すぐできる工夫は、<strong>「2月中の定期受診に、家族かケアマネのメモを1枚持たせること」</strong>よ！お年寄り本人に「特別負担の免除を確認して」って言っても無理なの。だから、お薬手帳の表紙裏に「普段使っている湿布・保湿剤・便秘薬が、3月以降も医療上必要な長期使用（免除対象）に当たるか先生に確認するメモ」と、難病の受給者証や非課税世帯の証明をワンセットで挟んでおくの。それだけで、紙カルテの先生も「ああ、この人は長期使用で免除だね」って処方箋に「○」を書き忘れにくくなるし、お年寄りが勝手な勘違いで薬を我慢する事故も防げるわ。
+            </p>
+          </article>
+
+          <article class="utterance" data-speaker="ishibashi">
+            <div class="utterance-head">
+              <div class="utterance-speaker">
+                <span class="utterance-name">石橋 渡</span>
+                <span class="utterance-role">法務・コンプライアンス</span>
+              </div>
+              <span class="utterance-stance">調剤前提示と重複処方カット</span>
+            </div>
+            <p class="utterance-quote">
+              制度の欠陥である「低薬価品で実質5割超・10割超負担になる歪み」への現場防衛策もあります。まず薬局側では、処方箋を受け取った直後の受付段階で「対象薬が含まれているか・免除記載があるか」を自動アラートするレセコン設定を2月中に完了させ、<strong>調剤（ピッキング）を始める前に患者へ金額目安を提示して同意を得る</strong>運用フローへ切り替えるべきです。薬を袋に詰めてから会計で「高いからいらない」と辞退されるから不動在庫になるのです。さらに電子処方箋やマイナ保険証の同意を患者側から積極的に活用すれば、複数の病院で同じ湿布や胃薬を重複処方される無駄そのものを削れ、結果的に特別負担も減らせます。
+            </p>
+          </article>
+
+          <article class="utterance" data-speaker="omae">
+            <div class="utterance-head">
+              <div class="utterance-speaker">
+                <span class="utterance-name">大前 智也</span>
+                <span class="utterance-role">金融アナリスト</span>
+              </div>
+              <span class="utterance-stance">健保組合による市販薬補助</span>
+            </div>
+            <p class="utterance-quote">
+              企業や健康保険組合側にも打ち手があります。せっかく健保組合被保険者1人年約4,500円の保険料軽減効果が見込まれるのですから、企業の健保組合や福利厚生が、<strong>「セルフメディケーション税制の対象OTCリスト」と「市販薬購入の補助ポイント（または安価なジェネリックOTCの共同斡旋）」</strong>を社員向けに展開すればどうでしょう。社員にとっては窓口負担増の痛みが和らぎ、健保組合にとっては軽症受診が減ってさらに財政が健全化する、まさに「三方良し」のインセンティブ設計になります。また、施行後のデータで「処方シフト」や「低薬価品の歪み」が明らかになれば、患者・医療現場双方が具体的な領収書と事例を厚労省の検証へ突きつけることも重要な自衛策です。
+            </p>
+          </article>
+
+          <article class="utterance" data-speaker="suzuki">
+            <div class="utterance-head">
+              <div class="utterance-speaker">
+                <span class="utterance-name">鈴木 恵美</span>
+                <span class="utterance-role">主婦・生活者</span>
+              </div>
+              <span class="utterance-stance">前向きな家庭防衛の糸口</span>
+            </div>
+            <p class="utterance-quote">
+              わあ、すごく現実的でホッとしました！特に白石先生の「初回は病院でちゃんと診てもらって、いつもの軽い花粉症や湿布は先生に相談しながら市販薬と使い分ける」っていうやり方と、松永さんの「お薬手帳に確認メモと書類を挟んでおく」っていう知恵は、今日からでもすぐ家族でできますね。それに、薬局で薬を詰める前に金額の目安を教えてもらえたら、お互いに気まずくならずに済みます。制度のせいでイライラするより、「じゃあ我が家は2月のうちにこう備えよう！」って前向きに動ける気がします。
+            </p>
+          </article>
+        </div>
+
+        <!-- Triage & OTC Comparison Widget -->
+        <aside class="desk-aside-filled" aria-label="受診と市販薬の使い分けガイド">
+          <div class="section-label">ハイブリッド判断ガイド</div>
+          <h3 class="desk-aside-title">症状別・処方薬と市販薬の選び分け</h3>
+          <p class="desk-aside-desc">
+            症状の経過や背景を選ぶと、医療安全上の判断とコスト・手続きの着眼点を表示します。
+          </p>
+
+          <div class="btn-row" role="group" aria-label="症状シナリオ選択">
+            <button type="button" class="choice-btn" data-triage="pollen" aria-pressed="true" onclick="selectTriage('pollen')">毎年同じ軽い花粉症</button>
+            <button type="button" class="choice-btn" data-triage="acute" aria-pressed="false" onclick="selectTriage('acute')">2週間超の症状・強い痛み</button>
+            <button type="button" class="choice-btn" data-triage="elderly" aria-pressed="false" onclick="selectTriage('elderly')">高齢者の保湿・便秘薬</button>
+            <button type="button" class="choice-btn" data-triage="child" aria-pressed="false" onclick="selectTriage('child')">子ども・難病・慢性疾患</button>
+          </div>
+
+          <div class="triage-result" id="triage-output" aria-live="polite">
+            <div class="triage-verdict">判断目安：ハイブリッド検討（市販薬も有力）</div>
+            <h4 class="triage-title">医師に確認済みの季節性軽症ならジェネリックOTCと比較</h4>
+            <p class="triage-detail">
+              過去に医師から同じ診断を受けて症状が安定している場合、「初再診料＋調剤基本料＋薬代約47.5％＋待ち時間」と「同一成分のジェネリック市販薬（セルフメディケーション税制対象）」のトータルコストを比較する価値が高い領域です。
+            </p>
+            <p class="triage-caution">
+              安全ライン：いつもの薬が効かない、発熱や強い倦怠感を伴う場合は市販薬で粘らず受診してください。
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Chapter 5 -->
+    <section id="chapter-5" class="chapter-section">
+      <div class="chapter-header">
+        <div class="section-label">第5章 ｜ 3月1日までの実践アクション</div>
+        <h2>残り2か月でできる備え —— 「1月・2月・3月」の行動計画</h2>
+        <p class="chapter-standfirst">
+          制度の開始を前に、現役・子育て世帯、高齢・介護世帯、医療機関・薬局、そして企業や健康保険組合が今すぐ着手できるタイムラインをまとめた。
+        </p>
+      </div>
+
+      <figure class="editorial-figure">
+        <img src="[SOURCE_IMAGE_7]" width="800" height="450" alt="早春の光が差し込む並木道と町の風景">
+        <figcaption>
+          <span>早春の並木道。施行までの2か月間に「事前確認・使い分け・調剤前説明」を備えられるかが暮らしと現場を守る。</span>
+          <span class="tag">1月〜2月の準備行動</span>
+        </figcaption>
+      </figure>
+
+      <div class="moderator-prompt">
+        <span class="moderator-tag">進行役（編集部）の問いかけ</span>
+        <p>
+          いよいよ最後の問いかけです。2027年1月1日から施行日の3月1日まで、残された時間はちょうど2か月。この期間に、個人や家庭、医療・薬局の現場、そして企業が迷わず動ける具体的な行動計画を、それぞれの専門領域から提案してください。
+        </p>
+      </div>
+
+      <div class="chapter-body-grid">
+        <div class="dialogue-stream">
+          <article class="utterance" data-speaker="kenta">
+            <div class="utterance-head">
+              <div class="utterance-speaker">
+                <span class="utterance-name">ケンタ</span>
+                <span class="utterance-role">会社員SE</span>
+              </div>
+              <span class="utterance-stance">1月照合・2月価格メモの2段階</span>
+            </div>
+            <p class="utterance-quote">
+              現役世代・子育て世帯の行動計画は、1月と2月の2ステップで完結させます。まず<strong>1月中</strong>に、家族のお薬手帳を開いて常用薬（花粉症・湿布・胃薬・痛み止め・保湿剤）を書き出し、厚労省の対象77成分リストと照合する。次に<strong>2月中</strong>に、自分がよく使う花粉症薬や湿布と同成分の「ドラッグストアPB・ジェネリック市販薬」の実売価格をメモし、家計簿アプリ等で「セルフメディケーション税制（年1.2万円超）」の対象レシート保管フォルダを作っておく。これだけで、3月1日に慌てて高い市販薬を掴まされることも、病院で予想外の出費に驚くことも防げます。
+            </p>
+          </article>
+
+          <article class="utterance" data-speaker="shiraishi">
+            <div class="utterance-head">
+              <div class="utterance-speaker">
+                <span class="utterance-name">白石 恵</span>
+                <span class="utterance-role">内科医</span>
+              </div>
+              <span class="utterance-stance">2月の定期受診を「3月作戦会議」に</span>
+            </div>
+            <p class="utterance-quote">
+              患者さんと医療機関の皆さんには、<strong>「2月の定期受診を『3月作戦会議』にする」</strong>行動計画を提案します。患者さんは2月の受診時に、遠慮せず「このお薬は3月から特別負担になりますか？私の場合は免除対象ですか？市販薬で代用しても安全な範囲ですか？」と主治医に聞いてください。そして私たちクリニック側は、2月中旬までに待合室へ「対象薬と免除条件の1枚ポスター」を掲示し、門前薬局と「処方箋の免除記号（○／―）の記載ルールと疑義照会の簡略プロトコル」を合意しておく。一番大切なのは、患者さんに「勝手に薬をやめないで、まず相談してほしい」というメッセージを2月中に届けることです。
+            </p>
+          </article>
+
+          <article class="utterance" data-speaker="matsunaga">
+            <div class="utterance-head">
+              <div class="utterance-speaker">
+                <span class="utterance-name">松永 澄江</span>
+                <span class="utterance-role">ベテラン訪問介護士</span>
+              </div>
+              <span class="utterance-stance">2月中の高齢者「3点セット」</span>
+            </div>
+            <p class="utterance-quote">
+              高齢のご家族や在宅介護をしている方は、<strong>「2月中に3点セットを確認する」</strong>のを今すぐ予定に入れてちょうだい。1つ目、お薬手帳に「長期使用の免除対象か確認」の付箋を貼って2月の受診に同行（またはヘルパー・ケアマネと共有）すること。2つ目、指定難病の受給者証・登録者証や非課税証明など、免除に必要な書類を診察券ケースへひとまとめにすること。3つ目、「テレビで薬が高くなるって言ってたけど、あなたの保湿剤と便秘薬はちゃんと免除になるから絶対に我慢しないでね」って、2月のうちに家族の口から安心させてあげること。この一言があるだけで、3月の救急搬送を何件も防げるのよ。
+            </p>
+          </article>
+
+          <article class="utterance" data-speaker="ishibashi">
+            <div class="utterance-head">
+              <div class="utterance-speaker">
+                <span class="utterance-name">石橋 渡</span>
+                <span class="utterance-role">法務・コンプライアンス</span>
+              </div>
+              <span class="utterance-stance">薬局・医療機関の3点チェック</span>
+            </div>
+            <p class="utterance-quote">
+              調剤薬局・医療機関の管理者に向けて、コンプライアンスと経営防衛の3点チェックリストを提示します。第一に、<strong>2月上旬までに</strong>レセコン・電子カルテの2027年3月版マスタ更新と、対象1,042品目・実額計算のテスト運用を完了させること。第二に、<strong>2月中旬までに</strong>「受付時に特別負担の有無と概算額を案内し、調剤前に患者同意を取る」標準マニュアルと窓口トークスクリプトを全スタッフへ徹底し、処方辞退による不動在庫とトラブルを防ぐこと。第三に、<strong>3月以降</strong>、低薬価品の5割超・10割超負担や医療機関間の判定ブレが発生した事例は必ず記録を残し、薬剤師会・医師会を通じて厚労省の施行後検証へエビデンスとして提出することです。
+            </p>
+          </article>
+
+          <article class="utterance" data-speaker="omae">
+            <div class="utterance-head">
+              <div class="utterance-speaker">
+                <span class="utterance-name">大前 智也</span>
+                <span class="utterance-role">金融アナリスト</span>
+              </div>
+              <span class="utterance-stance">企業の社内周知と健保の投資</span>
+            </div>
+            <p class="utterance-quote">
+              企業の人事・総務部門と健康保険組合が今すぐ取るべき行動計画は二つです。第一に、<strong>2月中に</strong>全従業員へ向けて「3月からのOTC類似薬見直し概要」「子ども・難病等の免除条件」「セルフメディケーション税制の活用法」を1ページの社内報で周知すること。第二に、2027年度の健保事業計画として、保険料軽減で生まれる余力の一部を「市販薬購入補助」や「オンライン健康相談（受診すべきか市販薬でよいかの相談窓口）」へ振り向ける検討を今から始めることです。社員が適切なセルフケアと早期受診を両立できれば、中長期的な医療費と体調不良による生産性低下の双方を抑える投資対効果の高い施策になります。
+            </p>
+          </article>
+
+          <article class="utterance" data-speaker="suzuki">
+            <div class="utterance-head">
+              <div class="utterance-speaker">
+                <span class="utterance-name">鈴木 恵美</span>
+                <span class="utterance-role">主婦・生活者</span>
+              </div>
+              <span class="utterance-stance">お薬手帳と救急箱の見直し</span>
+            </div>
+            <p class="utterance-quote">
+              今日のお話を聞いて、3月1日が「ただ怖くて面倒な日」から「家族の健康とお薬をちゃんと見直すきっかけの日」に変わりました！私もさっそくお正月休みが明けたら、家族全員のお薬手帳と家の救急箱をテーブルに広げて、主人の花粉症の薬や実家の母の湿布がどうなるのか確認してみます。そして2月のうちに、かかりつけの先生と近所の薬局さんに「3月からどうなりますか？」って笑顔で聞いておこうと思います。お互いに顔が見える関係でちょっと早めに相談しておけば、制度がどんなに複雑でも、きっと気持ちよく乗り切れますよね。
+            </p>
+          </article>
+        </div>
+
+        <!-- Action Checklist with State Persistence -->
+        <aside class="desk-aside-filled" aria-label="3月1日までの実践チェックリスト">
+          <div class="section-label">実践アクション</div>
+          <h3 class="desk-aside-title">あなたの立場別・準備チェックリスト</h3>
+          <p class="desk-aside-desc">
+            チェックした進捗は自動で保存されます。2月末までの確認にお役立てください。
+          </p>
+
+          <div class="checklist-tabs" role="group" aria-label="対象カテゴリの切り替え">
+            <button type="button" class="choice-btn" data-cat="household" aria-pressed="true" onclick="switchChecklist('household')">個人・子育て</button>
+            <button type="button" class="choice-btn" data-cat="care" aria-pressed="false" onclick="switchChecklist('care')">高齢・介護</button>
+            <button type="button" class="choice-btn" data-cat="clinic" aria-pressed="false" onclick="switchChecklist('clinic')">医療・薬局</button>
+            <button type="button" class="choice-btn" data-cat="company" aria-pressed="false" onclick="switchChecklist('company')">企業・健保</button>
+          </div>
+
+          <ul class="checklist-items" id="checklist-container"></ul>
+
+          <div class="checklist-footer">
+            <span class="checklist-progress" id="checklist-progress">完了：0 / 3件</span>
+            <button type="button" class="btn-secondary" id="checklist-reset-btn" onclick="resetCurrentChecklist(this)">選択をリセット</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Conclusion & Next Steps -->
+    <section id="conclusion" class="section-open">
+      <div class="section-label">座談会の総括とこれから</div>
+      <h2>「何でも安く処方」の転換点 —— 3月以降に見極めるべき5つの指標</h2>
+      <p class="chapter-standfirst">
+        6名の議論を通じて浮かび上がったのは、2027年3月1日の施行が「公的医療保険を重症・難病・子どもへ重点配分し、軽症はセルフケアと分担する時代」への歴史的な転換点である一方、低薬価品の計算歪みや医療DXの未整備という大きな宿題を残したまま始まるという現実だった。制度が本当に現役世代の保険料を救うのか、それとも現場の混乱と医療費逆転を招くのかを見極める上で、3月以降は以下の5点が決定的な指標となる。
+      </p>
+
+      <div class="watchpoints-grid" aria-label="3月以降の注目指標">
+        <div class="watchpoint-col">
+          <div class="watchpoint-num">01</div>
+          <h3 class="watchpoint-title">花粉症ピークの薬局窓口と不動在庫</h3>
+          <p class="watchpoint-desc">3〜4月に窓口説明の時間増や患者の処方辞退によるデッドストックがどの程度発生し、運用修正に動くか。</p>
+        </div>
+        <div class="watchpoint-col">
+          <div class="watchpoint-num">02</div>
+          <h3 class="watchpoint-title">高薬価の非対象薬への処方シフト</h3>
+          <p class="watchpoint-desc">77成分を避けて高価な新薬へ処方が流れれば、医療費削減の前提が崩れる。厚労省の施行後検証の最大焦点。</p>
+        </div>
+        <div class="watchpoint-col">
+          <div class="watchpoint-num">03</div>
+          <h3 class="watchpoint-title">市販薬の店頭価格と供給動向</h3>
+          <p class="watchpoint-desc">ドラッグストアへ需要が集中した際、人気の花粉症薬や湿布で品薄や便乗値上げが起きないか。</p>
+        </div>
+        <div class="watchpoint-col">
+          <div class="watchpoint-num">04</div>
+          <h3 class="watchpoint-title">低薬価品「5割超・10割超」の是正</h3>
+          <p class="watchpoint-desc">現場から批判が強い薬価15円以下品目の計算歪みについて、ルール見直しの議論が進むか。</p>
+        </div>
+        <div class="watchpoint-col">
+          <div class="watchpoint-num">05</div>
+          <h3 class="watchpoint-title">2027年夏〜秋「第2弾改革」の行方</h3>
+          <p class="watchpoint-desc">対象成分のさらなる拡大や2027年8月の高額療養費第2段階改正、高齢者窓口負担見直しがどう議論されるか。</p>
+        </div>
+      </div>
+
+      <!-- Next Steps for the Reader -->
+      <div class="next-steps-box">
+        <div class="section-label">読者へのネクストステップ</div>
+        <h3>3月1日を前に、あなた自身に問いかけてみたい3つのこと</h3>
+        <div class="questions-list">
+          <div class="question-card">
+            <div class="question-kicker">問いかけ 01 ｜ 家計と薬箱</div>
+            <h4 class="question-title">今飲んでいる薬・塗っている薬は「対象77成分」か、それとも「免除対象」か？</h4>
+            <p class="question-body">
+              お薬手帳を開き、1〜2月の受診時に主治医や薬剤師へ一度確認してみることから、すべての備えが始まります。
+            </p>
+          </div>
+          <div class="question-card">
+            <div class="question-kicker">問いかけ 02 ｜ セルフケアと受診の線引き</div>
+            <h4 class="question-title">「受診すべき症状」と「市販薬で補える軽症」の境界を、どこに引きますか？</h4>
+            <p class="question-body">
+              初回診断や2週間超の症状は必ず医師へ。安定した軽症はジェネリック市販薬と税制活用も視野に、安全とコストのバランスを考えてみましょう。
+            </p>
+          </div>
+          <div class="question-card">
+            <div class="question-kicker">問いかけ 03 ｜ 社会保障の持続性</div>
+            <h4 class="question-title">保険料の抑制と、弱い立場の人への配慮を両立させるために、何を優先すべきでしょうか？</h4>
+            <p class="question-body">
+              「タンスの肥やし」を減らしつつ、高齢者の我慢や地域薬局の疲弊を防ぐには、私たち生活者の受診行動と政策監視の両方が問われています。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="article-footer">
+      <div><strong>資料・データ出典注記</strong></div>
+      <div>
+        本特集内の制度概要および各種数値は、改正健康保険法（2026年6月公布）、厚生労働省・中央社会保険医療協議会（中医協）資料（2026年9月9日）、社会保障審議会医療保険部会資料（2026年8月）、衆議院予算委員会における厚労相答弁（2026年3月）、および神奈川県保険医協会による実額計算試算（2026年9月14日・1,042品目対象）等の公開一次資料に基づいています。本記事は制度の理解と事前の備えを助けるための情報整理であり、個別の診療・服薬判断については必ずかかりつけの医師・薬剤師にご相談ください。
+      </div>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const CHECKLIST_DATA = {
+      household: [
+        { id: `h1`, timing: `1月中`, text: `家族のお薬手帳を開き、常用薬（花粉症・湿布・胃薬・鎮痛薬・保湿剤）が対象77成分に入るか確認する` },
+        { id: `h2`, timing: `2月中`, text: `よく使う花粉症薬や湿布と同成分の「ドラッグストアPB・ジェネリック市販薬」の店頭価格を調べてメモする` },
+        { id: `h3`, timing: `2月中`, text: `セルフメディケーション税制（年1.2万円超で所得控除）の対象レシートを保管するフォルダを用意する` }
+      ],
+      care: [
+        { id: `c1`, timing: `2月受診前`, text: `お薬手帳の表紙裏に「常用薬が医療上必要な長期使用（免除対象）に当たるか確認」の付箋メモを貼る` },
+        { id: `c2`, timing: `2月中`, text: `指定難病の受給者証・登録者証、非課税証明など免除確認に必要な書類を診察券ケースへひとまとめにする` },
+        { id: `c3`, timing: `2月中`, text: `「あなたの保湿剤や便秘薬は免除になるから絶対に我慢しないでね」と家族・介護者から本人に伝え安心させる` }
+      ],
+      clinic: [
+        { id: `m1`, timing: `2月上旬`, text: `レセコン・電子カルテの2027年3月版マスタ更新と、対象1,042品目・実額計算のテスト運用を完了させる` },
+        { id: `m2`, timing: `2月中旬`, text: `待合室に「対象薬と免除条件の1枚ポスター」を掲示し、門前薬局と処方箋の免除記号（○／―）ルールを合意する` },
+        { id: `m3`, timing: `2月中旬〜`, text: `薬局窓口で「受付時（調剤・ピッキング前）に特別負担の概算額を提示し同意を得る」標準フローを徹底する` }
+      ],
+      company: [
+        { id: `b1`, timing: `2月中`, text: `全従業員向けに「3月からのOTC類似薬見直し概要・免除条件・税制活用法」を1ページの社内報で周知する` },
+        { id: `b2`, timing: `2027年度〜`, text: `保険料軽減で生まれる健保財政の余力の一部を「市販薬購入補助・ポイント還元」へ充てる施策を検討する` },
+        { id: `b3`, timing: `2027年度〜`, text: `受診すべきか市販薬でよいかを相談できる「オンライン健康相談・トリアージ窓口」の導入を進める` }
+      ]
+    };
+
+    const TRIAGE_DATA = {
+      pollen: {
+        verdict: `判断目安：ハイブリッド検討（市販薬も有力）`,
+        title: `医師に確認済みの季節性軽症ならジェネリックOTCと比較`,
+        detail: `過去に医師から同じ診断を受けて症状が安定している場合、「初再診料＋調剤基本料＋薬代約47.5％＋待ち時間」と「同一成分のジェネリック市販薬（セルフメディケーション税制対象）」のトータルコストを比較する価値が高い領域です。`,
+        caution: `安全ライン：いつもの薬が効かない、発熱や強い倦怠感を伴う場合は市販薬で粘らず受診してください。`
+      },
+      acute: {
+        verdict: `判断目安：必ず医療機関を受診（自己判断は厳禁）`,
+        title: `市販薬で症状を抑え続けると重大疾患の発見が遅れる恐れ`,
+        detail: `2週間以上続く胃痛・咳・痛み、あるいは初めて経験する強い症状に対して市販薬を漫然と使い続けると、スキルス胃がんの隠蔽や鎮痛剤による腎機能悪化などの重大リスクを招きます。初回は必ず医師の診察を受けてください。`,
+        caution: `安全ライン：数百円の節約よりも早期診断を優先。受診後に医師から「長期使用が必要」と判断されれば免除対象になる場合もあります。`
+      },
+      elderly: {
+        verdict: `判断目安：免除要件の確認を最優先（自己中断を防止）`,
+        title: `高齢者の保湿剤・便秘薬・湿布は「長期使用の免除」を主治医へ相談`,
+        detail: `乾燥肌の放置による化膿や、便秘の我慢による腸閉塞など、高齢者の服薬中断は救急搬送や入院へ直結します。2月の定期受診時に家族やケアマネのメモを添えて「医療上必要な長期使用（免除対象）」に該当するか確認しましょう。`,
+        caution: `安全ライン：非課税世帯等の低所得者や入院患者も別途負担の対象外です。証明書類をお薬手帳とセットで管理してください。`
+      },
+      child: {
+        verdict: `判断目安：特別負担の免除対象（これまで通りの保険負担）`,
+        title: `子ども・がん・指定難病・アトピー保湿剤等は別途負担の対象外`,
+        detail: `こども、がん患者（緩和ケア含む）、指定難病患者、配慮が必要な慢性疾患（アトピー性皮膚炎への保湿剤、乾癬等へのステロイド外用薬）などは、3月以降も保険外の特別料金は徴収されません。`,
+        caution: `安全ライン：指定難病の確認には受給者証・登録者証等（当面は客観的書類も可）が必要です。薬局窓口で提示できるよう準備しておきましょう。`
+      }
+    };
+
+    const appState = {
+      activeSpeaker: `all`,
+      simPrice: 1200,
+      simRate: 0.3,
+      simPreset: `pollen`,
+      activeTriage: `pollen`,
+      activeChecklistCat: `household`,
+      checkedIds: {}
+    };
+
+    function filterSpeaker(speakerId) {
+      appState.activeSpeaker = speakerId;
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(function(btn) {
+        const isSelected = btn.getAttribute('data-filter') === speakerId;
+        btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+      });
+
+      const utterances = document.querySelectorAll('.utterance');
+      utterances.forEach(function(item) {
+        const sp = item.getAttribute('data-speaker');
+        if (speakerId === 'all') {
+          item.classList.remove('is-dimmed');
+          item.classList.remove('is-highlighted');
+        } else if (sp === speakerId) {
+          item.classList.remove('is-dimmed');
+          item.classList.add('is-highlighted');
+        } else {
+          item.classList.add('is-dimmed');
+          item.classList.remove('is-highlighted');
+        }
+      });
+    }
+
+    function applySimPreset(preset) {
+      appState.simPreset = preset;
+      if (preset === 'pollen') {
+        appState.simPrice = 1200;
+        appState.simRate = 0.3;
+      } else if (preset === 'lowprice') {
+        appState.simPrice = 15;
+        appState.simRate = 0.3;
+      } else if (preset === 'moisturizer') {
+        appState.simPrice = 600;
+        appState.simRate = 0.3;
+      } else if (preset === 'exempt') {
+        appState.simPrice = 1200;
+        appState.simRate = 0;
+      }
+
+      const slider = document.getElementById('sim-price-slider');
+      const num = document.getElementById('sim-price-num');
+      if (slider) slider.value = appState.simPrice;
+      if (num) num.value = appState.simPrice;
+
+      syncRateButtons();
+      updateSimulator();
+    }
+
+    function syncPriceFromSlider(val) {
+      const parsed = Math.max(10, Math.min(3000, Number(val) || 10));
+      appState.simPrice = parsed;
+      const num = document.getElementById('sim-price-num');
+      if (num) num.value = parsed;
+      updateSimulator();
+    }
+
+    function syncPriceFromNumber(val) {
+      const parsed = Math.max(10, Math.min(3000, Number(val) || 10));
+      appState.simPrice = parsed;
+      const slider = document.getElementById('sim-price-slider');
+      if (slider) slider.value = parsed;
+      updateSimulator();
+    }
+
+    function setBurdenRate(rate) {
+      appState.simRate = Number(rate);
+      syncRateButtons();
+      updateSimulator();
+    }
+
+    function syncRateButtons() {
+      const btns = document.querySelectorAll('[data-rate]');
+      btns.forEach(function(btn) {
+        const isSelected = Number(btn.getAttribute('data-rate')) === appState.simRate;
+        btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+      });
+    }
+
+    function updateSimulator() {
+      const price = appState.simPrice;
+      const rate = appState.simRate;
+      const beforeEl = document.getElementById('out-before');
+      const afterEl = document.getElementById('out-after');
+      const explainEl = document.getElementById('out-explain');
+      if (!beforeEl || !afterEl || !explainEl) return;
+
+      if (rate === 0) {
+        const regular30 = Math.round(price * 0.3);
+        beforeEl.textContent = `${regular30.toLocaleString()}円（3割時）`;
+        afterEl.textContent = `特別料金 0円（免除）`;
+        explainEl.textContent = `免除対象（こども・がん・指定難病・アトピー保湿剤・低所得者・医師が長期使用を必要と判断した場合等）は、保険外の特別の料金が徴収されず従来の保険適用のみとなります。`;
+        return;
+      }
+
+      const beforeCost = Math.round(price * rate);
+      const insuredPart = price * 0.75 * rate;
+      const specialRaw = price * 0.25;
+      const specialWithTax = specialRaw * 1.1;
+      const afterTotal = Math.round(insuredPart + specialWithTax);
+      const effectivePct = ((afterTotal / price) * 100).toFixed(1);
+
+      beforeEl.textContent = `${beforeCost.toLocaleString()}円（${Math.round(rate * 10)}割）`;
+      afterEl.textContent = `${afterTotal.toLocaleString()}円（実質${effectivePct}%）`;
+
+      if (price <= 15) {
+        explainEl.textContent = `注意：薬価15円以下の低薬価品は、実額計算方式でも端数処理や計算単位の影響を受けやすく、神奈川県保険医協会の試算（1,042品目）では全体の70％強（728品目）で実質5割超負担、約5％で10割超負担が生じると報告されています。`;
+      } else {
+        explainEl.textContent = `内訳目安：保険適用分（75%×${Math.round(rate * 10)}割＝${Math.round(insuredPart)}円）＋特別料金（25%＝${Math.round(specialRaw)}円）＋特別料金への消費税10%（約${Math.round(specialRaw * 0.1)}円）。`;
+      }
+    }
+
+    function selectTriage(key) {
+      appState.activeTriage = key;
+      const btns = document.querySelectorAll('[data-triage]');
+      btns.forEach(function(btn) {
+        const isSelected = btn.getAttribute('data-triage') === key;
+        btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+      });
+
+      const data = TRIAGE_DATA[key];
+      const box = document.getElementById('triage-output');
+      if (!box || !data) return;
+
+      box.innerHTML = `
+        <div class="triage-verdict">${data.verdict}</div>
+        <h4 class="triage-title">${data.title}</h4>
+        <p class="triage-detail">${data.detail}</p>
+        <p class="triage-caution">${data.caution}</p>
+      `;
+    }
+
+    function switchChecklist(cat) {
+      appState.activeChecklistCat = cat;
+      const btns = document.querySelectorAll('[data-cat]');
+      btns.forEach(function(btn) {
+        const isSelected = btn.getAttribute('data-cat') === cat;
+        btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+      });
+      renderChecklist();
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklist-container');
+      const progressEl = document.getElementById('checklist-progress');
+      if (!container || !progressEl) return;
+
+      const items = CHECKLIST_DATA[appState.activeChecklistCat] || [];
+      let doneCount = 0;
+      let html = ``;
+
+      items.forEach(function(item) {
+        const checked = Boolean(appState.checkedIds[item.id]);
+        if (checked) doneCount += 1;
+        html += `
+          <li class="checklist-item${checked ? ' is-done' : ''}">
+            <label class="checklist-label">
+              <input type="checkbox" class="checklist-checkbox" ${checked ? 'checked' : ''} onchange="toggleChecklistItem('${item.id}', this.checked)">
+              <span class="checklist-text"><span class="checklist-timing">[${item.timing}]</span>${item.text}</span>
+            </label>
+          </li>
+        `;
+      });
+
+      container.innerHTML = html;
+      progressEl.textContent = `完了：${doneCount} / ${items.length}件`;
+    }
+
+    async function toggleChecklistItem(id, isChecked) {
+      appState.checkedIds[id] = Boolean(isChecked);
+      renderChecklist();
+      await persistAppState();
+    }
+
+    async function resetCurrentChecklist(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `もう一度押してリセット`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `選択をリセット`;
+      const items = CHECKLIST_DATA[appState.activeChecklistCat] || [];
+      items.forEach(function(item) {
+        delete appState.checkedIds[item.id];
+      });
+      renderChecklist();
+      await persistAppState();
+    }
+
+    async function persistAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            checkedIds: appState.checkedIds,
+            activeChecklistCat: appState.activeChecklistCat
+          });
+        } catch (err) {
+          // Safe fallback if host rejects state
+        }
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.checkedIds && typeof saved.checkedIds === 'object') {
+              appState.checkedIds = saved.checkedIds;
+            }
+            if (saved.activeChecklistCat && CHECKLIST_DATA[saved.activeChecklistCat]) {
+              appState.activeChecklistCat = saved.activeChecklistCat;
+            }
+          }
+        } catch (err) {
+          // Continue with default empty state
+        }
+      }
+
+      updateSimulator();
+      switchChecklist(appState.activeChecklistCat);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

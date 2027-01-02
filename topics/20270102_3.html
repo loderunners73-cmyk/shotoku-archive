@@ -1,0 +1,2305 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>資産は残すか、使い切るか――人生の最後に残るもの｜年末特別座談会</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln Style Palette & Tokens */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-5: #354b5e;
+      --data-6: #6b5344;
+      --data-context: #c7bfb0;
+
+      --font-headline: 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans JP', monospace;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.12em;
+
+      /* 2. Shared Tokens */
+      --positive: #4a5d46;
+      --warning: #8a6f48;
+      --focus: #1c1b18;
+
+      /* Narrative Type Scale tuned for Japanese Editorial Legibility */
+      --display-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.375rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.0625rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.3125rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-style: normal;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--secondary);
+      display: block;
+    }
+
+    .prose {
+      max-width: 65ch;
+      line-height: 1.8;
+      color: var(--on-surface);
+    }
+
+    /* Masthead / Opening Header */
+    .masthead {
+      border-bottom: var(--rule-sumi);
+      padding-bottom: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      align-items: center;
+      margin-bottom: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .masthead-meta .tag-quiet {
+      border: var(--rule-linen);
+      background-color: var(--surface-container-low);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      color: var(--secondary);
+    }
+
+    /* Kiln Defining Treatment 1: Vertical Cinnabar Catalog Stamp */
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      letter-spacing: 0.2em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      line-height: 1.2;
+      user-select: none;
+      justify-self: end;
+    }
+
+    .masthead-lede {
+      margin-top: var(--space-lg);
+      max-width: 65ch;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      line-height: 1.85;
+    }
+
+    /* Editorial SVG Vignette */
+    .hero-vignette {
+      margin-top: var(--space-lg);
+      border: var(--rule-linen);
+      background-color: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 220px);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .hero-vignette-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.7;
+    }
+
+    .hero-vignette-caption strong {
+      display: block;
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Chapter Jump Navigation */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-bottom: var(--rule-linen);
+      align-items: center;
+    }
+
+    .chapter-nav-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: var(--label-tracking);
+      margin-right: var(--space-sm);
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--rule-linen);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-link:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    /* Premise Split (Option A vs Option B) */
+    .premise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    .washi-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+
+    .washi-card-cinnabar {
+      background-color: var(--surface-container-low);
+      border-left: 2px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+
+    .washi-card-moss {
+      background-color: var(--surface-container-low);
+      border-left: 2px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+
+    .option-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .option-title {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: var(--space-sm);
+    }
+
+    .option-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+
+    .option-list li + li {
+      margin-top: var(--space-sm);
+    }
+
+    /* Section Structure */
+    .section-block {
+      padding-top: var(--space-xl);
+      border-top: var(--rule-linen);
+    }
+
+    .section-block.no-top-border {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .section-header {
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.3;
+      margin-top: var(--space-xs);
+    }
+
+    /* Participants Grid */
+    .participants-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .speaker-profile {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-top: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .speaker-profile[data-speaker="john"] { border-top-color: var(--data-1); }
+    .speaker-profile[data-speaker="sumie"] { border-top-color: var(--data-2); }
+    .speaker-profile[data-speaker="yumi"] { border-top-color: var(--data-3); }
+    .speaker-profile[data-speaker="ichiro"] { border-top-color: var(--data-4); }
+    .speaker-profile[data-speaker="ekai"] { border-top-color: var(--data-5); }
+    .speaker-profile[data-speaker="yuto"] { border-top-color: var(--data-6); }
+
+    .speaker-name-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .speaker-name {
+      font-family: var(--font-headline);
+      font-size: 1.1875rem;
+      font-weight: 600;
+    }
+
+    .speaker-role {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      font-weight: 500;
+      margin-top: var(--space-xs);
+    }
+
+    .speaker-bio {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-sm) 0 0;
+      line-height: 1.65;
+    }
+
+    .speaker-stance-tag {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--rule-linen);
+      background-color: var(--background);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded);
+      white-space: nowrap;
+    }
+
+    /* Interactive Filter Bar */
+    .filter-panel {
+      background-color: var(--surface-container);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    .filter-panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .filter-panel-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .filter-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .btn-filter {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--rule-linen);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-filter:hover {
+      background-color: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+
+    .btn-filter[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Interactive Tension Coordinate Map */
+    .map-card {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .map-svg-wrap {
+      width: 100%;
+      min-height: 280px;
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+
+    .map-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .map-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    .map-node circle {
+      transition: r var(--dur-micro) var(--ease-out), stroke-width var(--dur-micro) var(--ease-out);
+    }
+
+    .map-node:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .map-detail-box {
+      border-left: var(--rule-sumi-left);
+      padding-left: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .map-detail-name {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .map-detail-axis {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    .map-detail-quote {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      color: var(--on-surface);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--rule-sumi);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg);
+      border: 1px solid var(--primary);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      letter-spacing: 0.06em;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.88;
+    }
+
+    /* Moderator Prompt Box (論点提示) */
+    .moderator-box {
+      background-color: var(--surface-container);
+      border-left: 2px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    .moderator-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .moderator-question {
+      font-family: var(--font-headline);
+      font-size: 1.1875rem;
+      font-weight: 600;
+      line-height: 1.55;
+      margin: 0 0 var(--space-sm);
+    }
+
+    .moderator-context {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      line-height: 1.75;
+    }
+
+    /* Speech / Dialogue Cards */
+    .dialogue-stream {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .speech-card {
+      background-color: var(--surface-container-low);
+      border-left: 3px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg) var(--space-xl);
+      transition: opacity var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .speech-card[data-speaker="john"] { border-left-color: var(--data-1); }
+    .speech-card[data-speaker="sumie"] { border-left-color: var(--data-2); }
+    .speech-card[data-speaker="yumi"] { border-left-color: var(--data-3); }
+    .speech-card[data-speaker="ichiro"] { border-left-color: var(--data-4); }
+    .speech-card[data-speaker="ekai"] { border-left-color: var(--data-5); }
+    .speech-card[data-speaker="yuto"] { border-left-color: var(--data-6); }
+
+    .speech-card.is-dimmed {
+      opacity: 0.42;
+    }
+
+    .speech-card.is-highlighted {
+      background-color: var(--surface-container);
+    }
+
+    .speech-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      margin-bottom: var(--space-md);
+    }
+
+    .speech-speaker-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .speech-speaker-name {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 600;
+    }
+
+    .speech-speaker-role {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .speech-tag {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--secondary);
+      border: var(--rule-linen);
+      background-color: var(--background);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .speech-claim {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+      line-height: 1.5;
+    }
+
+    .speech-body {
+      margin: 0;
+      max-width: 65ch;
+      line-height: 1.85;
+      color: var(--on-surface);
+    }
+
+    .speech-body + .speech-body {
+      margin-top: var(--space-sm);
+    }
+
+    /* Editorial Bridge / Summary Note */
+    .editorial-bridge {
+      margin-top: var(--space-xl);
+      padding: var(--space-md) var(--space-lg);
+      border-top: var(--rule-linen);
+      border-bottom: var(--rule-linen);
+      background-color: var(--background);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+
+    .bridge-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      border: 1px solid var(--tertiary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      white-space: nowrap;
+    }
+
+    .bridge-text {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.75;
+    }
+
+    /* Synthesis Insights */
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    .insight-num {
+      font-family: var(--font-label);
+      font-size: 1.375rem;
+      font-weight: 500;
+      color: var(--tertiary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .insight-title {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: var(--space-sm);
+    }
+
+    .insight-desc {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.75;
+      color: var(--on-surface-variant);
+    }
+
+    /* Resolve Comparison Table */
+    .resolve-table-wrap {
+      margin-top: var(--space-xl);
+      overflow-x: auto;
+    }
+
+    .kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+
+    .kiln-table thead th {
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      padding: var(--space-md);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      background-color: var(--surface-container-low);
+    }
+
+    .kiln-table tbody td {
+      border-bottom: var(--rule-linen);
+      padding: var(--space-md);
+      vertical-align: top;
+      line-height: 1.7;
+    }
+
+    .kiln-table tbody th {
+      border-bottom: var(--rule-linen);
+      padding: var(--space-md);
+      vertical-align: top;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      width: 18%;
+      font-weight: 500;
+    }
+
+    /* Next Step Questions & Interactive Reflection Notebook */
+    .questions-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .question-item {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+
+    .question-item h3 {
+      font-size: 1.0625rem;
+      margin-bottom: var(--space-xs);
+    }
+
+    .question-item p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.7;
+    }
+
+    .reflection-box {
+      margin-top: var(--space-xl);
+      background-color: var(--surface-container-low);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      padding: var(--space-xl);
+    }
+
+    .reflection-field + .reflection-field {
+      margin-top: var(--space-lg);
+    }
+
+    .field-label {
+      display: block;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .stance-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .stance-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--rule-linen);
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.9375rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .stance-btn:hover {
+      border-color: var(--outline);
+    }
+
+    .stance-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .check-chip {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--rule-linen);
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+
+    .check-chip input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    .reflection-textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: var(--space-md);
+      border: var(--rule-linen);
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      line-height: 1.7;
+      resize: vertical;
+    }
+
+    .reflection-textarea:focus {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .reflection-actions {
+      margin-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--rule-linen);
+    }
+
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .save-feedback {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Footer */
+    .article-footer {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-lg);
+      border-top: var(--rule-sumi);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Scroll Reveal */
+    .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal-item.will-animate {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .masthead {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+        padding: var(--space-xs) var(--space-sm);
+      }
+      .hero-vignette {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .map-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .speech-card {
+        padding: var(--space-md);
+      }
+      .editorial-bridge {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .reflection-box {
+        padding: var(--space-md);
+      }
+      .kiln-table thead th,
+      .kiln-table tbody th,
+      .kiln-table tbody td {
+        padding: var(--space-sm);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- Opening Masthead -->
+    <header class="masthead">
+      <div>
+        <div class="masthead-meta">
+          <span class="tag-quiet">YEAR-END ROUNDTABLE</span>
+          <span>人生設計と世代間倫理の対話</span>
+          <span>読了目安：約10分</span>
+        </div>
+        <h1 class="display">資産は残すか、<br>使い切るか</h1>
+        <p class="subhead-moss">人生の最後に残るもの――「ほどほど」を封じた究極の二択から問い直す</p>
+        <p class="masthead-lede">
+          人生100年時代と言われ、老後の医療や介護への不安、物価高や将来への気がかりが語られるいま、自分が一生をかけて築いた貯金や資産をどう終えるかは、誰にとっても避けられない問いとなっている。家族や次世代の安心のためにしっかり残すか、それとも自分の時間と命を換えて得たお金を生きているうちに使い切るか。本座談会では「半分残して半分使う」といった折衷案をあえて脇に置き、経済学、在宅介護と看取りの現場、長期投資、地域の長老、禅、そして18歳の若者という異なる6つの現場から、この問いの核心を四つの章で語り合った。
+        </p>
+
+        <div class="hero-vignette">
+          <div class="hero-vignette-caption">
+            <strong>冬の縁側と、巡る水と、春の桜並木</strong>
+            お金とは「自分の時間」の結晶なのか、老いと病から尊厳を守る「最後の盾」なのか、それとも社会から一時的に預かっている「川の水」なのか。立場が違えば、同じ通帳の向こうに見える景色も変わる。
+          </div>
+          <svg viewBox="0 0 240 120" width="240" height="120" aria-hidden="true">
+            <rect x="1" y="1" width="238" height="118" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+            <!-- River lines -->
+            <path d="M 10 86 Q 65 72, 120 84 T 230 80" fill="none" stroke="var(--data-5)" stroke-width="1.5"/>
+            <path d="M 10 96 Q 75 84, 130 95 T 230 91" fill="none" stroke="var(--data-5)" stroke-width="1" stroke-dasharray="4 3"/>
+            <!-- Minimal veranda / house eaves -->
+            <line x1="28" y1="30" x2="112" y2="30" stroke="var(--outline)" stroke-width="2"/>
+            <line x1="38" y1="30" x2="38" y2="68" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="100" y1="30" x2="100" y2="68" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="24" y1="68" x2="116" y2="68" stroke="var(--outline)" stroke-width="1.5"/>
+            <!-- Distant hills & blossoms/sun -->
+            <path d="M 135 68 Q 168 42, 204 68" fill="none" stroke="var(--secondary)" stroke-width="1.5"/>
+            <circle cx="194" cy="34" r="10" fill="none" stroke="var(--tertiary)" stroke-width="1.5"/>
+            <circle cx="148" cy="40" r="2.5" fill="var(--data-4)"/>
+            <circle cx="158" cy="33" r="2" fill="var(--data-4)"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="seal-stamp" aria-label="特集 資産観">特集・資産観</div>
+    </header>
+
+    <!-- Chapter Navigation -->
+    <nav class="chapter-nav" aria-label="記事内の目次">
+      <span class="chapter-nav-label">INDEX</span>
+      <a class="nav-link" href="#premise">問いの前提</a>
+      <a class="nav-link" href="#speakers">6名の登壇者</a>
+      <a class="nav-link" href="#chapter-1">第1章 資産の正体</a>
+      <a class="nav-link" href="#chapter-2">第2章 理想と死角</a>
+      <a class="nav-link" href="#chapter-3">第3章 家族と倫理</a>
+      <a class="nav-link" href="#chapter-4">第4章 最後の風景</a>
+      <a class="nav-link" href="#synthesis">総括と覚悟</a>
+      <a class="nav-link" href="#next-steps">読者の思索ノート</a>
+    </nav>
+
+    <main>
+      <!-- Premise Section -->
+      <section id="premise" class="section-block no-top-border">
+        <div class="section-header">
+          <span class="kicker">PREMISE / 議論の出発点</span>
+          <h2 class="section-title">あえて「ほどほど」を置かない二つの選択肢</h2>
+        </div>
+        <p class="prose">
+          現実の家計では「使う分と残す分をバランスよく分ける」のが穏当に見える。しかし本座談会では、私たちが心の奥に抱える恐れや願いを浮かび上がらせるため、あえて妥協のない二択から議論を始めた。
+        </p>
+
+        <div class="premise-grid">
+          <article class="washi-card-moss">
+            <span class="option-label">OPTION A / 守りと継承</span>
+            <h3 class="option-title">家族や次世代にしっかり残す</h3>
+            <ul class="option-list">
+              <li>自分の贅沢や一時的な消費を控えてでも、子どもや孫、大切な家族が将来困らないための安全網や、人生の選択肢を広げる土台として資産を確実に受け継ぐ。</li>
+              <li>想定外の長生きや病気・介護といった老後リスクに最後まで備えつつ、自分が築いた努力の結晶を次の時代へのバトンとして託すことに意味を見出す。</li>
+            </ul>
+          </article>
+
+          <article class="washi-card-cinnabar">
+            <span class="option-label">OPTION B / 経験と循環</span>
+            <h3 class="option-title">生きているうちに自分で全部使い切る</h3>
+            <ul class="option-list">
+              <li>お金はあの世へ持っていけないものであり、元気なうちに旅・学び・食・趣味・大切な人との思い出など、今しか味わえない経験へ惜しみなく変換し尽くす。</li>
+              <li>遺産を巡る家族間のトラブルや依存を防ぎ、自分の人生を味わい切ることで悔いなく幕を引くと同時に、生前の消費や還元として社会へお金を巡らせる。</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- Speakers & Coordinate Map -->
+      <section id="speakers" class="section-block">
+        <div class="section-header">
+          <span class="kicker">PARTICIPANTS &amp; PERSPECTIVES</span>
+          <h2 class="section-title">現場のリアルを持ち寄った6名の語り手</h2>
+        </div>
+
+        <div class="participants-grid">
+          <article class="speaker-profile" data-speaker="john">
+            <div>
+              <div class="speaker-name-row">
+                <h3 class="speaker-name">ジョン・スミス</h3>
+                <span class="speaker-stance-tag">使い切る・循環</span>
+              </div>
+              <div class="speaker-role">経済学者（マクロ経済・行動経済学）</div>
+              <p class="speaker-bio">市場とインセンティブの論理を軸に、死蔵される資産が個人の幸福と社会の血流を止める構造を数字で読み解く。</p>
+            </div>
+            <button type="button" class="btn-outline" onclick="selectSpeakerFilter('john', true)">この人の発言を追う</button>
+          </article>
+
+          <article class="speaker-profile" data-speaker="sumie">
+            <div>
+              <div class="speaker-name-row">
+                <h3 class="speaker-name">松永 澄江</h3>
+                <span class="speaker-stance-tag">老後の盾・現場</span>
+              </div>
+              <div class="speaker-role">ベテラン訪問介護士（在宅介護・看取り歴25年）</div>
+              <p class="speaker-bio">認知症や在宅介護、最期の看取りの最前線から、机上の理想論と「お金が家族を縛るリアル」の両面を突きつける。</p>
+            </div>
+            <button type="button" class="btn-outline" onclick="selectSpeakerFilter('sumie', true)">この人の発言を追う</button>
+          </article>
+
+          <article class="speaker-profile" data-speaker="yumi">
+            <div>
+              <div class="speaker-name-row">
+                <h3 class="speaker-name">伊藤 由美</h3>
+                <span class="speaker-stance-tag">残す・資本継承</span>
+              </div>
+              <div class="speaker-role">主婦投資家（長期企業分析）</div>
+              <p class="speaker-bio">資産を「消費して消えるお金」ではなく「次の世代の挑戦を支える資本と哲学のバトン」として長期視点で捉える。</p>
+            </div>
+            <button type="button" class="btn-outline" onclick="selectSpeakerFilter('yumi', true)">この人の発言を追う</button>
+          </article>
+
+          <article class="speaker-profile" data-speaker="ichiro">
+            <div>
+              <div class="speaker-name-row">
+                <h3 class="speaker-name">鈴木 一郎</h3>
+                <span class="speaker-stance-tag">当事者の板挟み</span>
+              </div>
+              <div class="speaker-role">地域の長老（75歳・元公立中学校理科教師）</div>
+              <p class="speaker-bio">まさにいま通帳を前に迷う当事者世代として、子への思いやりと「今しか歩けない時間」の間の葛藤を語る。</p>
+            </div>
+            <button type="button" class="btn-outline" onclick="selectSpeakerFilter('ichiro', true)">この人の発言を追う</button>
+          </article>
+
+          <article class="speaker-profile" data-speaker="ekai">
+            <div>
+              <div class="speaker-name-row">
+                <h3 class="speaker-name">慧海（えかい）</h3>
+                <span class="speaker-stance-tag">一時預かり・禅</span>
+              </div>
+              <div class="speaker-role">古寺の禅僧</div>
+              <p class="speaker-bio">「そもそもお金は自分のものなのか」という無常観と引き算の視点から、残す執着と使い切る執着の同根性をほどく。</p>
+            </div>
+            <button type="button" class="btn-outline" onclick="selectSpeakerFilter('ekai', true)">この人の発言を追う</button>
+          </article>
+
+          <article class="speaker-profile" data-speaker="yuto">
+            <div>
+              <div class="speaker-name-row">
+                <h3 class="speaker-name">高橋 ゆうと</h3>
+                <span class="speaker-stance-tag">次世代の本音</span>
+              </div>
+              <div class="speaker-role">大学1年生（18歳・情報科学部）</div>
+              <p class="speaker-bio">親には人生を楽しんでほしいと願いつつ、奨学金や格差の現実に揺れる「受け取る世代」の素直な本音を代弁する。</p>
+            </div>
+            <button type="button" class="btn-outline" onclick="selectSpeakerFilter('yuto', true)">この人の発言を追う</button>
+          </article>
+        </div>
+
+        <!-- Interactive Coordinate Map -->
+        <div style="margin-top: var(--space-xl);">
+          <div class="map-card">
+            <div class="map-svg-wrap">
+              <svg class="map-svg" viewBox="0 0 460 300" role="img" aria-label="6名の資産観の座標マップ">
+                <!-- Background gridlines -->
+                <line x1="230" y1="26" x2="230" y2="274" stroke="var(--outline-variant)" stroke-width="1.5"/>
+                <line x1="26" y1="150" x2="434" y2="150" stroke="var(--outline-variant)" stroke-width="1.5"/>
+                <rect x="26" y="26" width="408" height="248" fill="none" stroke="var(--outline-variant)" stroke-width="1"/>
+
+                <!-- Axis Labels -->
+                <text x="230" y="16" text-anchor="middle" fill="var(--secondary)" font-size="10" font-family="var(--font-label)">社会全体の循環・無常の理</text>
+                <text x="230" y="292" text-anchor="middle" fill="var(--secondary)" font-size="10" font-family="var(--font-label)">私的な安心・家族の絆</text>
+                <text x="32" y="142" text-anchor="start" fill="var(--on-surface-variant)" font-size="10" font-family="var(--font-label)">今を味わい尽くす（使い切る）</text>
+                <text x="428" y="142" text-anchor="end" fill="var(--on-surface-variant)" font-size="10" font-family="var(--font-label)">未来へ託す（残す）</text>
+
+                <!-- Nodes -->
+                <g class="map-node" tabindex="0" role="button" aria-label="ジョン・スミスの座標を見る" onclick="selectMapNode('john')" onkeydown="handleMapKey(event, 'john')">
+                  <circle id="node-john" cx="95" cy="68" r="11" fill="var(--data-1)" stroke="var(--background)" stroke-width="2"/>
+                  <text x="95" y="92" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-family="var(--font-headline)" font-weight="600">ジョン</text>
+                </g>
+
+                <g class="map-node" tabindex="0" role="button" aria-label="慧海の座標を見る" onclick="selectMapNode('ekai')" onkeydown="handleMapKey(event, 'ekai')">
+                  <circle id="node-ekai" cx="230" cy="56" r="11" fill="var(--data-5)" stroke="var(--background)" stroke-width="2"/>
+                  <text x="230" y="80" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-family="var(--font-headline)" font-weight="600">慧海</text>
+                </g>
+
+                <g class="map-node" tabindex="0" role="button" aria-label="高橋ゆうとの座標を見る" onclick="selectMapNode('yuto')" onkeydown="handleMapKey(event, 'yuto')">
+                  <circle id="node-yuto" cx="155" cy="184" r="11" fill="var(--data-6)" stroke="var(--background)" stroke-width="2"/>
+                  <text x="155" y="208" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-family="var(--font-headline)" font-weight="600">ゆうと</text>
+                </g>
+
+                <g class="map-node" tabindex="0" role="button" aria-label="鈴木一郎の座標を見る" onclick="selectMapNode('ichiro')" onkeydown="handleMapKey(event, 'ichiro')">
+                  <circle id="node-ichiro" cx="268" cy="206" r="11" fill="var(--data-4)" stroke="var(--background)" stroke-width="2"/>
+                  <text x="268" y="230" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-family="var(--font-headline)" font-weight="600">鈴木</text>
+                </g>
+
+                <g class="map-node" tabindex="0" role="button" aria-label="松永澄江の座標を見る" onclick="selectMapNode('sumie')" onkeydown="handleMapKey(event, 'sumie')">
+                  <circle id="node-sumie" cx="355" cy="236" r="11" fill="var(--data-2)" stroke="var(--background)" stroke-width="2"/>
+                  <text x="355" y="260" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-family="var(--font-headline)" font-weight="600">松永</text>
+                </g>
+
+                <g class="map-node" tabindex="0" role="button" aria-label="伊藤由美の座標を見る" onclick="selectMapNode('yumi')" onkeydown="handleMapKey(event, 'yumi')">
+                  <circle id="node-yumi" cx="378" cy="112" r="11" fill="var(--data-3)" stroke="var(--background)" stroke-width="2"/>
+                  <text x="378" y="136" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-family="var(--font-headline)" font-weight="600">伊藤</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="map-detail-box" id="map-detail-box">
+              <span class="kicker">PERSPECTIVE MAP / 座標ガイド</span>
+              <div class="map-detail-name" id="map-detail-name">ジョン・スミス（経済学者）</div>
+              <div class="map-detail-axis" id="map-detail-axis">立ち位置：生前に使い切る × 社会的な循環</div>
+              <p class="map-detail-quote" id="map-detail-quote">「資産とは、あなたが自分の時間を労働に投じて得た『将来の消費と経験の引換券』です。死蔵させず、生きているうちに使い切って社会へ巡らせるべきだ」</p>
+              <div>
+                <button type="button" class="btn-outline" id="map-jump-btn" onclick="selectSpeakerFilter('john', true)">この人の発言をハイライト</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticky-Free Inline Speaker Highlighter -->
+        <div class="filter-panel" id="filter-panel">
+          <div class="filter-panel-header">
+            <span class="filter-panel-title">発言者ハイライト（全章共通）</span>
+            <span class="filter-status" id="filter-status">表示中：全員（6名の対話をそのまま表示）</span>
+          </div>
+          <div class="filter-buttons" role="group" aria-label="発言者フィルター">
+            <button type="button" class="btn-filter" data-filter="all" aria-pressed="true" onclick="selectSpeakerFilter('all', false)">全員を表示</button>
+            <button type="button" class="btn-filter" data-filter="john" aria-pressed="false" onclick="selectSpeakerFilter('john', false)">ジョン・スミス</button>
+            <button type="button" class="btn-filter" data-filter="sumie" aria-pressed="false" onclick="selectSpeakerFilter('sumie', false)">松永 澄江</button>
+            <button type="button" class="btn-filter" data-filter="yumi" aria-pressed="false" onclick="selectSpeakerFilter('yumi', false)">伊藤 由美</button>
+            <button type="button" class="btn-filter" data-filter="ichiro" aria-pressed="false" onclick="selectSpeakerFilter('ichiro', false)">鈴木 一郎</button>
+            <button type="button" class="btn-filter" data-filter="ekai" aria-pressed="false" onclick="selectSpeakerFilter('ekai', false)">慧海</button>
+            <button type="button" class="btn-filter" data-filter="yuto" aria-pressed="false" onclick="selectSpeakerFilter('yuto', false)">高橋 ゆうと</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 1 -->
+      <section id="chapter-1" class="section-block reveal-item">
+        <div class="section-header">
+          <span class="kicker">CHAPTER 01 / 資産の第一原理</span>
+          <h2 class="section-title">第1章：そもそも「資産」とは何の結晶か</h2>
+        </div>
+
+        <div class="moderator-box">
+          <span class="moderator-label">編集部からの問いかけ（論点提示）</span>
+          <p class="moderator-question">「貯金や資産を残すべきか、使い切るべきか」を論じる前に、まず一つ確かめたいことがあります。あなたにとって、通帳に並ぶ数字――『資産』の正体とは何でしょうか？」</p>
+          <p class="moderator-context">同じ「お金」を見つめていても、それが何を象徴しているかによって答えは真逆になる。経済、介護現場、長期投資、老後の当事者、禅、そして18歳の若者から、まったく異なる6つの定義が並んだ。</p>
+        </div>
+
+        <div class="dialogue-stream">
+          <article class="speech-card" data-speaker="john">
+            <div class="speech-meta">
+              <div class="speech-speaker-info">
+                <span class="speech-speaker-name">ジョン・スミス</span>
+                <span class="speech-speaker-role">経済学者</span>
+              </div>
+              <span class="speech-tag">使い切る派 / 将来消費の引換券</span>
+            </div>
+            <h3 class="speech-claim">「使わずに終わる資産は、人生の時間をゴミ箱に捨てるようなもの」</h3>
+            <p class="speech-body">
+              まず経済学の原則から分解しましょう。数字は嘘をつきません。そもそも「貯金や資産」とは何か。それはあなたが自分の限られた人生の時間を労働に投じ、その対価として得た「将来の消費と経験の引換券」です。ライフサイクル仮説の観点から言えば、合理的な人間は生涯の効用を最大化するために、働ける時期に蓄え、老後に取り崩して死ぬ時にちょうどゼロに近づけるべきなのです。
+            </p>
+            <p class="speech-body">
+              ところが現実の統計を見ると、多くの高齢者が最も資産を多く抱えたまま亡くなっている。つまり、せっかく人生の時間を削って手に入れた引換券を、一度も使わずにゴミ箱に捨てているようなものです。さらにマクロ経済で見ても、高齢者の口座に眠り続ける資金は市場に回らず、経済の血流を止める。要するに、インセンティブの設計として「生きているうちに自分で使い切る」方が、個人の幸福にも社会の活力にも遥かに合理的なのです。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="sumie">
+            <div class="speech-meta">
+              <div class="speech-speaker-info">
+                <span class="speech-speaker-name">松永 澄江</span>
+                <span class="speech-speaker-role">ベテラン訪問介護士</span>
+              </div>
+              <span class="speech-tag">防衛重視 / 尊厳を守る盾</span>
+            </div>
+            <h3 class="speech-claim">「綺麗にゼロで死ぬなんて、死ぬ日がカレンダーに書いてある人しかできない」</h3>
+            <p class="speech-body">
+              先生、ずいぶん綺麗な数式でおっしゃいますね。でもね、在宅介護と看取りの現場に25年いるあたしから言わせてもらえば、お金の正体はそんな洒落た「経験の引換券」なんかじゃないのよ。老いていく人間にとって、通帳の数字はね、「最後まで人に頭を下げずに尊厳を守るための盾」なの。
+            </p>
+            <p class="speech-body">
+              80過ぎて足腰が弱って、認知症が進んで、施設に入るか在宅でヘルパーを頼むかっていうときに、月20万、30万があっという間に飛んでいくのよ。「綺麗に使い切ってゼロで死ぬ」なんて、自分がいつ死ぬかカレンダーに書いてある人しかできないの。あたしが看取ってきたおじいちゃんやおばあちゃんがギリギリまで財布の紐を緩めないのは、ケチだからじゃないのよ。「もし100歳まで生きてお金が尽きたら、子どもに迷惑をかけてしまう」っていう、切実な恐怖と親心からなのよ。机の上の理論で「使わないのは損だ」なんて、現場を知らない言い草だわ。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="yumi">
+            <div class="speech-meta">
+              <div class="speech-speaker-info">
+                <span class="speech-speaker-name">伊藤 由美</span>
+                <span class="speech-speaker-role">主婦投資家</span>
+              </div>
+              <span class="speech-tag">残す派 / 資本と哲学のバトン</span>
+            </div>
+            <h3 class="speech-claim">「使い切ってゼロにするのは、自分の代で物語を閉じる短期的な発想」</h3>
+            <p class="speech-body">
+              私は投資家の視点から、もう少し長い時間軸で考えてみたいと思います。ジョンさんは資産を「消費するための引換券」と定義されましたけれど、それはお金の半分しか見ていないのではないでしょうか。資産とは単なる消費の道具ではなく、社会に価値を生み出し続ける「資本」であり、同時に「次の世代へ託す哲学と選択肢のバトン」でもあります。
+            </p>
+            <p class="speech-body">
+              優れた経営者が一代で会社を食い潰さず、次の世代へ成長の種を残すように、家庭の資産も同じだと思うのです。もちろん、ただ現金を銀行に眠らせておくだけでは意味がありません。でも、自分が築いた資産を子どもや孫の教育、起業、あるいは社会の未来を支える投資としてしっかり残すことには、個人の一生を超えた大きな価値がある。使い切ってゼロにするというのは、どこか「自分の代で物語を閉じてしまう」ような、少し寂しい短期的な発想に見えてしまうのです。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="ichiro">
+            <div class="speech-meta">
+              <div class="speech-speaker-info">
+                <span class="speech-speaker-name">鈴木 一郎</span>
+                <span class="speech-speaker-role">地域の長老（75歳）</span>
+              </div>
+              <span class="speech-tag">当事者の視点 / 安心と失われる時間</span>
+            </div>
+            <h3 class="speech-claim">「残すことで守れる安心と、使わずに失う70代の山道は同じ天秤に乗らん」</h3>
+            <p class="speech-body">
+              ほう、経済の理屈と、介護の現場と、投資の哲学か。どれも筋が通っておるのう。わしは今年で75になるが、まさに今、この問いのど真ん中に立っておる当事者じゃよ。わしの若い頃はのぅ、家や田畑を守って次の代へ繋ぐのが当たり前の務めじゃった。元教師として何百人もの子どもたちを見てきたが、親が汗水流して残したものが、子どもたちの背中をそっと押す安心感になるのも確かじゃ。
+            </p>
+            <p class="speech-body">
+              じゃがのう、同世代の友人たちを見ていると、定年後に「いつか孫のために」「もしものために」と旅行も趣味も我慢し続けて、気づけば足腰が動かなくなって病院の天井を見上げておる者も少なくない。お金は確かに「安心」も買えるが、70代でしか歩けない山道や、80代ではもう味わえない美味しい酒もあるんじゃよ。残すことで守れるものと、使わずに失ってしまう時間――この二つは、どうも同じ天秤には乗らんようじゃな。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="ekai">
+            <div class="speech-meta">
+              <div class="speech-speaker-info">
+                <span class="speech-speaker-name">慧海（えかい）</span>
+                <span class="speech-speaker-role">禅僧</span>
+              </div>
+              <span class="speech-tag">問い直し / 社会からの一時預かり</span>
+            </div>
+            <h3 class="speech-claim">「そもそもその資産を『自分のもの』だと思い込んでおられませんか」</h3>
+            <p class="speech-body">
+              ほう、皆さん随分と真面目に「お金の出口」を案じておられるようですな。拙僧から一つ、根本のところを問い直してみましょう。そもそも皆さん、その貯金や資産を「自分のもの」だと思い込んでおられませんか？ なるほど、汗水流して稼いだのはご本人でしょう。しかし、その仕事が成り立ったのも、道があり、電気があり、顧客がおり、先人たちが築いた社会という土台があったからこそですな。
+            </p>
+            <p class="speech-body">
+              仏教では、私たちが手にしている財産も命も、すべて無数の縁が集まって一時的に預かっているものにすぎないと見ます。川の水を自分の桶に汲んで、「これを子孫に残すべきか、自分で飲み干すべきか」と悩んでいるようなものですよ。残すことも、使い切ることも、その根っこに「これは俺のものだ」という握りしめがあるうちは、どちらを選んでも心の平安は訪れぬのではないでしょうかね。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="yuto">
+            <div class="speech-meta">
+              <div class="speech-speaker-info">
+                <span class="speech-speaker-name">高橋 ゆうと</span>
+                <span class="speech-speaker-role">大学1年生（18歳）</span>
+              </div>
+              <span class="speech-tag">次世代の本音 / エリクサー症候群</span>
+            </div>
+            <h3 class="speech-claim">「親には楽しんでほしい。でも奨学金を思うと正直ちょっと助かる自分もいる」</h3>
+            <p class="speech-body">
+              今の話、全部刺さりすぎてすごいですね。僕、まだ18歳でバイト代をすぐゲームとか機材に溶かしちゃうタイプなんで、リアルに考えたことなかったんですけど……ジョンさんの話を聞いて一瞬で思い出したのが、RPGの「エリクサー症候群」なんです！ ラスボス戦のために最強の回復アイテムを温存しまくって、結局1個も使わずにエンディング迎えちゃうやつ。あれってめちゃくちゃ勿体ないですよね。
+            </p>
+            <p class="speech-body">
+              でも松永さんの「いつラスボスが来るかわからない」っていう話も超リアルで……。僕、子ども側の立場として正直に言うと、自分の親には「俺のために我慢しないで、好きな旅行とか行って全部使い切って楽しんでほしい！」って本気で思うんです。でも、いざ大学卒業して奨学金返したり、将来の給料とか考えたりすると、「あ、でもちょっと残してくれたら助かるかも……」ってズルい気持ちも正直ゼロじゃないんですよね。受け取る側って、どう思えばいいんでしょうね？
+            </p>
+          </article>
+        </div>
+
+        <div class="editorial-bridge">
+          <span class="bridge-badge">第1章の整理</span>
+          <p class="bridge-text">
+            「経験の引換券」「老いと病から尊厳を守る盾」「次世代へ託す資本」「今を歩くための時間」「縁から預かった川の水」「温存して余らせる最強アイテム」――6つの定義が出揃ったところで、議論は互いの理想が抱える死角へと切り込んでいく。
+          </p>
+        </div>
+      </section>
+
+      <!-- CHAPTER 2 -->
+      <section id="chapter-2" class="section-block reveal-item">
+        <div class="section-header">
+          <span class="kicker">CHAPTER 02 / 理想と現実の衝突</span>
+          <h2 class="section-title">第2章：「使い切る理想」と「残す美徳」――それぞれの死角を突く</h2>
+        </div>
+
+        <div class="moderator-box">
+          <span class="moderator-label">編集部からの問いかけ（論点提示）</span>
+          <p class="moderator-question">「『使い切る』ことが現実の老後破綻や周囲への負担に繋がらないか。一方で『しっかり残す』ことは、本当に望ましい形で次世代に届くのか。それぞれの立場から相手側のリスク、そして自分側が抱える危うさをどう見ていますか？」</p>
+          <p class="moderator-context">ここでは安易な歩み寄りを避け、「老老相続」や「金融商品によるリスクヘッジ」の現実味、そして遺産が家族を引き裂く「争族」の実態まで、双方の死角が正面から突きつけられた。</p>
+        </div>
+
+        <div class="dialogue-stream">
+          <article class="speech-card" data-speaker="john">
+            <div class="speech-meta">
+              <div class="speech-speaker-info">
+                <span class="speech-speaker-name">ジョン・スミス</span>
+                <span class="speech-speaker-role">経済学者</span>
+              </div>
+              <span class="speech-tag">老老相続批判 / インセンティブ</span>
+            </div>
+            <h3 class="speech-claim">「80代から60代へ渡る『老老相続』は、社会の新陳代謝を止める」</h3>
+            <p class="speech-body">
+              伊藤さん、美しい「資本のバトン」というお話ですが、現実のデータを見てください。長寿化した現代において、親が85歳や90歳で亡くなったとき、遺産を受け取る子どもは何歳ですか？ 60歳前後です。住宅ローンも子育ての教育費もとうに終わり、人生で一番お金が必要だった時期を過ぎた「老老相続」なのですよ。20代や30代で起業や子育てに必死な時期ならまだしも、60代の子どもに数千万円が転がり込んでも、その多くは再び使われず銀行口座に死蔵されるだけです。
+            </p>
+            <p class="speech-body">
+              しかも行動経済学的に見れば、親からまとまった遺産が入ると期待している子どもほど、自力で資産を築くインセンティブが低下し、キャリアや家計管理が甘くなる傾向すらある。松永さんの言う長生きリスクは、個人で数千万円を抱え込んで解決するものではありません。年金や終身保険、リバースモーゲージといった金融商品でヘッジすべきリスクです。恐怖から資産を抱え込み、老老相続で社会の新陳代謝を止める「残す美学」は、もはや時代遅れの非合理と断じるしかありません。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="sumie">
+            <div class="speech-meta">
+              <div class="speech-speaker-info">
+                <span class="speech-speaker-name">松永 澄江</span>
+                <span class="speech-speaker-role">ベテラン訪問介護士</span>
+              </div>
+              <span class="speech-tag">現場の刃 / 認知症と争族</span>
+            </div>
+            <h3 class="speech-claim">「判断力が落ちたお年寄りに金融商品は無理。でも、中途半端な遺産も家族を腐らせる」</h3>
+            <p class="speech-body">
+              先生、リバースモーゲージだの保険だの、よくもまあスラスラ出てきますね。あたしが現場で見てる85歳のばあちゃんに、そんな複雑な金融商品の契約ができると思いますか？ 判断力が落ちて認知症になりかけたお年寄りが、悪質な営業に丸め込まれて老後資金を溶かすケースだって山ほどあるのよ。だからみんな、現金の通帳を枕の下に抱えて離せないの。
+            </p>
+            <p class="speech-body">
+              それにね、ジョンさんの「使い切れ」も無責任だけど、伊藤さんの「美しい資本のバトン」も綺麗事すぎるわよ。あたしはね、親が必死に我慢して残した3,000万円のせいで、それまで仲の良かった三兄弟が葬儀の翌日から口もきかなくなり、弁護士を立てて泥沼の裁判になった現場を何度も見てきたの。「介護を一番頑張ったのは私だ」「いやお前は実家に住んでたじゃないか」ってね。お金を残すことが「愛の証」になるなんて大間違い。中途半端に残されたお金ほど、家族の絆を内側から腐らせる猛毒はないのよ。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="yumi">
+            <div class="speech-meta">
+              <div class="speech-speaker-info">
+                <span class="speech-speaker-name">伊藤 由美</span>
+                <span class="speech-speaker-role">主婦投資家</span>
+              </div>
+              <span class="speech-tag">継承の防衛 / 安全網と哲学</span>
+            </div>
+            <h3 class="speech-claim">「問題はお金を残したことではなく、哲学と使い道を共有せず逝ったこと」</h3>
+            <p class="speech-body">
+              松永さんのおっしゃる「争族」の悲劇は、私も重く受け止めます。ですが、それは「お金を残したこと」自体が悪いのではなく、「お金の哲学と使い道を家族で共有しないまま、ただ現金を置いて逝ってしまったこと」の失敗ではないでしょうか。
+            </p>
+            <p class="speech-body">
+              ジョンさん、あなたは「老老相続は無意味だ」と一蹴されましたけれど、今の日本の若い世代が置かれている現実を見てください。実質賃金は伸び悩み、社会保険料は上がり続け、奨学金の返済を抱えてスタートラインに立っています。その中で、親世代が「自分の人生を最大化するため」と称して稼いだ資産をすべて自分の消費で燃やし尽くしてしまったら、次の世代は毎回ゼロから、いえマイナスから這い上がらなければならなくなる。一代ごとに資本をリセットする社会に、長期的な文化や挑戦する余裕は育ちません。子どもを甘やかすためではなく、「失敗してもやり直せる安全網」や「孫の世代の学びの種」として資産を繋ぐこと――それを「非合理」の一言で切り捨ててしまっていいのでしょうか。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="ichiro">
+            <div class="speech-meta">
+              <div class="speech-speaker-info">
+                <span class="speech-speaker-name">鈴木 一郎</span>
+                <span class="speech-speaker-role">地域の長老（75歳）</span>
+              </div>
+              <span class="speech-tag">老いる側のジレンマ</span>
+            </div>
+            <h3 class="speech-claim">「残せば毒になりかねず、使い切れば迷惑になりかねない。どちらの十字架を背負うのか」</h3>
+            <p class="speech-body">
+              うーむ……聞いておるだけで胸が痛くなるほど、どちらも鋭い刃じゃな。じゃが、松永さんの話にも伊藤さんの話にも、わしら老いる側の「逃げ場のなさ」が隠れておる。もしわしが今日、子どもたちに「わしは自分の金は旅行と美味しいもので全部使い切るぞ、一円も残さん」と宣言したとしよう。口では「お父さん、それでいいよ」と言ってくれるかもしれん。じゃが、わしが88歳で倒れて金が底をついたとき、結局尻拭いをするのは子どもたちじゃ。それが怖いから、わしらは「使い切る」なんて格好いいことは言えんのだよ。
+            </p>
+            <p class="speech-body">
+              かといって、必死に節約して数千万円を残しても、松永さんの言うように兄弟仲を引き裂く火種になったり、ジョンさんの言うように「結局一度も幸せに使えなかった」と虚しく終わるかもしれん。残せば「毒」になりかねず、使い切れば「迷惑」になりかねん。わしら世代は、一体どちらの十字架を背負えというんじゃろうか。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="ekai">
+            <div class="speech-meta">
+              <div class="speech-speaker-info">
+                <span class="speech-speaker-name">慧海（えかい）</span>
+                <span class="speech-speaker-role">禅僧</span>
+              </div>
+              <span class="speech-tag">執着の同根性</span>
+            </div>
+            <h3 class="speech-claim">「使い切る派も残す派も、死の瞬間まで世界を制御したいという同じ病では」</h3>
+            <p class="speech-body">
+              おやおや、ずいぶんと熱い火花が散っておりますな。鈴木さんの「どちらの十字架を背負うのか」という言葉、まことに胸に響きます。ですがね、皆さんのお話をじっと聞いておりますと、ジョンさんの「使い切る派」も、伊藤さんの「残す派」も、実は同じ一つの病にかかっておるように見えるのですよ。それは「損をしたくない」「失敗したくない」という、計算高い安心への執着ですな。
+            </p>
+            <p class="speech-body">
+              ジョンさんは「人生の効用を1ミリも取りこぼさず、ゼロで綺麗にフィニッシュしたい」と計算しておられる。伊藤さんは「自分の築いた資本が、死後も理想通りに次世代を輝かせる」と計算しておられる。松永さんは「一円の不足もなく尊厳を買い切りたい」と心配しておられる。――しかし、人生も死も、そもそも計算通りに収まるものではないのですよ。綺麗に使い切ることも、綺麗に託すことも、どちらも「死の瞬間まで世界を思い通りに制御したい」という傲慢な夢の裏返しではないのですかな？
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="yuto">
+            <div class="speech-meta">
+              <div class="speech-speaker-info">
+                <span class="speech-speaker-name">高橋 ゆうと</span>
+                <span class="speech-speaker-role">大学1年生（18歳）</span>
+              </div>
+              <span class="speech-tag">受け取る側の問い / 格差</span>
+            </div>
+            <h3 class="speech-claim">「親がどれだけ残したかでスタートラインが決まるなら、社会全体としてヤバくないですか」</h3>
+            <p class="speech-body">
+              うわ……今の慧海さんの言葉、鳥肌立ちました。でも同時に、鈴木さんの「どっちも十字架」っていう言葉もすごくリアルで苦しいですね。だって、子ども側の僕から見ても、親が「お前のために全部残すから、自分は我慢する」って言われたら、なんか「俺のせいで親の人生を奪ってる」みたいでめちゃくちゃ重いじゃないですか。逆に、親が「全部使い切る！」って言って老後に破産したら、松永さんの言う通り結局子どもが背負うことになるし……。
+            </p>
+            <p class="speech-body">
+              なんか、お金を残すか使い切るかって、「自分のワガママか、家族への愛か」みたいな単純な話じゃないんですね。しかも伊藤さんの話を聞いて思ったんですけど、親がめちゃくちゃお金を残せる家と、1円も残せない家があったら、僕ら若い世代のスタートラインって、努力じゃなくて「親がどれだけ残したか」で決まっちゃうってことですよね……？ それって、社会全体として見たらどうなんでしょうか？
+            </p>
+          </article>
+        </div>
+
+        <div class="editorial-bridge">
+          <span class="bridge-badge">第2章の整理</span>
+          <p class="bridge-text">
+            「老老相続による資産の死蔵」と「介護現場での争族」、そして「残すことも使い切ることも『思い通りに制御したい』という執着の裏返しではないか」という指摘。議論はここで、個人の家計を超え、社会の格差と家族の倫理を問う第3章へと深まっていく。
+          </p>
+        </div>
+      </section>
+
+      <!-- CHAPTER 3 -->
+      <section id="chapter-3" class="section-block reveal-item">
+        <div class="section-header">
+          <span class="kicker">CHAPTER 03 / 家族の倫理と社会の構造</span>
+          <h2 class="section-title">第3章：私的な愛か、公的な公正か――お金が関係性を変えるとき</h2>
+        </div>
+
+        <div class="moderator-box">
+          <span class="moderator-label">編集部からの問いかけ（論点提示）</span>
+          <p class="moderator-question">「高橋さんから『親の資産によって若い世代のスタートラインが決まっていいのか』という問いが出ました。親が子に残す『私的な愛情』と、社会全体の『機会の平等』。そしてお金が家族の介護や関係性に与えてしまう影について、どう向き合うべきでしょうか？」</p>
+          <p class="moderator-context">個人の幸せや親心というミクロな善意が、マクロな社会構造や看取りの現場に置かれたとき、思わぬ矛盾や痛みが生まれる。その倫理的ジレンマを直視する。</p>
+        </div>
+
+        <div class="dialogue-stream">
+          <article class="speech-card" data-speaker="john">
+            <div class="speech-meta">
+              <div class="speech-speaker-info">
+                <span class="speech-speaker-name">ジョン・スミス</span>
+                <span class="speech-speaker-role">経済学者</span>
+              </div>
+              <span class="speech-tag">機会の平等 / 市場への還元</span>
+            </div>
+            <h3 class="speech-claim">「血縁の中に閉じ込めるか、社会全体の血液として循環させるかという倫理的選択」</h3>
+            <p class="speech-body">
+              高橋くん、実に本質的なところを突きましたね。経済学と社会倫理の交差点で最も深刻な問題が、まさにその「世代間の機会不平等」です。経済学者ピケティが指摘した通り、資本収益率が経済成長率を上回る社会では、個人の努力よりも「親からどれだけ資産を受け継いだか」が人生の勝敗を決めてしまう。親が「わが子への愛」という善意で莫大な資産を残せば残すほど、マクロで見れば社会は固定化された世襲階級社会へと逆戻りし、意欲ある若者の挑戦のインセンティブが破壊されるのです。
+            </p>
+            <p class="speech-body">
+              逆に、高齢世代が生きているうちに自分の資産を思い切り使い切る――つまり、旅行し、美味しい食事をし、芸術やサービスにお金を払い、あるいは社会的な奨学金や研究へ寄付すれば、そのお金は市場を通じて「今まさに働いている現役世代の給料」へと直接流れ込みます。私的な血縁の中に資産を閉じ込めるのか、それとも生前に使い切ることで社会全体の血液として循環させるのか。これは個人の財布の問題ではなく、私たちがどんな社会を次世代に残すかという、極めて重い倫理的選択なのです。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="yumi">
+            <div class="speech-meta">
+              <div class="speech-speaker-info">
+                <span class="speech-speaker-name">伊藤 由美</span>
+                <span class="speech-speaker-role">主婦投資家</span>
+              </div>
+              <span class="speech-tag">私的な愛の原動力 / 長期的責任</span>
+            </div>
+            <h3 class="speech-claim">「次世代への継承という意志を否定すれば、社会の倫理の根っこが枯れてしまう」</h3>
+            <p class="speech-body">
+              ジョンさんのマクロな正義論には一理あります。でも、私はあえて問いたいのです。「社会全体の機会の平等のために、親がわが子に資産を残すのは悪だ」と本当に言い切れるのでしょうか。人間は抽象的な「社会全体」のために毎日必死に働いているわけではありません。目の前の愛する家族や子どもの未来を守りたい、少しでも苦労を減らしてあげたいという「私的な愛と責任感」こそが、人が真面目に働き、長期的な視野で資産を育てる一番強い原動力なのです。
+            </p>
+            <p class="speech-body">
+              もし「自分の代で全部使い切れ、血縁に繋ぐな」という価値観ばかりが称賛されるようになったら、人は自分の死後の世界に対してどんどん無関心になり、刹那的な消費ばかりが加速してしまいませんか。地球環境も、企業の長期経営も、街の文化も、「自分の目の黒いうちだけ楽しめばいい」という発想からは絶対に守れません。私的な愛が格差を生むという矛盾は確かに痛い。けれど、次世代への継承という意志そのものを否定してしまえば、社会の倫理の根っこが枯れてしまうと思うのです。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="sumie">
+            <div class="speech-meta">
+              <div class="speech-speaker-info">
+                <span class="speech-speaker-name">松永 澄江</span>
+                <span class="speech-speaker-role">ベテラン訪問介護士</span>
+              </div>
+              <span class="speech-tag">見えない鎖 / 家族の義務</span>
+            </div>
+            <h3 class="speech-claim">「残しても『介護の鎖』に、使い切っても『見捨てられ』の引き金になり得る」</h3>
+            <p class="speech-body">
+              お二人の「世襲格差」だの「私的な愛」だの、立派な倫理の話のすぐ足元で、もっと生々しくて哀しい現実が起きてるのよ。介護の現場で一番胸が痛むのはね、お金が「愛情の担保」とか「見えない鎖」に変わってしまう瞬間なの。親が「家も貯金も全部お前に残すから、施設に入れないで家で看てくれ」って無言の圧力をかけて、50代の娘さんが仕事も婚期も諦めてボロボロになって介護しているお宅がある。
+            </p>
+            <p class="speech-body">
+              逆に、「うちは一円も残さないから好きに生きろ」と言い切った親御さんが、いざ寝たきりになったときに、子どもが一度も見舞いに来なくなって孤独に涙を流しているお宅もあるのよ。結局ね、残しても「縛り」になるし、使い切っても「見捨てられ」の引き金になることがある。お金の多寡が、いつの間にか「人の価値」や「家族の義務」を測る冷たい定規になってしまっている――今の社会の本当の病は、そこにあるんじゃないかしら。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="ichiro">
+            <div class="speech-meta">
+              <div class="speech-speaker-info">
+                <span class="speech-speaker-name">鈴木 一郎</span>
+                <span class="speech-speaker-role">地域の長老（75歳）</span>
+              </div>
+              <span class="speech-tag">共同体の変化 / 孤立の背景</span>
+            </div>
+            <h3 class="speech-claim">「通帳の残高だけが頼りという『孤立した個人』が、この袋小路を生んでおる」</h3>
+            <p class="speech-body">
+              松永さんの今の言葉は、重いのう……。わしの若い頃、昭和の時代を思い出してみると、今ほど誰もかれもが「老後資金二千万円」だの「使い切るか残すか」だのと神経を尖らせてはおらんかった気がする。それはなぜか。かつては家族だけでなく、近所や地域の「お互いさま」の網の目がまだ生きておって、老いも病も金だけで買い切るものではなかったからじゃよ。
+            </p>
+            <p class="speech-body">
+              ところが現代は、核家族になって近所付き合いも薄れ、頼れるのは自分の通帳の残高だけという「孤立した個人」になってしまった。だからこそ、残すのも怖い、使い切るのも怖いという袋小路に追い込まれておるんじゃ。個人の倫理を責める前に、お金が尽きた瞬間に人の尊厳が崩れ落ちるような、この冷たい社会の作りそのものを問い直さねばならんのかもしれんのう。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="ekai">
+            <div class="speech-meta">
+              <div class="speech-speaker-info">
+                <span class="speech-speaker-name">慧海（えかい）</span>
+                <span class="speech-speaker-role">禅僧</span>
+              </div>
+              <span class="speech-tag">本当の貧しさ / 生き様の記憶</span>
+            </div>
+            <h3 class="speech-claim">「お金の計算に心を奪われ、いま誰かと笑い合う時間を置き去りにすることこそが貧しさ」</h3>
+            <p class="speech-body">
+              まこと、深いところまで降りてまいりましたな。ジョンさんは「社会に巡らせる公正」を、伊藤さんは「次世代を想う私的な愛」を、松永さんは「お金が家族を縛る哀しみ」を、鈴木さんは「孤立が生む恐怖」を語られた。どれも人間の真実です。ここで一つ、静かに考えてみていただきたい。
+            </p>
+            <p class="speech-body">
+              もしあなたが明日この世を去るとき、本当に次世代へ残したいものは、銀行の通帳に印字された数字なのでしょうか？ それとも、「あの人は人生を面白がって生きていたな」「困ったときにこんな言葉をかけてくれたな」という、生き様の記憶なのでしょうか？ お金を残せば愛が伝わるわけでもなく、お金を使い切れば自由になれるわけでもない。本当に恐ろしいのは、お金を残すことでも使い切ることでもなく、「お金の計算ばかりに心を奪われて、生きている今この瞬間に誰かと笑い合う時間を置き去りにしてしまうこと」――それこそが、最も取り返しのつかない貧しさではないでしょうかね。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="yuto">
+            <div class="speech-meta">
+              <div class="speech-speaker-info">
+                <span class="speech-speaker-name">高橋 ゆうと</span>
+                <span class="speech-speaker-role">大学1年生（18歳）</span>
+              </div>
+              <span class="speech-tag">割り切れなさの受容</span>
+            </div>
+            <h3 class="speech-claim">「どれか一つを『これが正解！』と選ぶことなんて、絶対にできないんですね」</h3>
+            <p class="speech-body">
+              なんか、さっきまでゲーム感覚で「エリクサーが」とか言ってた自分がちょっと恥ずかしくなってきました……。松永さんの「お金が介護の見えない鎖になる」って話も、ジョンさんの「世代間の格差」って話も、伊藤さんの「自分の代だけで終わらせる寂しさ」も、全部嘘がなくて、どれか一つを「はい、これが正解！」って選ぶことなんて絶対にできないんですね。
+            </p>
+            <p class="speech-body">
+              僕、今ふと実家の親の顔を思い浮かべたんですけど、親が「お前のために」って自分の好きなこと全部我慢して貯めたお金をもらうのも辛いし、かといって親が孤独にお金の心配してるのも絶対イヤなんです。結局、お金を「残すか使い切るか」って、答えが出ないまま、みんなそれぞれの愛とか不安を抱えて生きていくしかない問いなんでしょうか……。
+            </p>
+          </article>
+        </div>
+
+        <div class="editorial-bridge">
+          <span class="bridge-badge">第3章の整理</span>
+          <p class="bridge-text">
+            どちらの選択を選んでも、清らかな正解にはならない倫理的ジレンマがある。だからこそ最終章では、無理に一つの結論へまとめるのではなく、それぞれの立場と割り切れなさを引き受けた上で「人生の最後にどんな風景を見つめたいか」を語ってもらった。
+          </p>
+        </div>
+      </section>
+
+      <!-- CHAPTER 4 -->
+      <section id="chapter-4" class="section-block reveal-item">
+        <div class="section-header">
+          <span class="kicker">CHAPTER 04 / 割り切れなさと余韻</span>
+          <h2 class="section-title">第4章：答えの出ない問いを抱えて――大晦日の夜に思い描く風景</h2>
+        </div>
+
+        <div class="moderator-box">
+          <span class="moderator-label">編集部からの問いかけ（論点提示）</span>
+          <p class="moderator-question">「この問いには、誰にでも当てはまる一つの正解がありません。いまそれぞれの立場と葛藤を引き受けたまま、人生の最後のページ――たとえば大晦日の静かな夜に思い描く『自分なりの風景』があるとしたら、それはどんな光景でしょうか？」</p>
+          <p class="moderator-context">合意のないまま並び立つ6つの風景。そこにこそ、数字や損得を超えた「生き方の選択」が静かに滲み出る。</p>
+        </div>
+
+        <div class="dialogue-stream">
+          <article class="speech-card" data-speaker="john">
+            <div class="speech-meta">
+              <div class="speech-speaker-info">
+                <span class="speech-speaker-name">ジョン・スミス</span>
+                <span class="speech-speaker-role">経済学者</span>
+              </div>
+              <span class="speech-tag">街へ巡る夜 / 生きた循環</span>
+            </div>
+            <h3 class="speech-claim">「自分の稼いだ命の結晶が、誰かの今日の給料と笑顔に変わって街を巡り続ける夜」</h3>
+            <p class="speech-body">
+              経済学者として、私は最後まで「資産は生きているうちに使い切り、市場と社会へ循環させるべきだ」という信念を曲げるつもりはありません。数字は嘘をつきませんからね。ただ、今日の皆さんの話を聞いていて、行動経済学の数式にはどうしても書き込めない「人間の愛おしい非合理」を改めて思い知らされました。
+            </p>
+            <p class="speech-body">
+              私が思い描く理想のラストシーンは、自分の口座に何千万円もの数字を飾って終わる人生ではない。馴染みのレストランで気前よくチップを置き、若い職人の作品に迷わず対価を払い、愛する人たちと最高のワインを開けて笑い合い、「ああ、見事に使い切って社会へ返したぞ」と軽やかにグラスを置く夜です。たとえ少し計算が狂って最後に少し残っても、あるいは少し足りなくなっても、自分の稼いだ命の結晶が、誰かの今日の給料と笑顔に変わって街を巡り続けている――そう思えたなら、経済学者としてこれ以上の収支決算はありません。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="sumie">
+            <div class="speech-meta">
+              <div class="speech-speaker-info">
+                <span class="speech-speaker-name">松永 澄江</span>
+                <span class="speech-speaker-role">ベテラン訪問介護士</span>
+              </div>
+              <span class="speech-tag">看取りの部屋 / 手の温度</span>
+            </div>
+            <h3 class="speech-claim">「通帳の数字じゃなく、最期に握った手の温度だけが現場に残る真実」</h3>
+            <p class="speech-body">
+              あたしはね、やっぱり最後まで「綺麗に使い切る」なんて綺麗事には賛成できないわ。人は理屈通りに老いてくれないし、最期まで何が起きるかわからないから、手元に盾を残しておきたい気持ちは絶対に否定しちゃいけないの。でもね、25年この仕事をしていて、忘れられない看取りの夜があるのよ。
+            </p>
+            <p class="speech-body">
+              ほとんど貯金なんて残せなかったけれど、元気なうちに近所の子どもたちに駄菓子を配って、自分の好きな花を育てて、最期は「あたしの人生、これで上等」って笑って旅立ったおばあちゃん。一方で、何千万円も残して「これでお前たちも安心だろう」と満足そうに逝ったおじいちゃんもいたわ。残高がゼロでも、何千万あっても、最期に部屋の空気が温かかった人たちには一つだけ共通点があったの。「残すこと」にも「使うこと」にも、自分の選んだ覚悟と、家族への「ありがとう」がちゃんと添えられていたのよ。通帳の数字じゃなく、最後に握った手の温度だけが、現場に残る真実なのよ。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="yumi">
+            <div class="speech-meta">
+              <div class="speech-speaker-info">
+                <span class="speech-speaker-name">伊藤 由美</span>
+                <span class="speech-speaker-role">主婦投資家</span>
+              </div>
+              <span class="speech-tag">静かな追い風 / 未来への投資</span>
+            </div>
+            <h3 class="speech-claim">「『これで好きなことをしなさい』という支配ではなく、『未来を信じている』という無言の投資」</h3>
+            <p class="speech-body">
+              私はやはり、自分の代で物語をゼロにして終わるのではなく、次の世代へ確かな「種」を残したいという立場を選びます。もちろん、それが世襲格差を生むというジョンさんの指摘も、家族を縛る鎖になり得るという松永さんの警告も、胸に深く刻んだ上での選択です。
+            </p>
+            <p class="speech-body">
+              私が思い描くのは、自分が去ったずっとあとの時代、見知らぬ誰かや孫の世代が、何か新しい挑戦をしようとして一歩踏み出すとき、その足元をほんの少しだけ支える静かな追い風のような資産です。「これで好きなことをしなさい」という支配ではなく、「私はあなたが生きる未来を信じている」という無言の投資。それが現金であっても、育てた企業の株であっても、あるいは学びの機会であってもいい。割り切れない矛盾を抱えながらも、自分の生きた証を次の時代へそっと手渡していく――その静かなバトンの重みを、私は引き受けたいと思います。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="ichiro">
+            <div class="speech-meta">
+              <div class="speech-speaker-info">
+                <span class="speech-speaker-name">鈴木 一郎</span>
+                <span class="speech-speaker-role">地域の長老（75歳）</span>
+              </div>
+              <span class="speech-tag">大晦日の通帳と春の桜</span>
+            </div>
+            <h3 class="speech-claim">「お金の使い道に迷えるうちは、まだまだ人生の旅の途中ということじゃな」</h3>
+            <p class="speech-body">
+              ふふ、見事なまでに意見が割れっぱなしじゃが、それが実に心地よいのう。今夜は大晦日じゃ。家へ帰ったら、机の引き出しから古い通帳を一冊取り出して、熱いお茶でも淹れながらじっと眺めてみようと思うとるよ。「もしものため」と握りしめてきたこの数字のうち、どれだけを守りの盾として残し、どれだけを使って来年の春に妻と見たかった桜の並木道を歩きに行くか――答えはきっと、死ぬまで綺麗には出んのだろうな。
+            </p>
+            <p class="speech-body">
+              じゃがな、それでいいのじゃ。残せば残したなりの後悔があり、使い切れば使い切ったなりの不安がある。その割り切れなさを抱えたまま、今日という一日を丁寧に味わうことこそが、年を重ねるということかもしれん。わしの若い頃にはわからなかったが、お金の使い道に迷えるうちは、まだまだ人生の旅の途中ということじゃな。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="ekai">
+            <div class="speech-meta">
+              <div class="speech-speaker-info">
+                <span class="speech-speaker-name">慧海（えかい）</span>
+                <span class="speech-speaker-role">禅僧</span>
+              </div>
+              <span class="speech-tag">川の水 / 手を離す微笑み</span>
+            </div>
+            <h3 class="speech-claim">「最後に両手を開いて『お返しいたします』と微笑めるなら、それが一番豊かな境地」</h3>
+            <p class="speech-body">
+              お見事ですな。残す覚悟も、使い切る覚悟も、どちらにも深い人間味と祈りが宿っております。拙僧の寺の裏を流れる小さな川を、ふと思い出しました。山の雪解け水が岩の間をくぐり、田畑を潤し、やがて海へと注いでいく。川の水は「俺がここまで運んだ」と誇ることもなく、「一滴も残さず使い切らねば」と力むこともありません。ただ、来たものをありがたく受け取り、必要なところへ巡らせ、去っていくものを静かに見送るだけです。
+            </p>
+            <p class="speech-body">
+              人生の最後の夜、通帳にいくら残っていようと、あるいは一円も残っていなかろうと、最後にそっと両手を開いて「ああ、ずいぶん長いこと面白いものを預からせていただきました。お返しいたします」と空へ微笑んで手を離せるなら――その瞬間こそ、残すも使い切るも超えた、一番豊かな境地なのかもしれませんな。
+            </p>
+          </article>
+
+          <article class="speech-card" data-speaker="yuto">
+            <div class="speech-meta">
+              <div class="speech-speaker-info">
+                <span class="speech-speaker-name">高橋 ゆうと</span>
+                <span class="speech-speaker-role">大学1年生（18歳）</span>
+              </div>
+              <span class="speech-tag">元日のこたつ / 子どもからの一言</span>
+            </div>
+            <h3 class="speech-claim">「二択を押し付けるんじゃなく、『今一番やりたいことは何？』と親に聞いてみたい」</h3>
+            <p class="speech-body">
+              いやぁ……今日はすごい時間でした。結局「残す」と「使い切る」、どっちが正解なのかは最後まで決まらなかったけど、むしろ決まらなかったからこそ、すごく心に残りました。僕、明日の元日に実家に帰るんですけど、たぶん今までだったら、お年玉とか学費のこととか、どこか当たり前みたいに受け取って終わってたと思うんです。
+            </p>
+            <p class="speech-body">
+              でも今年は、こたつでみかん食べながら、親父とお袋に聞いてみようかなって思ってます。「二人が今一番やりたいこととか、行きたい場所ってどこなの？」って。お金を残してほしいとか、使い切ってほしいとか、そういう二択を押し付けるんじゃなくて、親が自分の人生をちゃんと笑って生きられるように、まずは子ども側の僕から「ありがとう、ちゃんと楽しんでよ」って言葉で伝えたいですね。……あ、でも、その分俺も自分で稼げるように、年明けからちゃんと勉強しなきゃですね！
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- SYNTHESIS SECTION -->
+      <section id="synthesis" class="section-block reveal-item">
+        <div class="section-header">
+          <span class="kicker">SYNTHESIS / 全体の総括</span>
+          <h2 class="section-title">合意なき対話が照らし出した「4つの本質」と覚悟の対比</h2>
+        </div>
+
+        <p class="prose">
+          6名の対話は「半分残して半分使う」という安易な折衷案に着地しなかったからこそ、私たちが無意識のうちに抱えている恐れや矛盾を浮き彫りにした。議論全体から導かれる4つの要諦と、それぞれの選択が引き受ける覚悟をここに整理する。
+        </p>
+
+        <div class="insights-grid">
+          <article class="washi-card">
+            <span class="insight-num">01</span>
+            <h3 class="insight-title">「使い残し」と「長生きの恐怖」は同じ不確実性から生まれる</h3>
+            <p class="insight-desc">
+              自分の寿命がカレンダーに書かれていないからこそ、人は使えずに抱え込む。使い切るには「途中で尽きたら社会や人に頼る覚悟」が要り、残すには「自分の楽しみを削ったまま終わる覚悟」が要る。
+            </p>
+          </article>
+
+          <article class="washi-card">
+            <span class="insight-num">02</span>
+            <h3 class="insight-title">渡す時期と「言葉」を失った瞬間、愛情は鎖や火種へ変わる</h3>
+            <p class="insight-desc">
+              看取りの現場で家族を壊すのは金額の多寡ではなく、「なぜ残したのか（あるいはなぜ使ったのか）」という生前の対話の不在である。言葉なき遺産は、介護の縛りや争いの火種になり得る。
+            </p>
+          </article>
+
+          <article class="washi-card">
+            <span class="insight-num">03</span>
+            <h3 class="insight-title">「親の私的な愛」はマクロの「世代間格差」と緊張関係にある</h3>
+            <p class="insight-desc">
+              わが子を守りたいという自然な感情と、生まれた家の資産でスタートラインが決まる不公平さは、個人の善意だけでは解消できない。家族への継承と社会的な循環は常に引き裂かれている。
+            </p>
+          </article>
+
+          <article class="washi-card">
+            <span class="insight-num">04</span>
+            <h3 class="insight-title">「綺麗に残す」も「綺麗にゼロにする」もコントロール欲になり得る</h3>
+            <p class="insight-desc">
+              お金を「自分の所有物」ではなく「社会から一時預かり、生きて巡らせる水」と捉え直したとき、通帳残高の多寡とは別の静かな自由が見えてくる。
+            </p>
+          </article>
+        </div>
+
+        <div class="resolve-table-wrap">
+          <table class="kiln-table">
+            <thead>
+              <tr>
+                <th scope="col">比較軸</th>
+                <th scope="col">家族や次世代にしっかり残す（選択肢A）</th>
+                <th scope="col">生きているうちに全部使い切る（選択肢B）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">守りたい価値</th>
+                <td>次世代がやり直せる安全網と資本のバトン、老いと病から尊厳を守る最後の盾</td>
+                <td>稼いだ命の時間を経験・喜び・生前の社会還元へと変換し尽くす潔さ</td>
+              </tr>
+              <tr>
+                <th scope="row">社会的な側面</th>
+                <td>家族の長期的な挑戦や文化を支える一方、老老相続や世襲格差の固定化という緊張を孕む</td>
+                <td>生前の消費や寄付を通じて現役世代へ資金を巡らせる一方、公的保障への依存度が増す</td>
+              </tr>
+              <tr>
+                <th scope="row">引き受ける覚悟</th>
+                <td>自分が人生を味わい尽くせなかった後悔や、遺産が家族の依存・争いを生むリスクを直視し、生前の対話で責任を取る覚悟</td>
+                <td>予想以上に長生きして資金が尽きたときの現実や、子どもに何も残せなかったという世間の目を笑って引き受ける覚悟</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- NEXT STEPS & READER REFLECTION -->
+      <section id="next-steps" class="section-block reveal-item">
+        <div class="section-header">
+          <span class="kicker">NEXT STEPS / 読者のための問いかけ</span>
+          <h2 class="section-title">この対話を、あなたの食卓へ持ち帰るために</h2>
+        </div>
+
+        <p class="prose">
+          6名の語り手が大晦日の夜にそれぞれの風景を描いたように、この問いの続きは、この記事を読み終えたあなた自身の暮らしの中にある。次に考えるための三つの問いと、気持ちを言葉にしてみるための思索ノートを用意した。
+        </p>
+
+        <div class="questions-list">
+          <article class="question-item">
+            <h3>問い 01｜「生前の循環」は、手元資金を手放す恐怖を超えられるか</h3>
+            <p>頭では「80代から60代へ遺産を渡すより、20代の若者や地域の学びに今渡す方が活きる」とわかっていても、高齢期の手元資金を手放す不安はなぜ消えないのか。自分にとって安心の最低ラインはどこにあるだろう。</p>
+          </article>
+          <article class="question-item">
+            <h3>問い 02｜お金が尽きても尊厳が守られる支え合いをどう築くか</h3>
+            <p>公的な社会保障だけでなく、家族や地域との緩やかな繋がりによって「お金だけで老いを買い切らなくてよい関係」を、自分の周りにどう作っていけるだろうか。</p>
+          </article>
+          <article class="question-item">
+            <h3>問い 03｜家族が壊れる前に、「お金と最期の話」をいつ、どう切り出すか</h3>
+            <p>縁起が悪いと避けられがちな資産と看取りの話題を、「残すか使うか」の押し付け合いではなく、「これからどう生きたいか・楽しんでほしいか」という温かい対話として始めるには、どんな一言がふさわしいだろう。</p>
+          </article>
+        </div>
+
+        <!-- Interactive Reflection Notebook (Persisted via notebookAppApi) -->
+        <div class="reflection-box" id="reflection-box">
+          <span class="kicker">READER WORKSPACE / あなたの思索ノート</span>
+          <h3 style="font-size: 1.25rem; margin: var(--space-xs) 0 var(--space-md);">いまの自分の立ち位置と、大切な人に聞きたいこと</h3>
+
+          <div class="reflection-field">
+            <span class="field-label" id="stance-group-label">1. 記事を読み終えて、いまの自分はどちらに近いですか？</span>
+            <div class="stance-options" role="group" aria-labelledby="stance-group-label">
+              <button type="button" class="stance-btn" data-stance="leave" aria-pressed="false" onclick="setReaderStance('leave')">家族や次世代に残したい（A寄り）</button>
+              <button type="button" class="stance-btn" data-stance="spend" aria-pressed="false" onclick="setReaderStance('spend')">生きているうちに使い切りたい（B寄り）</button>
+              <button type="button" class="stance-btn" data-stance="undecided" aria-pressed="false" onclick="setReaderStance('undecided')">まだ揺れている・割り切れない</button>
+            </div>
+          </div>
+
+          <div class="reflection-field">
+            <span class="field-label">2. 特に心に引っかかった論点（複数選択可）</span>
+            <div class="check-grid">
+              <label class="check-chip">
+                <input type="checkbox" name="themeCheck" value="老後と介護のリアル" onchange="handleReflectionChange()">
+                <span>老後と介護・認知症のリアル</span>
+              </label>
+              <label class="check-chip">
+                <input type="checkbox" name="themeCheck" value="老老相続と社会の循環" onchange="handleReflectionChange()">
+                <span>老老相続と社会への資金循環</span>
+              </label>
+              <label class="check-chip">
+                <input type="checkbox" name="themeCheck" value="家族の絆と鎖の境界" onchange="handleReflectionChange()">
+                <span>遺産が「鎖」になる家族の現実</span>
+              </label>
+              <label class="check-chip">
+                <input type="checkbox" name="themeCheck" value="世代間格差と親の愛" onchange="handleReflectionChange()">
+                <span>私的な愛と世代間格差のジレンマ</span>
+              </label>
+              <label class="check-chip">
+                <input type="checkbox" name="themeCheck" value="一時預かりという視点" onchange="handleReflectionChange()">
+                <span>「一時預かりの川の水」という視点</span>
+              </label>
+              <label class="check-chip">
+                <input type="checkbox" name="themeCheck" value="生前の対話の大切さ" onchange="handleReflectionChange()">
+                <span>金額より「生前の対話」の大切さ</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="reflection-field">
+            <label for="reader-memo" class="field-label">3. 自分のためのメモ／家族や親・子どもに聞いてみたい一言</label>
+            <textarea id="reader-memo" class="reflection-textarea" placeholder="例：次の帰省のとき、親が今いちばん行きたい場所ややってみたいことを聞いてみよう。自分の安心ラインも一度整理してみる。" oninput="handleMemoInput()"></textarea>
+          </div>
+
+          <div class="reflection-actions">
+            <div class="action-group">
+              <button type="button" class="btn-primary" onclick="exportReflectionMemo()">メモをテキスト保存</button>
+              <button type="button" class="btn-outline" id="reset-memo-btn" onclick="resetReflectionMemo(this)">入力をリセット</button>
+            </div>
+            <span class="save-feedback" id="save-feedback" aria-live="polite">未入力（選択や入力内容は自動で保存されます）</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="article-footer">
+      <div>構成・編集：年末特別座談会「資産は残すか、使い切るか」編集部</div>
+      <div>出典：2026年12月31日実施「自分の貯金・資産は家族や次世代にしっかり残すか、生きているうちに自分で全部使い切るか」議論記録および関連構成メモ</div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const SPEAKER_DATA = {
+      john: {
+        name: `ジョン・スミス（経済学者）`,
+        axis: `立ち位置：生前に使い切る × 社会的な循環`,
+        quote: `「資産とは、あなたが自分の時間を労働に投じて得た『将来の消費と経験の引換券』です。死蔵させず、生きているうちに使い切って社会へ巡らせるべきだ」`
+      },
+      sumie: {
+        name: `松永 澄江（ベテラン訪問介護士）`,
+        axis: `立ち位置：老後の盾を残す × 家族と看取りの現場`,
+        quote: `「通帳の数字は最後まで人に頭を下げずに尊厳を守る盾。でも同時に、言葉のない遺産は家族を縛る鎖や『争族』の火種にもなるのよ」`
+      },
+      yumi: {
+        name: `伊藤 由美（主婦投資家）`,
+        axis: `立ち位置：次世代へ残す × 資本と哲学の継承`,
+        quote: `「資産は一代で燃やし尽くす消費物ではなく、次の世代が失敗してもやり直せる安全網であり、未来を信じる静かな追い風です」`
+      },
+      ichiro: {
+        name: `鈴木 一郎（地域の長老・75歳）`,
+        axis: `立ち位置：当事者の迷い × 時間と安心の板挟み`,
+        quote: `「残せば毒になりかねず、使い切れば迷惑になりかねん。じゃが、お金の使い道に迷えるうちは、まだまだ人生の旅の途中ということじゃな」`
+      },
+      ekai: {
+        name: `慧海（禅僧）`,
+        axis: `立ち位置：二択を超える × 一時預かりと無常観`,
+        quote: `「お金は自分の桶に汲んだ川の水。残す執着も使い切る執着も手放し、最後に『面白いものを預かりました』と微笑んで手を離せるかですな」`
+      },
+      yuto: {
+        name: `高橋 ゆうと（大学1年生・18歳）`,
+        axis: `立ち位置：次世代の視点 × 親の幸せと格差への疑問`,
+        quote: `「残すか使い切るかの二択を押し付けるんじゃなく、まずは『今一番やりたいことは何？』と親に聞いてみたいですね」`
+      }
+    };
+
+    const appState = {
+      activeSpeaker: `all`,
+      selectedMapNode: `john`,
+      readerStance: ``,
+      checkedThemes: [],
+      memoText: ``
+    };
+
+    let memoSaveTimer = null;
+
+    function applySpeakerFilter(speakerKey) {
+      appState.activeSpeaker = speakerKey;
+      const cards = document.querySelectorAll(`.speech-card`);
+      const filterBtns = document.querySelectorAll(`.btn-filter`);
+      const statusEl = document.getElementById(`filter-status`);
+
+      cards.forEach(function (card) {
+        const cardSpeaker = card.getAttribute(`data-speaker`);
+        card.classList.remove(`is-dimmed`, `is-highlighted`);
+        if (speakerKey !== `all`) {
+          if (cardSpeaker === speakerKey) {
+            card.classList.add(`is-highlighted`);
+          } else {
+            card.classList.add(`is-dimmed`);
+          }
+        }
+      });
+
+      filterBtns.forEach(function (btn) {
+        const btnKey = btn.getAttribute(`data-filter`);
+        btn.setAttribute(`aria-pressed`, btnKey === speakerKey ? `true` : `false`);
+      });
+
+      if (statusEl) {
+        if (speakerKey === `all`) {
+          statusEl.textContent = `表示中：全員（6名の対話をそのまま表示）`;
+        } else if (SPEAKER_DATA[speakerKey]) {
+          statusEl.textContent = `ハイライト中：${SPEAKER_DATA[speakerKey].name}（他者の発言は薄く表示）`;
+        }
+      }
+    }
+
+    function selectSpeakerFilter(speakerKey, scrollToChapters) {
+      applySpeakerFilter(speakerKey);
+      if (speakerKey !== `all` && SPEAKER_DATA[speakerKey]) {
+        updateMapDetail(speakerKey);
+      }
+      persistState();
+      if (scrollToChapters) {
+        const ch1 = document.getElementById(`chapter-1`);
+        if (ch1) {
+          ch1.scrollIntoView({ behavior: `smooth`, block: `start` });
+        }
+      }
+    }
+
+    function updateMapDetail(speakerKey) {
+      const info = SPEAKER_DATA[speakerKey];
+      if (!info) return;
+      appState.selectedMapNode = speakerKey;
+
+      const nameEl = document.getElementById(`map-detail-name`);
+      const axisEl = document.getElementById(`map-detail-axis`);
+      const quoteEl = document.getElementById(`map-detail-quote`);
+      const jumpBtn = document.getElementById(`map-jump-btn`);
+
+      if (nameEl) nameEl.textContent = info.name;
+      if (axisEl) axisEl.textContent = info.axis;
+      if (quoteEl) quoteEl.textContent = info.quote;
+      if (jumpBtn) {
+        jumpBtn.setAttribute(`onclick`, `selectSpeakerFilter('${speakerKey}', true)`);
+      }
+
+      const allKeys = Object.keys(SPEAKER_DATA);
+      allKeys.forEach(function (key) {
+        const circle = document.getElementById(`node-${key}`);
+        if (circle) {
+          if (key === speakerKey) {
+            circle.setAttribute(`r`, `14`);
+            circle.setAttribute(`stroke`, `var(--outline)`);
+            circle.setAttribute(`stroke-width`, `2.5`);
+          } else {
+            circle.setAttribute(`r`, `10`);
+            circle.setAttribute(`stroke`, `var(--background)`);
+            circle.setAttribute(`stroke-width`, `2`);
+          }
+        }
+      });
+    }
+
+    function selectMapNode(speakerKey) {
+      updateMapDetail(speakerKey);
+      persistState();
+    }
+
+    function handleMapKey(event, speakerKey) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        selectMapNode(speakerKey);
+      }
+    }
+
+    function applyStanceUI(stanceValue) {
+      appState.readerStance = stanceValue;
+      const btns = document.querySelectorAll(`.stance-btn`);
+      btns.forEach(function (btn) {
+        const val = btn.getAttribute(`data-stance`);
+        btn.setAttribute(`aria-pressed`, val === stanceValue ? `true` : `false`);
+      });
+    }
+
+    function setReaderStance(stanceValue) {
+      const nextVal = appState.readerStance === stanceValue ? `` : stanceValue;
+      applyStanceUI(nextVal);
+      updateSaveFeedback(`立ち位置を記録しました`);
+      persistState();
+    }
+
+    function handleReflectionChange() {
+      const checkboxes = document.querySelectorAll(`input[name="themeCheck"]`);
+      const checked = [];
+      checkboxes.forEach(function (cb) {
+        if (cb.checked) {
+          checked.push(cb.value);
+        }
+      });
+      appState.checkedThemes = checked;
+      updateSaveFeedback(`選択した論点を記録しました`);
+      persistState();
+    }
+
+    function handleMemoInput() {
+      const textarea = document.getElementById(`reader-memo`);
+      if (!textarea) return;
+      appState.memoText = textarea.value;
+      updateSaveFeedback(`入力中…`);
+      if (memoSaveTimer) {
+        clearTimeout(memoSaveTimer);
+      }
+      memoSaveTimer = setTimeout(function () {
+        persistState();
+        updateSaveFeedback(`思索ノートを保存しました`);
+      }, 300);
+    }
+
+    function updateSaveFeedback(message) {
+      const el = document.getElementById(`save-feedback`);
+      if (el) {
+        el.textContent = message;
+      }
+    }
+
+    function resetReflectionMemo(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `もう一度押すとリセット`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `入力をリセット`;
+
+      applyStanceUI(``);
+      appState.checkedThemes = [];
+      appState.memoText = ``;
+
+      const checkboxes = document.querySelectorAll(`input[name="themeCheck"]`);
+      checkboxes.forEach(function (cb) {
+        cb.checked = false;
+      });
+
+      const textarea = document.getElementById(`reader-memo`);
+      if (textarea) {
+        textarea.value = ``;
+      }
+
+      updateSaveFeedback(`思索ノートをリセットしました`);
+      persistState();
+    }
+
+    function exportReflectionMemo() {
+      const stanceLabels = {
+        leave: `家族や次世代に残したい（A寄り）`,
+        spend: `生きているうちに使い切りたい（B寄り）`,
+        undecided: `まだ揺れている・割り切れない`
+      };
+      const stanceText = stanceLabels[appState.readerStance] || `未選択`;
+      const themesText = appState.checkedThemes.length > 0
+        ? appState.checkedThemes.join(` / `)
+        : `未選択`;
+      const memoBody = appState.memoText.trim() || `（未記入）`;
+
+      const lines = [
+        `【思索ノート】資産は残すか、使い切るか――人生の最後に残るもの`,
+        `------------------------------------------------------------`,
+        `■ 今の立ち位置：${stanceText}`,
+        `■ 心に残った論点：${themesText}`,
+        ``,
+        `■ 自分のためのメモ・家族に聞いてみたい一言：`,
+        memoBody,
+        ``,
+        `------------------------------------------------------------`,
+        `参考：座談会「自分の貯金・資産は家族や次世代にしっかり残すか、生きているうちに自分で全部使い切るか」`
+      ];
+      const fileContent = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: fileContent,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `reflection_asset_legacy.txt`
+        });
+        updateSaveFeedback(`テキストファイルを書き出しました`);
+      } else {
+        const blob = new Blob([fileContent], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = `reflection_asset_legacy.txt`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        updateSaveFeedback(`テキストファイルを書き出しました`);
+      }
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            activeSpeaker: appState.activeSpeaker,
+            selectedMapNode: appState.selectedMapNode,
+            readerStance: appState.readerStance,
+            checkedThemes: appState.checkedThemes,
+            memoText: appState.memoText
+          });
+        } catch (err) {
+          updateSaveFeedback(`保存時に通信エラーが発生しました`);
+        }
+      }
+    }
+
+    function restoreFromState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+
+      if (typeof saved.activeSpeaker === `string`) {
+        applySpeakerFilter(saved.activeSpeaker);
+      }
+      if (typeof saved.selectedMapNode === `string` && SPEAKER_DATA[saved.selectedMapNode]) {
+        updateMapDetail(saved.selectedMapNode);
+      }
+      if (typeof saved.readerStance === `string`) {
+        applyStanceUI(saved.readerStance);
+      }
+      if (Array.isArray(saved.checkedThemes)) {
+        appState.checkedThemes = saved.checkedThemes;
+        const checkboxes = document.querySelectorAll(`input[name="themeCheck"]`);
+        checkboxes.forEach(function (cb) {
+          cb.checked = saved.checkedThemes.indexOf(cb.value) !== -1;
+        });
+      }
+      if (typeof saved.memoText === `string`) {
+        appState.memoText = saved.memoText;
+        const textarea = document.getElementById(`reader-memo`);
+        if (textarea) {
+          textarea.value = saved.memoText;
+        }
+      }
+
+      if (saved.readerStance || (saved.checkedThemes && saved.checkedThemes.length > 0) || saved.memoText) {
+        updateSaveFeedback(`前回の思索ノートを復元しました`);
+      }
+    }
+
+    function setupScrollReveal() {
+      const items = document.querySelectorAll(`.reveal-item`);
+      if (typeof IntersectionObserver !== `function`) return;
+
+      items.forEach(function (el) {
+        el.classList.add(`will-animate`);
+      });
+
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            entry.target.classList.remove(`will-animate`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      items.forEach(function (el) {
+        observer.observe(el);
+      });
+    }
+
+    async function initApp() {
+      updateMapDetail(appState.selectedMapNode);
+      setupScrollReveal();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const state = await window.notebookAppApi.getAppState();
+          if (state) {
+            restoreFromState(state);
+          }
+        } catch (err) {
+          // Graceful fallback to empty initial state
+        }
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      initApp();
+    });
+  </script>
+</body>
+</html>

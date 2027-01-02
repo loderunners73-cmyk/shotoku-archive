@@ -1,0 +1,2134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>給料は社内公開か、非公開か——不信と嫉妬を断ち切る「第三の設計図」</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing Style Palette */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-subtle: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-tint: #e8f0f2;
+      --tertiary: #785008;
+      --tertiary-tint: #f5e6c4;
+      --error: #b42318;
+      --error-tint: #fbeae8;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Speaker accent colors (harmonized with Briefing palette) */
+      --speaker-tanaka: #1f4e5f;
+      --speaker-yamada: #785008;
+      --speaker-ishibashi: #2b3a4a;
+      --speaker-yumi: #2b6e52;
+      --speaker-hasebe: #8c3b2b;
+      --speaker-sasaki: #4a4370;
+
+      /* Fonts (Japanese primary + Briefing Latin pairings) */
+      --font-headline: 'Noto Serif JP', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans JP', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --button-border: 1px solid var(--border-subtle);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+      --focus-ring: 3px solid var(--focus);
+
+      /* 3. Shared Foundation Tokens */
+      --positive: #2b6e52;
+      --positive-tint: #e7f2ec;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(1.85rem, 1.35rem + 2.2vw, 2.875rem);
+      --headline-size: clamp(1.4rem, 1.15rem + 1vw, 1.875rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.4vw, 1.3125rem);
+      --body-size: clamp(1rem, 0.97rem + 0.14vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+    }
+
+    .page-shell * {
+      min-width: 0;
+    }
+
+    /* Dossier Header & Masthead */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.02em;
+    }
+
+    .hero-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-bottom: var(--space-xl);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--secondary);
+      margin: 0 0 var(--space-md);
+    }
+
+    .hero-intro {
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 62ch;
+    }
+
+    /* Editorial Figures */
+    .editorial-figure {
+      margin: 0;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+
+    .editorial-figure--wide {
+      margin: var(--space-lg) 0 var(--space-xl);
+    }
+
+    .editorial-figure__frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: var(--surface-container);
+      overflow: hidden;
+    }
+
+    .editorial-figure__img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .editorial-figure__caption {
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      border-top: var(--card-border);
+      background-color: var(--surface-container-low);
+      line-height: 1.5;
+    }
+
+    /* Table of Contents / Chapter Jump Strip */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      border-bottom: var(--card-border);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .chapter-nav__link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--button-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .chapter-nav__link:hover {
+      background-color: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .chapter-nav__num {
+      font-family: var(--font-label);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Section Structure */
+    .article-section {
+      margin-bottom: var(--space-3xl);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .section-subhead {
+      font-weight: 600;
+      color: var(--secondary);
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-lg);
+      line-height: 1.5;
+    }
+
+    .prose-col {
+      max-width: 66ch;
+    }
+
+    .prose-col p {
+      margin: 0 0 var(--space-md);
+    }
+
+    /* Option Comparison Cards (Choice A vs B) */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin: var(--space-lg) 0 var(--space-xl);
+    }
+
+    .option-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .option-card--b {
+      border-top-color: var(--tertiary);
+    }
+
+    .option-card__kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    .option-card--b .option-card__kicker {
+      color: var(--tertiary);
+    }
+
+    .option-card__title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0 0 var(--space-md);
+      line-height: 1.35;
+    }
+
+    .option-card ul {
+      margin: 0;
+      padding-left: var(--space-lg);
+      color: var(--on-surface-variant);
+    }
+
+    .option-card li + li {
+      margin-top: var(--space-sm);
+    }
+
+    /* Interactive Reader Pulse Bar */
+    .pulse-box {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      margin: var(--space-xl) 0;
+    }
+
+    .pulse-box__title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .pulse-box__desc {
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    .pulse-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--button-border);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn--secondary-active.is-active {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .pulse-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-left: 3px solid var(--primary-container);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      display: none;
+    }
+
+    .pulse-feedback.is-visible {
+      display: block;
+    }
+
+    /* Participants Grid & Highlight Controls */
+    .participants-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .filter-status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(285px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .persona-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .persona-card.is-selected {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 2px var(--secondary);
+    }
+
+    .persona-card__top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .persona-card__name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.1875rem;
+      margin: 0 0 var(--space-xs);
+    }
+
+    .persona-card__role {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    .stance-tag {
+      display: inline-block;
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      background-color: var(--tertiary-tint);
+      color: var(--tertiary);
+      white-space: nowrap;
+    }
+
+    .stance-tag--open {
+      background-color: var(--secondary-tint);
+      color: var(--secondary);
+    }
+
+    .stance-tag--bridge {
+      background-color: var(--positive-tint);
+      color: var(--positive);
+    }
+
+    .persona-card__bio {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+
+    .persona-card__btn {
+      width: 100%;
+      justify-content: space-between;
+      font-size: var(--label-size);
+    }
+
+    /* Sticky-Free Inline Highlight Bar */
+    .spotlight-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    .spotlight-bar__label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+
+    .chip-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--button-border);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .chip-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .chip-btn.is-active {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Prompt / Question Callout */
+    .moderator-prompt {
+      background-color: var(--surface-container);
+      border-left: 4px solid var(--primary-container);
+      padding: var(--space-lg);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+      margin: var(--space-lg) 0 var(--space-xl);
+    }
+
+    .moderator-prompt__kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .moderator-prompt__question {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .moderator-prompt__context {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+
+    /* Speech / Interview Quote Stack */
+    .dialogue-stream {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    .speech-card {
+      container-type: inline-size;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 4px solid var(--speaker-tanaka);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      transition: opacity var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    .speech-card[data-speaker="tanaka"] { border-left-color: var(--speaker-tanaka); }
+    .speech-card[data-speaker="yamada"] { border-left-color: var(--speaker-yamada); }
+    .speech-card[data-speaker="ishibashi"] { border-left-color: var(--speaker-ishibashi); }
+    .speech-card[data-speaker="yumi"] { border-left-color: var(--speaker-yumi); }
+    .speech-card[data-speaker="hasebe"] { border-left-color: var(--speaker-hasebe); }
+    .speech-card[data-speaker="sasaki"] { border-left-color: var(--speaker-sasaki); }
+
+    .dialogue-stream.has-highlight .speech-card {
+      opacity: 0.36;
+    }
+
+    .dialogue-stream.has-highlight .speech-card.is-highlighted {
+      opacity: 1;
+      box-shadow: 0 0 0 2px var(--secondary);
+    }
+
+    .speech-card__header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      border-bottom: var(--card-border);
+    }
+
+    .speech-card__identity {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .speech-card__name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+    }
+
+    .speech-card__role {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .speech-card__thesis {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      background-color: var(--secondary-tint);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+
+    .speech-card__quote {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      line-height: 1.8;
+    }
+
+    .speech-card__quote strong {
+      font-weight: 700;
+      background-color: var(--tertiary-tint);
+      padding: 0 0.2em;
+      border-radius: var(--badge-radius);
+    }
+
+    /* Editor's Digest / Turning Point Box */
+    .aside-box {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      margin: var(--space-xl) 0;
+    }
+
+    .aside-box__label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .aside-box__title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin: 0 0 var(--space-sm);
+    }
+
+    .aside-box p {
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+
+    /* Chapter 3 Interactive Model Matrix */
+    .model-explorer {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin: var(--space-xl) 0;
+    }
+
+    .model-explorer__top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--section-rule);
+      margin-bottom: var(--space-lg);
+    }
+
+    .model-explorer__title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+
+    .model-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .model-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .model-metric {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .model-metric__label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .model-metric__status {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    .model-metric__status--good { color: var(--positive); }
+    .model-metric__status--warn { color: var(--warning); }
+    .model-metric__status--bad { color: var(--error); }
+
+    .model-metric__detail {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    .model-summary {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+    }
+
+    /* Four Pillars Agreement Grid */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin: var(--space-xl) 0;
+    }
+
+    .pillar-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .pillar-card__index {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    .pillar-card__num {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      font-weight: 700;
+    }
+
+    .pillar-card__title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .pillar-card__body {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    .pillar-card__supporters {
+      margin-top: auto;
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Epilogue & Next Step Self-Check */
+    .insights-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+      margin: var(--space-lg) 0 var(--space-xl);
+      padding: 0;
+      list-style: none;
+    }
+
+    .insights-list__item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background-color: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+
+    .checklist-panel {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin: var(--space-xl) 0;
+    }
+
+    .checklist-items {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0 var(--space-lg);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .check-row:hover {
+      background-color: var(--surface-container);
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 1.25rem;
+      height: 1.25rem;
+      margin-top: var(--space-xs);
+      flex-shrink: 0;
+      accent-color: var(--secondary);
+    }
+
+    .check-row__title {
+      font-weight: 700;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .check-row__desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .diagnosis-output {
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+    }
+
+    .diagnosis-output__score {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      margin: 0 0 var(--space-xs);
+    }
+
+    .diagnosis-output__text {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+
+    .questions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .question-card {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+
+    .question-card__tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 700;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .question-card__title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      margin: 0 0 var(--space-sm);
+      line-height: 1.45;
+    }
+
+    .question-card__body {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Footer */
+    .article-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-2xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    @container (max-width: 520px) {
+      .speech-card__header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .hero-block {
+        grid-template-columns: 1fr;
+      }
+
+      .options-grid,
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      }
+
+      .speech-card,
+      .persona-card,
+      .pillar-card,
+      .option-card {
+        padding: var(--space-md);
+      }
+
+      .insights-list__item {
+        grid-template-columns: 1fr;
+        gap: var(--space-sm);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+
+    <!-- Masthead / Dossier Bar -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">特別座談会</span>
+          <span class="dossier-meta">WORK &amp; ORGANIZATION // 報酬の透明性と組織の信頼</span>
+        </div>
+        <span class="dossier-meta">2027.01.01 // 6名の徹底討論</span>
+      </div>
+
+      <div class="hero-block">
+        <div>
+          <h1 class="title">給料は社内公開か、非公開か——不信と嫉妬を断ち切る「第三の設計図」</h1>
+          <p class="standfirst">「全員に公開すれば公正さが生まれる」のか、「プライバシーを守らなければ現場が壊れる」のか。異なる立場の6人が徹底的に議論し、たどり着いた納得解の全記録。</p>
+          <p class="hero-intro">働くすべての人にとって最も生々しく、長らくタブー視されてきた問いがある。会社の給料・年収を社員全員にオープンにすべきか、それとも個人の秘密として厳格に閉じておくべきか。中堅商社マン、町工場の社長、法務担当者、社会心理学者、元日本代表キャプテン、就活を控えた大学生が、それぞれの現場のリアリティを持ち寄って語り合った。</p>
+        </div>
+
+        <figure class="editorial-figure">
+          <div class="editorial-figure__frame">
+            <img class="editorial-figure__img" src="[SOURCE_IMAGE_1]" width="800" height="450" alt="給料は社内公開か非公開か：不信と嫉妬を断つルールをテーマにした特集ビジュアル">
+          </div>
+          <figcaption class="editorial-figure__caption">不信感と嫉妬心の板挟みになる職場で、公正さと人間関係を両立するルールは作れるのか。</figcaption>
+        </figure>
+      </div>
+
+      <!-- Chapter Jump Navigation -->
+      <nav class="chapter-nav" aria-label="記事目次">
+        <a class="chapter-nav__link" href="#prologue"><span class="chapter-nav__num">00</span>前提と6名の論客</a>
+        <a class="chapter-nav__link" href="#chapter-1"><span class="chapter-nav__num">01</span>当事者のリアル</a>
+        <a class="chapter-nav__link" href="#chapter-2"><span class="chapter-nav__num">02</span>真っ向からの衝突</a>
+        <a class="chapter-nav__link" href="#chapter-3"><span class="chapter-nav__num">03</span>根本課題の解剖</a>
+        <a class="chapter-nav__link" href="#chapter-4"><span class="chapter-nav__num">04</span>合意モデル「4本柱」</a>
+        <a class="chapter-nav__link" href="#epilogue"><span class="chapter-nav__num">05</span>総括と次の問い</a>
+      </nav>
+    </header>
+
+    <main>
+
+      <!-- Prologue -->
+      <section id="prologue" class="article-section">
+        <div class="dossier-bar">
+          <div class="dossier-left">
+            <span class="dossier-pill">PROLOGUE</span>
+            <span class="dossier-meta">議論の背景と2つの選択肢</span>
+          </div>
+        </div>
+
+        <h2 class="section-heading">「口外禁止の暗黙ルール」は、もう限界を迎えているのか</h2>
+        <p class="section-subhead">転職の一般化とジョブ型雇用の広がりの中で揺れる、日本の給与観</p>
+
+        <div class="prose-col">
+          <p>物価の上昇や転職市場の活性化、成果主義やジョブ型雇用の浸透を背景に、欧米を中心に「給与の透明化」を義務づける動きが加速している。一方で、日本の多くの職場ではいまなお、同僚同士で給与額を話題にすること自体をタブー視する「完全非公開」が一般的だ。</p>
+          <p>もし明日、あなたの働く会社で全社員の給料・年収を「全員に完全公開する」か、「個人のプライバシーとして完全非公開を守る」かのどちらかを選ばなければならないとしたら、どちらを選ぶだろうか。</p>
+        </div>
+
+        <div class="options-grid">
+          <div class="option-card">
+            <span class="option-card__kicker">OPTION A // 完全公開（透明化）</span>
+            <h3 class="option-card__title">社員全員に給料・年収をオープンにする</h3>
+            <ul>
+              <li>誰がいくら受け取っているかが可視化され、性別・年齢・入社経路・社内政治による理不尽な格差や「ブラックボックス査定」を防げる。</li>
+              <li>次に何を目指せばいくら稼げるのかが明確になり、健全な競争意識やキャリアの見通しが生まれる。</li>
+            </ul>
+          </div>
+          <div class="option-card option-card--b">
+            <span class="option-card__kicker">OPTION B // 完全非公開（プライバシー保護）</span>
+            <h3 class="option-card__title">個人のプライバシーとして厳格に非公開を守る</h3>
+            <ul>
+              <li>給与額は個人の生活や尊厳に直結する繊細な情報であり、同僚同士の嫉妬やマウンティング、プライドの傷つきを防げる。</li>
+              <li>数値化しにくい現場の気遣いや家庭事情、長期的な育成への配慮など、単純比較では割り切れない柔軟な処遇とチームの和を守れる。</li>
+            </ul>
+          </div>
+        </div>
+
+        <figure class="editorial-figure editorial-figure--wide">
+          <div class="editorial-figure__frame">
+            <img class="editorial-figure__img" src="[SOURCE_IMAGE_2]" width="800" height="450" alt="現代的なオフィス空間で交わされる対話のイメージ">
+          </div>
+          <figcaption class="editorial-figure__caption">ガラス張りの開放感と、すりガラスの向こうにあるプライバシー。現代の職場はその境界線の上で揺れている。</figcaption>
+        </figure>
+
+        <!-- Reader Initial Stance Pulse -->
+        <div class="pulse-box">
+          <h3 class="pulse-box__title">座談会を読む前に：あなたの直感はどちらに近いですか？</h3>
+          <p class="pulse-box__desc">議論を追いかける前に、いま現在の自分の立ち位置をひとつ選んでみてください（読み終えたあとの変化と比べてみることができます）。</p>
+          <div class="pulse-actions">
+            <button type="button" class="btn btn--secondary-active" id="btn-stance-a" onclick="selectInitialStance('a')">選択肢A：完全公開すべき</button>
+            <button type="button" class="btn btn--secondary-active" id="btn-stance-b" onclick="selectInitialStance('b')">選択肢B：完全非公開を守るべき</button>
+            <button type="button" class="btn btn--secondary-active" id="btn-stance-c" onclick="selectInitialStance('c')">どちらにもリスクを感じる</button>
+          </div>
+          <div class="pulse-feedback" id="initial-stance-feedback" aria-live="polite"></div>
+        </div>
+
+        <!-- 6 Participants -->
+        <div class="participants-header">
+          <div>
+            <h3 class="section-heading">座談会に参加した6名の論客</h3>
+            <p class="prose-col" style="margin:0; color: var(--on-surface-variant);">それぞれの現場と専門領域から、本音で語り合うメンバー。カード下のボタンを押すと、記事全体からその人の発言だけをハイライトして追うことができます。</p>
+          </div>
+          <div class="filter-status" id="filter-status-bar">
+            <span id="filter-status-text">表示モード：全員の発言を等しく表示中</span>
+            <button type="button" class="chip-btn" id="btn-reset-filter" onclick="setSpeakerHighlight('all')" style="display:none;">全員表示に戻す</button>
+          </div>
+        </div>
+
+        <div class="card-grid">
+          <article class="persona-card" data-persona-card="tanaka">
+            <div>
+              <div class="persona-card__top">
+                <div>
+                  <h4 class="persona-card__name">田中 健太</h4>
+                  <p class="persona-card__role">中堅商社勤務（経済合理性・データ重視）</p>
+                </div>
+                <span class="stance-tag stance-tag--open">当初：公開派</span>
+              </div>
+              <p class="persona-card__bio">「感情論ではなくファクトで話そう」が信条。不透明な給与体系こそが中途採用との逆転や不当な格差を生み、優秀な若手の離職につながっていると危機感を抱く。</p>
+            </div>
+            <button type="button" class="btn persona-card__btn" onclick="toggleSpeakerHighlight('tanaka')">
+              <span>この人の発言軌跡をハイライト</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="persona-card" data-persona-card="yamada">
+            <div>
+              <div class="persona-card__top">
+                <div>
+                  <h4 class="persona-card__name">山田 剛</h4>
+                  <p class="persona-card__role">町工場「山田製作所」二代目社長（58歳）</p>
+                </div>
+                <span class="stance-tag">当初：非公開派</span>
+              </div>
+              <p class="persona-card__bio">口はぶっきらぼうだが情に厚い職人肌の経営者。数字に表れない段取りや気遣い、家族事情まで見て腹を括って給料を決めており、「一覧表を貼ったら現場は1日で腐る」と訴える。</p>
+            </div>
+            <button type="button" class="btn persona-card__btn" onclick="toggleSpeakerHighlight('yamada')">
+              <span>この人の発言軌跡をハイライト</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="persona-card" data-persona-card="ishibashi">
+            <div>
+              <div class="persona-card__top">
+                <div>
+                  <h4 class="persona-card__name">石橋 渡</h4>
+                  <p class="persona-card__role">大手メーカー法務・コンプライアンス部門</p>
+                </div>
+                <span class="stance-tag">当初：非公開派</span>
+              </div>
+              <p class="persona-card__bio">「石橋を叩いて渡る」慎重派。個人情報保護法、ハラスメント、情報流出、一度公開したら戻せない不可逆性など、実名公開に潜む法的リスクを冷静に検証する。</p>
+            </div>
+            <button type="button" class="btn persona-card__btn" onclick="toggleSpeakerHighlight('ishibashi')">
+              <span>この人の発言軌跡をハイライト</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="persona-card" data-persona-card="yumi">
+            <div>
+              <div class="persona-card__top">
+                <div>
+                  <h4 class="persona-card__name">ユミ・タナカ</h4>
+                  <p class="persona-card__role">社会心理学者（元カウンセラー）</p>
+                </div>
+                <span class="stance-tag stance-tag--bridge">心理・集団力学</span>
+              </div>
+              <p class="persona-card__bio">職場の「空気」や心の機微を読み解く研究者。公開が生む「相対的剥奪感（嫉妬）」と、非公開が生む「疑心暗鬼（不信）」という心理の二重の罠を見抜く。</p>
+            </div>
+            <button type="button" class="btn persona-card__btn" onclick="toggleSpeakerHighlight('yumi')">
+              <span>この人の発言軌跡をハイライト</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="persona-card" data-persona-card="hasebe">
+            <div>
+              <div class="persona-card__top">
+                <div>
+                  <h4 class="persona-card__name">長谷部 統</h4>
+                  <p class="persona-card__role">元日本代表キャプテン（スポーツ組織論）</p>
+                </div>
+                <span class="stance-tag stance-tag--open">当初：公開派</span>
+              </div>
+              <p class="persona-card__bio">年俸が広く知られるプロの世界でチームを束ねてきた経験から、「結束を壊すのは報酬差ではなく、評価の曖昧さとリーダーの説明不足だ」と問いかける。</p>
+            </div>
+            <button type="button" class="btn persona-card__btn" onclick="toggleSpeakerHighlight('hasebe')">
+              <span>この人の発言軌跡をハイライト</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="persona-card" data-persona-card="sasaki">
+            <div>
+              <div class="persona-card__top">
+                <div>
+                  <h4 class="persona-card__name">佐々木 翼</h4>
+                  <p class="persona-card__role">就活を控えた大学生（物語・ゲーム構造視点）</p>
+                </div>
+                <span class="stance-tag stance-tag--bridge">次世代の視点</span>
+              </div>
+              <p class="persona-card__bio">深夜アニメやゲームのシステム構造に例えて本質を突く若者代表。「他人の課金額を見たいのではなく、攻略ルールが開示されていないから不信になる」と突破口を開く。</p>
+            </div>
+            <button type="button" class="btn persona-card__btn" onclick="toggleSpeakerHighlight('sasaki')">
+              <span>この人の発言軌跡をハイライト</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!-- Speaker Spotlight Bar -->
+      <div class="spotlight-bar" role="region" aria-label="発言者ハイライト切り替え">
+        <span class="spotlight-bar__label">発言者を絞り込んで読む：</span>
+        <button type="button" class="chip-btn is-active" data-filter-btn="all" onclick="setSpeakerHighlight('all')">全員</button>
+        <button type="button" class="chip-btn" data-filter-btn="tanaka" onclick="setSpeakerHighlight('tanaka')">田中（商社）</button>
+        <button type="button" class="chip-btn" data-filter-btn="yamada" onclick="setSpeakerHighlight('yamada')">山田（町工場）</button>
+        <button type="button" class="chip-btn" data-filter-btn="ishibashi" onclick="setSpeakerHighlight('ishibashi')">石橋（法務）</button>
+        <button type="button" class="chip-btn" data-filter-btn="yumi" onclick="setSpeakerHighlight('yumi')">ユミ（心理）</button>
+        <button type="button" class="chip-btn" data-filter-btn="hasebe" onclick="setSpeakerHighlight('hasebe')">長谷部（元代表）</button>
+        <button type="button" class="chip-btn" data-filter-btn="sasaki" onclick="setSpeakerHighlight('sasaki')">佐々木（大学生）</button>
+      </div>
+
+      <!-- Chapter 1 -->
+      <section id="chapter-1" class="article-section">
+        <div class="dossier-bar">
+          <div class="dossier-left">
+            <span class="dossier-pill">CHAPTER 01</span>
+            <span class="dossier-meta">当事者のリアルな肌感覚</span>
+          </div>
+        </div>
+
+        <h2 class="section-heading">もし明日、職場の給料が「全員公開」または「完全非公開」になったら？</h2>
+        <p class="section-subhead">理想論を離れ、実際に働くひとりとして感じる期待と恐れ</p>
+
+        <figure class="editorial-figure editorial-figure--wide">
+          <div class="editorial-figure__frame">
+            <img class="editorial-figure__img" src="[SOURCE_IMAGE_3]" width="800" height="450" alt="透明なガラス壁とすりガラスの扉が並ぶオフィスの廊下">
+          </div>
+          <figcaption class="editorial-figure__caption">すべてを見通せる透明なガラスと、中を窺い知れないすりガラス。職場の設計はその両極端のどちらを選ぶべきなのか。</figcaption>
+        </figure>
+
+        <div class="moderator-prompt">
+          <span class="moderator-prompt__kicker">進行役からの問いかけ 01</span>
+          <p class="moderator-prompt__question">「制度としての正しさを論じる前に、まずは当事者の目線で伺います。もし明日、ご自身の職場で給料が完全公開、あるいは完全非公開と決められたら、現場では何が起きるでしょうか。」</p>
+          <p class="moderator-prompt__context">最初の問いに対し、6名からはそれぞれの現場で培われた生々しい警戒感と問題意識が次々と飛び出した。</p>
+        </div>
+
+        <div class="dialogue-stream" data-stream>
+          <article class="speech-card" data-speaker="tanaka">
+            <div class="speech-card__header">
+              <div class="speech-card__identity">
+                <span class="speech-card__name">田中 健太</span>
+                <span class="speech-card__role">中堅商社勤務</span>
+              </div>
+              <span class="speech-card__thesis">非公開は不公正を隠すブラックボックス</span>
+            </div>
+            <p class="speech-card__quote">現役の会社員の視点から、まずはファクトで話しましょう。私は原則として「給与の透明化・公開」に強い合理性を感じます。現在の多くの日本企業のような「完全非公開」は、社員にとって極めて情報非対称な状態です。たとえば同じ営業部で同じ成果を上げているのに、中途採用の同僚が自分より150万円高いとか、声の大きい人間や上司と飲みに行く人間ばかりが査定で優遇されているとか——こうした不公正はすべて「非公開というブラックボックス」の中で温存されます。社員からすれば、自分の市場価値が正当に評価されているか判断できず、結果として優秀な若手ほど静かに転職していく。実際、欧米では給与透明化法が広がりつつあります。感情論で「隠した方が波風が立たない」と言う前に、<strong>不透明さがもたらす離職コストと生産性低下という経済的インパクト</strong>を直視すべきです。</p>
+          </article>
+
+          <article class="speech-card" data-speaker="yamada">
+            <div class="speech-card__header">
+              <div class="speech-card__identity">
+                <span class="speech-card__name">山田 剛</span>
+                <span class="speech-card__role">町工場「山田製作所」二代目社長</span>
+              </div>
+              <span class="speech-card__thesis">一覧表を貼れば現場は一日で腐る</span>
+            </div>
+            <p class="speech-card__quote">へっ、商社マンの理屈はいつも景気がいいな。だがな、ウチみたいな町工場の現場で全員の給料を張り出してみろ、そんなもん一日もたねえよ！ 俺は給料を払う側の社長だ。現場ってのはな、営業の売上みたいに綺麗な数字だけで測れるもんじゃねえんだ。機械の調子が悪くなる前に音で気づくベテランもいれば、手は遅いが絶対に不良品を出さねえ奴もいるし、今まさに親の介護で時短勤務してる奴もいる。こっちはそれぞれの腕と心意気と事情を見て、腹を括って給料を決めてるんだよ。それを一覧表にして「お前は420万、あいつは480万」なんて晒したらどうなる？ 「なんで俺よりあいつが高いんだ」「あいつは楽してるくせに」って、<strong>昨日まで背中を預け合ってた職人同士の目がギスギスして、工場の空気が一発で腐る</strong>んだよ！ 現場の和を守るために、給料は非公開にしておくのが一番の知恵なんだ。</p>
+          </article>
+
+          <article class="speech-card" data-speaker="ishibashi">
+            <div class="speech-card__header">
+              <div class="speech-card__identity">
+                <span class="speech-card__name">石橋 渡</span>
+                <span class="speech-card__role">大手メーカー法務・コンプライアンス</span>
+              </div>
+              <span class="speech-card__thesis">プライバシー権侵害と不可逆性という壁</span>
+            </div>
+            <p class="speech-card__quote">少々お待ちください。法務・コンプライアンスの観点からも、社員全員の給料を実名で完全公開する提案には、3つの極めて重大な潜在的リスクが考えられます。まず第一に、給与額は個人の生活水準や経済状況に直結する高度なプライバシー情報であり、本人の明確な同意なく社内に開示すれば個人情報保護およびプライバシー権侵害の法的リスクが生じます。次に第二として、もし公開によって「あいつは給料が高いから飲み代を多く出せ」「お前は安月給のくせに」といったハラスメントや、社外への情報漏洩・SNS拡散が起きた場合、会社は安全配慮義務違反を問われかねません。さらに第三として、<strong>一度完全公開に踏み切れば、後から非公開に戻すことは事実上不可能</strong>です。透明性の理念自体は否定しませんが、当事者である社員の生活と尊厳を守るためにも、現行の非公開原則には揺るぎない合理性があると考えます。</p>
+          </article>
+
+          <article class="speech-card" data-speaker="yumi">
+            <div class="speech-card__header">
+              <div class="speech-card__identity">
+                <span class="speech-card__name">ユミ・タナカ</span>
+                <span class="speech-card__role">社会心理学者</span>
+              </div>
+              <span class="speech-card__thesis">「嫉妬の空気」と「不信の空気」の板挟み</span>
+            </div>
+            <p class="speech-card__quote">皆さんの発言を伺っていて、職場という場所がいかに繊細な「空気」の上に成り立っているかを改めて感じますね。社会心理学と集団力学の観点から見ると、この二択には実はとても残酷な心理の罠があるんです。もし給料が完全公開されると、人は絶対額ではなく「隣の同僚との差」に意識を奪われるようになります。心理学で「相対的剥奪感」と言いますが、自分の生活には十分な給料であっても、「自分より少し楽そうに見える同僚の方が月3万円高い」と知った瞬間に、幸福感も仕事への誇りも急激に失われてしまうんですね。ただ一方で、完全非公開にも別の苦しさがあります。人は情報が見えないと、無意識に「自分だけ不当に安く扱われているのではないか」という疑心暗鬼を膨らませてしまうものなのです。<strong>公開すれば「嫉妬の空気」が、非公開なら「不信の空気」が生まれる</strong>——働く人たちが一番疲弊しているのは、実はこのどちらの空気なのかもしれませんね。</p>
+          </article>
+
+          <article class="speech-card" data-speaker="hasebe">
+            <div class="speech-card__header">
+              <div class="speech-card__identity">
+                <span class="speech-card__name">長谷部 統</span>
+                <span class="speech-card__role">元日本代表キャプテン</span>
+              </div>
+              <span class="speech-card__thesis">チームを壊すのは報酬差ではなく曖昧さ</span>
+            </div>
+            <p class="speech-card__quote">私はプロスポーツの世界で長くキャプテンを務めてきました。私たちの世界は、推定年俸という形で、チームメイトの報酬がほぼ全員に知れ渡っている世界です。新人の年俸が数百万、代表のエースが数億円。同じロッカールームで着替え、同じピッチで命を削って戦う仲間同士に、何十倍もの報酬差がある。それでも、強いチームは壊れません。なぜだと思いますか？ それは「自分がチームから何を期待され、なぜこの評価なのか」が明確だからです。逆に、私が経験した中で一番チームがバラバラになるのは、年俸の差があるときではない。<strong>「なぜあの選手が試合に出て、なぜ自分はこの評価なのか」が曖昧で、監督への不信感がロッカーに澱んだとき</strong>です。山田さんの現場への愛情も、石橋さんのリスク管理も尊重します。だが、プロとして同じ目標に向かって戦う組織なら、お金の話をタブーにして隠し続けることこそが、チームの結束を内側から蝕むのではないか。私はそう感じます。</p>
+          </article>
+
+          <article class="speech-card" data-speaker="sasaki">
+            <div class="speech-card__header">
+              <div class="speech-card__identity">
+                <span class="speech-card__name">佐々木 翼</span>
+                <span class="speech-card__role">就活を控えた大学生</span>
+              </div>
+              <span class="speech-card__thesis">スカウター表示の恐怖とブラックボックスの不信</span>
+            </div>
+            <p class="speech-card__quote">いやー、これめちゃくちゃ面白いテーマですね！ これから就活を控えてる大学生目線で言うと、給料の完全公開って、アニメで言うところの「全員の頭の上に戦闘力（スカウターの数値）が常時表示されてる世界」じゃないですか！ 最初は「うわ、透明性高くて実力主義でカッコいい！ 主人公が成り上がるバトル漫画みたい！」ってちょっとワクワクするんですよ。でも冷静に想像すると、もし自分がパーティの中で一番戦闘力（年収）が低い立場だったら、毎回会議で発言するたびに「あ、俺いま年収350万のくせに600万の先輩に意見しちゃった…」ってメンタル削られそうで、完全に胃に穴が開きますよね。逆に完全非公開の会社も、なんか「裏でギルドマスターが贔屓のキャラにだけこっそり最高ランクの報酬を渡してる展開」っぽくて、入る前からめちゃくちゃ不信感あるんですよ！ どっちのルートを選んでも、<strong>新入社員からすると微妙に「詰み」が見えてる気がする</strong>んですけど…これ、本当にどっちかしか選べないんですか？</p>
+          </article>
+        </div>
+
+        <aside class="aside-box">
+          <span class="aside-box__label">EDITOR'S NOTE // 第1章の整理</span>
+          <h3 class="aside-box__title">「開けば嫉妬、閉じれば不信」——二択の限界が浮かび上がった</h3>
+          <p>実務・法務・現場・心理・スポーツ・次世代の6視点が出揃ったことで、問題の輪郭がくっきりしてきた。公開派は「不透明さが生む格差と離職」を問題視し、非公開派は「数字による職場の分断とプライバシー侵害」を恐れている。この対立は果たして歩み寄れるのか。議論はさらに踏み込んだ応酬へと移る。</p>
+        </aside>
+      </section>
+
+      <!-- Chapter 2 -->
+      <section id="chapter-2" class="article-section">
+        <div class="dossier-bar">
+          <div class="dossier-left">
+            <span class="dossier-pill">CHAPTER 02</span>
+            <span class="dossier-meta">価値観の真っ向衝突</span>
+          </div>
+        </div>
+
+        <h2 class="section-heading">「説明責任からの逃避」か、「人間の尊厳の破壊」か</h2>
+        <p class="section-subhead">プロの世界と一般企業の壁。ぶつかり合う正義の果てに見えた違和感</p>
+
+        <figure class="editorial-figure editorial-figure--wide">
+          <div class="editorial-figure__frame">
+            <img class="editorial-figure__img" src="[SOURCE_IMAGE_4]" width="800" height="450" alt="金属加工を行う町工場の作業場と職人の道具">
+          </div>
+          <figcaption class="editorial-figure__caption">何十年と同じ現場を支え合う仲間たち。その信頼関係は、数字の一覧表と両立できるのだろうか。</figcaption>
+        </figure>
+
+        <div class="moderator-prompt">
+          <span class="moderator-prompt__kicker">進行役からの問いかけ 02</span>
+          <p class="moderator-prompt__question">「長谷部さんからは『年俸がオープンでも評価軸が明確ならチームは壊れない』という実体験が示されました。一方で山田さんは『一般の職場はプロスポーツとは違う』とお考えです。公開派・非公開派の双方が、どうしても譲れない一線はどこにあるのでしょうか。」</p>
+          <p class="moderator-prompt__context">この問いをきっかけに、町工場の現実とビジネスの合理性、そして法務の防波堤が激しく火花を散らした。</p>
+        </div>
+
+        <div class="dialogue-stream" data-stream>
+          <article class="speech-card" data-speaker="yamada">
+            <div class="speech-card__header">
+              <div class="speech-card__identity">
+                <span class="speech-card__name">山田 剛</span>
+                <span class="speech-card__role">町工場「山田製作所」二代目社長</span>
+              </div>
+              <span class="speech-card__thesis">普通の会社員はみんな日本代表じゃない</span>
+            </div>
+            <p class="speech-card__quote">おい長谷部さん、あんたの言うことはカッコいいが、机の上の理想論と変わらねえぞ！ 普通の会社員はな、みんな日本代表のスター選手じゃねえんだ！ プロサッカー選手は1年契約で点取れなきゃクビの世界だから、年俸が丸見えでも割り切れるんだろうよ。だがな、ウチの工場の連中は、来年クビになるわけじゃなく、10年も20年も同じ旋盤の前で顔を合わせて飯を食っていく仲間なんだよ。そこに「お前の腕は380万、隣の若いのは450万」なんて数字をぶちまけたら、負けた方の親父はどんな顔して明日工場に来りゃいいんだ！？ プライドをズタズタにされて、口もきかなくなって、ミスが増えて怪我でもしたら誰が責任取るんだよ！ 田中さんは「ブラックボックスだ」って威勢よく言うが、俺から見りゃ、<strong>数字の正義を振りかざして人間の尊厳と現場の安全をぶっ壊す方が、よっぽど罪が重い</strong>ね！</p>
+          </article>
+
+          <article class="speech-card" data-speaker="tanaka">
+            <div class="speech-card__header">
+              <div class="speech-card__identity">
+                <span class="speech-card__name">田中 健太</span>
+                <span class="speech-card__role">中堅商社勤務</span>
+              </div>
+              <span class="speech-card__thesis">公開したら壊れる査定こそが問題</span>
+            </div>
+            <p class="speech-card__quote">山田さん、その「人間の尊厳を守るため」という美名の下で、どれだけの優秀な社員が黙って割を食っているかご存じですか？ 感情論ではなくファクトで話しましょう。国際的な調査でも、給与が非公開の組織ほど、男女間の賃金格差や、同じ成果を出しているのに交渉力のある人間だけが高給を取る「不公正なバラつき」が大きいことがデータで示されています。山田さんは「自分が腹を括って決めている」とおっしゃる。では伺いますが、その査定根拠を全社員の前で堂々と説明できますか？ もし「公開したら現場が壊れる」と言うなら、それは公開という行為が悪いのではなく、<strong>「誰にも納得させられない不透明な給料の決め方をしていること」自体が破綻している証拠</strong>ではないですか！ 非公開は社員を守る盾じゃない。経営側が説明責任から逃げるための、一番都合のいい隠れ蓑ですよ。</p>
+          </article>
+
+          <article class="speech-card" data-speaker="ishibashi">
+            <div class="speech-card__header">
+              <div class="speech-card__identity">
+                <span class="speech-card__name">石橋 渡</span>
+                <span class="speech-card__role">大手メーカー法務・コンプライアンス</span>
+              </div>
+              <span class="speech-card__thesis">「公正さ」と「実名公開」は別の問題</span>
+            </div>
+            <p class="speech-card__quote">田中さん、少々お待ちください。あなたの論理には重大な飛躍があります。「評価の公正さを担保すること」と「全社員の個人名に紐づく給与額を完全公開すること」は、まったく別の問題です。もし完全公開を実施した場合の具体的なリスクを直視してください。第一に、個人の年収一覧が外部へ流出すれば、競合他社によるピンポイントのヘッドハンティングの格好のリストになり、かえって優秀人材の流出を加速させます。第二に、社内での人間関係だけでなく、家族構成や扶養手当、休職歴、さらには懲戒による減給といった機微な個人情報まで額面の変動から推測されてしまう。第三に、下位評価の社員が「会社によって恥をかかされた」とパワーハラスメントや名誉毀損で提訴するリスクをどう管理するおつもりですか？ <strong>経営の説明責任を問うために、社員のプライバシーを犠牲にする手段は、コンプライアンス上とうてい容認できません</strong>。</p>
+          </article>
+
+          <article class="speech-card" data-speaker="hasebe">
+            <div class="speech-card__header">
+              <div class="speech-card__identity">
+                <span class="speech-card__name">長谷部 統</span>
+                <span class="speech-card__role">元日本代表キャプテン</span>
+              </div>
+              <span class="speech-card__thesis">「俺を信じろ」の秘密主義は昭和の幻想</span>
+            </div>
+            <p class="speech-card__quote">山田さんの「普通の会社員は日本代表じゃない」という叫びは、重く受け止めます。確かに、10年20年と同じ現場を支える仲間のプライドを守る責任は、リーダーとして痛いほどわかる。だが、だからこそ私は問いたいんです。山田さん、「俺を信じろ、でも数字は見せない」というやり方で、これから入ってくる20代の若い職人を本当に繋ぎ止められますか？ 今の時代、スマホを開けば転職サイトで他社の相場がすぐわかる。<strong>秘密にしておけば波風が立たないというのは、過去の時代の幻想</strong>です。隠せば隠すほど、若い世代は「この会社は頑張ってもどうせ報われない」と静かに心を閉ざし、チームへの献身心を失っていく。石橋さんの法務リスクは確かに重い。だが、リスクを恐れて完全非公開の殻に閉じこもり続ければ、組織はもっと静かに、確実に内側から崩壊していきますよ。</p>
+          </article>
+        </div>
+
+        <figure class="editorial-figure editorial-figure--wide">
+          <div class="editorial-figure__frame">
+            <img class="editorial-figure__img" src="[SOURCE_IMAGE_5]" width="800" height="450" alt="逆光が差し込むスポーツチームのロッカールーム">
+          </div>
+          <figcaption class="editorial-figure__caption">同じロッカールームで背中を預け合う仲間だからこそ、隠すことで生まれる不信も見過ごすことはできない。</figcaption>
+        </figure>
+
+        <div class="dialogue-stream" data-stream>
+          <article class="speech-card" data-speaker="yumi">
+            <div class="speech-card__header">
+              <div class="speech-card__identity">
+                <span class="speech-card__name">ユミ・タナカ</span>
+                <span class="speech-card__role">社会心理学者</span>
+              </div>
+              <span class="speech-card__thesis">両陣営の根底にある「同じ願い」</span>
+            </div>
+            <p class="speech-card__quote">皆さんの激しいやり取りを聞いていて、とても興味深いことに気づきました。公開派の田中さんや長谷部さんと、非公開派の山田さんや石橋さんは、一見すると真っ向から対立しているように見えますよね。でも、お二人の心の奥にある願いは、実はまったく同じなのではないでしょうか？ 田中さんたちは「頑張った人が正当に報われ、不信感なく働ける職場にしたい」と願っている。山田さんや石橋さんも「誰かの尊厳が傷つけられず、安心して背中を預け合える職場にしたい」と願っているんです。ただ、今は「実名で全員の額面を張り出す（完全公開）」か、「何もかも一切見せない（完全非公開）」かという、<strong>極端な0か100かのスイッチで殴り合っているから、お互いの善意が相手の急所を傷つけ合ってしまっている</strong>のかもしれませんね。</p>
+          </article>
+
+          <article class="speech-card" data-speaker="sasaki">
+            <div class="speech-card__header">
+              <div class="speech-card__identity">
+                <span class="speech-card__name">佐々木 翼</span>
+                <span class="speech-card__role">就活を控えた大学生</span>
+              </div>
+              <span class="speech-card__thesis">他人のSSRではなく「排出確率」が見たい</span>
+            </div>
+            <p class="speech-card__quote">あーーっ！ ちょっと待ってください！ 今ユミさんの話を聞いてて、僕の中で完全に伏線が回収されたんですけど！ みんな「給料を公開するかしないか」で揉めてますけど、実は<strong>「隣の先輩の口座残高（実名の金額）」を見たい人なんて、本当はそんなにいない</strong>んじゃないですか！？ これ、スマホゲームやRPGのガチャとまったく一緒ですよ！ プレイヤーが本当に怒って炎上するのって、「隣のフレンドが最高レアを何体持ってるか隠されてるから」じゃないんです。「排出確率（ルール）が非公開で、いくら努力してどのクエストをクリアすれば報われるのか攻略法がブラックボックスだから」炎上するんですよ！ 田中さんや長谷部さんが怒ってるのも「ルールの不透明さ」で、山田さんや石橋さんが守りたいのは「個人のプレイ履歴（プライバシー）」ですよね？ それ、完全に別のパラメーターをごちゃ混ぜにして戦ってませんか！？</p>
+          </article>
+        </div>
+
+        <aside class="aside-box">
+          <span class="aside-box__label">TURNING POINT // 議論の転換点</span>
+          <h3 class="aside-box__title">「個人の財布」と「報酬のルール」が混同されていた</h3>
+          <p>「実名の金額」と「どうすれば報われるかという制度のルール」を一緒くたにしていたことが、0か100かの不毛な対立を生んでいた——佐々木のたとえ話によって場の空気が一変した。では、個人名を伏せた「ルールや給与レンジ」の公開であれば簡単なはずなのに、なぜ多くの企業はそれすらためらうのか。議論は核心の深掘りへと進む。</p>
+        </aside>
+      </section>
+
+      <!-- Chapter 3 -->
+      <section id="chapter-3" class="article-section">
+        <div class="dossier-bar">
+          <div class="dossier-left">
+            <span class="dossier-pill">CHAPTER 03</span>
+            <span class="dossier-meta">根本課題の解剖</span>
+          </div>
+        </div>
+
+        <h2 class="section-heading">なぜ企業は「ルールと給与レンジ」すら隠したがるのか</h2>
+        <p class="section-subhead">実名とルールを切り分けた先に見えた、経営・評価・心理の3つの壁</p>
+
+        <figure class="editorial-figure editorial-figure--wide">
+          <div class="editorial-figure__frame">
+            <img class="editorial-figure__img" src="[SOURCE_IMAGE_6]" width="800" height="450" alt="石調のテーブルの上に整理された構造と境界線を示す静物">
+          </div>
+          <figcaption class="editorial-figure__caption">個人のプライバシーという「閉じるべき領域」と、制度のルールという「開くべき領域」を切り分ける視点。</figcaption>
+        </figure>
+
+        <!-- Interactive 3-Model Comparison Explorer -->
+        <div class="model-explorer" id="model-explorer">
+          <div class="model-explorer__top">
+            <h3 class="model-explorer__title">構造比較ビューア：3つの運用モデルは何が違うのか</h3>
+            <div class="model-tabs" role="group" aria-label="給与運用モデルの切り替え">
+              <button type="button" class="btn" id="model-btn-open" onclick="selectComparisonModel('open')">A. 実名完全公開</button>
+              <button type="button" class="btn" id="model-btn-closed" onclick="selectComparisonModel('closed')">B. 完全非公開</button>
+              <button type="button" class="btn is-active" id="model-btn-hybrid" onclick="selectComparisonModel('hybrid')">C. 構造透明・実名非公開</button>
+            </div>
+          </div>
+
+          <div class="model-grid" id="model-grid" aria-live="polite">
+            <div class="model-metric">
+              <span class="model-metric__label">法務・プライバシーリスク</span>
+              <span class="model-metric__status model-metric__status--good" id="metric-legal">極めて低い</span>
+              <p class="model-metric__detail" id="detail-legal">個人の実名と金額を紐づけないため個人情報保護リスクを遮断。少人数部署は合算表示で特定を防ぐ。</p>
+            </div>
+            <div class="model-metric">
+              <span class="model-metric__label">職場の心理的空気</span>
+              <span class="model-metric__status model-metric__status--good" id="metric-psych">嫉妬と不信を抑制</span>
+              <p class="model-metric__detail" id="detail-psych">隣人の額面による相対的剥奪感を避けつつ、ルールの開示によって「自分だけ損をしている」という疑心暗鬼を断つ。</p>
+            </div>
+            <div class="model-metric">
+              <span class="model-metric__label">公正さ・納得感</span>
+              <span class="model-metric__status model-metric__status--good" id="metric-fair">高い納得感</span>
+              <p class="model-metric__detail" id="detail-fair">等級レンジ・昇格要件・属性別ギャップの匿名データにより、構造的な不公正を検証・是正できる。</p>
+            </div>
+            <div class="model-metric">
+              <span class="model-metric__label">採用・定着への影響</span>
+              <span class="model-metric__status model-metric__status--good" id="metric-retain">離職抑止・採用強化</span>
+              <p class="model-metric__detail" id="detail-retain">市場相場と連動したキャリアの見通しが示されるため、若手や実力層の納得と定着につながる。</p>
+            </div>
+          </div>
+          <div class="model-summary" id="model-summary">
+            <strong>モデルの特徴：</strong>「個人のプレイ履歴（実名金額）」はプライバシーとして厳格に守り、「攻略本と相場（等級レンジ・評価基準・匿名分布）」を100%公開する折衷を超えた第三の構造。
+          </div>
+        </div>
+
+        <div class="moderator-prompt">
+          <span class="moderator-prompt__kicker">進行役からの問いかけ 03</span>
+          <p class="moderator-prompt__question">「『個人の実名年収』と『報酬決定のルール』を切り分ければ、多くの衝突は回避できそうです。それなのに、なぜ現実には評価基準や給与レンジすら非公開のままにしている会社が多いのでしょうか。根本にある壁を掘り下げてみたいと思います。」</p>
+          <p class="moderator-prompt__context">この問いに、まず経営者である山田さんが、これまで見せてこなかった率直な葛藤を語り始めた。</p>
+        </div>
+
+        <div class="dialogue-stream" data-stream>
+          <article class="speech-card" data-speaker="yamada">
+            <div class="speech-card__header">
+              <div class="speech-card__identity">
+                <span class="speech-card__name">山田 剛</span>
+                <span class="speech-card__role">町工場「山田製作所」二代目社長</span>
+              </div>
+              <span class="speech-card__thesis">ルール化すると「数字に出ない心意気」が落ちる怖さ</span>
+            </div>
+            <p class="speech-card__quote">……へっ、若いのに一本取られたな。佐々木の言う通りだ。よくよく考えてみりゃ、ウチの職人が本当にムカつくのは「隣の奴がいくら貰ってるか」じゃねえ。「社長がえこひいきやその日の気分で給料を決めてるんじゃねえか」って疑心暗鬼になったときなんだよ。ただな、経営者として正直な弱音を吐かせてもらうと、<strong>「じゃあ給料のルールを全部紙に書いて公開しろ」と言われると、それはそれで別の怖さがある</strong>んだ。だってな、ルールを細かく点数化すればするほど、「加工スピード何点」「不良率何点」って測りやすい数字ばっかりが評価されて、新人の相談に乗ってくれたり、工場の床を黙って掃いてくれてるような「数字に出ねえ心意気」がこぼれ落ちちまうんだよ。そこをどうやってルールに落とし込むか——俺たち中小の親父が二の足を踏む本当の理由は、実はそこにあるんだ。</p>
+          </article>
+
+          <article class="speech-card" data-speaker="tanaka">
+            <div class="speech-card__header">
+              <div class="speech-card__identity">
+                <span class="speech-card__name">田中 健太</span>
+                <span class="speech-card__role">中堅商社勤務</span>
+              </div>
+              <span class="speech-card__thesis">隠したがる3つの本音と「評価言語化のサボり」</span>
+            </div>
+            <p class="speech-card__quote">山田さんのその本音は、大企業にもそのまま当てはまる極めて重要な構造課題です。しかし、もう一歩踏み込んでファクトを直視しましょう。なぜ多くの企業が、個人の実名ではなく「等級ごとの給与レンジや中央値」の公開すら頑なに拒むのか。理由は大きく3つあります。第一に、「市場相場より安く雇い続けたい」という採用・維持コストの都合。第二に、過去の年功序列で高給のまま役割が伴っていない層と、実績を出している若手との「歪み」が明るみに出る恐怖。そして第三に、管理職に「なぜこの評価なのか」を言語化して説明しきれるトレーニングができていないことです。つまり根本課題は、「公開するか非公開か」ではなく、<strong>「説明に耐えうる報酬設計と評価の言語化を、組織がサボり続けてきたこと」</strong>にあるのです。ここを直さずに完全公開しても地獄、完全非公開のままでも静かな衰退しかありません。</p>
+          </article>
+
+          <article class="speech-card" data-speaker="ishibashi">
+            <div class="speech-card__header">
+              <div class="speech-card__identity">
+                <span class="speech-card__name">石橋 渡</span>
+                <span class="speech-card__role">大手メーカー法務・コンプライアンス</span>
+              </div>
+              <span class="speech-card__thesis">少人数組織での「実質特定」を防ぐガードレール</span>
+            </div>
+            <p class="speech-card__quote">非常に整理されてきました。法務・コンプライアンスの観点から検証しますと、「個人の実名と金額」を厳格に非公開（プライバシー保護）とした上で、「職種・等級ごとの給与レンジ（下限〜上限）」「昇格・評価の客観的基準」「匿名化された統計データ（中央値や男女・雇用形態別の平均比較）」を公開する形であれば、先ほど指摘した個人情報保護法違反や名誉毀損・ハラスメント訴訟といった致命的な法的リスクの大半は回避できます。ただし、実務上1点だけ慎重な検証が必要な課題が残ります。それは山田さんの工場のような少人数組織や、特定役職が1〜2名しかいない部署では、統計やレンジを公開しただけで「実質的に誰の給料か特定されてしまう」という点です。法務的には<strong>「個人特定を防ぐ最小母数ルール（たとえば5名未満のグループは合算表示する等）」のガードレール</strong>を設計しておくことが不可欠になります。</p>
+          </article>
+
+          <article class="speech-card" data-speaker="hasebe">
+            <div class="speech-card__header">
+              <div class="speech-card__identity">
+                <span class="speech-card__name">長谷部 統</span>
+                <span class="speech-card__role">元日本代表キャプテン</span>
+              </div>
+              <span class="speech-card__thesis">透明性とは「リーダーが自分の言葉で説明しきる覚悟」</span>
+            </div>
+            <p class="speech-card__quote">まさにここが勝負の分かれ目ですね。ルールやレンジを紙に書いて公開するだけでは、チームはまだ一つになれません。山田さんが懸念された「数字に出ない貢献（チームへの献身）」は、サッカーでもまったく同じです。ゴールを決めるフォワードだけでなく、90分間ひたすら相手のエースを潰し続けるボランチや、ベンチから声を出し続ける控え選手がいなければ勝てない。だからこそ、「数値化できない貢献も評価項目として明文化する」こと、そして何より「リーダーが一人ひとりと向き合い、『君のこういう献身がチームのここを支えている。だからこの評価であり、次はここを伸ばしてほしい』と自分の言葉で説明しきること」が不可欠なんです。<strong>透明性とは、冷たい数字を壁に貼り出すことではない。リーダーが評価の責任から逃げず、メンバーと目を見て対話する覚悟</strong>のことなのです。</p>
+          </article>
+
+          <article class="speech-card" data-speaker="yumi">
+            <div class="speech-card__header">
+              <div class="speech-card__identity">
+                <span class="speech-card__name">ユミ・タナカ</span>
+                <span class="speech-card__role">社会心理学者</span>
+              </div>
+              <span class="speech-card__thesis">「お金の話をタブー視する空気」が疑心暗鬼を育てる</span>
+            </div>
+            <p class="speech-card__quote">長谷部さんの「透明性とは対話の覚悟だ」という言葉、心理学の視点からも深く頷けます。もう一つだけ、見落とされがちな根本課題をお伝えしておきたいのです。それは、多くの職場に根強く残る「お金や給料の話をすること自体が卑しい、口外してはいけない」というタブーの空気です。実は、就業規則で社員同士の給与の相談を不当に禁止したり、お金の話をタブー視したりする職場ほど、社員は「何か後ろめたいことがあるに違いない」と無意識に感じ取り、心理的安全性が損なわれていきます。個人のプライバシーを無理に暴く必要はありません。でも、<strong>「自分の等級や評価の仕組みについて、上司にも人事にも安心して質問できる」「キャリアとお金の話を健全に語れる」</strong>——この心理的な風通しの良さこそが、嫉妬の空気も不信の空気も両方溶かしていく鍵になるのではないでしょうか。</p>
+          </article>
+
+          <article class="speech-card" data-speaker="sasaki">
+            <div class="speech-card__header">
+              <div class="speech-card__identity">
+                <span class="speech-card__name">佐々木 翼</span>
+                <span class="speech-card__role">就活を控えた大学生</span>
+              </div>
+              <span class="speech-card__thesis">支援役も報われる「フェアな攻略本」の開示</span>
+            </div>
+            <p class="speech-card__quote">おおお、めちゃくちゃ腑に落ちました！！ つまり、ダメなのは「給料が高いか低いか」でも「隠すか見せるか」でもなくて、<strong>「攻略本（ルールとレンジ）を隠したまま、運営が説明もせずに『文句言わずに働け』って言ってる状態」</strong>だったんですね！ 山田さんの「数字に出ないアシスト役もちゃんと評価したい」っていう話も、ゲームのパーティ編成で考えたら超納得です。回復役や盾役が正しく評価される仕組みが最初から公開されてて、しかも上司がちゃんと面談で「お前のあのアシスト、見てたぞ」って言葉にしてくれるなら、他人の実名年収なんて知らなくても絶対モチベーション上がりますよ！ そろそろ、僕ら6人の知見を全部合体させて、誰もが納得できる新しいルールをまとめられそうじゃないですか！？</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Chapter 4 -->
+      <section id="chapter-4" class="article-section">
+        <div class="dossier-bar">
+          <div class="dossier-left">
+            <span class="dossier-pill">CHAPTER 04</span>
+            <span class="dossier-meta">合意形成への着地</span>
+          </div>
+        </div>
+
+        <h2 class="section-heading">「構造透明・実名非公開」を実現する4本柱の設計図</h2>
+        <p class="section-subhead">6名それぞれの譲れない条件が噛み合い、ひとつの共通モデルが生まれた</p>
+
+        <figure class="editorial-figure editorial-figure--wide">
+          <div class="editorial-figure__frame">
+            <img class="editorial-figure__img" src="[SOURCE_IMAGE_7]" width="800" height="450" alt="朝の光が差し込む開放的な職場のエントランスと並木道">
+          </div>
+          <figcaption class="editorial-figure__caption">不信と嫉妬を乗り越え、働く一人ひとりが納得して力を注げる「風通しの良い職場」への設計図。</figcaption>
+        </figure>
+
+        <div class="moderator-prompt">
+          <span class="moderator-prompt__kicker">進行役からの問いかけ 04</span>
+          <p class="moderator-prompt__question">「法務リスクを回避し、現場の誇りと人間関係を守り、それでいて誰もが『正当に報われている』と実感できる制度。ここまでの議論を踏まえ、皆さんが自分の立場から『これなら納得できる』と合意できる具体的なルールを提案していただけますか。」</p>
+          <p class="moderator-prompt__context">石橋さんの法務的線引きを土台に、6人の知見がパズルのように噛み合っていく。</p>
+        </div>
+
+        <div class="dialogue-stream" data-stream>
+          <article class="speech-card" data-speaker="ishibashi">
+            <div class="speech-card__header">
+              <div class="speech-card__identity">
+                <span class="speech-card__name">石橋 渡</span>
+                <span class="speech-card__role">大手メーカー法務・コンプライアンス</span>
+              </div>
+              <span class="speech-card__thesis">「実名非公開・構造完全透明」の原則を承認</span>
+            </div>
+            <p class="speech-card__quote">これまでの検証を踏まえ、法務・コンプライアンスの立場から合意可能な明確なラインを提示いたします。基本原則は<strong>「実名非公開・構造完全透明」</strong>です。すなわち、個人の氏名と紐づく給与額・手当・減給履歴といったプライバシー情報は厳格に非公開として守り抜く。その一方で、全職種・等級ごとの給与レンジと昇格要件、および個人を特定できない形（5名未満の部署は合算する等の統計ガードレール付き）での匿名中央値・分布および属性別賃金ギャップを全社に開示する。この線引きであれば、個人情報保護法や名誉毀損・ハラスメントの法的リスクを確実に遮断しつつ、組織の公正さと説明責任を担保できます。私としても、この枠組みであれば法務責任者として自信を持って承認いたします。</p>
+          </article>
+
+          <article class="speech-card" data-speaker="tanaka">
+            <div class="speech-card__header">
+              <div class="speech-card__identity">
+                <span class="speech-card__name">田中 健太</span>
+                <span class="speech-card__role">中堅商社勤務</span>
+              </div>
+              <span class="speech-card__thesis">年1回の外部市場相場とのベンチマーク更新</span>
+            </div>
+            <p class="speech-card__quote">石橋さんの「実名非公開・構造完全透明」という設計に、経済合理性の観点から完全に賛同します。私が合意モデルにぜひ組み込みたいのは、<strong>「年1回の外部市場相場とのベンチマーク更新」</strong>です。社内だけで給料を比較し始めると、どうしても感情的な嫉妬や社内政治に陥りやすい。しかし、公開された等級レンジが常に外部の労働市場データと照合され、さらに男女別や新卒・中途別の匿名ギャップが定期チェックされる仕組みになっていれば、「この会社は自分を市場価値通りに公正に扱っている」という揺るぎないファクトが生まれます。結果として不信による離職が減り、優秀人材の採用力も劇的に高まる。これこそが、社員にも経営にも最も投資対効果の高い合意解です。</p>
+          </article>
+
+          <article class="speech-card" data-speaker="yamada">
+            <div class="speech-card__header">
+              <div class="speech-card__identity">
+                <span class="speech-card__name">山田 剛</span>
+                <span class="speech-card__role">町工場「山田製作所」二代目社長</span>
+              </div>
+              <span class="speech-card__thesis">「腕と心意気」を評価軸に書き込めば現場でも回る</span>
+            </div>
+            <p class="speech-card__quote">なるほどな……「実名と額面は出さずに、等級の枠と基準だけ全部見せる」ってんなら、話がまるで違ってくるじゃねえか！ それなら、ベテランの親父のプライドを晒し者にすることもねえし、現場がギスギスすることもねえ。しかも、長谷部さんの言った通りに<strong>「売上やスピードだけじゃなく、段取り・後輩の面倒見・品質の守りっていう『数値に出ねえ腕と心意気』もちゃんと評価の柱に書き込む」</strong>って約束してくれるなら、ウチの工場でも明日から作れるぞ！ むしろ、俺自身が「なんでこの等級にはこの条件がいるのか」を紙に書いて職人たちに面と向かって説明するいい機会になるかもしれねえな。へっ、最初は机の上の綺麗事だと思ったが、これなら現場でちゃんと回る。俺もこの案に乗ったよ！</p>
+          </article>
+
+          <article class="speech-card" data-speaker="hasebe">
+            <div class="speech-card__header">
+              <div class="speech-card__identity">
+                <span class="speech-card__name">長谷部 統</span>
+                <span class="speech-card__role">元日本代表キャプテン</span>
+              </div>
+              <span class="speech-card__thesis">評価面談で自分の言葉で説明しきるリーダーの責任</span>
+            </div>
+            <p class="speech-card__quote">山田さん、その決断に敬意を表します。石橋さんの法務ガードレール、田中さんの市場データ、山田さんの現場の誇り——全員の譲れないピースが完璧に噛み合いましたね。キャプテンとして最後に一番大切な柱を置かせてください。それは、<strong>「すべての管理職・リーダーが、評価面談で『なぜ君がこの位置にあり、次に何を満たせばレンジが上がるのか』を自分の言葉で説明しきる責任を負うこと」</strong>です。制度は設計しただけではただの紙切れです。リーダーが逃げずにメンバー一人ひとりと向き合い、役割と貢献を真っ直ぐ認め合って初めて、チームに本物の信頼と結束が生まれる。この4本柱で、全員が胸を張って戦える組織を作りましょう！</p>
+          </article>
+
+          <article class="speech-card" data-speaker="yumi">
+            <div class="speech-card__header">
+              <div class="speech-card__identity">
+                <span class="speech-card__name">ユミ・タナカ</span>
+                <span class="speech-card__role">社会心理学者</span>
+              </div>
+              <span class="speech-card__thesis">疑問を口にすることを罰しない心理的安全性</span>
+            </div>
+            <p class="speech-card__quote">本当に素敵な着地点にたどり着きましたね。私からは、この4本柱が職場の「空気」として根付くための最後の一押しとして、<strong>「給与や評価について疑問を口にすることを罰しない、心理的安全性の確保」</strong>を添えたいと思います。実名公開による「嫉妬の空気」も、完全非公開による「不信の空気」も、どちらも人の心を孤立させてしまいます。でも、個人のプライバシーという安心できる境界線はしっかり守りながら、「ルールは全部開かれていて、わからないことはいつでも安心して質問していい」という風通しの良さがあれば、働く人たちは隣の同僚を羨むのではなく、自分の成長とチームの仕事に素直にエネルギーを注げるようになりますね。心から納得できる合意だと思います。</p>
+          </article>
+
+          <article class="speech-card" data-speaker="sasaki">
+            <div class="speech-card__header">
+              <div class="speech-card__identity">
+                <span class="speech-card__name">佐々木 翼</span>
+                <span class="speech-card__role">就活を控えた大学生</span>
+              </div>
+              <span class="speech-card__thesis">プライバシーを守り攻略本を開くフェアなルール</span>
+            </div>
+            <p class="speech-card__quote">いやー、これ完全に理想の着地じゃないですか！！ 最初は「スカウター常時表示でメンタル崩壊」か「ブラックボックスで不信MAX」かのどっちも詰みに見えたのに、<strong>「個人のステータス画面（実名年収）は非公開で守りつつ、ゲームの攻略本と確率（等級レンジ・評価ルール・匿名相場）は100%公開して、しかも上司がちゃんと説明してくれる」</strong>っていう、めちゃくちゃフェアで働きやすいルールに着地しましたね！ これから就活する僕ら世代からしても、「ウチは実名こそ伏せてるけど、等級レンジも評価基準も全部オープンで、サポート役の貢献もちゃんと見てるよ」って言ってくれる会社があったら、迷わず応募しますよ！ 今日の議論、社会に出る前に聞けて本当に良かったです！</p>
+          </article>
+        </div>
+
+        <!-- 4 Pillars Summary Grid -->
+        <h3 class="section-heading">合意された「構造透明・実名非公開」4本柱フレームワーク</h3>
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <span class="pillar-card__index"><span class="pillar-card__num">01</span>攻略本の完全開示</span>
+            <h4 class="pillar-card__title">等級テーブル＆給与レンジの100%公開</h4>
+            <p class="pillar-card__body">個人の実名に紐づく年収はプライバシーとして厳格に非公開としつつ、すべての職種・等級（グレード）ごとの給与レンジ（下限〜上限）と昇給・昇格条件を全社員に完全公開する。</p>
+            <span class="pillar-card__supporters">主な合意点：ルールの可視化と法的境界の確立</span>
+          </div>
+
+          <div class="pillar-card">
+            <span class="pillar-card__index"><span class="pillar-card__num">02</span>統計による公正性検証</span>
+            <h4 class="pillar-card__title">匿名分布と属性別ギャップの定期開示</h4>
+            <p class="pillar-card__body">個人を特定できない統計データ（5名未満の部署は合算表示する等のガードレール付き）として、職種・等級別の給与中央値や男女別・新卒/中途別の賃金ギャップを年1回社内で公表する。</p>
+            <span class="pillar-card__supporters">主な合意点：ブラックボックス格差の構造的防止</span>
+          </div>
+
+          <div class="pillar-card">
+            <span class="pillar-card__index"><span class="pillar-card__num">03</span>現場の献身と説明責任</span>
+            <h4 class="pillar-card__title">定性貢献を含む「説明しきれる評価基準」と対話</h4>
+            <p class="pillar-card__body">売上などの定量指標だけでなく、段取り・後輩育成・品質維持などの定性貢献を言語化して明文化。評価面談では上司が「なぜこの位置で、次に何を満たせば上がるか」を言葉で説明する責任を負う。</p>
+            <span class="pillar-card__supporters">主な合意点：数値化できない誇りとチーム結束の維持</span>
+          </div>
+
+          <div class="pillar-card">
+            <span class="pillar-card__index"><span class="pillar-card__num">04</span>市場連動と風通しの良さ</span>
+            <h4 class="pillar-card__title">外部市場ベンチマークと「健全な給与対話」の容認</h4>
+            <p class="pillar-card__body">社内比較による嫉妬の泥沼を避けるため、給与レンジを外部の労働市場相場と年1回照合して更新。社員が自分の意思で給与や評価制度について相談・質問することを不当に罰しない。</p>
+            <span class="pillar-card__supporters">主な合意点：心理的安全性と市場競争力の両立</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Epilogue & Next Step -->
+      <section id="epilogue" class="article-section">
+        <div class="dossier-bar">
+          <div class="dossier-left">
+            <span class="dossier-pill">EPILOGUE</span>
+            <span class="dossier-meta">議論の総括と読者への問いかけ</span>
+          </div>
+        </div>
+
+        <h2 class="section-heading">議論を振り返って：私たちが本当に求めていたもの</h2>
+        <p class="section-subhead">「誰がいくらか」ではなく、「どうすれば正当に報われるか」</p>
+
+        <ul class="insights-list">
+          <li class="insights-list__item">
+            <span class="index-num">01</span>
+            <div>
+              <strong>社員が知りたいのは「隣人の実名年収」ではなく「自分が報われるルール」である</strong><br>
+              <span style="color: var(--on-surface-variant);">私たちが抱えていた不満の正体は、隣の席の同僚の口座残高を知らないことではなく、自分が正当に扱われているか判断できない「評価基準のブラックボックス」にあった。</span>
+            </div>
+          </li>
+          <li class="insights-list__item">
+            <span class="index-num">02</span>
+            <div>
+              <strong>「個人データ」と「制度ルール」を切り分けることで二択の罠を抜け出せる</strong><br>
+              <span style="color: var(--on-surface-variant);">実名の完全公開は嫉妬とプライバシー侵害を生み、完全非公開は不公正と不信を生む。両者の欠陥は、個人データと制度ルールを混ぜて議論していた点にあった。</span>
+            </div>
+          </li>
+          <li class="insights-list__item">
+            <span class="index-num">03</span>
+            <div>
+              <strong>制度の真価は「社長や上司が自分の言葉で説明しきれるか」で決まる</strong><br>
+              <span style="color: var(--on-surface-variant);">どれほど立派なテーブルを作っても、現場を支える目に見えない貢献を言葉にし、評価面談で向き合うリーダーの覚悟がなければ信頼は生まれない。</span>
+            </div>
+          </li>
+          <li class="insights-list__item">
+            <span class="index-num">04</span>
+            <div>
+              <strong>「口外禁止の空気」こそが、最も強い疑心暗鬼と離職の引き金になる</strong><br>
+              <span style="color: var(--on-surface-variant);">個人のプライバシーを守る境界線を引きつつ、評価の仕組みやキャリアとお金の話を安心して質問できる心理的安全性が、職場の空気を健全に保つ。</span>
+            </div>
+          </li>
+        </ul>
+
+        <aside class="aside-box">
+          <span class="aside-box__label">UNRESOLVED CHALLENGES // 残された3つの課題</span>
+          <h3 class="aside-box__title">この合意モデルの先に残る、さらに深い問い</h3>
+          <p>6人の議論は力強い合意に達したが、実社会で運用するにはまだ考え抜くべき論点も残されている。第一に、<strong>「社員5〜15名ほどの小規模組織で、レンジを出しただけで実質的に誰の給料か特定されてしまう問題」</strong>をどう乗り越えるか。第二に、<strong>「測りやすい数値ばかりに報酬が偏り、バックオフィスや調整役の評価が軽視される副作用」</strong>をどう防ぐか。そして第三に、<strong>「外部市場価値の相場が低く見積もられがちな職種であっても、その組織に不可欠な人材の処遇をどう守るか」</strong>という問いである。</p>
+        </aside>
+
+        <!-- Next Step: Interactive Self-Check & Reflection -->
+        <div class="checklist-panel">
+          <h3 class="section-heading" style="margin-bottom: var(--space-xs);">ネクストステップ：あなたの職場を点検してみる</h3>
+          <p style="margin:0; color: var(--on-surface-variant);">今回の議論で導かれた「4本柱」のうち、いまあなたの職場や身近な組織で実現できているものにチェックを入れてみてください。</p>
+
+          <div class="checklist-items">
+            <label class="check-row">
+              <input type="checkbox" id="chk-1" onchange="updateWorkplaceDiagnosis()">
+              <span>
+                <span class="check-row__title">01. 等級と給与レンジの開示</span>
+                <span class="check-row__desc">どの等級・役割ならどのくらいの給与レンジになるのか、昇格要件とあわせて社内で確認できる。</span>
+              </span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="chk-2" onchange="updateWorkplaceDiagnosis()">
+              <span>
+                <span class="check-row__title">02. 匿名統計・ギャップの把握</span>
+                <span class="check-row__desc">個人の実名は伏せた上で、職種別の中央値や男女・採用経路による賃金差がないか定期検証されている。</span>
+              </span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="chk-3" onchange="updateWorkplaceDiagnosis()">
+              <span>
+                <span class="check-row__title">03. 定性貢献の言語化と説明面談</span>
+                <span class="check-row__desc">数字に出ないサポートや後輩育成も評価項目に含まれ、上司が面談で理由を言葉にして説明してくれる。</span>
+              </span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="chk-4" onchange="updateWorkplaceDiagnosis()">
+              <span>
+                <span class="check-row__title">04. 市場相場の反映と質問しやすい空気</span>
+                <span class="check-row__desc">外部の相場に合わせて見直しが行われ、評価やキャリアとお金の話をタブー視せず相談できる。</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="diagnosis-output" id="diagnosis-output" aria-live="polite">
+            <p class="diagnosis-output__score" id="diagnosis-score">現在の充足度：0 / 4 項目</p>
+            <p class="diagnosis-output__text" id="diagnosis-text">チェックを入れてみると、あなたの組織で「最初の一歩」として手をつけやすい改善ポイントが見えてきます。</p>
+          </div>
+        </div>
+
+        <h3 class="section-heading">記事を読み終えたあなたへの3つの問い</h3>
+        <div class="questions-grid">
+          <div class="question-card">
+            <span class="question-card__tag">QUESTION 01 // 自分への問い</span>
+            <h4 class="question-card__title">あなたが本当に知りたいのは「同僚の額面」か、「自分が報われる道筋」か？</h4>
+            <p class="question-card__body">もし今、自分の給料にモヤモヤしているとしたら、それは誰かとの差ではなく「なぜこの評価なのかわからない」からではないだろうか。</p>
+          </div>
+          <div class="question-card">
+            <span class="question-card__tag">QUESTION 02 // 伝える側への問い</span>
+            <h4 class="question-card__title">後輩や部下に「どうすれば給料が上がりますか」と聞かれたら、答えられるか？</h4>
+            <p class="question-card__body">評価に関わる立場にいるなら、数値化できない日々の貢献をどの言葉で認め、次の目標として手渡せるかを考えてみたい。</p>
+          </div>
+          <div class="question-card">
+            <span class="question-card__tag">QUESTION 03 // 組織への問い</span>
+            <h4 class="question-card__title">少人数のチームでも守れる「透明性とプライバシーの境界線」はどこにあるか？</h4>
+            <p class="question-card__body">規模の小さな職場ほど実名特定のリスクは高まる。その環境だからこそできる「対話と基準の共有」の形を探ってみよう。</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="article-footer">
+      <span>特集座談会アーカイブ：給料は社内公開か、非公開か</span>
+      <span>出典：6名の視点による公開・非公開をめぐる徹底議論記録より編集</span>
+    </footer>
+
+  </div>
+
+  <script>
+    var currentHighlight = 'all';
+
+    function selectInitialStance(choice) {
+      var btnA = document.getElementById('btn-stance-a');
+      var btnB = document.getElementById('btn-stance-b');
+      var btnC = document.getElementById('btn-stance-c');
+      var feedback = document.getElementById('initial-stance-feedback');
+      if (!btnA || !btnB || !btnC || !feedback) return;
+
+      btnA.classList.remove('is-active');
+      btnB.classList.remove('is-active');
+      btnC.classList.remove('is-active');
+
+      var msg = '';
+      if (choice === 'a') {
+        btnA.classList.add('is-active');
+        msg = `「完全公開」を選びました。田中さんや長谷部さんの視点に近い立場です。プライバシーや現場の和への反論をどう乗り越えるか、第2章以降の展開に注目してみてください。`;
+      } else if (choice === 'b') {
+        btnB.classList.add('is-active');
+        msg = `「完全非公開」を選びました。山田さんや石橋さんの視点に近い立場です。ただし、若手の離職や不公正な格差への厳しい問いかけに、非公開派はどう向き合うのでしょうか。`;
+      } else {
+        btnC.classList.add('is-active');
+        msg = `「どちらにもリスクを感じる」を選びました。ユミさんや佐々木さんの違和感に近い立場です。第3章で提示される「第三の切り分け方」がヒントになるはずです。`;
+      }
+      feedback.textContent = msg;
+      feedback.classList.add('is-visible');
+    }
+
+    function toggleSpeakerHighlight(speakerId) {
+      if (currentHighlight === speakerId) {
+        setSpeakerHighlight('all');
+      } else {
+        setSpeakerHighlight(speakerId);
+      }
+    }
+
+    function setSpeakerHighlight(speakerId) {
+      currentHighlight = speakerId;
+      var names = {
+        all: `全員の発言を等しく表示中`,
+        tanaka: `田中 健太（中堅商社）の発言軌跡をハイライト中`,
+        yamada: `山田 剛（町工場社長）の発言軌跡をハイライト中`,
+        ishibashi: `石橋 渡（法務コンプラ）の発言軌跡をハイライト中`,
+        yumi: `ユミ・タナカ（社会心理学者）の発言軌跡をハイライト中`,
+        hasebe: `長谷部 統（元日本代表）の発言軌跡をハイライト中`,
+        sasaki: `佐々木 翼（大学生）の発言軌跡をハイライト中`
+      };
+
+      var streams = document.querySelectorAll('[data-stream]');
+      for (var i = 0; i < streams.length; i++) {
+        var stream = streams[i];
+        if (speakerId === 'all') {
+          stream.classList.remove('has-highlight');
+        } else {
+          stream.classList.add('has-highlight');
+        }
+      }
+
+      var speechCards = document.querySelectorAll('.speech-card');
+      for (var j = 0; j < speechCards.length; j++) {
+        var card = speechCards[j];
+        if (speakerId !== 'all' && card.getAttribute('data-speaker') === speakerId) {
+          card.classList.add('is-highlighted');
+        } else {
+          card.classList.remove('is-highlighted');
+        }
+      }
+
+      var personaCards = document.querySelectorAll('[data-persona-card]');
+      for (var k = 0; k < personaCards.length; k++) {
+        var pCard = personaCards[k];
+        if (speakerId !== 'all' && pCard.getAttribute('data-persona-card') === speakerId) {
+          pCard.classList.add('is-selected');
+        } else {
+          pCard.classList.remove('is-selected');
+        }
+      }
+
+      var filterBtns = document.querySelectorAll('[data-filter-btn]');
+      for (var m = 0; m < filterBtns.length; m++) {
+        var fBtn = filterBtns[m];
+        if (fBtn.getAttribute('data-filter-btn') === speakerId) {
+          fBtn.classList.add('is-active');
+        } else {
+          fBtn.classList.remove('is-active');
+        }
+      }
+
+      var statusText = document.getElementById('filter-status-text');
+      var resetBtn = document.getElementById('btn-reset-filter');
+      if (statusText) {
+        statusText.textContent = `表示モード：` + (names[speakerId] || names.all);
+      }
+      if (resetBtn) {
+        resetBtn.style.display = speakerId === 'all' ? 'none' : 'inline-flex';
+      }
+    }
+
+    function selectComparisonModel(mode) {
+      var btnOpen = document.getElementById('model-btn-open');
+      var btnClosed = document.getElementById('model-btn-closed');
+      var btnHybrid = document.getElementById('model-btn-hybrid');
+
+      var mLegal = document.getElementById('metric-legal');
+      var dLegal = document.getElementById('detail-legal');
+      var mPsych = document.getElementById('metric-psych');
+      var dPsych = document.getElementById('detail-psych');
+      var mFair = document.getElementById('metric-fair');
+      var dFair = document.getElementById('detail-fair');
+      var mRetain = document.getElementById('metric-retain');
+      var dRetain = document.getElementById('detail-retain');
+      var summary = document.getElementById('model-summary');
+
+      if (!btnOpen || !btnClosed || !btnHybrid || !mLegal || !dLegal || !mPsych || !dPsych || !mFair || !dFair || !mRetain || !dRetain || !summary) return;
+
+      btnOpen.classList.remove('is-active');
+      btnClosed.classList.remove('is-active');
+      btnHybrid.classList.remove('is-active');
+
+      var models = {
+        open: {
+          btn: btnOpen,
+          legalStatus: `高リスク（法的懸念）`,
+          legalClass: `model-metric__status model-metric__status--bad`,
+          legalDetail: `個人情報・プライバシー権侵害、機微情報の推測、SNS流出やハラスメントによる安全配慮義務違反のリスクが大きい。`,
+          psychStatus: `嫉妬・相対的剥奪感`,
+          psychClass: `model-metric__status model-metric__status--bad`,
+          psychDetail: `同僚の額面を意識しすぎることで「少しの差」に誇りが傷つき、現場の人間関係がギスギスしやすい。`,
+          fairStatus: `可視化されるが摩擦大`,
+          fairClass: `model-metric__status model-metric__status--warn`,
+          fairDetail: `格差自体は丸見えになるが、評価基準の納得感が伴わないまま公開するとかえって強い反発を招く。`,
+          retainStatus: `流出・疲弊の恐れ`,
+          retainClass: `model-metric__status model-metric__status--warn`,
+          retainDetail: `外部から引き抜きリストとして狙われやすくなるほか、下位評価者の心理的離職を引き起こしやすい。`,
+          summaryHtml: `<strong>モデルの特徴：</strong>透明性は高いものの、「実名と額面」を直接晒すことで法務リスクと職場の分断を招き、一度実施すると元に戻せない不可逆性を抱える。`
+        },
+        closed: {
+          btn: btnClosed,
+          legalStatus: `プライバシー保護は高い`,
+          legalClass: `model-metric__status model-metric__status--good`,
+          legalDetail: `個人の年収や扶養・休職などの機微情報が社内に広がるリスクは抑えられる。`,
+          psychStatus: `疑心暗鬼・不信の空気`,
+          psychClass: `model-metric__status model-metric__status--bad`,
+          psychDetail: `情報が見えないことで「自分だけ不当に低く抑えられているのでは」という不信感やタブーの空気が澱みやすい。`,
+          fairStatus: `ブラックボックス化`,
+          fairClass: `model-metric__status model-metric__status--bad`,
+          fairDetail: `男女間や新卒・中途間の不当な格差、社内政治による優遇が見過ごされ、経営側の説明責任が曖昧になる。`,
+          retainStatus: `若手の静かな離職`,
+          retainClass: `model-metric__status model-metric__status--bad`,
+          retainDetail: `転職サイト等で他社相場を知った若手や実力層が「頑張っても報われない」と見切りをつけ、静かに去っていく。`,
+          summaryHtml: `<strong>モデルの特徴：</strong>目先の波風や個人のプライドは守れるが、評価のブラックボックスが温存され、組織の内側から信頼と活力が失われていく。`
+        },
+        hybrid: {
+          btn: btnHybrid,
+          legalStatus: `極めて低い`,
+          legalClass: `model-metric__status model-metric__status--good`,
+          legalDetail: `個人の実名と金額を紐づけないため個人情報保護リスクを遮断。少人数部署は合算表示で特定を防ぐ。`,
+          psychStatus: `嫉妬と不信を抑制`,
+          psychClass: `model-metric__status model-metric__status--good`,
+          psychDetail: `隣人の額面による相対的剥奪感を避けつつ、ルールの開示によって「自分だけ損をしている」という疑心暗鬼を断つ。`,
+          fairStatus: `高い納得感`,
+          fairClass: `model-metric__status model-metric__status--good`,
+          fairDetail: `等級レンジ・昇格要件・属性別ギャップの匿名データにより、構造的な不公正を検証・是正できる。`,
+          retainStatus: `離職抑止・採用強化`,
+          retainClass: `model-metric__status model-metric__status--good`,
+          retainDetail: `市場相場と連動したキャリアの見通しが示されるため、若手や実力層の納得と定着につながる。`,
+          summaryHtml: `<strong>モデルの特徴：</strong>「個人のプレイ履歴（実名金額）」はプライバシーとして厳格に守り、「攻略本と相場（等級レンジ・評価基準・匿名分布）」を100%公開する、第三の設計図。`
+        }
+      };
+
+      var m = models[mode] || models.hybrid;
+      m.btn.classList.add('is-active');
+      mLegal.textContent = m.legalStatus;
+      mLegal.className = m.legalClass;
+      dLegal.textContent = m.legalDetail;
+
+      mPsych.textContent = m.psychStatus;
+      mPsych.className = m.psychClass;
+      dPsych.textContent = m.psychDetail;
+
+      mFair.textContent = m.fairStatus;
+      mFair.className = m.fairClass;
+      dFair.textContent = m.fairDetail;
+
+      mRetain.textContent = m.retainStatus;
+      mRetain.className = m.retainClass;
+      dRetain.textContent = m.retainDetail;
+
+      summary.innerHTML = m.summaryHtml;
+    }
+
+    function updateWorkplaceDiagnosis() {
+      var checks = [
+        document.getElementById('chk-1'),
+        document.getElementById('chk-2'),
+        document.getElementById('chk-3'),
+        document.getElementById('chk-4')
+      ];
+      var scoreEl = document.getElementById('diagnosis-score');
+      var textEl = document.getElementById('diagnosis-text');
+      if (!scoreEl || !textEl) return;
+
+      var count = 0;
+      var missing = [];
+      var labels = [
+        `等級と給与レンジの言語化`,
+        `匿名データによる格差検証`,
+        `評価面談での説明対話`,
+        `市場相場との照合と相談しやすい環境`
+      ];
+
+      for (var i = 0; i < checks.length; i++) {
+        var el = checks[i];
+        if (el && el.checked) {
+          count += 1;
+        } else {
+          missing.push(labels[i]);
+        }
+      }
+
+      scoreEl.textContent = `現在の充足度：` + count + ` / 4 項目`;
+
+      if (count === 0) {
+        textEl.textContent = `まだ制度や対話の仕組みが「ブラックボックス」の状態に近いかもしれません。まずは「01. 等級と給与レンジの整理」か、「03. 面談での評価理由の言語化」のどちらか一つから問いかけてみるのが第一歩になります。`;
+      } else if (count < 4) {
+        textEl.textContent = `良い土台ができ始めています。次に補うと効果が高いのは「` + missing[0] + `」です。仕組みと対話の両輪が揃うほど、不信感と嫉妬の両方を遠ざけられます。`;
+      } else {
+        textEl.textContent = `4本柱がバランスよく機能している状態です！ 今後はこの基準が形骸化しないよう、年1回の外部市場相場との照合や、定性貢献の見直しをメンバーと一緒に続けていくことが鍵になります。`;
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,2478 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="haven">
+  <title>パナソニック「ナノケア EH-NA0K」は本当に買いか？ 競合3機種と「6つの暮らしの物差し」で徹底比較 | 暮らしのアイテム比較ラボ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f6f8f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #edf2ee;
+      --surface-container-high: #e1eae3;
+      --surface-amber-tint: #fbf2ea;
+      --surface-warn-tint: #fdf6ef;
+      --surface-col-focus: #f3f8f5;
+      --surface-cell-intersection: #f6efe6;
+      --surface-quote-focus: #fafdfb;
+
+      /* Ink */
+      --on-surface: #1e2622;
+      --on-surface-variant: #525e57;
+
+      /* Rules */
+      --outline: #b9c6be;
+      --outline-variant: #d8e1db;
+
+      /* Accents */
+      --primary: #2f6b53;
+      --primary-deep: #1f4f3c;
+      --on-primary: #ffffff;
+      --primary-container: #e6f0ea;
+      --on-primary-container: #1f4f3c;
+      --secondary: #c97332;
+      --secondary-text: #944c17;
+      --tertiary: #5c7a69;
+      --error: #a33b30;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2f6b53;
+      --warning: #944c17;
+      --focus: #2f6b53;
+
+      /* Data series */
+      --data-1: #2f6b53;
+      --data-2: #c97332;
+      --data-3: #1f4f3c;
+      --data-4: #6a7d72;
+      --data-context: #d8e1db;
+
+      /* Typography */
+      --font-headline: 'Shippori Mincho', 'Noto Sans JP', serif;
+      --font-body: 'Noto Sans JP', sans-serif;
+      --font-label: 'Noto Sans JP', 'Geist Mono', monospace;
+      --font-mono: 'Geist Mono', 'Noto Sans JP', monospace;
+
+      /* Type scale */
+      --display-size: clamp(1.85rem, 1.35rem + 2.1vw, 2.85rem);
+      --headline-size: clamp(1.4rem, 1.15rem + 1.05vw, 1.95rem);
+      --subhead-size: clamp(1.1rem, 1rem + 0.45vw, 1.3rem);
+      --body-size: clamp(0.96875rem, 0.94rem + 0.16vw, 1.0625rem);
+      --label-size: 0.78125rem;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --hairline-primary: 1px solid var(--primary);
+      --elevation: none;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: var(--primary-deep);
+      text-underline-offset: 0.22em;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout container */
+    .lab-shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+    }
+    .lab-shell * { min-width: 0; }
+
+    .section-block {
+      padding: var(--space-2xl) 0;
+      border-top: var(--hairline);
+    }
+
+    /* Editorial Top Masthead */
+    .masthead {
+      padding: var(--space-lg) 0 var(--space-md);
+      border-bottom: var(--hairline);
+      background: var(--surface-container-low);
+    }
+    .masthead-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-md);
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .brand-en {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+    }
+    .brand-jp {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .issue-meta {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Hero Section */
+    .hero-section {
+      padding: var(--space-2xl) 0 var(--space-xl);
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary-deep);
+      background: var(--primary-container);
+      padding: var(--space-xs) 0.75rem;
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-md);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      line-height: 1.28;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-lg);
+      max-width: 24ch;
+    }
+    .hero-lead {
+      font-size: clamp(1rem, 0.96rem + 0.25vw, 1.125rem);
+      line-height: 1.8;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: 0 0 var(--space-xl);
+      padding-left: var(--space-md);
+      border-left: 3px solid var(--primary);
+    }
+
+    /* Compact Data Summary Cards */
+    .spec-strip-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .spec-strip-title {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .spec-strip-note {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(195px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .summary-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .summary-card.is-focal {
+      border-top: 3px solid var(--primary);
+    }
+    .summary-label {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .summary-value {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--primary-deep);
+      font-variant-numeric: tabular-nums;
+    }
+    .summary-sub {
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section Headings */
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary-text);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .section-intro {
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      margin: 0 0 var(--space-lg);
+    }
+
+    /* Section 2: Members & Perspective Filter */
+    .member-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .member-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .member-card.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+    .member-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .member-name {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .member-role {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--primary-deep);
+    }
+    .member-badge {
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+    .member-yardstick {
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .member-yardstick strong {
+      color: var(--on-surface);
+    }
+    .member-filter-trigger {
+      align-self: flex-start;
+      margin-top: auto;
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--primary-deep);
+      font-size: 0.84375rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .member-filter-trigger:hover {
+      background: var(--surface-container-high);
+    }
+    .member-card.is-active .member-filter-trigger {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Filter Bar */
+    .filter-toolbar {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .filter-toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .filter-label {
+      font-size: 0.84375rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin-right: var(--space-xs);
+    }
+    .filter-pill-btn {
+      min-height: 44px;
+      padding: 0.4rem 0.9rem;
+      border-radius: var(--rounded-full);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.84375rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .filter-pill-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .filter-pill-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .filter-pill-btn.is-reset {
+      border-style: dashed;
+      color: var(--primary-deep);
+    }
+    .filter-status-line {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+      border-top: var(--hairline);
+    }
+    .filter-status-line strong {
+      color: var(--primary-deep);
+    }
+    .jump-link-btn {
+      background: none;
+      border: none;
+      padding: 0.25rem 0;
+      color: var(--primary-deep);
+      font-size: 0.84375rem;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+      cursor: pointer;
+    }
+
+    /* Section 3: Comparison Table & Axis Controls */
+    .axis-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .axis-btn {
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .axis-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .axis-btn.is-active {
+      background: var(--primary-deep);
+      color: var(--on-primary);
+      border-color: var(--primary-deep);
+    }
+
+    .axis-guide-box {
+      background: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .axis-guide-box strong {
+      color: var(--primary-deep);
+    }
+
+    .table-scroll-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .compare-table {
+      width: 100%;
+      min-width: 780px;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+    .compare-table th,
+    .compare-table td {
+      padding: 0.9rem 1rem;
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    .compare-table thead th {
+      background: var(--surface-container);
+      font-weight: 700;
+      color: var(--on-surface);
+      border-bottom: 1px solid var(--outline);
+    }
+    .compare-table tbody th {
+      width: 145px;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      background: var(--surface-container-low);
+    }
+    .compare-table tbody tr:last-child th,
+    .compare-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .model-kicker {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      margin-bottom: 0.15rem;
+    }
+    .model-name {
+      display: block;
+      font-family: var(--font-headline);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .model-focus-tag {
+      display: none;
+      margin-top: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .compare-table th.is-col-focus {
+      background: var(--primary-container);
+    }
+    .compare-table th.is-col-focus .model-focus-tag {
+      display: inline-block;
+    }
+    .compare-table td.is-col-focus {
+      background: var(--surface-col-focus);
+    }
+    .compare-table tr.is-row-focus th,
+    .compare-table tr.is-row-focus td {
+      background: var(--surface-amber-tint);
+    }
+    .compare-table tr.is-row-focus td.is-col-focus {
+      background: var(--surface-cell-intersection);
+      box-shadow: inset 2px 0 0 var(--secondary);
+    }
+    .price-cell {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      color: var(--primary-deep);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Visual Scale Comparison Bars */
+    .visual-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .viz-panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .viz-title {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+    .viz-caption {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md);
+    }
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .bar-item-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8125rem;
+      margin-bottom: 0.25rem;
+    }
+    .bar-item-name { font-weight: 500; color: var(--on-surface); }
+    .bar-item-val { font-family: var(--font-mono); color: var(--on-surface-variant); font-variant-numeric: tabular-nums; }
+    .bar-track {
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--data-4);
+    }
+    .bar-fill.is-main { background: var(--data-1); }
+    .bar-fill.is-accent { background: var(--data-2); }
+
+    .footnote-inline {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    /* Section 4: Narrative Dialogue & Reframing */
+    .active-filter-banner {
+      display: none;
+      background: var(--primary-container);
+      border: var(--hairline-primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-lg);
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .active-filter-banner.is-visible {
+      display: flex;
+    }
+    .active-filter-text {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--primary-deep);
+    }
+
+    .chapter-card {
+      margin-bottom: var(--space-2xl);
+    }
+    .chapter-card:last-of-type {
+      margin-bottom: var(--space-xl);
+    }
+    .chapter-header {
+      margin-bottom: var(--space-md);
+    }
+    .chapter-num {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary-text);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .chapter-title {
+      font-family: var(--font-headline);
+      font-size: clamp(1.22rem, 1.08rem + 0.65vw, 1.55rem);
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .chapter-summary {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    .quote-stream {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .quote-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .quote-card.is-highlighted {
+      border-color: var(--primary);
+      border-left: 4px solid var(--primary);
+      background: var(--surface-quote-focus);
+    }
+    .quote-card.is-hidden {
+      display: none;
+    }
+    .quote-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-xs) var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .quote-speaker {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .quote-speaker-role {
+      font-size: 0.8125rem;
+      color: var(--primary-deep);
+      font-weight: 500;
+    }
+    .quote-lens-tag {
+      margin-left: auto;
+      font-size: 0.75rem;
+      padding: 0.12rem 0.55rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .quote-body {
+      margin: 0;
+      max-width: 68ch;
+      line-height: 1.8;
+      color: var(--on-surface);
+    }
+    .quote-body strong {
+      color: var(--primary-deep);
+      font-weight: 700;
+    }
+
+    /* Callout Boxes: Pros/Cons & Hidden Caveats */
+    .review-split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-lg) 0;
+    }
+    .callout-panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .callout-panel.is-positive {
+      border-top: 3px solid var(--primary);
+    }
+    .callout-panel.is-caution {
+      border-top: 3px solid var(--secondary);
+      background: var(--surface-warn-tint);
+    }
+    .callout-panel.is-amber-box {
+      border-left: 4px solid var(--secondary);
+      background: var(--surface-container-low);
+      margin-top: var(--space-lg);
+    }
+    .callout-title {
+      font-family: var(--font-headline);
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .callout-panel.is-caution .callout-title {
+      color: var(--secondary-text);
+    }
+    .clean-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .clean-list li {
+      line-height: 1.7;
+      color: var(--on-surface);
+    }
+    .clean-list strong {
+      color: var(--on-surface);
+    }
+
+    .caveat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .caveat-item {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .caveat-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--secondary-text);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+    .caveat-head {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      margin: 0 0 0.35rem;
+    }
+    .caveat-desc {
+      font-size: 0.84375rem;
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Section 5: Matrix & 3-Way Classification */
+    .matrix-table {
+      width: 100%;
+      min-width: 720px;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      line-height: 1.65;
+    }
+    .matrix-table th,
+    .matrix-table td {
+      padding: 0.9rem 1rem;
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      text-align: left;
+    }
+    .matrix-table thead th {
+      background: var(--surface-container);
+      border-bottom: 1px solid var(--outline);
+      font-weight: 700;
+    }
+    .matrix-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .tri-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .tri-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .tri-card.is-fit { border-top: 3px solid var(--primary); }
+    .tri-card.is-skip { border-top: 3px solid var(--secondary); }
+    .tri-card.is-alt { border-top: 3px solid var(--primary-deep); background: var(--surface-container); }
+    .tri-kicker {
+      font-size: 0.78125rem;
+      font-weight: 700;
+      color: var(--primary-deep);
+    }
+    .tri-card.is-skip .tri-kicker { color: var(--secondary-text); }
+    .tri-title {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Section 6: Interactive Diagnosis & Checklist */
+    .diag-wrapper {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+    .diag-preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+      border-bottom: var(--hairline);
+    }
+    .preset-label {
+      font-size: 0.84375rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .preset-btn {
+      min-height: 44px;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--rounded-full);
+      border: var(--hairline-control);
+      background: var(--background);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .preset-btn:hover { background: var(--surface-container-high); }
+
+    .diag-questions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .diag-group-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin-bottom: var(--space-sm);
+    }
+    .diag-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .diag-opt-btn {
+      min-height: 44px;
+      text-align: left;
+      padding: 0.65rem 0.9rem;
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .diag-opt-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .diag-opt-btn.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--primary-deep);
+      font-weight: 700;
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+
+    .diag-result-panel {
+      background: var(--surface-container);
+      border: var(--hairline-primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .diag-result-empty {
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      margin: 0;
+    }
+    .diag-result-kicker {
+      font-size: 0.78125rem;
+      font-weight: 700;
+      color: var(--primary-deep);
+      margin-bottom: var(--space-xs);
+    }
+    .diag-result-model {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .diag-result-reason {
+      margin: 0 0 var(--space-md);
+      line-height: 1.75;
+    }
+    .diag-sub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .diag-sub-box {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .diag-sub-box.is-warn {
+      border-left: 3px solid var(--secondary);
+      background: var(--surface-warn-tint);
+    }
+    .diag-sub-title {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0 0 0.35rem;
+    }
+    .diag-sub-box.is-warn .diag-sub-title {
+      color: var(--secondary-text);
+    }
+    .diag-sub-text {
+      font-size: 0.875rem;
+      line-height: 1.6;
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+
+    /* Checklist */
+    .checklist-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .checklist-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .checklist-progress {
+      font-family: var(--font-mono);
+      font-size: 0.84375rem;
+      font-weight: 500;
+      color: var(--primary-deep);
+      background: var(--primary-container);
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--rounded-full);
+    }
+    .checklist-items {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: 0.85rem 1rem;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .check-row:hover {
+      background: var(--surface-container);
+    }
+    .check-row.is-checked {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .check-input {
+      width: 20px;
+      height: 20px;
+      margin-top: 0.2rem;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-text-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .check-main {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .check-detail {
+      font-size: 0.84375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+    .checklist-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .checklist-msg {
+      font-size: 0.875rem;
+      color: var(--primary-deep);
+      font-weight: 500;
+      margin: 0;
+    }
+
+    /* Footer */
+    .lab-footer {
+      border-top: var(--hairline);
+      background: var(--surface-container-low);
+      padding: var(--space-xl) 0 var(--space-2xl);
+      margin-top: var(--space-xl);
+    }
+    .footer-note {
+      font-size: 0.84375rem;
+      line-height: 1.75;
+      color: var(--on-surface-variant);
+      max-width: 72ch;
+      margin: 0 0 var(--space-lg);
+    }
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--primary-deep);
+      background: var(--background);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .footer-link:hover {
+      background: var(--surface-container-high);
+    }
+
+    @media (max-width: 640px) {
+      .lab-shell { padding: 0 var(--space-md); }
+      .masthead-inner { padding: 0 var(--space-md); }
+      .hero-section { padding: var(--space-xl) 0 var(--space-lg); }
+      .section-block { padding: var(--space-xl) 0; }
+      .quote-lens-tag { margin-left: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand-mark">
+        <span class="brand-en">LIFESTYLE ITEM LAB</span>
+        <span class="brand-jp">暮らしのアイテム比較ラボ</span>
+      </div>
+      <div class="issue-meta">特集比較レポート ／ 調査基準：2027年1月時点</div>
+    </div>
+  </header>
+
+  <main class="lab-shell">
+    <!-- 1. ヒーロー＆基本データサマリー -->
+    <section class="hero-section" aria-labelledby="page-title">
+      <span class="hero-kicker">高機能ヘアドライヤー徹底検証</span>
+      <h1 id="page-title" class="hero-title">パナソニック「ナノケア EH-NA0K」は本当に買いか？ 競合3機種と「6つの暮らしの物差し」で徹底比較</h1>
+      <p class="hero-lead">約3.5万円のパナソニック「ナノケア EH-NA0K」と約5千円の定番機、最大約10倍の価格差はどこから生まれるのか。消費電力1200W横並びの4機種を、髪質・収納・耐久・家計など6つの暮らしの物差しから検証し、後悔しない選び方を解き明かす。</p>
+
+      <div class="spec-strip-header">
+        <h2 class="spec-strip-title">検証の基準機：パナソニック ナノケア EH-NA0K 基本データ</h2>
+        <span class="spec-strip-note">※2025年9月発売／カラー：-K、-P、-H、-W（公式限定）</span>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-card is-focal">
+          <span class="summary-label">実売価格帯（調査時点目安）</span>
+          <span class="summary-value">約32,900〜38,610円</span>
+          <span class="summary-sub">オープン価格。3年（1,095日）使用で1日約32円（家族3人なら1人約11円）。</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">本体寸法・質量・構造</span>
+          <span class="summary-value">約550g／非折りたたみ</span>
+          <span class="summary-sub">高さ22.1×幅14.8×奥行7.4cm（ノズル別）／コード約1.7m。</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">風量・温風温度・消費電力</span>
+          <span class="summary-value">1.6㎥/分・1200W</span>
+          <span class="summary-sub">温風約95℃（HOT時）。定格15A以上の単独コンセント使用仕様。</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">ケア機構・付属ノズル</span>
+          <span class="summary-value">高浸透ナノイー＋3ノズル</span>
+          <span class="summary-sub">新搭載ナイトキャップ・根元速乾・セット／温冷リズム等4モード。</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">維持費・消耗品・保証</span>
+          <span class="summary-value">10分あたり約6.2円</span>
+          <span class="summary-sub">1kWh=31円換算（年約2,260円）。交換フィルター不要・メーカー保証1年。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 6つの視点メンバー紹介 ＆ 視点フィルター機能 -->
+    <section class="section-block" aria-labelledby="members-heading">
+      <span class="section-eyebrow">01 / SIX PERSPECTIVES</span>
+      <h2 id="members-heading" class="section-heading">6つの視点メンバーと「暮らしの物差し」</h2>
+      <p class="section-intro">スペックの優劣を競うのではなく、6名の異なる立場・生活環境から「自分の物差しに置き換えるとどう見えるか」を持ち寄りました。気になるメンバーを選ぶと、記事後半の発言だけを絞り込んで読み進められます。</p>
+
+      <div class="member-grid" id="member-cards">
+        <article class="member-card" data-member-card="eikawa">
+          <div class="member-card-top">
+            <div>
+              <h3 class="member-name">鋭川 淳</h3>
+              <span class="member-role">テクノロジー・ジャーナリスト</span>
+            </div>
+            <span class="member-badge">仕様・実用バランス</span>
+          </div>
+          <p class="member-yardstick"><strong>重視する物差し：</strong>1200W横並びの電気代単価、温度センサーと風量の配分、旧型EH-NA0Jとの実質差。</p>
+          <button type="button" class="member-filter-trigger" data-filter-btn="eikawa" onclick="selectPerspective('eikawa')">この視点の発言を絞り込む</button>
+        </article>
+
+        <article class="member-card" data-member-card="ayaka">
+          <div class="member-card-top">
+            <div>
+              <h3 class="member-name">アヤカ</h3>
+              <span class="member-role">トレンドウォッチャー</span>
+            </div>
+            <span class="member-badge">仕上がり・朝の余裕</span>
+          </div>
+          <p class="member-yardstick"><strong>重視する物差し：</strong>カラーやロング毛の翌朝のツヤ、寝ぐせ直しの時短、495g〜550gの腕の疲れ、携帯性。</p>
+          <button type="button" class="member-filter-trigger" data-filter-btn="ayaka" onclick="selectPerspective('ayaka')">この視点の発言を絞り込む</button>
+        </article>
+
+        <article class="member-card" data-member-card="iwata">
+          <div class="member-card-top">
+            <div>
+              <h3 class="member-name">岩田 剛典</h3>
+              <span class="member-role">DIY・修理の達人</span>
+            </div>
+            <span class="member-badge">構造剛性・長期耐久</span>
+          </div>
+          <p class="member-yardstick"><strong>重視する物差し：</strong>折りたたみヒンジ配線の負荷、吸込口のホコリ詰まりとモーター寿命、延長保証と試用導線。</p>
+          <button type="button" class="member-filter-trigger" data-filter-btn="iwata" onclick="selectPerspective('iwata')">この視点の発言を絞り込む</button>
+        </article>
+
+        <article class="member-card" data-member-card="sakashita">
+          <div class="member-card-top">
+            <div>
+              <h3 class="member-name">坂下 雄二</h3>
+              <span class="member-role">「安くて良いモノ」至上主義者</span>
+            </div>
+            <span class="member-badge">家計配分・償却コスト</span>
+          </div>
+          <p class="member-yardstick"><strong>重視する物差し：</strong>5千円機＋浮いた3万円のケア用品投資という代替案、1日償却コスト、旧型在庫の活用。</p>
+          <button type="button" class="member-filter-trigger" data-filter-btn="sakashita" onclick="selectPerspective('sakashita')">この視点の発言を絞り込む</button>
+        </article>
+
+        <article class="member-card" data-member-card="kuze">
+          <div class="member-card-top">
+            <div>
+              <h3 class="member-name">久世 慎吾</h3>
+              <span class="member-role">古民家再生・空間建築家</span>
+            </div>
+            <span class="member-badge">収納動線・深夜の音</span>
+          </div>
+          <p class="member-yardstick"><strong>重視する物差し：</strong>狭い賃貸の引き出し制約、壁掛けフックへの動線転換、深夜の高音ノイズと1200W単独コンセント。</p>
+          <button type="button" class="member-filter-trigger" data-filter-btn="kuze" onclick="selectPerspective('kuze')">この視点の発言を絞り込む</button>
+        </article>
+
+        <article class="member-card" data-member-card="yuki">
+          <div class="member-card-top">
+            <div>
+              <h3 class="member-name">ユウキ</h3>
+              <span class="member-role">悩み多きビギナー</span>
+            </div>
+            <span class="member-badge">初心者・一人暮らし</span>
+          </div>
+          <p class="member-yardstick"><strong>重視する物差し：</strong>一人暮らし大学生・カラーなしミディアム・引き出し1つの狭い洗面所・限られたバイト予算での失敗回避。</p>
+          <button type="button" class="member-filter-trigger" data-filter-btn="yuki" onclick="selectPerspective('yuki')">この視点の発言を絞り込む</button>
+        </article>
+      </div>
+
+      <div class="filter-toolbar" role="region" aria-label="視点フィルター">
+        <div class="filter-toolbar-row">
+          <span class="filter-label">視点フィルター：</span>
+          <button type="button" class="filter-pill-btn is-active" data-filter-pill="all" onclick="selectPerspective('all')">全員表示（すべて）</button>
+          <button type="button" class="filter-pill-btn" data-filter-pill="eikawa" onclick="selectPerspective('eikawa')">鋭川 淳</button>
+          <button type="button" class="filter-pill-btn" data-filter-pill="ayaka" onclick="selectPerspective('ayaka')">アヤカ</button>
+          <button type="button" class="filter-pill-btn" data-filter-pill="iwata" onclick="selectPerspective('iwata')">岩田 剛典</button>
+          <button type="button" class="filter-pill-btn" data-filter-pill="sakashita" onclick="selectPerspective('sakashita')">坂下 雄二</button>
+          <button type="button" class="filter-pill-btn" data-filter-pill="kuze" onclick="selectPerspective('kuze')">久世 慎吾</button>
+          <button type="button" class="filter-pill-btn" data-filter-pill="yuki" onclick="selectPerspective('yuki')">ユウキ</button>
+        </div>
+        <div class="filter-status-line" id="filter-status-bar">
+          <span>現在の表示：<strong>全員（6名・全24件の発言）</strong></span>
+          <button type="button" class="jump-link-btn" onclick="scrollToDialogue()">検証本編へ移動 ↓</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 競合・類似商品との徹底比較セクション -->
+    <section class="section-block" aria-labelledby="compare-heading">
+      <span class="section-eyebrow">02 / MODEL COMPARISON</span>
+      <h2 id="compare-heading" class="section-heading">競合3機種との徹底比較：価格差10倍の中身を見る</h2>
+      <p class="section-intro">定番の「ナノケア EH-NA0K」に加え、速乾上位のダイソン、軽量折りたたみのリファ、5千円台の高コスパ定番サロニアを同じ項目で並べました。下のボタンで重視したい軸を選ぶと、注目すべき項目とモデルが強調されます。</p>
+
+      <div class="axis-controls" role="group" aria-label="比較表のハイライト軸切替">
+        <button type="button" class="axis-btn is-active" data-axis-btn="all" onclick="setCompareAxis('all')">全体表示</button>
+        <button type="button" class="axis-btn" data-axis-btn="cost" onclick="setCompareAxis('cost')">初期価格・コスパ重視</button>
+        <button type="button" class="axis-btn" data-axis-btn="compact" onclick="setCompareAxis('compact')">収納・軽さ・携帯性重視</button>
+        <button type="button" class="axis-btn" data-axis-btn="care" onclick="setCompareAxis('care')">仕上がり・温度制御・速乾重視</button>
+        <button type="button" class="axis-btn" data-axis-btn="durability" onclick="setCompareAxis('durability')">構造剛性・長期運用重視</button>
+      </div>
+
+      <div class="axis-guide-box" id="axis-guide-text">
+        <strong>全体表示：</strong>4機種すべて定格消費電力は<strong>1200W</strong>で共通のため、10分あたりの電気代（約6.2円）は横並びです。価格差の正体は「自動温度制御・イオンケア・折りたたみ構造」の配分にあります。
+      </div>
+
+      <div class="table-scroll-wrap">
+        <table class="compare-table" id="compare-table">
+          <thead>
+            <tr>
+              <th scope="col">比較項目</th>
+              <th scope="col" data-col="na0k">
+                <span class="model-kicker">対象商品・王道バランス</span>
+                <span class="model-name">パナソニック<br>ナノケア EH-NA0K</span>
+                <span class="model-focus-tag">注目モデル</span>
+              </th>
+              <th scope="col" data-col="hd16">
+                <span class="model-kicker">上位・速乾＆センサー</span>
+                <span class="model-name">ダイソン<br>Supersonic Nural Shine (HD16)</span>
+                <span class="model-focus-tag">注目モデル</span>
+              </th>
+              <th scope="col" data-col="refa">
+                <span class="model-kicker">サロン系・軽量折りたたみ</span>
+                <span class="model-name">MTG リファ<br>ビューテック ドライヤー S+</span>
+                <span class="model-focus-tag">注目モデル</span>
+              </th>
+              <th scope="col" data-col="salonia">
+                <span class="model-kicker">高コスパ・シンプル速乾</span>
+                <span class="model-name">I-ne サロニア<br>スピーディーイオン (SL-013)</span>
+                <span class="model-focus-tag">注目モデル</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-row="price">
+              <th scope="row">実売価格帯目安<br><small>（2027年1月時点）</small></th>
+              <td data-col="na0k" class="price-cell">約32,900〜38,610円<br><small>（最上位EH-NC50は約55,400円〜）</small></td>
+              <td data-col="hd16" class="price-cell">約46,000〜53,800円<br><small>（直販約53,801円／30日返金保証）</small></td>
+              <td data-col="refa" class="price-cell">39,600円（税込）<br><small>（定価流通が中心）</small></td>
+              <td data-col="salonia" class="price-cell">約5,000〜6,000円<br><small>（定価5,918円前後）</small></td>
+            </tr>
+            <tr data-row="weight">
+              <th scope="row">本体質量目安</th>
+              <td data-col="na0k">約550g<br><small>（付属ノズル含まず）</small></td>
+              <td data-col="hd16">約670〜712g<br><small>（仕様・コード条件により表記差）</small></td>
+              <td data-col="refa">約495g</td>
+              <td data-col="salonia">約495g</td>
+            </tr>
+            <tr data-row="power">
+              <th scope="row">定格消費電力・電気代</th>
+              <td data-col="na0k">1200W<br><small>（10分あたり約6.2円）</small></td>
+              <td data-col="hd16">1200W<br><small>（10分あたり約6.2円）</small></td>
+              <td data-col="refa">1200W（HOT/HIGH時）<br><small>（10分あたり約6.2円）</small></td>
+              <td data-col="salonia">1200W<br><small>（10分あたり約6.2円）</small></td>
+            </tr>
+            <tr data-row="airflow">
+              <th scope="row">風量・速乾特性</th>
+              <td data-col="na0k">1.6㎥/分（強風・ノズルなし）＋根元速乾ノズル</td>
+              <td data-col="hd16">独自V9モーター（最大2.4㎥/分クラス）の圧倒的速乾</td>
+              <td data-col="refa">コンパクト大風量・サロン仕上げ設計</td>
+              <td data-col="salonia">2.3㎥/分（TURBO時）のパワフル速乾</td>
+            </tr>
+            <tr data-row="fold">
+              <th scope="row">折りたたみ収納</th>
+              <td data-col="na0k">不可<br><small>（奥行7.4cmの直線ボディ）</small></td>
+              <td data-col="hd16">不可<br><small>（コード約1.9m）</small></td>
+              <td data-col="refa">可<br><small>（約224×42×199mm）</small></td>
+              <td data-col="salonia">可<br><small>（コンパクト収納）</small></td>
+            </tr>
+            <tr data-row="care">
+              <th scope="row">温度制御・ケア機構</th>
+              <td data-col="na0k">高浸透ナノイー＋温冷リズム・スカルプ・スキン・ナイトキャップノズル</td>
+              <td data-col="hd16">距離センサーによるスカルプ自動低温（約55℃）・過度な熱防止</td>
+              <td data-col="refa">自動温度調整（温冷切替2モード＋クールボタン）・ハイドロイオン</td>
+              <td data-col="salonia">マイナスイオンのみ<br><small>（自動温度センサーなし）</small></td>
+            </tr>
+            <tr data-row="strength">
+              <th scope="row">主な強み</th>
+              <td data-col="na0k">しっとりまとまり・翌朝の寝ぐせ抑制・速乾の総合バランスが盤石。家族共用しやすい。</td>
+              <td data-col="hd16">圧倒的な乾燥スピードと距離感知による地肌保護。毛量が多いロングの時短力は随一。</td>
+              <td data-col="refa">495gの軽さ＋折りたたみ収納＋サロン級のツヤと扱いやすさを1台で両立。</td>
+              <td data-col="salonia">5千円台で495g・2.3㎥/分・折りたたみ可。1日10分時短の初期コスパは圧倒的。</td>
+            </tr>
+            <tr data-row="weakness">
+              <th scope="row">弱み・注意点</th>
+              <td data-col="na0k">折りたためない、最大風量時の高音域ノイズ、3万円超ゆえの故障時ダメージが大きい。</td>
+              <td data-col="hd16">約5万円前後の高価格、重め（約670〜712g）＆折りたためない、しっとり感より速乾寄り。</td>
+              <td data-col="refa">値引きが少なく約4万円固定、国内専用（海外対応はSMART W 4万円）、保証確認が必須。</td>
+              <td data-col="salonia">自動温度制御がなくダメージ毛はパサつきやすい、動作音は大きめ、マット外装はオイル手跡に注意。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Visual Numeric Comparisons (verified figures only) -->
+      <div class="visual-compare-grid">
+        <div class="viz-panel">
+          <h3 class="viz-title">実売価格目安の対比（上限側目安）</h3>
+          <p class="viz-caption">約5,500円〜53,800円まで最大約10倍の価格レンジ。3.5万円機を家族3人で3年使うと1人1日約11円に薄まります。</p>
+          <div class="bar-list">
+            <div>
+              <div class="bar-item-head"><span class="bar-item-name">サロニア SL-013</span><span class="bar-item-val">約5,000〜6,000円</span></div>
+              <div class="bar-track"><div class="bar-fill is-accent" style="width: 11%;"></div></div>
+            </div>
+            <div>
+              <div class="bar-item-head"><span class="bar-item-name">ナノケア EH-NA0K</span><span class="bar-item-val">約32,900〜38,610円</span></div>
+              <div class="bar-track"><div class="bar-fill is-main" style="width: 68%;"></div></div>
+            </div>
+            <div>
+              <div class="bar-item-head"><span class="bar-item-name">リファ ビューテック S+</span><span class="bar-item-val">39,600円（税込）</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width: 74%;"></div></div>
+            </div>
+            <div>
+              <div class="bar-item-head"><span class="bar-item-name">ダイソン HD16</span><span class="bar-item-val">約46,000〜53,800円</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="viz-panel">
+          <h3 class="viz-title">本体質量の対比（腕の疲労感に直結）</h3>
+          <p class="viz-caption">495gの軽量機と約670〜712gのダイソンでは約200gの差。片手で5分以上持つロングヘアでは体感差が出ます。</p>
+          <div class="bar-list">
+            <div>
+              <div class="bar-item-head"><span class="bar-item-name">リファ ビューテック S+</span><span class="bar-item-val">約495g（折りたたみ可）</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width: 70%;"></div></div>
+            </div>
+            <div>
+              <div class="bar-item-head"><span class="bar-item-name">サロニア SL-013</span><span class="bar-item-val">約495g（折りたたみ可）</span></div>
+              <div class="bar-track"><div class="bar-fill is-accent" style="width: 70%;"></div></div>
+            </div>
+            <div>
+              <div class="bar-item-head"><span class="bar-item-name">ナノケア EH-NA0K</span><span class="bar-item-val">約550g（折りたたみ不可）</span></div>
+              <div class="bar-track"><div class="bar-fill is-main" style="width: 77%;"></div></div>
+            </div>
+            <div>
+              <div class="bar-item-head"><span class="bar-item-name">ダイソン HD16</span><span class="bar-item-val">約670〜712g（折りたたみ不可）</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="footnote-inline">
+        <strong>同シリーズ参考モデルとの違い：</strong>旧型「EH-NA0J」（2022年発売・公式販売終了）は、風量1.6㎥/分・質量約550g・高浸透ナノイーなどの<strong>本体基本性能がEH-NA0Kと同一</strong>です。実質的な差は「ナイトキャップノズル1本の付属と塗料・カラー仕様」のみのため、ノズルが不要なら旧型の流通在庫価格を確認する選択肢もあります。また最上位「nanocare ULTIMATE EH-NC50」（約55,400円〜・約590g）は第2世代高浸透ナノイーを搭載した上位枠です。
+      </p>
+    </section>
+
+    <!-- 4. 多視点の情報共有＆「視点の置き換え」検証本編 -->
+    <section class="section-block" id="dialogue-section" aria-labelledby="dialogue-heading">
+      <span class="section-eyebrow">03 / REFRAMING &amp; FIELD NOTES</span>
+      <h2 id="dialogue-heading" class="section-heading">多視点の情報共有＆「視点の置き換え」検証本編</h2>
+      <p class="section-intro">「高いモデルが正義」「安いモデルが一番お得」と一方を否定するのではなく、相手の基準を受け止めたうえで自分の暮らしの物差しへ置き換える（リフレーミング）ことで見えてきたリアルな結論を、4つの検証ステップでたどります。</p>
+
+      <div class="active-filter-banner" id="active-filter-banner">
+        <span class="active-filter-text" id="active-filter-label">表示中：全員</span>
+        <button type="button" class="filter-pill-btn is-reset" onclick="selectPerspective('all')">全員表示に戻す</button>
+      </div>
+
+      <!-- 検証 01 -->
+      <article class="chapter-card">
+        <header class="chapter-header">
+          <span class="chapter-num">検証 01</span>
+          <h3 class="chapter-title">消費電力はすべて1200W――最大10倍の価格差を生む「構造と機能」の正体</h3>
+          <p class="chapter-summary">まずは電気代・風量・センサー・構造・収納という基本仕様から、約5千円〜5.4万円の価格差が何に対価を払うものなのかを分解して共有しました。</p>
+        </header>
+        <div class="quote-stream">
+          <div class="quote-card" data-speaker="eikawa">
+            <div class="quote-meta">
+              <span class="quote-speaker">鋭川 淳</span>
+              <span class="quote-speaker-role">テクノロジー・ジャーナリスト</span>
+              <span class="quote-lens-tag">消費電力横並びとケア投資</span>
+            </div>
+            <p class="quote-body">「消費電力が4機種すべて<strong>1200Wで横並び</strong>という事実から押さえましょう。10分あたりの電気代（約6.2円）はどれも変わりません。サロニア SL-013（約5〜6千円）は2.3㎥/分の大風量と約495g、折りたたみ可という『安く速く乾かす』一点に割り切る代わりに自動温度制御や高度な保湿機構を省いています。一方、EH-NA0K は高浸透ナノイーと自動制御、新搭載のナイトキャップノズルを含む3ノズルで『乾かしすぎを防ぎ翌朝のまとまりを整える』設計。旧型 EH-NA0J と本体性能が同一で、実質差がナイトキャップノズル1本と塗料仕様という点も事実として押さえておくべきですね」</p>
+          </div>
+
+          <div class="quote-card" data-speaker="ayaka">
+            <div class="quote-meta">
+              <span class="quote-speaker">アヤカ</span>
+              <span class="quote-speaker-role">トレンドウォッチャー</span>
+              <span class="quote-lens-tag">毎晩の気分と翌朝のツヤ</span>
+            </div>
+            <p class="quote-body">「私みたいな美容目線に置き換えると、スペック表の数字以上に<strong>『毎晩のテンションと、翌朝の鏡の前での感動』</strong>に3万円の差が出ると思うんだよね！カラーやアイロンを繰り返したロングヘアだと、自動温度調整があるかないかで毛先のパサつき感が全然変わってくる。サロニアもマットでおしゃれなんだけど、ナイトキャップノズルのまとまりや、リファ S+ の495gの軽さ・美容室帰りのツヤを知ると、やっぱり惹かれちゃうな〜！」</p>
+          </div>
+
+          <div class="quote-card" data-speaker="iwata">
+            <div class="quote-meta">
+              <span class="quote-speaker">岩田 剛典</span>
+              <span class="quote-speaker-role">DIY・修理の達人</span>
+              <span class="quote-lens-tag">折りたたみヒンジと精密構造</span>
+            </div>
+            <p class="quote-body">「製品構造の物差しに置き換えると、<strong>『折りたたみヒンジの有無』</strong>が見えてくるぞ。折りたためる機種は便利だが、関節の部分に電源配線が通って毎回曲げ伸ばしされるから断線やガタつきの弱点になりやすい。逆に EH-NA0K やダイソンが『折りたためない』固定ボディにしたのは風路効率と強度を稼ぐ設計思想だ。ただし精密な高級機ほど、<strong>吸込口のホコリ詰まりを放置すると過熱してモーターが一発でやられやすい</strong>。高いから壊れないわけじゃねえんだ」</p>
+          </div>
+
+          <div class="quote-card" data-speaker="sakashita">
+            <div class="quote-meta">
+              <span class="quote-speaker">坂下 雄二</span>
+              <span class="quote-speaker-role">「安くて良いモノ」至上主義者</span>
+              <span class="quote-lens-tag">3万円差の別配分</span>
+            </div>
+            <p class="quote-body">「俺の物差しで一番引っかかるのは<strong>『その3万円差、本体に突っ込むのが本当に一番コスパいいのか？』</strong>って点だよ。ドライヤーに3.5万円出すなら、サロニアが6台買える。ツヤが目的なら、<strong>サロニア5千円＋浮いた3万円でサロン専売の洗い流さないトリートメントやシルクの枕カバーを3年分買う</strong>別解も成り立つわけだ。もちろん家族3人で3年使えば EH-NA0K も1人1日約11円に薄まるが、自分の使用回数を計算せずに払うのは避けるべきだね」</p>
+          </div>
+
+          <div class="quote-card" data-speaker="kuze">
+            <div class="quote-meta">
+              <span class="quote-speaker">久世 慎吾</span>
+              <span class="quote-speaker-role">古民家再生・空間建築家</span>
+              <span class="quote-lens-tag">洗面所寸法と掛ける収納</span>
+            </div>
+            <p class="quote-body">「日本の賃貸やマンションの洗面所は、家の中で最も寸法制約が厳しい場所です。EH-NA0K は奥行7.4cmとスリムに見えて<strong>折りたためない</strong>ため、浅い引き出しには収まりにくい。ダイソンも約670〜712gに1.9mのコードが加わり、定位置を設計しないと散らかるノイズになります。ただ、制約は設計図でもあります。折りたためない EH-NA0K も、壁面のフックや専用ホルダーに<strong>『掛ける収納』</strong>へ発想を変えれば、毎回開く手間がゼロになるんですよ」</p>
+          </div>
+
+          <div class="quote-card" data-speaker="yuki">
+            <div class="quote-meta">
+              <span class="quote-speaker">ユウキ</span>
+              <span class="quote-speaker-role">悩み多きビギナー</span>
+              <span class="quote-lens-tag">失敗への不安と素直な疑問</span>
+            </div>
+            <p class="quote-body">「5千円と3.5万円の違いが、ただのブランド代じゃなく温度の自動調整や折りたたみ構造、ノズルの違いだって初めて分かりました！でも春から一人暮らしを始めたばかりで、4万円近い買い物はアルバイト何日分だろうって考えちゃって……。高いモデルと安いモデル、それぞれの<strong>『買ってから後悔しやすい落とし穴』</strong>をもっと具体的に教えてもらえますか？」</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 検証 02 -->
+      <article class="chapter-card">
+        <header class="chapter-header">
+          <span class="chapter-num">検証 02</span>
+          <h3 class="chapter-title">「安物買いの失敗」と「オーバースペックの無駄」――両極端の落とし穴を比べる</h3>
+          <p class="chapter-summary">5千円機で不満が出やすい条件と、3.3〜5.4万円の高級機で後悔になりやすい条件（高音ノイズ、モード未活用、2〜3年故障リスク）を中立に並べました。</p>
+        </header>
+        <div class="quote-stream">
+          <div class="quote-card" data-speaker="eikawa">
+            <div class="quote-meta">
+              <span class="quote-speaker">鋭川 淳</span>
+              <span class="quote-speaker-role">テクノロジー・ジャーナリスト</span>
+              <span class="quote-lens-tag">レビュー傾向の両面分析</span>
+            </div>
+            <p class="quote-body">「サロニア SL-013 で不満が出やすいのは、<strong>カラー・ブリーチ毛や乾燥しやすい冬場のロングヘア</strong>でのオーバードライ、そしてオイルのついた手で触るとマット塗装に跡が残りやすい点です。一方で高級機の『オーバースペックの無駄』も明確で、EH-NA0K では①<strong>最大風量時の高音域の音</strong>、②折りたためない収納ストレス、③<strong>短髪・健康毛で温風強しか使わない人は差を体感しにくい</strong>点が挙げられます。高いモデルほど『使わない機能に2〜3万円払うリスク』があるのが現実です」</p>
+          </div>
+
+          <div class="quote-card" data-speaker="ayaka">
+            <div class="quote-meta">
+              <span class="quote-speaker">アヤカ</span>
+              <span class="quote-speaker-role">トレンドウォッチャー</span>
+              <span class="quote-lens-tag">隠れコストとノズル死蔵</span>
+            </div>
+            <p class="quote-body">「せっかく高いナノケアを買ったのに、<strong>ナイトキャップノズルや根元速乾ノズルを箱に入れたまま一回も使ってない</strong>お友達、本当にいるの（笑）。それなら旧型 EH-NA0J でも良かったじゃんってなるよね。ただ逆に、5千円台のドライヤーで毎日10分以上ロングヘアを乾かして毛先がチリっと広がると、<strong>結局翌朝ヘアアイロンで10分かけて直す隠れコスト</strong>が発生しちゃうことも多いんだよね」</p>
+          </div>
+
+          <div class="quote-card" data-speaker="iwata">
+            <div class="quote-meta">
+              <span class="quote-speaker">岩田 剛典</span>
+              <span class="quote-speaker-role">DIY・修理の達人</span>
+              <span class="quote-lens-tag">1200W消耗品と保証の壁</span>
+            </div>
+            <p class="quote-body">「ドライヤーのモーターとヒーターは毎日1200Wの熱と回転に晒される消耗品だ。高級機でも『2〜3年でモーター異音が出た』って声はゼロじゃねえ。5千円のサロニアなら元を取ったと割り切れるが、3.5〜5.4万円の高級機が保証1年を過ぎて壊れると精神的ショックがデカい。<strong>月1回の吸込口掃除・コードをゆるく束ねる・正規店の延長保証</strong>、この3つをセットにしないと高い授業料になるぜ」</p>
+          </div>
+
+          <div class="quote-card" data-speaker="sakashita">
+            <div class="quote-meta">
+              <span class="quote-speaker">坂下 雄二</span>
+              <span class="quote-speaker-role">「安くて良いモノ」至上主義者</span>
+              <span class="quote-lens-tag">2千円台との境界線</span>
+            </div>
+            <p class="quote-body">「1日3〜4分しか乾かさない単身者が3.5万〜5.4万円を突っ込むと、1回あたりの償却コストが跳ね上がる典型的なオーバースペックになる。逆にロングヘアで毎晩15分格闘する人が、安いからと<strong>風量の弱い2千円台のドライヤーを買うのは最悪の安物買い</strong>だ。乾くのが遅くて熱を当て続けるから髪も時間も奪われる。つまり『安くて良いモノ』の最低ラインは5千円台の大風量機（サロニア等）なんだよ」</p>
+          </div>
+
+          <div class="quote-card" data-speaker="kuze">
+            <div class="quote-meta">
+              <span class="quote-speaker">久世 慎吾</span>
+              <span class="quote-speaker-role">古民家再生・空間建築家</span>
+              <span class="quote-lens-tag">深夜の音質と1200W配電</span>
+            </div>
+            <p class="quote-body">「見落とされやすいのがカタログのワット数に出ない<strong>『音の性質』</strong>です。EH-NA0K は最大風量で高音域が耳に響きやすく、サロニアは大風量ゆえの低めの『ゴーッ』という風切り音が大きめ。壁の薄い賃貸で深夜23時以降に使うなら、最大風量を出せず宝の持ち腐れになりかねません。また1200Wは古いワンルームの洗面台コンセントの上限ギリギリなので、他の機器との同時差しにも注意が必要です」</p>
+          </div>
+
+          <div class="quote-card" data-speaker="yuki">
+            <div class="quote-meta">
+              <span class="quote-speaker">ユウキ</span>
+              <span class="quote-speaker-role">悩み多きビギナー</span>
+              <span class="quote-lens-tag">自分の暮らしの条件整理</span>
+            </div>
+            <p class="quote-body">「高いドライヤーは5年でも10年でも壊れない一生モノだとなんとなく思い込んでいました……。ホコリ掃除やコードの巻き方で2〜3年で壊れることもあるんですね。ちなみに私は肩につくミディアムでカラーなし、アパートの洗面所は引き出しが1つだけです。<strong>生活スタイルごとに置き換えると、この4機種はそれぞれどんな暮らしで一番輝く</strong>んでしょうか？」</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 高評価/低評価 ＋ スペック表に出ない5つの注意点 -->
+      <div class="review-split-grid">
+        <div class="callout-panel is-positive">
+          <h3 class="callout-title">EH-NA0K 高評価（★4〜5）に多い実感ポイント</h3>
+          <ul class="clean-list">
+            <li><strong>翌朝のまとまり・寝ぐせ軽減：</strong>高浸透ナノイーと新搭載ナイトキャップノズルの組み合わせで、カラー・ブリーチ毛の広がりやアホ毛が落ち着いたとの評価。</li>
+            <li><strong>1.6㎥/分＋根元速乾の実用バランス：</strong>従来のナノケアより風圧・速乾力が向上し、しっとり感と乾く早さを両立。</li>
+            <li><strong>家族共用しやすい多彩なモード：</strong>温冷リズムの自動仕上げ、地肌に優しいスカルプ、顔に使えるスキンまで1台で回せる満足度。</li>
+          </ul>
+        </div>
+        <div class="callout-panel is-caution">
+          <h3 class="callout-title">EH-NA0K 低評価（★1〜2）に見られる具体的な不満</h3>
+          <ul class="clean-list">
+            <li><strong>折りたためない収納・携帯ストレス：</strong>旧世代の折りたたみナノケアから買い替えた層を中心に「洗面台の引き出しに入らない」「ジムや旅行に持ち出しにくい」との声。</li>
+            <li><strong>最大風量時の高音域ノイズ：</strong>「強風だと高い音が耳に響く」「深夜の集合住宅では気を使う」という音質面の違和感。</li>
+            <li><strong>髪質・使い方による体感差：</strong>短髪・健康毛で温風強だけ使う運用だと「5千円機との差が分かりにくい」との見方。</li>
+            <li><strong>数年後のモーター異音・故障不安：</strong>シリーズ全般の長期口コミで2〜3年前後の故障報告が散見され、手入れと保証の重要性が指摘されている。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout-panel is-amber-box">
+        <h3 class="callout-title">スペック表に出ない「実運用上5つの注意点」</h3>
+        <div class="caveat-grid">
+          <div class="caveat-item">
+            <span class="caveat-num">NOTE 01</span>
+            <p class="caveat-head">1日コストで割ると景色が変わる</p>
+            <p class="caveat-desc">家族3人で毎日計20分・3年（1,095日）使えば3.5万円も1日約32円（1人約11円）。逆に単身・1日2〜3分では回収しにくい構造です。</p>
+          </div>
+          <div class="caveat-item">
+            <span class="caveat-num">NOTE 02</span>
+            <p class="caveat-head">浮いた3万円の「別配分」という選択肢</p>
+            <p class="caveat-desc">5千円台のサロニアで速乾を確保し、差額3万円の一部をヘアオイルや洗い流さないトリートメント・シルク枕カバーへ回す戦略も合理的です。</p>
+          </div>
+          <div class="caveat-item">
+            <span class="caveat-num">NOTE 03</span>
+            <p class="caveat-head">2〜3年故障の主因はホコリとコード巻き</p>
+            <p class="caveat-desc">1200Wの高出力モーター＋ヒーターは吸込口詰まりとコードのきつい巻き付けに弱く、高級機でも手入れ不足で早期故障・断線し得ます。</p>
+          </div>
+          <div class="caveat-item">
+            <span class="caveat-num">NOTE 04</span>
+            <p class="caveat-head">1200W単独コンセントと壁掛け動線</p>
+            <p class="caveat-desc">古い賃貸の洗面台コンセントは定格1200W制限が多く他機器との同時差しで落ちやすい点、非折りたたみ機は壁掛け定位置が鍵になる点に注意。</p>
+          </div>
+          <div class="caveat-item">
+            <span class="caveat-num">NOTE 05</span>
+            <p class="caveat-head">深夜は「音量」より「音の高さ」</p>
+            <p class="caveat-desc">高周波のキーンという音（ナノケア強風や高速モーター系）と低めのゴーッという風切り音（サロニア系）で、深夜の耳障り感が分かれます。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 検証 03 -->
+      <article class="chapter-card" style="margin-top: var(--space-xl);">
+        <header class="chapter-header">
+          <span class="chapter-num">検証 03</span>
+          <h3 class="chapter-title">暮らしの型に置き換えると見えてくる、4機種それぞれの「一番輝く場所」</h3>
+          <p class="chapter-summary">ユウキさんの一人暮らし条件から家族共用、毛量多めの時短、ジム携帯まで、暮らしの型ごとにどの機種が最適解になるかをマッピングしました。</p>
+        </header>
+        <div class="quote-stream">
+          <div class="quote-card" data-speaker="eikawa">
+            <div class="quote-meta">
+              <span class="quote-speaker">鋭川 淳</span>
+              <span class="quote-speaker-role">テクノロジー・ジャーナリスト</span>
+              <span class="quote-lens-tag">4機種の勝ちパターン</span>
+            </div>
+            <p class="quote-body">「EH-NA0K が最も輝くのは<strong>『家族2〜4人で共用し、カラー毛やミディアム〜ロングのメンバーがいる家庭で、掛ける収納を作れる環境』</strong>です。ダイソン HD16 は『毛量が多いロングや子どもの髪を秒速＆約55℃の距離センサーで保護しながら乾かしたい子育て世帯』。リファ S+ は『495gの軽さと折りたたみ収納、サロン級のツヤを譲れない単身〜夫婦世帯』。そしてサロニア SL-013 は『カラーなしの短〜ミディアムやミニマル単身・学生で、最小予算で速乾と収納を完結させたい暮らし』が最適解になります」</p>
+          </div>
+
+          <div class="quote-card" data-speaker="ayaka">
+            <div class="quote-meta">
+              <span class="quote-speaker">アヤカ</span>
+              <span class="quote-speaker-role">トレンドウォッチャー</span>
+              <span class="quote-lens-tag">髪質変化とジム・旅行携帯</span>
+            </div>
+            <p class="quote-body">「今のユウキさんみたいに健康なミディアムなら、最初はサロニア SL-013 にして少し良いヘアオイルを揃えるのもアリ！でも将来<strong>『カラーやブリーチを楽しみたい』『寝ぐせで朝15分アイロンと戦う』</strong>暮らしに変わるなら、ナイトキャップノズルで翌朝が変わる EH-NA0K か、495gの軽さでツヤが出る リファ S+ が毎日を救ってくれるよ。ジムや旅行にも持参したいなら、折りたためる リファ S+（海外も行くなら SMART W）が幸せになれるね！」</p>
+          </div>
+
+          <div class="quote-card" data-speaker="iwata">
+            <div class="quote-meta">
+              <span class="quote-speaker">岩田 剛典</span>
+              <span class="quote-speaker-role">DIY・修理の達人</span>
+              <span class="quote-lens-tag">性格別の手入れと試用導線</span>
+            </div>
+            <p class="quote-body">「高級機で満足する暮らしってのは、月に1回ティッシュや歯ブラシで吸込口のホコリを拭いて、コードをフックにゆるく掛けられる家なんだ。逆に洗面台の下にコードをグルグル巻いて突っ込むなら、5千円台のサロニアを2〜3年ごとに清潔に買い替える方がよっぽど合理的だ。迷って仕方ないなら、<strong>ダイソン直販の30日間返金保証や家電レンタルで1ヶ月だけ自宅の洗面所で試す</strong>手もあるぜ」</p>
+          </div>
+
+          <div class="quote-card" data-speaker="sakashita">
+            <div class="quote-meta">
+              <span class="quote-speaker">坂下 雄二</span>
+              <span class="quote-speaker-role">「安くて良いモノ」至上主義者</span>
+              <span class="quote-lens-tag">美容出費トータルでの逆転</span>
+            </div>
+            <p class="quote-body">「ユウキさんの今の条件なら迷わずサロニア SL-013 がベストバイだ。浮いた3万円を別の豊かな体験に回せる。逆に3万円台を出す価値がある暮らしは、<strong>すでにヘアオイルや高級トリートメントに月2,000〜3,000円かけている人</strong>だよ。年間3万円近くケア用品を消費してるなら、EH-NA0K で熱ダメージの元を断つ方が長期トータルで安く済む可能性が高い。ノズル不要なら基本性能同一の旧型 EH-NA0J の在庫特価を探すのも賢い裏ワザだね」</p>
+          </div>
+
+          <div class="quote-card" data-speaker="kuze">
+            <div class="quote-meta">
+              <span class="quote-speaker">久世 慎吾</span>
+              <span class="quote-speaker-role">古民家再生・空間建築家</span>
+              <span class="quote-lens-tag">空間タイプ別の設計解</span>
+            </div>
+            <p class="quote-body">「引き出し1つの狭い賃貸洗面所では、折りたためる495gのサロニアまたはリファ S+ が空間に無理をさせない設計解です。一方、鏡裏や壁面にマグネットフック・専用ホルダーを設置できる洗面所なら、奥行7.4cmと薄型の EH-NA0K は壁沿いにスッと収まり、<strong>使う瞬間にワンアクションで手に取れる美しい動線</strong>へ化けます。自分の洗面所の収納とコンセントの絵の中に4台を置いてみると、似合う1台が自然に残りますよ」</p>
+          </div>
+
+          <div class="quote-card" data-speaker="yuki">
+            <div class="quote-meta">
+              <span class="quote-speaker">ユウキ</span>
+              <span class="quote-speaker-role">悩み多きビギナー</span>
+              <span class="quote-lens-tag">段階的ステップアップの気づき</span>
+            </div>
+            <p class="quote-body">「今の私の暮らしには、無理して4万円を背負うよりまず5千円台のサロニア SL-013 がぴったりなんだって安心できました！将来髪を伸ばしてカラーをしたり、誰かと暮らして壁掛けホルダーを付けられるようになったら、EH-NA0K にステップアップする理由もハッキリ分かりました。最後に、それぞれのモデルを選んだ人の<strong>『3ヶ月後の夜の洗面所と翌朝の鏡の前』</strong>を教えてください！」</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 検証 04 -->
+      <article class="chapter-card">
+        <header class="chapter-header">
+          <span class="chapter-num">検証 04</span>
+          <h3 class="chapter-title">購入3ヶ月後の「夜の洗面所と翌朝の鏡の前」――定着する小さな満足</h3>
+          <p class="chapter-summary">目新しさが消えた3ヶ月後、それぞれの生活にどんな習慣と小さな満足が根付いているのか、6つの物差しで描きました。</p>
+        </header>
+        <div class="quote-stream">
+          <div class="quote-card" data-speaker="eikawa">
+            <div class="quote-meta">
+              <span class="quote-speaker">鋭川 淳</span>
+              <span class="quote-speaker-role">テクノロジー・ジャーナリスト</span>
+              <span class="quote-lens-tag">朝の渋滞解消と時短の蓄積</span>
+            </div>
+            <p class="quote-body">「3ヶ月後の家族3人の洗面所では、壁面ホルダーから EH-NA0K をワンアクションで手に取る習慣が定着し、翌朝の寝ぐせ直しが5分縮まったことで朝の洗面所の渋滞が消えています。1人あたり本体償却は1日約11円。一方、毛量重視でダイソン HD16 を選んだ子育て世帯では、55℃センサーのおかげで子どもの『ドライヤー嫌い』が収まり、毎晩5分の時短が3ヶ月で7時間半のゆとりに変わっています」</p>
+          </div>
+
+          <div class="quote-card" data-speaker="ayaka">
+            <div class="quote-meta">
+              <span class="quote-speaker">アヤカ</span>
+              <span class="quote-speaker-role">トレンドウォッチャー</span>
+              <span class="quote-lens-tag">最初の1週間の習慣化</span>
+            </div>
+            <p class="quote-body">「鏡の前で自分の髪を触って『えっ、今日アイロン3分で終わるじゃん！』ってニヤッとしてる瞬間が一番幸せだよね！EH-NA0K なら最後の1分だけナイトキャップノズルを付けるクセがついて冬の乾燥でも毛先が落ち着き、リファ S+ なら495gの軽さで毎晩の憂鬱が減って週末のジムや旅行にも持って行ってるはず。<strong>最初の1週間で付属ノズルや温冷モードを1回ちゃんと試しておくこと</strong>が、3ヶ月後の満足のコツだよ！」</p>
+          </div>
+
+          <div class="quote-card" data-speaker="iwata">
+            <div class="quote-meta">
+              <span class="quote-speaker">岩田 剛典</span>
+              <span class="quote-speaker-role">DIY・修理の達人</span>
+              <span class="quote-lens-tag">毎月1日の10秒習慣</span>
+            </div>
+            <p class="quote-body">「俺が描く3ヶ月後の良い景色は、派手な感動じゃねえ。<strong>毎月1日の夜に、背面の吸込口の網目をティッシュでサッと拭いてホコリを取る10秒の習慣</strong>がついてる洗面所だよ。コードも本体にグルグル巻かず、フックに大きく輪っかを作って掛けてある。それだけで3.5万〜4万円の高級機は保証切れ後も安定して回り続けるし、手入れしない派が5千円のサロニアを気兼ねなく毎日ブン回すのも、それぞれの正解だ」</p>
+          </div>
+
+          <div class="quote-card" data-speaker="sakashita">
+            <div class="quote-meta">
+              <span class="quote-speaker">坂下 雄二</span>
+              <span class="quote-speaker-role">「安くて良いモノ」至上主義者</span>
+              <span class="quote-lens-tag">ケア難民卒業と口座の余裕</span>
+            </div>
+            <p class="quote-body">「3ヶ月後の家計簿を見ると勝ち方がハッキリする。サロニア SL-013 を選んだ一人暮らしでは、浮いた3万円のうち3千円だけで買ったちょっといいトリートメントで手触りも上々、残りの2万7千円は口座に残っている。一方、ダメージ毛や家族共用で EH-NA0K（または在庫特価 EH-NA0J）を選んだ家は、市販ケア用品を買い漁る『ケア難民』から卒業して美容出費が落ち着く。<strong>根拠を持って選んだ3ヶ月後</strong>は、どっちも気持ちがいいもんだぜ」</p>
+          </div>
+
+          <div class="quote-card" data-speaker="kuze">
+            <div class="quote-meta">
+              <span class="quote-speaker">久世 慎吾</span>
+              <span class="quote-speaker-role">古民家再生・空間建築家</span>
+              <span class="quote-lens-tag">佇まいと所作の美しさ</span>
+            </div>
+            <p class="quote-body">「3ヶ月後に一番違いが出るのは『佇まいと所作の美しさ』です。サロニアやリファ S+ を選んだ小さな賃貸では折りたたんだ本体が引き出しの定位置にスッと収まり、EH-NA0K を選んだ住まいでは壁掛けホルダーに奥行7.4cmのスリムなマットボディが建築のパーツのように静かに掛かっている。空間の制約を先に測ってから迎え入れた道具は、3ヶ月後にはその家の心地よい日常の一部になっているんですよ」</p>
+          </div>
+
+          <div class="quote-card" data-speaker="yuki">
+            <div class="quote-meta">
+              <span class="quote-speaker">ユウキ</span>
+              <span class="quote-speaker-role">悩み多きビギナー</span>
+              <span class="quote-lens-tag">今の自分に合う納得解</span>
+            </div>
+            <p class="quote-body">「今の私は、まず<strong>サロニア SL-013（約5〜6千円）を買って、浮いたお金の一部でヘアオイルを1本選んで、狭い引き出しにスッキリ収まる暮らし</strong>から始めてみます！コードをきつく巻かないことと月1回のホコリ掃除も今日から習慣にして、将来カラーをしたり壁掛けできる部屋に移ったら、レンタルで音と重さを確かめてから EH-NA0K にステップアップしたいです！」</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 5. 視点別・判断軸マトリクス ＆ タイプ別の選び方整理 -->
+    <section class="section-block" aria-labelledby="matrix-heading">
+      <span class="section-eyebrow">04 / DECISION MATRIX</span>
+      <h2 id="matrix-heading" class="section-heading">視点別・判断軸マトリクス ＆ タイプ別の選び方整理</h2>
+      <p class="section-intro">6つの物差しから浮かび上がった「核心」と、どの条件ならどのモデルを選ぶべきかの3分類を整理しました。</p>
+
+      <div class="table-scroll-wrap">
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th scope="col">メンバー（立場）</th>
+              <th scope="col">主な評価軸</th>
+              <th scope="col">視点の置き換えで見えた核心</th>
+              <th scope="col">条件別の具体的結論</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>鋭川 淳</strong><br><small>テクノロジー・ジャーナリスト</small></td>
+              <td>消費電力横並び・風量/センサー・旧型EH-NA0J差</td>
+              <td>4機種とも1200Wで電気代単価は同じ。EH-NA0JとEH-NA0Kは本体性能同一で差はナイトキャップノズル1本。</td>
+              <td>家族共用・まとまりはEH-NA0K／毛量・子ども時短はダイソンHD16／軽量折りたたみはリファS+／単身はサロニア。</td>
+            </tr>
+            <tr>
+              <td><strong>アヤカ</strong><br><small>トレンドウォッチャー</small></td>
+              <td>翌朝のツヤ・寝ぐせ時短・重さ・携帯性</td>
+              <td>5千円機でロングダメージ毛が広がると「翌朝のアイロン10分」の隠れコスト発生。逆にノズル未活用は宝の持ち腐れ。</td>
+              <td>カラー・ロングの寝ぐせ削減ならEH-NA0K／495gの軽さ・ジムや旅行携帯ならリファS+。</td>
+            </tr>
+            <tr>
+              <td><strong>岩田 剛典</strong><br><small>DIY・修理の達人</small></td>
+              <td>ヒンジ配線負荷・モーター寿命・手入れと保証</td>
+              <td>折りたたみヒンジは配線屈曲の弱点。ただし高級機も1200W消耗品で、ホコリ詰まり・コード巻き付けで2〜3年故障し得る。</td>
+              <td>月1回10秒の掃除＋ゆる巻き＋延長保証を前提に高級機／手入れしないならサロニア定期更新／迷えば30日返金・レンタル試用。</td>
+            </tr>
+            <tr>
+              <td><strong>坂下 雄二</strong><br><small>「安くて良いモノ」至上主義者</small></td>
+              <td>3万円差の代替配分・1日償却・旧型在庫</td>
+              <td>2千円台の弱風機はNGだが、5千円台大風量（サロニア）は合理的最低ライン。浮いた3万円をケア用品へ回す別解も強い。</td>
+              <td>単身・1日3〜4分ならサロニアSL-013／既にケア用品へ月2〜3千円かける層や家族共用はEH-NA0K（または旧型EH-NA0J在庫）。</td>
+            </tr>
+            <tr>
+              <td><strong>久世 慎吾</strong><br><small>古民家再生・空間建築家</small></td>
+              <td>狭い洗面所の収納・壁掛け動線・深夜の音質・配電</td>
+              <td>非折りたたみも壁掛けホルダーへ置き換えれば「開く手間ゼロ」の動線に。賃貸は深夜の音質と1200W単独コンセント確認が必須。</td>
+              <td>浅い引き出し1つの賃貸は折りたたみ可（サロニア／リファS+）／壁掛け定位置を作れるならEH-NA0K／広めならダイソン。</td>
+            </tr>
+            <tr>
+              <td><strong>ユウキ</strong><br><small>悩み多きビギナー</small></td>
+              <td>一人暮らし・カラーなし・狭い引き出し・バイト予算</td>
+              <td>「高い＝全員の正解」という思い込みが解け、今の髪質・空間・予算に合う段階的ステップアップが見えた。</td>
+              <td>今はサロニアSL-013＋ヘアオイル1本＋月1掃除から開始。将来カラー・同居・壁掛け環境になったら試用を経てEH-NA0Kへ。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tri-grid">
+        <article class="tri-card is-fit">
+          <span class="tri-kicker">FIT / 向いている人</span>
+          <h3 class="tri-title">ナノケア EH-NA0K が向いている条件</h3>
+          <ul class="clean-list">
+            <li>髪の広がり・パサつき・カラーダメージ・<strong>翌朝の寝ぐせ直し時間</strong>を減らしたいミディアム〜ロングヘアの人。</li>
+            <li><strong>家族2〜4人で共用</strong>するなど毎日稼働時間が長く、3年スパンで1人1日十数円へ償却できる家庭。</li>
+            <li>壁掛けフックや専用ホルダー等で、折りたためない<strong>奥行7.4cmボディの定位置</strong>を確保できる洗面所。</li>
+            <li>ナイトキャップノズルや温冷リズムを最初の1週間で習慣化し、月1回の吸込口掃除を続けられる人。</li>
+          </ul>
+        </article>
+
+        <article class="tri-card is-skip">
+          <span class="tri-kicker">PAUSE / 見送るべき人</span>
+          <h3 class="tri-title">購入を見送り・試用を優先すべき条件</h3>
+          <ul class="clean-list">
+            <li>短髪・健康毛で、<strong>1日2〜4分、温風強だけでサッと乾かす</strong>運用が中心の人（3万円差を体感しにくい）。</li>
+            <li>洗面所収納が浅い引き出し1つのみで、<strong>折りたためないと毎日出し入れストレス</strong>になる環境。</li>
+            <li>壁の薄い集合住宅で深夜使用が多く、<strong>最大風量時の高音ノイズ</strong>が気になる人（店頭やレンタルで確認推奨）。</li>
+            <li>コードを本体にきつく巻き付けがちで、フィルター掃除を一切しない運用の人（早期故障時の金額ショック大）。</li>
+          </ul>
+        </article>
+
+        <article class="tri-card is-alt">
+          <span class="tri-kicker">ALTERNATIVES / 競合・代替手段</span>
+          <h3 class="tri-title">競合モデル＆あえて買わない別解</h3>
+          <ul class="clean-list">
+            <li><strong>サロニア SL-013＋ケア用品投資：</strong>一人暮らし・コスパ重視なら約5〜6千円の495g・2.3㎥/分で速乾を確保し、浮いた約3万円の一部をヘアオイルやシルク枕カバー等へ回す別解。</li>
+            <li><strong>リファ ビューテック S+（3.96万円）：</strong>3〜4万円のケア性能は欲しいが「495gの軽さ・折りたたみ・ジム/旅行携帯」最優先派（※海外対応はSMART W 4万円）。</li>
+            <li><strong>ダイソン HD16（約4.6〜5.4万円）：</strong>毛量多めのロングや子どもの髪を秒速＆距離感知約55℃で乾かす時短特化派（直販30日返金保証あり）。</li>
+            <li><strong>旧型 EH-NA0J 在庫確認：</strong>ナイトキャップノズルが不要なら、本体基本性能が同一の旧型流通価格も比較対象に。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. 読者参加型「あなたの暮らしに合う選び方診断 ＆ 購入前チェックリスト」 -->
+    <section class="section-block" aria-labelledby="diag-heading">
+      <span class="section-eyebrow">05 / INTERACTIVE GUIDE &amp; CHECKLIST</span>
+      <h2 id="diag-heading" class="section-heading">あなたの暮らしに合う選び方診断 ＆ 購入前チェックリスト</h2>
+      <p class="section-intro">今の髪質・使う人数・洗面所の収納・手入れ習慣に近いものを4つ選ぶと、今回の検証基準に沿ったおすすめの1台と、見落としやすい注意点を表示します。</p>
+
+      <div class="diag-wrapper">
+        <div class="diag-preset-row">
+          <span class="preset-label">暮らしの例をすぐ試す：</span>
+          <button type="button" class="preset-btn" onclick="applyDiagPreset('single_rental')">例1：一人暮らし・狭い賃貸</button>
+          <button type="button" class="preset-btn" onclick="applyDiagPreset('family_damage')">例2：家族共用・カラー/ロング</button>
+          <button type="button" class="preset-btn" onclick="applyDiagPreset('kids_volume')">例3：毛量多め・子ども時短</button>
+          <button type="button" class="preset-btn" onclick="applyDiagPreset('gym_light')">例4：軽さ＆ジム携帯重視</button>
+        </div>
+
+        <div class="diag-questions">
+          <div>
+            <span class="diag-group-label" id="q1-label">1. 予算とコストの考え方</span>
+            <div class="diag-options" role="group" aria-labelledby="q1-label">
+              <button type="button" class="diag-opt-btn" data-q="budget" data-val="low" onclick="setDiagAnswer('budget','low')">5〜6千円台に抑え、差額をケア用品や貯蓄へ回したい</button>
+              <button type="button" class="diag-opt-btn" data-q="budget" data-val="mid" onclick="setDiagAnswer('budget','mid')">3〜4万円台で、毎日の仕上がりと投資回収を両立したい</button>
+              <button type="button" class="diag-opt-btn" data-q="budget" data-val="high" onclick="setDiagAnswer('budget','high')">5万円前後でも、圧倒的速乾と地肌保護を最優先したい</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="diag-group-label" id="q2-label">2. 髪質・ダメージ・使う人数</span>
+            <div class="diag-options" role="group" aria-labelledby="q2-label">
+              <button type="button" class="diag-opt-btn" data-q="hair" data-val="healthy" onclick="setDiagAnswer('hair','healthy')">単身・短〜ミディアム健康毛で、1日3〜4分の利用</button>
+              <button type="button" class="diag-opt-btn" data-q="hair" data-val="damage" onclick="setDiagAnswer('hair','damage')">カラー・ロングで広がり／寝ぐせ悩み、または家族共用</button>
+              <button type="button" class="diag-opt-btn" data-q="hair" data-val="volume" onclick="setDiagAnswer('hair','volume')">毛量が多いロング、または子どもの髪を秒速で乾かしたい</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="diag-group-label" id="q3-label">3. 洗面所の収納と持ち運び</span>
+            <div class="diag-options" role="group" aria-labelledby="q3-label">
+              <button type="button" class="diag-opt-btn" data-q="space" data-val="drawer" onclick="setDiagAnswer('space','drawer')">浅い引き出し1つのみ／ジムや旅行にも持参したい</button>
+              <button type="button" class="diag-opt-btn" data-q="space" data-val="wall" onclick="setDiagAnswer('space','wall')">壁掛けフックやホルダーで「掛ける定位置」を作れる</button>
+              <button type="button" class="diag-opt-btn" data-q="space" data-val="counter" onclick="setDiagAnswer('space','counter')">広めのカウンターや専用スタンドを置く余裕がある</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="diag-group-label" id="q4-label">4. 手入れ習慣と音の気になりやすさ</span>
+            <div class="diag-options" role="group" aria-labelledby="q4-label">
+              <button type="button" class="diag-opt-btn" data-q="habit" data-val="careful" onclick="setDiagAnswer('habit','careful')">月1回のホコリ掃除＆コードゆる巻きを続けられそう</button>
+              <button type="button" class="diag-opt-btn" data-q="habit" data-val="casual" onclick="setDiagAnswer('habit','casual')">掃除は忘れがちなので、複雑すぎず気楽に使いたい</button>
+              <button type="button" class="diag-opt-btn" data-q="habit" data-val="night" onclick="setDiagAnswer('habit','night')">深夜の賃貸で、最大風量の高音や重さ（疲れ）が心配</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="diag-result-panel" id="diag-result" aria-live="polite">
+          <p class="diag-result-empty">上の4つの質問から当てはまるボタンを選ぶと（または「暮らしの例」をクリックすると）、あなたの物差しに合うモデルと見落としやすい注意点がここに表示されます。</p>
+        </div>
+      </div>
+
+      <!-- 購入前チェックリスト -->
+      <div class="checklist-card">
+        <div class="checklist-head">
+          <div>
+            <h3 class="callout-title" style="margin: 0;">購入前に自宅で確かめる「5つの実務チェックリスト」</h3>
+            <span style="font-size: 0.84375rem; color: var(--on-surface-variant);">クリックして確認済みにチェックを入れられます（状態は自動保存されます）。</span>
+          </div>
+          <span class="checklist-progress" id="checklist-progress">0 / 5 確認済み</span>
+        </div>
+
+        <div class="checklist-items" id="checklist-items">
+          <label class="check-row" data-check-row="c1">
+            <input type="checkbox" class="check-input" id="check-c1" onchange="toggleChecklistItem('c1', this.checked)">
+            <span class="check-text-wrap">
+              <span class="check-main">1. 洗面所の「収納寸法」と「1200W単独コンセント」を確認した</span>
+              <span class="check-detail">EH-NA0K（22.1×14.8×7.4cm・折りたたみ不可）やダイソンを収める引き出し・壁掛け定位置があるか、洗面台コンセントが定格15A（1200W単独使用）に耐えられるか点検。</span>
+            </span>
+          </label>
+
+          <label class="check-row" data-check-row="c2">
+            <input type="checkbox" class="check-input" id="check-c2" onchange="toggleChecklistItem('c2', this.checked)">
+            <span class="check-text-wrap">
+              <span class="check-main">2. 自分の「1日乾燥時間 × 使用人数」で3年償却を試算した</span>
+              <span class="check-detail">3.5万円÷1,095日＝1日約32円（家族3人なら1人約11円）。現在のケア用品月額と比較し、「本体投資」と「5千円機＋別配分」のどちらが合理的か確認。</span>
+            </span>
+          </label>
+
+          <label class="check-row" data-check-row="c3">
+            <input type="checkbox" class="check-input" id="check-c3" onchange="toggleChecklistItem('c3', this.checked)">
+            <span class="check-text-wrap">
+              <span class="check-main">3. 高音ノイズと重さ（495g vs 550g vs 670〜712g）の実機確認予定を立てた</span>
+              <span class="check-detail">深夜利用が多い賃貸や腕が疲れやすい人は、店頭で最大風量の音の高さと片手5分の感覚を確かめるか、家電レンタル・30日返金保証を活用。</span>
+            </span>
+          </label>
+
+          <label class="check-row" data-check-row="c4">
+            <input type="checkbox" class="check-input" id="check-c4" onchange="toggleChecklistItem('c4', this.checked)">
+            <span class="check-text-wrap">
+              <span class="check-main">4. 「付属ノズル・ケアモード」を使う気があるか自己点検した</span>
+              <span class="check-detail">ナイトキャップノズルや温冷リズムを使わないなら、旧型EH-NA0Jの在庫比較や、自動切替がシンプルなリファS+／サロニアSL-013を検討。</span>
+            </span>
+          </label>
+
+          <label class="check-row" data-check-row="c5">
+            <input type="checkbox" class="check-input" id="check-c5" onchange="toggleChecklistItem('c5', this.checked)">
+            <span class="check-text-wrap">
+              <span class="check-main">5. 正規販売店の保証条件・延長保証 ＆ 月1回ホコリ掃除をルール化した</span>
+              <span class="check-detail">数百円の最安値よりメーカー保証が確実な正規販売店と延長保証の有無を優先確認し、「毎月1日の吸込口拭き10秒・コードゆる巻き」を約束。</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="checklist-footer">
+          <p class="checklist-msg" id="checklist-feedback">まずは自宅の洗面所とコンセントから1つずつ確認してみましょう。</p>
+          <button type="button" class="filter-pill-btn is-reset" onclick="resetChecklist(this)">チェックをリセット</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. フッター -->
+  <footer class="lab-footer">
+    <div class="lab-shell">
+      <p class="footer-note">
+        <strong>編集・出典に関する注記：</strong>本特集ページは、2027年1月1日時点において調査・確認された各メーカーの公開仕様、EC・家電量販店の実売価格帯目安、および購入者レビューの傾向をもとに「暮らしのアイテム比較ラボ」が中立的な視点で整理・編集したものです。実売価格・キャンペーン・流通在庫（旧型EH-NA0J等）および製品仕様は時期や販売店により変動しますので、ご購入前には各正規販売店の最新情報をご確認ください。なお、長期使用時の故障要因や満足度に関する見立ては、構造・仕様およびレビュー傾向に基づく考察を含みます。
+      </p>
+      <nav class="footer-nav" aria-label="サイト内ナビゲーション">
+        <a class="footer-link" href="../index.html">← 暮らしのアイテム比較ラボ トップへ戻る</a>
+        <a class="footer-link" href="./topic_index.html">すべての比較アーカイブ一覧</a>
+      </nav>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    const MEMBER_META = {
+      all: { label: `全員（6名・全24件の発言）` },
+      eikawa: { label: `鋭川 淳（テクノロジー・ジャーナリスト）` },
+      ayaka: { label: `アヤカ（トレンドウォッチャー）` },
+      iwata: { label: `岩田 剛典（DIY・修理の達人）` },
+      sakashita: { label: `坂下 雄二（「安くて良いモノ」至上主義者）` },
+      kuze: { label: `久世 慎吾（古民家再生・空間建築家）` },
+      yuki: { label: `ユウキ（悩み多きビギナー）` }
+    };
+
+    const AXIS_META = {
+      all: {
+        cols: [],
+        rows: [],
+        guide: `<strong>全体表示：</strong>4機種すべて定格消費電力は<strong>1200W</strong>で共通のため、10分あたりの電気代（約6.2円）は横並びです。価格差の正体は「自動温度制御・イオンケア・折りたたみ構造」の配分にあります。`
+      },
+      cost: {
+        cols: [`salonia`, `na0k`],
+        rows: [`price`, `power`, `strength`],
+        guide: `<strong>初期価格・コスパ重視：</strong>単身・短時間利用なら約5〜6千円の<strong>サロニア SL-013</strong>＋浮いた3万円のケア用品投資が極めて合理的。一方、家族3人で3年（1,095日）共用するなら<strong>EH-NA0K</strong>も1人1日約11円に薄まります。`
+      },
+      compact: {
+        cols: [`refa`, `salonia`],
+        rows: [`weight`, `fold`, `weakness`],
+        guide: `<strong>収納・軽さ・携帯性重視：</strong>浅い引き出し収納やジム・旅行携帯には、約495gで折りたためる<strong>リファ S+</strong>または<strong>サロニア SL-013</strong>が無理のない設計解です。EH-NA0Kは奥行7.4cmですが折りたためません。`
+      },
+      care: {
+        cols: [`na0k`, `hd16`],
+        rows: [`airflow`, `care`, `strength`],
+        guide: `<strong>仕上がり・温度制御・速乾重視：</strong>カラー毛のしっとりまとまりと翌朝の寝ぐせ抑制なら<strong>EH-NA0K</strong>（高浸透ナノイー＋ナイトキャップノズル）。毛量・子どもの時短と約55℃の地肌保護なら<strong>ダイソン HD16</strong>が際立ちます。`
+      },
+      durability: {
+        cols: [`na0k`, `hd16`],
+        rows: [`fold`, `power`, `weakness`],
+        guide: `<strong>構造剛性・長期運用重視：</strong>非折りたたみの<strong>EH-NA0K／ダイソン HD16</strong>はヒンジ部の配線屈曲負荷がない一方、どの1200W機も吸込口ホコリ詰まりとコード巻き付けが2〜3年故障の主因になります。延長保証と月1回10秒掃除が鍵です。`
+      }
+    };
+
+    const appState = {
+      perspective: `all`,
+      axis: `all`,
+      diag: {
+        budget: null,
+        hair: null,
+        space: null,
+        habit: null
+      },
+      checks: {
+        c1: false,
+        c2: false,
+        c3: false,
+        c4: false,
+        c5: false
+      }
+    };
+
+    async function persistAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore persistence errors in standalone preview
+      }
+    }
+
+    function applyPerspectiveUI(memberKey) {
+      const key = MEMBER_META[memberKey] ? memberKey : `all`;
+      appState.perspective = key;
+
+      const cards = document.querySelectorAll('[data-member-card]');
+      cards.forEach(function (card) {
+        const isMatch = key !== `all` && card.getAttribute('data-member-card') === key;
+        card.classList.toggle('is-active', isMatch);
+      });
+
+      const pills = document.querySelectorAll('[data-filter-pill]');
+      pills.forEach(function (pill) {
+        pill.classList.toggle('is-active', pill.getAttribute('data-filter-pill') === key);
+      });
+
+      const triggers = document.querySelectorAll('[data-filter-btn]');
+      triggers.forEach(function (btn) {
+        const isThis = key !== `all` && btn.getAttribute('data-filter-btn') === key;
+        btn.textContent = isThis ? `絞り込み中（クリックで解除）` : `この視点の発言を絞り込む`;
+      });
+
+      const quotes = document.querySelectorAll('.quote-card[data-speaker]');
+      let visibleCount = 0;
+      quotes.forEach(function (q) {
+        const speaker = q.getAttribute('data-speaker');
+        if (key === `all`) {
+          q.classList.remove('is-hidden', 'is-highlighted');
+          visibleCount += 1;
+        } else if (speaker === key) {
+          q.classList.remove('is-hidden');
+          q.classList.add('is-highlighted');
+          visibleCount += 1;
+        } else {
+          q.classList.add('is-hidden');
+          q.classList.remove('is-highlighted');
+        }
+      });
+
+      const statusEl = document.getElementById('filter-status-bar');
+      if (statusEl) {
+        if (key === `all`) {
+          statusEl.innerHTML = `<span>現在の表示：<strong>${MEMBER_META.all.label}</strong></span><button type="button" class="jump-link-btn" onclick="scrollToDialogue()">検証本編へ移動 ↓</button>`;
+        } else {
+          statusEl.innerHTML = `<span>現在の表示：<strong>${MEMBER_META[key].label}（${visibleCount}件の発言）</strong></span><button type="button" class="jump-link-btn" onclick="scrollToDialogue()">絞り込んだ発言を見る ↓</button><button type="button" class="filter-pill-btn is-reset" onclick="selectPerspective('all')">全員表示に戻す</button>`;
+        }
+      }
+
+      const banner = document.getElementById('active-filter-banner');
+      const bannerLabel = document.getElementById('active-filter-label');
+      if (banner && bannerLabel) {
+        if (key === `all`) {
+          banner.classList.remove('is-visible');
+        } else {
+          banner.classList.add('is-visible');
+          bannerLabel.textContent = `視点フィルター中：${MEMBER_META[key].label}（${visibleCount}件を表示）`;
+        }
+      }
+    }
+
+    function selectPerspective(memberKey) {
+      const nextKey = (appState.perspective === memberKey && memberKey !== `all`) ? `all` : memberKey;
+      applyPerspectiveUI(nextKey);
+      persistAppState();
+    }
+
+    function scrollToDialogue() {
+      const target = document.getElementById('dialogue-section');
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function applyAxisUI(axisKey) {
+      const key = AXIS_META[axisKey] ? axisKey : `all`;
+      appState.axis = key;
+      const meta = AXIS_META[key];
+
+      const btns = document.querySelectorAll('[data-axis-btn]');
+      btns.forEach(function (btn) {
+        btn.classList.toggle('is-active', btn.getAttribute('data-axis-btn') === key);
+      });
+
+      const guideEl = document.getElementById('axis-guide-text');
+      if (guideEl) {
+        guideEl.innerHTML = meta.guide;
+      }
+
+      const table = document.getElementById('compare-table');
+      if (table) {
+        const colCells = table.querySelectorAll('[data-col]');
+        colCells.forEach(function (cell) {
+          const colName = cell.getAttribute('data-col');
+          cell.classList.toggle('is-col-focus', meta.cols.indexOf(colName) !== -1);
+        });
+
+        const rows = table.querySelectorAll('tbody tr[data-row]');
+        rows.forEach(function (row) {
+          const rowName = row.getAttribute('data-row');
+          row.classList.toggle('is-row-focus', meta.rows.indexOf(rowName) !== -1);
+        });
+      }
+    }
+
+    function setCompareAxis(axisKey) {
+      applyAxisUI(axisKey);
+      persistAppState();
+    }
+
+    function computeDiagnosisResult(d) {
+      if (!d.budget || !d.hair || !d.space || !d.habit) {
+        return null;
+      }
+
+      // Score models transparently based on the 6 perspectives
+      const scores = { na0k: 0, salonia: 0, refa: 0, hd16: 0 };
+
+      // 1. Budget
+      if (d.budget === `low`) {
+        scores.salonia += 5;
+      } else if (d.budget === `mid`) {
+        scores.na0k += 3;
+        scores.refa += 3;
+      } else if (d.budget === `high`) {
+        scores.hd16 += 4;
+        scores.na0k += 2;
+      }
+
+      // 2. Hair & users
+      if (d.hair === `healthy`) {
+        scores.salonia += 4;
+        scores.refa += 1;
+      } else if (d.hair === `damage`) {
+        scores.na0k += 5;
+        scores.refa += 3;
+      } else if (d.hair === `volume`) {
+        scores.hd16 += 5;
+        scores.na0k += 2;
+      }
+
+      // 3. Space
+      if (d.space === `drawer`) {
+        scores.refa += 4;
+        scores.salonia += 4;
+        scores.na0k -= 1;
+        scores.hd16 -= 1;
+      } else if (d.space === `wall`) {
+        scores.na0k += 4;
+        scores.refa += 1;
+        scores.salonia += 1;
+      } else if (d.space === `counter`) {
+        scores.hd16 += 3;
+        scores.na0k += 2;
+      }
+
+      // 4. Habit & sound
+      if (d.habit === `careful`) {
+        scores.na0k += 2;
+        scores.hd16 += 2;
+        scores.refa += 1;
+      } else if (d.habit === `casual`) {
+        scores.salonia += 3;
+        scores.refa += 2;
+      } else if (d.habit === `night`) {
+        scores.refa += 2;
+        scores.na0k -= 1;
+      }
+
+      let bestKey = `na0k`;
+      let bestScore = -999;
+      Object.keys(scores).forEach(function (k) {
+        if (scores[k] > bestScore) {
+          bestScore = scores[k];
+          bestKey = k;
+        }
+      });
+
+      const profiles = {
+        salonia: {
+          kicker: `あなたの物差しに最も合う候補`,
+          title: `I-ne サロニア スピーディーイオンドライヤー（SL-013）`,
+          reason: `初期コストを抑えつつ、495gの軽さ・2.3㎥/分の大風量・折りたたみ収納を確保できる最も投資効率の高い選択です。浮いた約3万円の一部をヘアオイルや洗い流さないトリートメントへ配分する別解も噛み合います。`,
+          altTitle: `ステップアップ・代替案`,
+          altText: `将来カラー毛のパサつきや朝の寝ぐせが気になり始めたら、3万円台の「パナソニック ナノケア EH-NA0K」や「リファ ビューテック S+」を家電レンタル等で試してから移行するのも堅実です。`,
+          warnTitle: `あなたの条件で見落としやすい注意点`,
+          warnText: `自動温度センサーがないため乾かしすぎに注意。大風量ゆえの低めの風切り音や、ヘアオイルがついた手でマット塗装に触れた際の手跡にも気をつけてください。1200W単独コンセント確認も忘れずに。`
+        },
+        na0k: {
+          kicker: `あなたの物差しに最も合う候補`,
+          title: `パナソニック ナノケア EH-NA0K`,
+          reason: `高浸透ナノイーと自動温度制御、新搭載ナイトキャップノズルにより、カラー毛・ミディアム〜ロングのしっとりまとまりと翌朝の寝ぐせ抑制を両立できる王道バランス機です。複数人共用・毎日稼働なら1日あたりコストも薄まります。`,
+          altTitle: `別解・価格チェックの視点`,
+          altText: `もし「ナイトキャップノズルは使わなさそう」なら、本体基本性能が同一の旧型「EH-NA0J」の流通在庫価格を確認する手も。逆に「折りたためないと困る・495gの軽さ優先」なら「リファ S+（3.96万円）」が有力です。`,
+          warnTitle: `あなたの条件で見落としやすい注意点`,
+          warnText: `折りたためない（奥行7.4cm）ため壁掛けホルダー等の定位置設計が必須。また最大風量時の高音域ノイズが耳に響きやすい点と、月1回10秒の吸込口掃除＆コードゆる巻き・延長保証確認をセットにしてください。`
+        },
+        refa: {
+          kicker: `あなたの物差しに最も合う候補`,
+          title: `MTG リファ ビューテック ドライヤー S+（RE-BC）`,
+          reason: `約495gの軽さと折りたたみ収納、そして自動温冷切替によるツヤ仕上げを1台で両立できるモデルです。浅い引き出ししかない洗面所や、ジム・旅行へ持ち歩きたい暮らしでも無理なく使い続けられます。`,
+          altTitle: `別解・比較ポイント`,
+          altText: `海外対応が必要なら「リファ SMART W（4万円）」、自宅の壁掛け定位置が作れて翌朝の寝ぐせ抑制（ナイトキャップノズル）や家族の多モード共用を優先するなら「ナノケア EH-NA0K」が対抗馬になります。`,
+          warnTitle: `あなたの条件で見落としやすい注意点`,
+          warnText: `定価39,600円中心で値引きが少ない点と、折りたたみヒンジ部は内部配線に負荷がかかりやすいためコードをきつく巻き付けないこと、正規販売店の保証条件を確認することが大切です。`
+        },
+        hd16: {
+          kicker: `あなたの物差しに最も合う候補`,
+          title: `ダイソン Supersonic Nural Shine（HD16）`,
+          reason: `独自V9モーター（最大2.4㎥/分クラス）の圧倒的な乾燥スピードと、距離センサーによる約55℃のスカルプ自動制御が最大の強みです。毛量が多いロングヘアや、子どもの髪を熱くしすぎず素早く乾かしたい家庭にフィットします。`,
+          altTitle: `試用・代替案の視点`,
+          altText: `「重さや音質が自宅で許容できるか不安」な場合は、ダイソン直販の30日間返金保証を活用して自宅検証するのが確実です。しっとりまとまり優先やコスト重視なら「ナノケア EH-NA0K」も比較対象になります。`,
+          warnTitle: `あなたの条件で見落としやすい注意点`,
+          warnText: `約670〜712gの質量があり片手長時間の取り回しは事前確認が望ましく、折りたためない本体と約1.9mコードの置き場所、定格15A（1200W単独）コンセントの確保を前提にしてください。`
+        }
+      };
+
+      const picked = profiles[bestKey];
+      // Contextual extra warning if user chose drawer + non-foldable winner or night + high sound
+      let dynamicWarn = picked.warnText;
+      if (d.space === `drawer` && (bestKey === `na0k` || bestKey === `hd16`)) {
+        dynamicWarn += ` なお「浅い引き出し1つ」条件では非折りたたみ機が収まりにくいため、壁掛けフックを足せるか再確認をおすすめします。`;
+      }
+      if (d.habit === `casual` && bestKey !== `salonia`) {
+        dynamicWarn += ` 「掃除は忘れがち」とのことですので、購入直後に毎月1日の吸込口拭き10秒をカレンダー等へ組み込むか、保証条件を手厚くしておくと安心です。`;
+      }
+
+      return {
+        kicker: picked.kicker,
+        title: picked.title,
+        reason: picked.reason,
+        altTitle: picked.altTitle,
+        altText: picked.altText,
+        warnTitle: picked.warnTitle,
+        warnText: dynamicWarn
+      };
+    }
+
+    function applyDiagnosisUI() {
+      const d = appState.diag;
+      const optBtns = document.querySelectorAll('.diag-opt-btn');
+      optBtns.forEach(function (btn) {
+        const q = btn.getAttribute('data-q');
+        const val = btn.getAttribute('data-val');
+        btn.classList.toggle('is-selected', d[q] === val);
+      });
+
+      const panel = document.getElementById('diag-result');
+      if (!panel) return;
+
+      const res = computeDiagnosisResult(d);
+      if (!res) {
+        const answeredCount = [d.budget, d.hair, d.space, d.habit].filter(Boolean).length;
+        panel.innerHTML = `<p class="diag-result-empty">現在 ${answeredCount} / 4 項目が選択されています。残り ${4 - answeredCount} 項目を選ぶと、あなたの暮らしに合うモデルと注意点がここに表示されます。</p>`;
+        return;
+      }
+
+      panel.innerHTML = `
+        <div class="diag-result-kicker">${res.kicker}</div>
+        <h3 class="diag-result-model">${res.title}</h3>
+        <p class="diag-result-reason">${res.reason}</p>
+        <div class="diag-sub-grid">
+          <div class="diag-sub-box">
+            <h4 class="diag-sub-title">${res.altTitle}</h4>
+            <p class="diag-sub-text">${res.altText}</p>
+          </div>
+          <div class="diag-sub-box is-warn">
+            <h4 class="diag-sub-title">${res.warnTitle}</h4>
+            <p class="diag-sub-text">${res.warnText}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function setDiagAnswer(questionKey, value) {
+      if (Object.prototype.hasOwnProperty.call(appState.diag, questionKey)) {
+        appState.diag[questionKey] = value;
+        applyDiagnosisUI();
+        persistAppState();
+      }
+    }
+
+    function applyDiagPreset(presetKey) {
+      const presets = {
+        single_rental: { budget: `low`, hair: `healthy`, space: `drawer`, habit: `casual` },
+        family_damage: { budget: `mid`, hair: `damage`, space: `wall`, habit: `careful` },
+        kids_volume: { budget: `high`, hair: `volume`, space: `counter`, habit: `careful` },
+        gym_light: { budget: `mid`, hair: `damage`, space: `drawer`, habit: `night` }
+      };
+      const p = presets[presetKey];
+      if (!p) return;
+      appState.diag.budget = p.budget;
+      appState.diag.hair = p.hair;
+      appState.diag.space = p.space;
+      appState.diag.habit = p.habit;
+      applyDiagnosisUI();
+      persistAppState();
+    }
+
+    function applyChecklistUI() {
+      const keys = Object.keys(appState.checks);
+      let checkedCount = 0;
+      keys.forEach(function (k) {
+        const isOn = Boolean(appState.checks[k]);
+        if (isOn) checkedCount += 1;
+        const input = document.getElementById(`check-${k}`);
+        if (input) input.checked = isOn;
+        const row = document.querySelector(`[data-check-row="${k}"]`);
+        if (row) row.classList.toggle('is-checked', isOn);
+      });
+
+      const prog = document.getElementById('checklist-progress');
+      if (prog) {
+        prog.textContent = `${checkedCount} / 5 確認済み`;
+      }
+
+      const msg = document.getElementById('checklist-feedback');
+      if (msg) {
+        if (checkedCount === 0) {
+          msg.textContent = `まずは自宅の洗面所とコンセントから1つずつ確認してみましょう。`;
+        } else if (checkedCount < 5) {
+          msg.textContent = `あと ${5 - checkedCount} 項目を確認すると、購入後のギャップをぐっと減らせます。`;
+        } else {
+          msg.textContent = `5項目すべて確認完了です。納得のいく1台を安心してお迎えください。`;
+        }
+      }
+    }
+
+    function toggleChecklistItem(itemKey, isChecked) {
+      if (Object.prototype.hasOwnProperty.call(appState.checks, itemKey)) {
+        appState.checks[itemKey] = Boolean(isChecked);
+        applyChecklistUI();
+        persistAppState();
+      }
+    }
+
+    function resetChecklist(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `もう一度押すとリセット`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `チェックをリセット`;
+      }
+      Object.keys(appState.checks).forEach(function (k) {
+        appState.checks[k] = false;
+      });
+      applyChecklistUI();
+      persistAppState();
+    }
+
+    async function initPage() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.perspective && MEMBER_META[saved.perspective]) {
+              appState.perspective = saved.perspective;
+            }
+            if (saved.axis && AXIS_META[saved.axis]) {
+              appState.axis = saved.axis;
+            }
+            if (saved.diag && typeof saved.diag === 'object') {
+              Object.keys(appState.diag).forEach(function (k) {
+                if (saved.diag[k]) appState.diag[k] = saved.diag[k];
+              });
+            }
+            if (saved.checks && typeof saved.checks === 'object') {
+              Object.keys(appState.checks).forEach(function (k) {
+                appState.checks[k] = Boolean(saved.checks[k]);
+              });
+            }
+          }
+        }
+      } catch (e) {
+        // Fallback to default state
+      }
+
+      applyPerspectiveUI(appState.perspective);
+      applyAxisUI(appState.axis);
+      applyDiagnosisUI();
+      applyChecklistUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initPage);
+  </script>
+</body>
+</html>
