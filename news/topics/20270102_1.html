@@ -1,0 +1,2284 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>京都市バス「二重価格」は市民生活を守る持続策か、公共交通の分断か｜特別誌上座談会</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Noto+Sans+JP:wght@400;600;700&family=Noto+Serif+JP:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Broadsheet) */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts (Non-Latin Japanese + Broadsheet Latin) */
+      --font-headline: 'Noto Serif JP', 'Bitter', serif;
+      --font-body: 'Noto Serif JP', 'Source Serif 4', serif;
+      --font-label: 'Noto Sans JP', 'Source Sans 3', sans-serif;
+
+      /* Shape (Square broadsheet) */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+      --rule-primary: 3px solid var(--primary);
+
+      /* Semantic & Focus */
+      --positive: #0d7680;
+      --warning: #9a6312;
+      --focus: #990f3d;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(1.875rem, 1.35rem + 2.2vw, 3rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.2vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      font-optical-sizing: auto;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      border-radius: var(--rounded);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Broadsheet Masthead */
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-xl);
+    }
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      letter-spacing: 0.04em;
+    }
+    .masthead-desk {
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .title-accent {
+      color: var(--primary);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+
+    .article-byline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-column);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+      letter-spacing: 0.03em;
+    }
+
+    /* Key Figures Hairline Columns */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-bottom: var(--rule-ink);
+      padding-bottom: var(--space-lg);
+    }
+    .columns > .figure-item {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+    .columns > .figure-item:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.875rem);
+      line-height: 1.15;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    /* Section Headers */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      display: inline-block;
+      margin-bottom: var(--space-xs);
+    }
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.24;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    /* Navigation Index & Cast Strip */
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-md);
+      padding: var(--space-sm) 0;
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .toc-link {
+      color: var(--on-surface);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Cast Grid */
+    .cast-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: 0;
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-ink);
+    }
+    .cast-card {
+      padding: var(--space-md);
+      border-bottom: var(--rule-column);
+      border-right: var(--rule-column);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .cast-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .cast-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+    .cast-role {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .cast-desc {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Speaker Filter Bar */
+    .filter-panel {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .filter-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container);
+    }
+    .btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+
+    /* Moderator Prompt & Editorial Wrap-up */
+    .moderator-box {
+      background: var(--surface-container-low);
+      border-left: var(--rule-primary);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .moderator-kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      letter-spacing: 0.04em;
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .moderator-text {
+      font-family: var(--font-label);
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 68ch;
+    }
+
+    /* Roundtable Transcript Stream */
+    .transcript-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .speech-card {
+      padding: var(--space-lg) 0;
+      border-top: var(--rule-column);
+      display: grid;
+      grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+      gap: var(--space-md) var(--space-xl);
+      transition: opacity var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .speech-card:last-child {
+      border-bottom: var(--rule-column);
+    }
+    .speech-card.is-dimmed {
+      opacity: 0.34;
+    }
+    .speech-card.is-highlighted {
+      background: var(--primary-container);
+      padding-left: var(--space-md);
+      padding-right: var(--space-md);
+      border-left: 3px solid var(--primary);
+    }
+    .speech-card.is-highlighted .speech-tag {
+      color: var(--on-primary-container);
+    }
+    .speech-meta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .speaker-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+    .speaker-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .speech-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+    .speech-body {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.7;
+    }
+    .speech-body strong {
+      font-weight: 700;
+      color: var(--on-surface);
+      text-decoration: underline;
+      text-decoration-color: var(--outline-variant);
+      text-underline-offset: 4px;
+      text-decoration-thickness: 2px;
+    }
+
+    /* Pull Quote */
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-md) 0;
+      margin: var(--space-lg) 0;
+      font-family: var(--font-headline);
+      font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.45rem);
+      line-height: 1.5;
+      color: var(--on-surface);
+      max-width: 56ch;
+    }
+    .pull-quote cite {
+      display: block;
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-style: normal;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Editorial Summary Box */
+    .synthesis-box {
+      margin-top: var(--space-lg);
+      background: var(--surface-container-low);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .synthesis-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      letter-spacing: 0.04em;
+      margin-bottom: var(--space-xs);
+    }
+    .synthesis-text {
+      font-family: var(--font-label);
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 72ch;
+    }
+
+    /* Data Viz & Interactive Modules */
+    .viz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+      gap: var(--space-xl);
+      padding: var(--space-lg) 0;
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-ink);
+    }
+    .chart-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .chart-subtitle {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .chart-canvas-wrap {
+      position: relative;
+      min-height: 290px;
+      width: 100%;
+    }
+    .chart-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Fare Simulator */
+    .simulator-panel {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .sim-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .sim-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .control-select, .control-number {
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      min-height: 44px;
+    }
+    .control-select {
+      padding-right: var(--space-xl);
+    }
+    .slider-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 96px;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .control-range {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .sim-results {
+      background: var(--background);
+      border: 1px solid var(--outline);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .sim-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-sm) 0;
+    }
+    .sim-kpi-cell {
+      padding-right: var(--space-md);
+    }
+    .sim-kpi-cell + .sim-kpi-cell {
+      border-left: var(--rule-column);
+      padding-left: var(--space-md);
+      padding-right: 0;
+    }
+    .sim-kpi-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.625rem;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .sim-delta-up {
+      color: var(--primary);
+    }
+    .sim-delta-down {
+      color: var(--secondary);
+    }
+    .sim-note {
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .sim-alt {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+      border-top: var(--rule-column);
+      padding-top: var(--space-sm);
+      margin: 0;
+    }
+
+    /* Tables (Broadsheet rules) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+    }
+    thead th {
+      text-align: left;
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      vertical-align: bottom;
+    }
+    tbody td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+    tbody tr:last-child td {
+      border-bottom: var(--rule-ink);
+    }
+
+    /* Dilemma & Bottleneck Grids */
+    .two-col-rules {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .two-col-rules > div {
+      padding: var(--space-lg);
+    }
+    .two-col-rules > div:first-child {
+      padding-left: 0;
+      border-right: var(--rule-column);
+    }
+    .two-col-rules > div:last-child {
+      padding-right: 0;
+    }
+    .list-clean {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .list-clean li {
+      line-height: 1.65;
+    }
+
+    .dilemma-columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+    .dilemma-item {
+      padding: var(--space-lg);
+      border-left: var(--rule-column);
+    }
+    .dilemma-item:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .dilemma-num {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: var(--primary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Next Steps & Stance Reflection */
+    .watchlist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .watch-item {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-sm);
+    }
+    .watch-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .reflection-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .stance-questions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .stance-q {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      border-top: var(--rule-column);
+      padding-top: var(--space-sm);
+    }
+    .stance-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .stance-btn {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      line-height: 1.45;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .stance-btn:hover {
+      background: var(--surface-container);
+    }
+    .stance-btn.is-selected {
+      background: var(--on-surface);
+      color: var(--background);
+    }
+    .reflection-output {
+      background: var(--background);
+      border-left: var(--rule-primary);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* Footer */
+    .article-footer {
+      border-top: var(--rule-section);
+      padding: var(--space-lg) 0 var(--space-2xl) 0;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-md) 0;
+      }
+      .columns > .figure-item:nth-child(3) {
+        border-left: 0;
+        padding-left: 0;
+      }
+      .dilemma-columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .dilemma-item {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-md) 0;
+      }
+      .dilemma-item:first-child {
+        border-top: 0;
+      }
+      .two-col-rules {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .two-col-rules > div:first-child {
+        border-right: 0;
+        border-bottom: var(--rule-column);
+        padding: var(--space-md) 0;
+      }
+      .two-col-rules > div:last-child {
+        padding: var(--space-md) 0;
+      }
+      .sim-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .columns > .figure-item {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding: var(--space-sm) 0;
+      }
+      .columns > .figure-item:first-child {
+        border-top: 0;
+      }
+      .speech-card {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-sm);
+      }
+      .sim-kpi-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-sm);
+      }
+      .sim-kpi-cell + .sim-kpi-cell {
+        border-left: 0;
+        border-top: var(--rule-column);
+        padding-left: 0;
+        padding-top: var(--space-sm);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="masthead-line">
+        <span class="masthead-desk">URBAN POLICY &amp; PUBLIC TRANSIT ROUNDTABLE</span>
+        <div class="masthead-meta">
+          <span>2027年1月・特別誌上座談会</span>
+          <span>対象：京都市バス二重価格条例（2026年12月可決）</span>
+        </div>
+      </div>
+
+      <h1>京都市バス「二重価格」は市民生活を守る持続策か、<br><span class="title-accent">公共交通の分断か</span></h1>
+
+      <p class="standfirst">
+        2026年12月8日、京都市議会で全国初となる公営バスの「二重価格（事前登録市民200円・市民以外および現金360円）」条例改正案が可決された。2027年度中の導入を控え、都市インフラ、経済学、自治体実務、政治思想、地域文化、そして生活者の立場から6名が一堂に会し、1.8倍の価格差が突きつける「割り切れない構造」を徹底討論する。
+      </p>
+
+      <div class="article-byline">
+        <span class="tag">特別座談会・全5論点</span>
+        <span>進行・編集：編集部</span>
+        <span>公式根拠：京都市議会可決（2026年12月8日）／国交相見解（12月11日）／京都市交通局更新資料（12月21日）</span>
+      </div>
+    </header>
+
+    <!-- KEY FIGURES -->
+    <section aria-label="制度の主要数値">
+      <div class="columns">
+        <div class="figure-item">
+          <span class="figure-label">均一区間 大人運賃（2027年度〜）</span>
+          <div class="figure-value">200円 / 360円</div>
+          <div class="figure-note">市民ICは現行比30円減、市外・現金は1.8倍</div>
+        </div>
+        <div class="figure-item">
+          <span class="figure-label">令和9年度 赤字見込みと対策費</span>
+          <div class="figure-value">約20億円 ≒ 19億円</div>
+          <div class="figure-note">赤字見込み額と観光対策費がほぼ同水準</div>
+        </div>
+        <div class="figure-item">
+          <span class="figure-label">京都市マイナカード取得率</span>
+          <div class="figure-value">約81％余り</div>
+          <div class="figure-note">政令指定都市最下位（市民認証の主軸）</div>
+        </div>
+        <div class="figure-item">
+          <span class="figure-label">経営計画の採算前提（〜2036年）</span>
+          <div class="figure-value">毎年 +2,500人/日</div>
+          <div class="figure-note">赤字転落時の穴埋め策は現時点で白紙</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TABLE OF CONTENTS -->
+    <nav class="toc-nav" aria-label="記事目次">
+      <a class="toc-link" href="#cast">出席者紹介</a>
+      <a class="toc-link" href="#data-overview">図解・制度比較</a>
+      <a class="toc-link" href="#theme-1">論点01：混雑対策か財政止血か</a>
+      <a class="toc-link" href="#theme-2">論点02：正義と公共性の衝突</a>
+      <a class="toc-link" href="#theme-3">論点03：制度設計と零れ落ちる層</a>
+      <a class="toc-link" href="#simulator">運賃シミュレーター</a>
+      <a class="toc-link" href="#theme-4">論点04：王道策を阻む四重の壁</a>
+      <a class="toc-link" href="#theme-5">論点05：2027年度のバス停で</a>
+      <a class="toc-link" href="#synthesis">議論の総括・今後の視点</a>
+    </nav>
+
+    <!-- CAST & FILTER -->
+    <section id="cast" class="section-open">
+      <span class="section-label">PARTICIPANTS</span>
+      <h2>座談会 出席者（6名）</h2>
+
+      <div class="cast-grid">
+        <article class="cast-card">
+          <div class="cast-header">
+            <span class="cast-name">大橋 賢吾</span>
+            <span class="cast-role">都市インフラ設計者</span>
+          </div>
+          <p class="cast-desc">都市の骨格とキャパシティの限界から構造を診断。道路容量、地下埋蔵文化財、運転士不足という物理的制約を重視する。</p>
+        </article>
+        <article class="cast-card">
+          <div class="cast-header">
+            <span class="cast-name">ジョン・スミス</span>
+            <span class="cast-role">経済学者</span>
+          </div>
+          <p class="cast-desc">外部不経済の内部化とインセンティブ設計の専門家。データと市場原理から分析しつつ、観光一本足打法の財務リスクを指摘。</p>
+        </article>
+        <article class="cast-card">
+          <div class="cast-header">
+            <span class="cast-name">木村 美咲</span>
+            <span class="cast-role">地方自治体職員</span>
+          </div>
+          <p class="cast-desc">地域行政の現場視点から発言。議会調整、市民不満のガス抜き、マイナ連携の事務負担と緩和策の限界をリアルに語る。</p>
+        </article>
+        <article class="cast-card">
+          <div class="cast-header">
+            <span class="cast-name">蓮見 壮一郎</span>
+            <span class="cast-role">政治思想史・大学教授</span>
+          </div>
+          <p class="cast-desc">公共性（パブリック）と共同体の境界線を歴史的文脈から考察。住民票による運賃差が都市の規範に与える変質を問う。</p>
+        </article>
+        <article class="cast-card">
+          <div class="cast-header">
+            <span class="cast-name">島田 文治</span>
+            <span class="cast-role">ローカル文化・アナログ派</span>
+          </div>
+          <p class="cast-desc">地域の顔の見える関係や手間の重みを代弁。紙回数券廃止や現金360円化が、地元高齢者や街の気風に落とす影を見つめる。</p>
+        </article>
+        <article class="cast-card">
+          <div class="cast-header">
+            <span class="cast-name">鈴木 恵美</span>
+            <span class="cast-role">生活者（主婦）</span>
+          </div>
+          <p class="cast-desc">家計・家族旅行・近隣通院の当事者感覚から質問を投げかける。制度の隙間からこぼれ落ちる「普通の家庭」の痛みを可視化。</p>
+        </article>
+      </div>
+
+      <div class="filter-panel" style="margin-top: var(--space-lg);">
+        <div class="filter-title">
+          <span>発言者ハイライト（全員の発言を表示したまま、特定メンバーの議論の流れを強調できます）</span>
+          <span id="filter-status-text">現在：全員を標準表示</span>
+        </div>
+        <div class="filter-buttons" role="group" aria-label="発言者フィルター">
+          <button type="button" class="btn is-active" data-speaker="all" onclick="filterSpeaker('all')">全員表示（リセット）</button>
+          <button type="button" class="btn" data-speaker="ohashi" onclick="filterSpeaker('ohashi')">大橋 賢吾（インフラ）</button>
+          <button type="button" class="btn" data-speaker="john" onclick="filterSpeaker('john')">ジョン・スミス（経済）</button>
+          <button type="button" class="btn" data-speaker="kimura" onclick="filterSpeaker('kimura')">木村 美咲（行政）</button>
+          <button type="button" class="btn" data-speaker="hasumi" onclick="filterSpeaker('hasumi')">蓮見 壮一郎（思想史）</button>
+          <button type="button" class="btn" data-speaker="shimada" onclick="filterSpeaker('shimada')">島田 文治（地域文化）</button>
+          <button type="button" class="btn" data-speaker="suzuki" onclick="filterSpeaker('suzuki')">鈴木 恵美（生活者）</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATA VISUALIZATION -->
+    <section id="data-overview" class="section-open">
+      <span class="section-label">FACT BRIEFING</span>
+      <h2>議論の前提となる運賃・財政データ</h2>
+      <p class="standfirst" style="margin-bottom: var(--space-md);">
+        現行の一律230円から、2027年度には利用者の属性と決済手段によって実質単価が4段階以上に分岐する。また、見込み赤字と観光対策費がほぼ一致する財政構造が制度の背景にある。
+      </p>
+
+      <div class="viz-grid">
+        <div class="chart-block">
+          <h3>均一区間・実質1回あたり運賃の分岐（大人）</h3>
+          <p class="chart-subtitle">事前連携・ポイント・QR回数券の有無で生じる価格差（単位：円）</p>
+          <div class="chart-canvas-wrap">
+            <canvas id="fareChart"></canvas>
+          </div>
+          <p class="chart-source">出典：京都市交通局公式更新資料（2026年12月21日）より編集部作成。QR回数券32回（7,400円）は1回あたり約231.25円。</p>
+        </div>
+
+        <div class="chart-block">
+          <h3>交通局の収支構造と対策費の規模</h3>
+          <p class="chart-subtitle">令和9年度見込み赤字・観光対策費・本来必要運賃の比較</p>
+          <div class="chart-canvas-wrap">
+            <canvas id="financeChart"></canvas>
+          </div>
+          <p class="chart-source">出典：京都市交通局経営計画案・公表資料（1日利用者34万人超、毎年+2,500人増前提で採算試算）。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- THEME 1 -->
+    <section id="theme-1" class="section-open reveal">
+      <span class="section-label">論点 01｜表面的なニュースの裏にある構造分解</span>
+      <h2>「市民200円・市外360円」は混雑対策か、それとも財政の止血か</h2>
+
+      <div class="moderator-box">
+        <span class="moderator-kicker">進行役（編集部）からの問いかけ</span>
+        <p class="moderator-text">
+          2026年12月に可決された京都市バスの「二重価格」条例をめぐっては、「市民は200円に下がり、観光客らは360円になる」という価格差のインパクトばかりが報じられがちです。しかし、この制度変更はそもそも何を実現するために設計されたのでしょうか。まずは見出しの裏側にある物理・財政・制度の構造を解きほぐしてください。
+        </p>
+      </div>
+
+      <div class="transcript-list">
+        <article class="speech-card" data-speaker="ohashi">
+          <div class="speech-meta">
+            <span class="speaker-name">大橋 賢吾</span>
+            <span class="speaker-title">都市インフラ設計者</span>
+            <span class="speech-tag">財政の止血装置</span>
+          </div>
+          <p class="speech-body">
+            まず、都市インフラの設計者として最初に解体しておかなければならないのは、「二重価格を導入すれば満員バスに乗れるようになる」という世間の誤解だ。今回の条例改正で市民200円、市民以外360円と1.8倍の価格差がつくが、<strong>京都市交通局自身が「市民価格は車内の混雑緩和には直接つながらない」と明言している</strong>。1日の利用者数は34万人を超え、構造的なボトルネックは運賃ではなく、歴史都市ゆえの道路容量と運転士不足という物理的キャパシティにある。ではなぜ踏み切ったのか。令和9年度に見込まれる約20億円の赤字が、オーバーツーリズム対策経費の約19億円とほぼ一致しているからだ。つまりこれは「混雑解消システム」ではなく、崩壊寸前の交通インフラを延命させるための「財政の止血装置」として設計されたものだと見るべきである。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="john">
+          <div class="speech-meta">
+            <span class="speaker-name">ジョン・スミス</span>
+            <span class="speaker-title">経済学者</span>
+            <span class="speech-tag">負の外部性の内部化</span>
+          </div>
+          <p class="speech-body">
+            大橋さんの指摘に経済学の数字を重ねましょう。数字は嘘をつきません。京都市交通局の試算では、物価高騰とオーバーツーリズム対策費を織り込むと、本来は一律260円の運賃が必要なのです。それを市民200円に下げ、市民以外を360円に上げる。要するに、観光客が生み出す混雑や増便コストという「負の外部性」を、これまで市民が薄く広く負担していた歪みを是正し、原因者へ価格転嫁する内部化の試みなのです。実際、2026年3月に市外料金を2.5倍の2,500円にした姫路城でも、文化財維持の財源確保という論理が先行しました。ただし、経済学的に見落とせないのは経営計画案の前提です。<strong>1日あたり利用者が毎年約2,500人増え続けなければ採算が取れない試算になっている</strong>。インセンティブ設計としては、観光客への収益依存度を極端に高めるハイリスクな構造へ舵を切ったと言えます。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="kimura">
+          <div class="speech-meta">
+            <span class="speaker-name">木村 美咲</span>
+            <span class="speaker-title">地方自治体職員</span>
+            <span class="speech-tag">線引きのつぎはぎ</span>
+          </div>
+          <p class="speech-body">
+            行政の現場にいる立場から見ると、このニュースの裏にある一番の苦労は「線引きのつぎはぎ」です。これをうちの市で応用するとしたら…と想像するだけで胃が痛くなります。当初は「市民か観光客か」という単純な話に見えますよね。でも現実には、近隣の市から通勤・通学、通院や介護で毎日京都市バスを使っている生活圏の方が大勢います。その方々を観光客と同じ360円にするわけにはいかないから、定期券は230円基準で据え置き、利用回数ポイント「もえポっ」で月16回以上なら実質260円、さらに一般32回7,400円の前払いQR乗車券まで新設しました。しかも市民認証はマイナンバーカードとICカードの連携が原則ですが、<strong>京都市のマイナ取得率は約81％余りで政令市最下位</strong>。非保有の方に対面窓口登録も用意せざるを得ず、現場の事務負担とシステム改修費は相当な規模になります。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="hasumi">
+          <div class="speech-meta">
+            <span class="speaker-name">蓮見 壮一郎</span>
+            <span class="speaker-title">政治思想史・大学教授</span>
+            <span class="speech-tag">公共性の定義変更</span>
+          </div>
+          <p class="speech-body">
+            私はこの制度を、単なる運賃改定ではなく「公共性（パブリック）の定義変更」という歴史的転換点として捉えている。近代以降の公共交通機関は、国籍も居住地も問わず、同じ対価を払えば誰でも同じ条件で移動できる「無記名の普遍性」を原則としてきた。ところが今回の条例は、住民票という行政上のメンバーシップを運賃に直結させ、12月11日には国土交通大臣も「直ちに不当な差別的取扱いに当たるとはならないのではないか」との見解を示した。つまり、国家の側も<strong>「市民の生活権を守るためなら、公営インフラにおける内外価格差は正当化される」という新しい規範へ一歩踏み出した</strong>ことになる。見出しでは「200円と360円」という金額ばかりが踊るが、本質は「都市の公共インフラは誰のものか」という共同体の境界線の引き直しにある。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="shimada">
+          <div class="speech-meta">
+            <span class="speaker-name">島田 文治</span>
+            <span class="speaker-title">ローカル文化・アナログ派</span>
+            <span class="speech-tag">アナログ暮らしの壁</span>
+          </div>
+          <p class="speech-body">
+            難しい理屈を聞く前にね、私が一番引っかかったのは「紙の回数券は廃止」「現金払いは市民であっても360円」という一文なんだよ。これ、街の日常から見るとずいぶん冷たい話じゃないかな。京都の古い町並みで暮らすお年寄りや、たまに病院へ行く時だけ小銭を握りしめてバスに乗る人にとって、マイナンバーカードとICカードを紐づけたり、窓口で短い期間ごとに更新手続きをしたりするのは、ちょっとした壁どころじゃないんだよ。クリック一つで効率化するのもいいけれど、財布から230円を出して「おおきに」と降りていた当たり前の暮らしが、<strong>手続きをしないだけで自分の街のバスなのに観光客と同じ360円を取られるようになる</strong>。その「手間」をこなせない人が静かに置き去りにされる構造を、最初からちゃんと見ておかないといけないよ。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="suzuki">
+          <div class="speech-meta">
+            <span class="speaker-name">鈴木 恵美</span>
+            <span class="speaker-title">生活者（主婦）</span>
+            <span class="speech-tag">月数回の市外世帯</span>
+          </div>
+          <p class="speech-body">
+            皆さんの話を聞いていて、ふと我が家の財布と時間の感覚で計算してみたんです。たとえば私たちが京都へ家族4人で日帰り旅行に行くとしますよね。地下鉄・バス1日券が1,100円から1,500円に上がると、4人分で4,400円だったのが6,000円になります。ちょっとランチ1回分くらい増える計算です。逆に都度払いだと360円×4回で1,440円だから、4回乗るまでは都度払いの方が60円安くて、5回目でようやく1日券が得になる。これ、旅行中に電卓を叩きながらルートを考えなきゃいけなくなりますよね。それに、もし私がお隣の市に住んでいて、月に4〜5回だけ京都の大きな病院へ親の付き添いでバスに乗る立場だったらどうでしょう。定期券は高すぎるし、もえポっの月8回にも届かない、2か月で32回のQR回数券も使い切れない。そういう<strong>「週に1回くらい京都の世話になる普通の家庭」が、一番きれいに360円を丸かぶりする仕組みになっていませんか</strong>？
+          </p>
+        </article>
+      </div>
+
+      <div class="synthesis-box">
+        <div class="synthesis-title">編集部メモ｜第1論点の整理</div>
+        <p class="synthesis-text">
+          6名の視点を重ね合わせると、二重価格の正体は「混雑を直接減らす仕組み」ではなく、約19億円の対策費（≒約20億円の赤字見込み）を埋めるための財政・政治上の防波堤であることが浮かび上がる。しかし同時に、「毎年1日2,500人増」を前提とした観光客依存の収益モデルと、「市民か観光客か」の二分法から零れ落ちる生活者（現金払いの高齢市民や、週1回程度の近隣市外通院者）の存在という構造的な綻びも最初から内包されている。
+        </p>
+      </div>
+    </section>
+
+    <!-- THEME 2 -->
+    <section id="theme-2" class="section-open reveal">
+      <span class="section-label">論点 02｜当事者間の真っ向対立</span>
+      <h2>市民生活を守る正当な防波堤か、開かれた公共性の不可逆的な破壊か</h2>
+
+      <div class="moderator-box">
+        <span class="moderator-kicker">進行役（編集部）からの問いかけ</span>
+        <p class="moderator-text">
+          構造が見えてきたところで、ここからは立場を鮮明にして議論を深めます。それでも二重価格に踏み切るしかないという「市民・財政側の切実な正当性」と、公共交通の普遍性や生活圏の連続性・街の気風を壊すという「根源的な懸念」は、どこで真っ向から衝突するのでしょうか。誰の財布・時間・尊厳が守られ、誰が犠牲になるのかを率直に語ってください。
+        </p>
+      </div>
+
+      <div class="transcript-list">
+        <article class="speech-card" data-speaker="john">
+          <div class="speech-meta">
+            <span class="speaker-name">ジョン・スミス</span>
+            <span class="speaker-title">経済学者</span>
+            <span class="speech-tag">原因者負担の経済正義</span>
+          </div>
+          <p class="speech-body">
+            はっきり言いましょう。「誰もが同じ値段で乗れるべきだ」という理念は、供給に余裕がある時代の贅沢品です。現在の京都市バスは、市民が通勤や通院でバス停に並んでも、大きなスーツケースを抱えた観光客で満員になり、何本も見送らざるを得ない「市場の失敗」状態にあります。市民は住民税で道路や都市インフラを維持しているにもかかわらず、その便益を外部の来訪者に奪われ、さらに19億円の対策費まで赤字として背負わされている。これで<strong>「値上げは差別だ」「一律260円にしろ」と言う方が、市民に対する明白な搾取でしょう</strong>。観光客は京都の街並みや文化を消費しに来るのですから、1回360円――コーヒー1杯にも満たない金額――を負担してインフラ維持に貢献するのは、経済的正義そのものです。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="hasumi">
+          <div class="speech-meta">
+            <span class="speaker-name">蓮見 壮一郎</span>
+            <span class="speaker-title">政治思想史・大学教授</span>
+            <span class="speech-tag">納税者クラブ化への警鐘</span>
+          </div>
+          <p class="speech-body">
+            ジョン氏の「住民税を払っている市民が優先されるべきだ」という応益負担論には、重大な論理的飛躍がある。第一に、観光客は市内で宿泊税を払い、飲食や買い物を通じて莫大な消費税・事業税・雇用を京都に落としている。住民票がないからといって「タダ乗り」しているわけではない。第二に、公共交通を「納税者クラブの会員特典」に変質させた瞬間、都市は開かれた共同体から排他的な要塞へと変貌する。<strong>今日、バスで住民票による線引きを認めれば、明日は公園、図書館、救急医療、さらには災害時の避難所に至るまで「市民とよそ者」を分ける論理が正当化される</strong>。360円という金額の多寡ではない。公営インフラが「あなたはここの住民か」と乗客を値踏みする仕組みを導入したこと自体が、近代都市が築き上げてきた公共の倫理に対する不可逆的な破壊なのだ。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="kimura">
+          <div class="speech-meta">
+            <span class="speaker-name">木村 美咲</span>
+            <span class="speaker-title">地方自治体職員</span>
+            <span class="speech-tag">観光排斥を防ぐ現実解</span>
+          </div>
+          <p class="speech-body">
+            蓮見先生の理念は美しいのですが、自治体の現場で毎日苦情電話を受けている身からすると、それでは住民の心が持ちません！うちの町でも観光振興を進めると必ず起きるんですが、経済効果や税収って、ホテルや一部の飲食店、国の消費税には落ちても、毎日満員バスに押しつぶされて病院へ行くお年寄りや、遅刻しそうな高校生の財布には1円も落ちてこないんです。「観光のおかげで潤っています」と議会でいくら説明しても、市民の実感は「自分たちの暮らしが削られている」だけ。長年の我慢が限界を超えたとき、<strong>住民の反発が外国人排斥や観光そのものへの敵意に変わる前に、せめて「市民は200円です、観光の収益を皆さんの足に還元します」と目に見える形で示すこと</strong>。それは排他ではなく、むしろ観光と共生し続けるためのギリギリの防波堤なんです。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="shimada">
+          <div class="speech-meta">
+            <span class="speaker-name">島田 文治</span>
+            <span class="speaker-title">ローカル文化・アナログ派</span>
+            <span class="speech-tag">守るべき高齢者への矛盾</span>
+          </div>
+          <p class="speech-body">
+            美咲さんの現場の苦しさは痛いほど分かるよ。でもね、その防波堤の作り方が間違っているんじゃないかな。さっきも言ったけど、本当に満員バスで困っている京都の高齢者のうち、何割がマイナンバーカードとICカードを紐づけて、忘れずに持ち歩けるんだろう。カードを持たないお年寄りが窓口へ行って短い期限ごとに更新しなきゃいけない、忘れたら市民なのに360円。紙の回数券までなくしてしまったら、一番守りたかったはずの地元の足弱の人たちが真っ先に割を食うじゃないか。それに、京都の魅力って「一見さんお断り」の奥にある懐の深さや、旅人と地元の人が同じバスに揺られて道を教え合うような気風にもあったはずだよ。<strong>料金表示に「市民200円・その他360円」と掲げた瞬間、車内の空気が「金を余分に払っている客」と「優遇されている地元」に分断されて、お互いギスギスするに決まっているよ</strong>。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="ohashi">
+          <div class="speech-meta">
+            <span class="speaker-name">大橋 賢吾</span>
+            <span class="speaker-title">都市インフラ設計者</span>
+            <span class="speech-tag">避けられない三すくみ</span>
+          </div>
+          <p class="speech-body">
+            感情論と理念論が交錯しているが、インフラ設計の冷徹な現実を突きつけよう。もし二重価格を否定して一律260円に値上げしたら、市民のマイカー回帰が進み、京都市内の道路渋滞がさらに悪化してバスの定時性が完全に崩壊する。逆に一律230円を据え置けば、年間20億円の赤字が累積し、運転士の待遇改善も車両更新もできず、減便と路線廃止で真っ先に生活路線が死ぬ。つまり<strong>「全員一律の美しい平等」を守ろうとすれば、インフラそのものが物理的に壊死する局面に来ている</strong>のだ。一方で、ジョン氏の言うような楽観論も危険だ。市外からの利用者を360円にすれば、近隣都市からの通勤・買物客がバスを嫌ってマイカーで京都市内へ流入し、渋滞を悪化させる副作用が確実に出る。どちらを選んでも副作用が避けられない以上、対立の核心は「どの痛みを許容するか」の選択にある。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="suzuki">
+          <div class="speech-meta">
+            <span class="speaker-name">鈴木 恵美</span>
+            <span class="speaker-title">生活者（主婦）</span>
+            <span class="speech-tag">国内近隣生活者の痛み</span>
+          </div>
+          <p class="speech-body">
+            お話を聞いていて、どっちの言い分も「本当にそうだな」と思うからこそ苦しいんです。市民の方の「もう我慢の限界、せめて運賃くらい安くして」という叫びも切実だし、一方で私が市外から京都へ遊びに行ったり、親の通院で付き添ったりする立場になると、「230円が360円」って感覚的にはすごく高いんです。往復で720円ですよ？ちょっとしたランチ代に近い。しかも、外国人観光客の方なら為替もあって「360円なら安い」と納得するかもしれないけれど、<strong>日本の普通の年金暮らしの夫婦や、お隣の滋賀や大阪から通うパートさんにとっては、同じ日本人なのに市境を一歩またいだだけで1.8倍の「観光客料金」を取られることになる</strong>。「インバウンド対策」と聞いていたのに、実は一番痛手を受けるのは、日本の近隣の普通の生活者なんじゃないかって、すごくモヤモヤするんです。
+          </p>
+        </article>
+      </div>
+
+      <blockquote class="pull-quote">
+        「全員一律の美しい平等」を守ろうとすれば、赤字と減便で生活路線そのものが壊死する。だが、市外360円を選べば、近隣生活者の負担とマイカー流入という別の痛みが生じる。
+        <cite>—— 大橋 賢吾（都市インフラ設計者）の指摘と第2論点の対立軸より</cite>
+      </blockquote>
+    </section>
+
+    <!-- THEME 3 -->
+    <section id="theme-3" class="section-open reveal">
+      <span class="section-label">論点 03｜制度のインセンティブと受益・負担の力学</span>
+      <h2>なぜこの形になったのか——悪意なき合理性が生む「置き去り」</h2>
+
+      <div class="moderator-box">
+        <span class="moderator-kicker">進行役（編集部）からの問いかけ</span>
+        <p class="moderator-text">
+          これだけの副作用や摩擦が予見されながらも、京都市・市議会・国土交通省・民間バス事業者の協議は、なぜ「市民200円・市外360円・マイナ連携」という具体的な形へと収斂したのでしょうか。政治や行政・企業の構造的なインセンティブ（誘因）を読み解きつつ、現場の実務的制約からの反論も交えて検討します。
+        </p>
+      </div>
+
+      <div class="transcript-list">
+        <article class="speech-card" data-speaker="hasumi">
+          <div class="speech-meta">
+            <span class="speaker-name">蓮見 壮一郎</span>
+            <span class="speaker-title">政治思想史・大学教授</span>
+            <span class="speech-tag">票とデジタル推進の合致</span>
+          </div>
+          <p class="speech-body">
+            公式には「観光と市民生活の両立」と説明されているが、政治力学の構造的インセンティブから読み解くと、別の構図が透けて見える。自治体首長や市議会にとって、選挙権を持つのは「京都市民」だけであり、市外通勤者や観光客には一票がない。混雑解消という本質的な課題――路線再編や自動運転、運転士確保――は成果が出るまで何年もかかり、票になりにくい。それに比べ<strong>「市民は230円から200円に値下げします、差額は市外の方から頂きます」という政策は、有権者に対して極めて分かりやすい政治的成果になる</strong>。さらに国交省が実証実験から異例の速さで「不当な差別には当たらない」と前向きな認識を示した背景にも、マイナンバーカードと交通系ICの連携実績を全国へ広げたい国側のデジタル推進インセンティブが合致した、という仮説は十分に成り立つのではないか。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="john">
+          <div class="speech-meta">
+            <span class="speaker-name">ジョン・スミス</span>
+            <span class="speaker-title">経済学者</span>
+            <span class="speech-tag">三者の政治的最適解</span>
+          </div>
+          <p class="speech-body">
+            蓮見教授の構造読みに、財政と市場のインセンティブを重ねましょう。京都市は長年、厳しい財政難と公営交通の赤字に苦しんできました。もし市税（一般会計）から交通局へ20億円を補填し続ければ、議会や市民から「なぜ我々の税金で観光客のバス代を補助するのか」と猛批判を浴びる。かといって市民運賃を260円に上げれば政治的ダメージが大きい。そこで「市民は30円値下げし、市外を360円に上げる」という設計にすれば、<strong>交通局は増収で赤字を埋められ、市長は値下げの実績を語れ、国はマイナ活用の成功事例を得られる</strong>。まさに三者のインセンティブが一致する「政治的最適解」です。ただし、このゲームのコストを静かに押し付けられるのは、発言力を持たない「市外の中頻度利用者」、そして「システム改修費とクレームリスクを嫌って未賛同にとどまる民間バス事業者」なのです。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="kimura">
+          <div class="speech-meta">
+            <span class="speaker-name">木村 美咲</span>
+            <span class="speaker-title">地方自治体職員</span>
+            <span class="speech-tag">現場からの反証・実務必然</span>
+          </div>
+          <p class="speech-body">
+            ちょっと待ってください、お二人とも少し穿ちすぎではありませんか？行政の現場から反証させてください。選挙目当てのバラマキだとしたら、わざわざ「市外通勤者向けのQR回数券」や「もえポっの回数ポイント」、さらには「市外在住の精神障害者への半額割引新設」まで、あんなに細かい配慮を必死に組み込みますか？議会でも「継続審査」の動議が出るほど揉めて、市民以外の生活者への影響を何度も議論した結果なんです。それにマイナンバーカード連携だって、国への忖度というより、現場の切実な事情があります。<strong>もし運転士さんが乗車時に一人ひとり免許証や保険証を目視確認したら、ただでさえ遅れているバスが完全に動かなくなります</strong>。不正を防ぎつつ自動で200円を判定する現実的な手段を探した結果、マイナ連携に行き着いたという実務的な必然が大きいと思うんです。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="ohashi">
+          <div class="speech-meta">
+            <span class="speaker-name">大橋 賢吾</span>
+            <span class="speaker-title">都市インフラ設計者</span>
+            <span class="speech-tag">民間事業者の合理的判断</span>
+          </div>
+          <p class="speech-body">
+            木村さんの現場からの反証には妥当性がある。私もインフラ設計の観点から、「悪意ある政治的計算」と単純化することには賛同しない。実際、均一区間の民間7事業者のうち、京都バスや京阪バスなど主要5事業者は同時実施に賛同している。これは民間側も運転士不足と燃料・人件費高騰の中で、現行230円のままでは路線維持が限界だという共通の危機感を抱いている証拠だ。ただし、<strong>ケイルックやプリンセスライン、調整区間の阪急バスが未賛同にとどまっている点には注目すべきだ</strong>。民間企業には「投資回収」という明確なインセンティブがある。システム改修コストや、同じ停留所で自社だけ運賃が違うことによる現場の混乱リスクを計算したとき、今は乗れないという合理的判断が働いている。結果として、一番割を食うのは「どのバスに乗ればいくらなのか分からなくなる利用者」と「矢面に立つ運転士」だ。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="shimada">
+          <div class="speech-meta">
+            <span class="speaker-name">島田 文治</span>
+            <span class="speaker-title">ローカル文化・アナログ派</span>
+            <span class="speech-tag">悪意なき静かな排除</span>
+          </div>
+          <p class="speech-body">
+            政治の思惑か現場の必死の工夫か、どちらにしてもね、結果として一番静かに割を食う人たちの顔が見えてくるんだよ。たとえば京都の街にずっと住んでいて、スマホもマイナンバーカードも持っていない70代、80代のお年寄りだよ。「対面窓口で登録すればいい」と役所は言うけれど、不正防止のために更新期間が短く設定されるなら、足腰が弱った人が何度も区役所や案内所へ足を運ばなきゃならない。結局<strong>「面倒だからもういいや」と手続きを諦めて、現金で360円を払うか、外出そのものを控えて家に閉じこもるようになるんだよ</strong>。国や市や鉄道会社がそれぞれの都合で「一番効率のいい仕組み」を足し算していった結果、声の小さいアナログの生活者が一番端っこに追いやられる。誰かに悪意があるわけじゃないからこそ、余計にタチが悪いんだよね。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="suzuki">
+          <div class="speech-meta">
+            <span class="speaker-name">鈴木 恵美</span>
+            <span class="speaker-title">生活者（主婦）</span>
+            <span class="speech-tag">複雑さが生む心の摩耗</span>
+          </div>
+          <p class="speech-body">
+            木村さんがおっしゃるように、市役所の方も議会の方も、なんとか不公平をなくそうと一生懸命パッチを当てたんだな、というのはすごく伝わってきました。でも、生活者の実感として怖いのは、その「良かれと思って作った複雑な仕組み」を、結局は一番時間の余裕もスマホの知識もある人しか使いこなせないってことなんです。たとえば大学生ならアプリで16回3,700円のQR乗車券をサクッと買えるかもしれない。でも、<strong>お隣の市から月に何回かお孫さんの世話や通院で京都へ来る60代の主婦に、「もえポっを券売機で登録して、月8回以上乗れば320円になりますよ」と言われても、正直ピンとこないし、乗るたびに「今月あと何回だっけ」と気にするのがストレスになるんです</strong>。悪意がなくても、制度が複雑になること自体が、普通の人の心のゆとりをじわじわ削ってしまう気がします。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE FARE SIMULATOR -->
+    <section id="simulator" class="section-open reveal">
+      <span class="section-label">INTERACTIVE CHECKER</span>
+      <h2>あなたの暮らしではいくらになる？「二重価格・緩和策」実感シミュレーター</h2>
+      <p class="standfirst" style="margin-bottom: var(--space-md);">
+        第3論点で議論された「緩和策のつぎはぎ」と「制度の隙間」を、具体的な条件で試算します。プリセットを選ぶか、居住区分・支払い方法・乗車回数を調整してください。
+      </p>
+
+      <div class="simulator-panel">
+        <div>
+          <span class="control-label" style="display: block; margin-bottom: var(--space-sm);">よくある利用シーン（プリセット）</span>
+          <div class="preset-row" role="group" aria-label="利用シーンのプリセット">
+            <button type="button" class="btn is-active" data-preset="citizen-ic" onclick="applySimPreset('citizen-ic')">京都市民・マイナIC連携</button>
+            <button type="button" class="btn" data-preset="citizen-cash" onclick="applySimPreset('citizen-cash')">京都市民・現金／カード忘れ</button>
+            <button type="button" class="btn" data-preset="suburb-hospital" onclick="applySimPreset('suburb-hospital')">市外・月5回の通院付き添い</button>
+            <button type="button" class="btn" data-preset="suburb-commute" onclick="applySimPreset('suburb-commute')">市外・月16回の中頻度通勤</button>
+            <button type="button" class="btn" data-preset="student-qr" onclick="applySimPreset('student-qr')">市外大学生・QR回数券</button>
+            <button type="button" class="btn" data-preset="tourist-family" onclick="applySimPreset('tourist-family')">観光客・1日乗車（家族等）</button>
+          </div>
+        </div>
+
+        <div class="sim-layout">
+          <div class="sim-controls">
+            <div class="control-group">
+              <label class="control-label" for="sim-residency">居住区分（住民票の所在地）</label>
+              <select id="sim-residency" class="control-select" onchange="updateSimulator()">
+                <option value="citizen">京都市民（市内に住民票あり）</option>
+                <option value="non-citizen">市外在住者・観光客（住民票なし）</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="sim-method">決済・割引手段</label>
+              <select id="sim-method" class="control-select" onchange="updateSimulator()">
+                <option value="linked-ic">事前連携した交通系IC（マイナ／窓口登録）</option>
+                <option value="cash">現金払い・未登録の交通系IC</option>
+                <option value="moepo">交通系IC＋利用回数ポイント「もえポっ」</option>
+                <option value="qr-general">前払いQR乗車券（一般32回 7,400円／2か月）</option>
+                <option value="qr-student">前払いQR乗車券（大学生16回 3,700円／2か月）</option>
+                <option value="day-pass">地下鉄・バス1日券（1,500円）</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="sim-rides-range" id="sim-rides-label">月間の市バス利用回数（回／月）</label>
+              <div class="slider-pair">
+                <input type="range" id="sim-rides-range" class="control-range" min="1" max="40" value="20" oninput="syncRidesFromSlider(this.value)">
+                <input type="number" id="sim-rides-num" class="control-number" min="1" max="40" value="20" oninput="syncRidesFromNumber(this.value)" aria-label="利用回数の数値入力">
+              </div>
+            </div>
+
+            <div class="control-group" id="sim-group-wrap">
+              <label class="control-label" for="sim-people-range">人数（家族・グループ合計試算）</label>
+              <div class="slider-pair">
+                <input type="range" id="sim-people-range" class="control-range" min="1" max="6" value="1" oninput="syncPeopleFromSlider(this.value)">
+                <input type="number" id="sim-people-num" class="control-number" min="1" max="6" value="1" oninput="syncPeopleFromNumber(this.value)" aria-label="人数の数値入力">
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-results" aria-live="polite">
+            <div>
+              <span class="section-label" style="margin-bottom: 0;">SIMULATION RESULT</span>
+              <h3 id="sim-headline" style="margin-top: var(--space-xs);">京都市民・事前連携ICの場合</h3>
+            </div>
+
+            <div class="sim-kpi-row">
+              <div class="sim-kpi-cell">
+                <span class="figure-label">実質1回あたり運賃</span>
+                <div class="sim-kpi-val" id="sim-unit-fare">200円</div>
+              </div>
+              <div class="sim-kpi-cell">
+                <span class="figure-label" id="sim-total-label">月間合計と現行比差額</span>
+                <div class="sim-kpi-val" id="sim-total-fare">4,000円</div>
+                <div class="figure-label" id="sim-delta-text" style="margin-top: var(--space-xs);">現行（230円）比 -600円</div>
+              </div>
+            </div>
+
+            <p class="sim-note" id="sim-commentary"></p>
+            <p class="sim-alt" id="sim-alternative"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THEME 4 -->
+    <section id="theme-4" class="section-open reveal">
+      <span class="section-label">論点 04｜既存制度や現場の壁</span>
+      <h2>増便・地下鉄延伸・宿泊税ではなぜ解決できないのか</h2>
+
+      <div class="moderator-box">
+        <span class="moderator-kicker">進行役（編集部）からの問いかけ</span>
+        <p class="moderator-text">
+          ここまでで、二重価格には深刻な歪みや排除のリスクがあることが共有されました。では、なぜ「シンプルにバスを増便する」「地下鉄を伸ばす」「宿泊税を引き上げて運賃を据え置く」「混雑時間帯だけ値上げする」といった正攻法の代替案では乗り越えられないのでしょうか。理想の解決策を阻む構造的な壁を掘り下げます。
+        </p>
+      </div>
+
+      <div class="transcript-list">
+        <article class="speech-card" data-speaker="ohashi">
+          <div class="speech-meta">
+            <span class="speaker-name">大橋 賢吾</span>
+            <span class="speaker-title">都市インフラ設計者</span>
+            <span class="speech-tag">物理的拡張の限界</span>
+          </div>
+          <p class="speech-body">
+            「運賃をいじるより、バスを増便するか地下鉄を伸ばせばいいじゃないか」――誰もが最初に思いつく正論だが、都市工学の現場ではその扉がことごとく塞がっている。第一に、京都の地下は歴史遺産の宝庫であり、<strong>地下鉄を1キロ掘るだけで埋蔵文化財の発掘調査と莫大な建設費、そして数十年単位の工期がかかる</strong>。第二に、道路の拡幅も景観規制と密集した町並みで不可能に近い。第三に、頼みの綱のバス増便も、全国的な大型二種免許保有者の激減――つまり深刻な運転士不足で、車両があっても走らせる人間がいない。洛西で自動運転バスの実証実験が始まっているが、市内中心部の複雑な観光渋滞の中で完全無人運行できるまでにはまだ長い年月を要する。物理的インフラの拡張が封じられているからこそ、価格という「ソフト側のレバー」を引くしか手が残っていないのが冷厳な現実なのだ。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="kimura">
+          <div class="speech-meta">
+            <span class="speaker-name">木村 美咲</span>
+            <span class="speaker-title">地方自治体職員</span>
+            <span class="speech-tag">宿泊税と独立採算の壁</span>
+          </div>
+          <p class="speech-body">
+            では「運賃じゃなく宿泊税を大幅に上げて、そのお金を市バスに回せばいいのに」という声もよく聞きますよね。実は行政の制度上、そこにも高い壁があるんです。宿泊税は確かに京都市でも重要な財源ですが、使途は観光振興や景観保全、防災、ゴミ対策など多岐にわたっていて、交通局の赤字補填だけに全額つぎ込むことは議会や宿泊業界の合意が簡単には得られません。しかも、<strong>京都市に泊まらず大阪や大津に宿泊して日帰りで京都の市バスだけに乗る「日帰り観光客」からは、宿泊税は1円も取れないんです</strong>。さらに、公営交通は「独立採算」が原則の公営企業会計です。一般会計から毎年20億円ずつ安易に補填する前例を作ると、今度は「バスを使わない地域の市民の税金で、特定路線の赤字を穴埋めするのか」という別の不公平論が噴き出します。どの財源を選んでも、必ず別の壁にぶつかるんです。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="john">
+          <div class="speech-meta">
+            <span class="speaker-name">ジョン・スミス</span>
+            <span class="speaker-title">経済学者</span>
+            <span class="speech-tag">次善の策の罠</span>
+          </div>
+          <p class="speech-body">
+            まさにそこが経済学で言う「セカンドベスト（次善の策）の罠」です。本来なら、ヴェネツィアのように都市全体への入場料（日帰り訪問税）を取るか、混雑時間帯・混雑路線だけ料金を上げるダイナミック・プライシング（混雑課金）が理論上は最も効率的です。しかし日本の法制度では、公道を通る日帰り客に入城料を課す法的根拠がなく、路線バスで時間帯別に運賃を変動させるシステムも国の運賃認可制度と現場の決済機器が追いつかない。さらに深刻なのは、今回採用された二重価格すら「平時の右肩上がり」を前提にしている点です。経営計画案では1日利用者が毎年2,500人ずつ増え続けなければ採算が取れない。<strong>もし再びパンデミックや大災害、地政学リスクで観光客が消えた瞬間、誰が赤字を埋めるのかは白紙のまま</strong>。既存制度の制約の中で選んだ苦肉の策が、今度は「観光一本足打法」という新たな脆弱性を生んでいるのです。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="hasumi">
+          <div class="speech-meta">
+            <span class="speaker-name">蓮見 壮一郎</span>
+            <span class="speaker-title">政治思想史・大学教授</span>
+            <span class="speech-tag">権限と責任のねじれ</span>
+          </div>
+          <p class="speech-body">
+            私が見るに、既存制度で解決できない最大の理由は、<strong>「権限と責任の空間的なねじれ」</strong>にある。インバウンドを年間数千万人規模へ拡大する「観光立国」は、日本政府が国家戦略として推進し、航空会社・大手旅行代理店・外資ホテル・国の消費税収へと莫大な利益を吸い上げている。ところが、その国家プロジェクトがもたらす道路の渋滞、満員バス、ゴミ、住民の疲弊といった負のコストは、すべて京都市という一自治体の基礎インフラと市バス運転士の肩に局所集中しているのだ。本来なら国が広域的な観光インフラ交付金や法整備で受け止めるべき構造問題を、基礎自治体が条例改正という狭い権限の範囲内で必死に受け止めようとしている。その結果が、住民票という窮屈な線引きで市民と市外を分断する二重価格なのである。これは京都市の失策というより、国と地方の統治構造の欠陥が路線バスという最前線に噴き出した現象だ。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="shimada">
+          <div class="speech-meta">
+            <span class="speaker-name">島田 文治</span>
+            <span class="speaker-title">ローカル文化・アナログ派</span>
+            <span class="speech-tag">現場の人間技の限界</span>
+          </div>
+          <p class="speech-body">
+            しかもね、現場のバス会社同士ですら足並みが揃わないのが現実じゃないか。均一区間で2社、調整区間では阪急バスがまだ賛同していない。同じ京都の道を走っているのに、「市バスは市民200円・市外360円、でも次に来た別の会社のバスは違う運賃」なんてことになったら、一番割を食って頭を抱えるのは現場の運転士さんと乗客だよ。さらに「前乗り先払い方式」や「大型手荷物規制」も検討されていると言うけれど、<strong>大きなキャリーケースを引いた海外のお客さんに、運転士さんが英語や中国語で一つずつ説明して、現金360円のやり取りまで捌くなんて、現場の人間技を超えているよ</strong>。制度をどれだけ立派に紙の上で書いても、最後にドアを開けてお客さんと向き合うのは生身の人間なんだ。その現場のキャパシティがもう限界を超えているから、どんな制度を持ってきても必ずどこかで軋みが出るんだよ。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="suzuki">
+          <div class="speech-meta">
+            <span class="speaker-name">鈴木 恵美</span>
+            <span class="speaker-title">生活者（主婦）</span>
+            <span class="speech-tag">魔法のボタンの不在</span>
+          </div>
+          <p class="speech-body">
+            お話を聞いていて、なんだかすごく納得すると同時に、やるせない気持ちになりました。地下鉄は掘れない、運転士さんも足りない、日帰り客からは宿泊税も取れない、国は大きな方針だけ出して現場の面倒は見きれない……。つまり、<strong>「これをやればみんなが幸せになる魔法のボタン」なんて、最初からどこにもなかったんですよね</strong>。結局、観光客の方にも「京都の街を守るために少し多めに払ってください」とお願いするしかないし、市民の方も「少し安くなるけど、すぐにはバスは空かないし登録の手間は我慢してください」と受け入れるしかない。でも、私がどうしても引っかかるのは、その「どれも決め手にならない現実」の中で、普段通りバスに乗って買い物や病院へ行きたいだけのお年寄りや、お隣の市から通う普通の家族が、複雑なルールの説明書きの前で立ち尽くす姿なんです。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- THEME 5 -->
+    <section id="theme-5" class="section-open reveal">
+      <span class="section-label">論点 05｜割り切れない現実の先に</span>
+      <h2>2027年度のバス停で——私たちが手渡される問い</h2>
+
+      <div class="moderator-box">
+        <span class="moderator-kicker">進行役（編集部）からの問いかけ</span>
+        <p class="moderator-text">
+          最後に、あえて心地よい折衷案にまとめず、2027年度中に実際に二重価格が動き出した京都の街角や、同じ選択を迫られる日本の観光都市の風景を想像してみてください。それぞれの立場から、この街と日本の公共交通に残る「割り切れない問い」を言葉にしていただき、議論を締めくくりたいと思います。
+        </p>
+      </div>
+
+      <div class="transcript-list">
+        <article class="speech-card" data-speaker="ohashi">
+          <div class="speech-meta">
+            <span class="speaker-name">大橋 賢吾</span>
+            <span class="speaker-title">都市インフラ設計者</span>
+            <span class="speech-tag">100年先の設計図は白紙</span>
+          </div>
+          <p class="speech-body">
+            2027年度、改修を終えた運賃箱が京都の街を走り始める。市民がICカードをかざせば「200円」、その直後に続く旅人や市外の乗客がかざせば「360円」と表示される。だが、車内の吊り革の数は1本も増えていないし、夕暮れの四条通の渋滞も1メートルも短くなっていない。都市の骨格は、運賃表を書き換えただけでは変わらないのだ。私はインフラ設計者として、この試みを冷笑はしない。何もしなければ路線が壊死する瀬戸際での、必死の延命措置だからだ。ただ、私たちは「200円と360円」という数字の差を眺めている間にも、<strong>100年先の都市の足をどう支えるのかという本当の設計図を、まだ1ページも書き終えていないことだけは直視しなければならない</strong>。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="john">
+          <div class="speech-meta">
+            <span class="speaker-name">ジョン・スミス</span>
+            <span class="speaker-title">経済学者</span>
+            <span class="speech-tag">未来への請求書</span>
+          </div>
+          <p class="speech-body">
+            市場は常に、私たちが目を逸らしたコストを別の形で請求してきます。今回の二重価格で、京都市は「市民の不満」という政治的コストを一旦は和らげるでしょう。しかしその代償として、交通局のバランスシートはかつてないほど観光客の足並みに依存することになります。為替が円高に振れた日、あるいは再び世界が国境を閉じた日、毎年2,500人増という前提が崩れた瞬間に、あの白紙のまま残された「赤字の穴埋め」の請求書が市民のもとへ戻ってくる。<strong>経済学にフリーランチは存在しません</strong>。私たちは「観光で稼ぎながら、観光の痛みを誰にも負わせない」という不可能な方程式を解こうとして、ただ請求書の宛先を未来へ先送りしただけなのかもしれないのです。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="kimura">
+          <div class="speech-meta">
+            <span class="speaker-name">木村 美咲</span>
+            <span class="speaker-title">地方自治体職員</span>
+            <span class="speech-tag">全国自治体の試金石</span>
+          </div>
+          <p class="speech-body">
+            きっとこれから、鎌倉や箱根、那覇や札幌――世界中の観光客が集まる日本のあちこちの市役所で、京都市の最初の1年を固唾をのんで見守ることになります。うちの町でも「京都がやったなら、うちも住民割引を」という声は間違いなく上がるでしょう。でも、そのとき私たちが突きつけられるのは、「住民の生活を守るために、どこまで街に線を引き直していいのか」という、答えのない問いです。職員として、誰からも文句の出ない完璧な制度なんて作れないことは分かっています。それでも、<strong>バス停で「市民の方は200円、市外の方は360円です」と案内板を立てるとき、そこに生まれる小さな気まずさを、私たちは「持続可能な観光のための必要経費」と呼んで飲み込むしかないのでしょうか</strong>。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="hasumi">
+          <div class="speech-meta">
+            <span class="speaker-name">蓮見 壮一郎</span>
+            <span class="speaker-title">政治思想史・大学教授</span>
+            <span class="speech-tag">ICリーダーという城門</span>
+          </div>
+          <p class="speech-body">
+            歴史を振り返れば、共同体が外からの圧力に耐えきれなくなったとき、最初に現れるのはいつも「内と外を分ける料金所」だった。中世の城郭都市の門税がそうであったように、21世紀の京都では、路線バスのICカードリーダーがその見えない城門の役割を担うことになる。それを「市民生活を守る正当な自衛」と呼ぶことも、「開かれた公共性の終焉」と呼ぶこともできる。<strong>恐ろしいのは、どちらも同時に正しいということだ</strong>。同じバスに乗り合わせながら、隣の乗客とは違う運賃を払い、違う待遇を受ける。その小さな非対称を当たり前の日常として受け入れたとき、私たちが「公共」という言葉に託してきた何かが、音を立てずに少しずつ変質していくのを、誰も止めることはできない。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="shimada">
+          <div class="speech-meta">
+            <span class="speaker-name">島田 文治</span>
+            <span class="speaker-title">ローカル文化・アナログ派</span>
+            <span class="speech-tag">運賃箱に消えない問い</span>
+          </div>
+          <p class="speech-body">
+            秋の終わりの少し寒い夕方、京都の小さなバス停で、杖をついた地元のおばあちゃんが小銭入れを開けて「あら、もう回数券は使えないんだっけ」と呟く光景が目に浮かぶんだよ。マイナンバーカードの登録もよく分からないまま、運賃箱に360円を落とす。そのすぐ後ろから、スマホの画面をサッとかざして降りていく若い旅人が通り過ぎていく。誰も悪いことはしていないし、みんな決まりを守っているだけなんだよ。でもね、<strong>便利さや公平さを突き詰めたはずの仕組みが、そんなふうに街の片隅で誰かを静かに小さくしてしまうのだとしたら、私たちは一体、何を守るためにこの街を動かしているんだろうね</strong>。その問いだけは、運賃箱の電子音にかき消されずに、ずっと残ると思うよ。
+          </p>
+        </article>
+
+        <article class="speech-card" data-speaker="suzuki">
+          <div class="speech-meta">
+            <span class="speaker-name">鈴木 恵美</span>
+            <span class="speaker-title">生活者（主婦）</span>
+            <span class="speech-tag">同じバスに揺られながら</span>
+          </div>
+          <p class="speech-body">
+            もし来年、家族で京都へ旅に出たら、私はやっぱり少し複雑な気持ちでバス停に並ぶと思います。市民の方の200円を見て「そうだよね、毎日大変だもんね」と応援したい気持ちと、360円を払いながら「私たちもこの街が好きで来たんだけどな」とほんの少しだけ距離を感じてしまう気持ちと、両方があるから。でも一番胸に刺さるのは、お隣の市から親の病院の付き添いで乗っている人が、私と同じ360円を払って、満員の車内でつり革を握っている姿です。京都市民と、市外の生活者と、国内外の観光客。同じ1台のバスに揺られながら、それぞれの事情を誰も完全には満たせないまま、バスは今日も発車していく。<strong>あなたなら、あの運賃箱の前で、どんな気持ちでカードをかざしますか</strong>――そんな問いだけが、いつまでも消えずに残りますね。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SYNTHESIS & SUMMARY -->
+    <section id="synthesis" class="section-open reveal">
+      <span class="section-label">EDITORIAL SYNTHESIS</span>
+      <h2>議論全体の総括：浮かび上がった構造と到達点</h2>
+
+      <h3 style="margin-top: var(--space-md);">1. 割り切れない「3つの構造的ジレンマ」</h3>
+      <div class="dilemma-columns">
+        <div class="dilemma-item">
+          <span class="dilemma-num">01</span>
+          <h3>「納得感」と「乗れない現実」のズレ</h3>
+          <p style="margin: 0; font-size: 0.94rem;">
+            二重価格そのものは車内の混雑解消に直結しない。それでも見込み赤字約20億円と観光対策費約19億円が一致する財政構造のもと、「市民が観光の恩恵を実感する防波堤」として踏み切らざるを得ない現実がある。
+          </p>
+        </div>
+        <div class="dilemma-item">
+          <span class="dilemma-num">02</span>
+          <h3>公平性の追求と「複雑な例外・排除」</h3>
+          <p style="margin: 0; font-size: 0.94rem;">
+            マイナ連携を軸にした途端、取得率約81％の壁、現金払いの高齢市民の360円負担、市外生活圏向けの複雑な緩和策（もえポっ・QR回数券）という制度コストが膨らみ、公共交通の普遍性が揺らぐ。
+          </p>
+        </div>
+        <div class="dilemma-item">
+          <span class="dilemma-num">03</span>
+          <h3>「観光客への財源依存」という諸刃の剣</h3>
+          <p style="margin: 0; font-size: 0.94rem;">
+            市民単価を下げ市外を上げる構造は、平時でも毎年1日約2,500人増えなければ採算が取れない前提に立つ。災害や円高・感染症等で観光客が消えた際、市民に跳ね返るリスクの処方箋は白紙のままだ。
+          </p>
+        </div>
+      </div>
+
+      <h3 style="margin-top: var(--space-xl);">2. 確定事実と「構造的仮説」の整理</h3>
+      <div class="two-col-rules">
+        <div>
+          <span class="section-label">CONFIRMED FACTS（2026年12月時点）</span>
+          <ul class="list-clean">
+            <li><strong>条例成立と時期：</strong>2026年12月8日可決。国交相の「不当な差別には当たらないのではないか」との見解表明（12月11日）を経て、正式認可とIC改修後に2027年度中導入を目指す。</li>
+            <li><strong>運賃と認証：</strong>均一区間230円→登録市民200円・市外および現金360円。1日券は1,100円→1,500円、紙回数券廃止。市民認証はマイナ×IC連携（最大5年）または対面窓口登録。</li>
+            <li><strong>市外緩和策と民間：</strong>定期券据え置き、もえポっ（月16回実質260円・月8回320円）、QR回数券（2か月32回7,400円／大学生16回3,700円）。民間後発7社中5社賛同、2社（ケイルック・プリンセスライン）と調整区間の阪急バスは未賛同。</li>
+          </ul>
+        </div>
+        <div>
+          <span class="section-label">STRUCTURAL HYPOTHESES &amp; COUNTERARGUMENTS</span>
+          <ul class="list-clean">
+            <li><strong>政治的ガス抜き仮説 vs 納税者の反発抑制：</strong>間接的な観光税収では市民が実感できないため30円値下げを提示したという見方に対し、約19億円の対策費を市税で無制限補填することへの納税者の反発を避ける受益者負担の必然という反論がある。</li>
+            <li><strong>デジタル推進との一致 vs 現場の破綻回避：</strong>国のマイナ×交通IC全国モデル化の思惑が働いたとする仮説に対し、運転士による免許証等の目視確認は乗降遅延で現場が破綻するため自動判定が不可欠だったという実務的必然も重い。</li>
+            <li><strong>既存策を阻む4つの壁：</strong>（1）埋蔵文化財・道路幅・運転士不足の物理的壁、（2）行政境界と生活圏の不一致、（3）公平さと簡便さのトレードオフ、（4）国策（観光立国）と自治体負担のねじれ。</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="margin-top: var(--space-xl);">3. 各出席者の最終到達点</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 18%;">出席者</th>
+              <th style="width: 24%;">立脚点</th>
+              <th>議論を通じて突きつけた割り切れない論点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>大橋 賢吾</strong></td>
+              <td>都市インフラ設計者</td>
+              <td>運賃差は「財政の止血」であって「輸送容量の拡張」ではない。狭い道路・文化財・運転士不足の前では、価格だけでは満員バスも100年先の設計図も解決しない。</td>
+            </tr>
+            <tr>
+              <td><strong>ジョン・スミス</strong></td>
+              <td>経済学者</td>
+              <td>混雑コストの原因者負担は合理的だが、毎年+2,500人/日前提の観光客依存モデルは、有事の赤字リスクを未来へ先送りする危険性を抱えている。</td>
+            </tr>
+            <tr>
+              <td><strong>木村 美咲</strong></td>
+              <td>地方自治体職員</td>
+              <td>市民の納得と市外生活者の救済を両立しようと制度を継ぎ接ぎした結果、仕組みが迷宮化し、一番支援が必要な高齢・低頻度層ほどこぼれ落ちる。</td>
+            </tr>
+            <tr>
+              <td><strong>蓮見 壮一郎</strong></td>
+              <td>政治思想史・大学教授</td>
+              <td>住民票で運賃を分けた瞬間、市バスは「誰もが同じ1枚で乗れる無記名の公共空間」から「会員制クラブの特典」へと変質し、ICリーダーが都市の城門となる。</td>
+            </tr>
+            <tr>
+              <td><strong>島田 文治</strong></td>
+              <td>ローカル文化・アナログ派</td>
+              <td>紙回数券の廃止と現金360円化は、手続きやICに馴染めない地元のお年寄りを「自分の街のバスで観光客扱いする」静かな排除にほかならない。</td>
+            </tr>
+            <tr>
+              <td><strong>鈴木 恵美</strong></td>
+              <td>生活者（主婦）</td>
+              <td>家族4人の1日券は6,000円へ跳ね上がり、近隣から月数回の通院で来る家庭はどの緩和策にも当てはまらない。「誰が生活者か」は市境の線では切れない。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- NEXT STEPS & REFLECTION -->
+    <section id="next-steps" class="section-open reveal">
+      <span class="section-label">NEXT STEPS FOR READERS</span>
+      <h2>読者へのネクストステップ：注目すべき5つの指標と、あなたの視点</h2>
+
+      <div class="watchlist-grid">
+        <article class="watch-item">
+          <span class="watch-num">POINT 01｜国交省の正式認可</span>
+          <h3>全国ガイドラインの線引き</h3>
+          <p style="margin: 0; font-size: 0.92rem;">国交相の発言は見解段階。正式認可で市外生活者への配慮や価格差の上限にどのような条件がつくかで、鎌倉・箱根・那覇・札幌などへの波及が決まる。</p>
+        </article>
+        <article class="watch-item">
+          <span class="watch-num">POINT 02｜現場の実装テスト</span>
+          <h3>事前登録率と「現金360円」摩擦</h3>
+          <p style="margin: 0; font-size: 0.92rem;">マイナ取得率約81％の環境で高齢市民や低頻度利用者がどこまで登録できるか。「市民なのに360円」の車内トラブルが運転士に集中しないかが試金石。</p>
+        </article>
+        <article class="watch-item">
+          <span class="watch-num">POINT 03｜民間事業者の足並み</span>
+          <h3>未賛同3社の協議の行方</h3>
+          <p style="margin: 0; font-size: 0.92rem;">同じ京都の街で「二重価格のバス」と「一律運賃のバス」が混在すれば利用者も運転士も混乱する。未賛同社の共同運行協議がまとまるか。</p>
+        </article>
+        <article class="watch-item">
+          <span class="watch-num">POINT 04｜並走する混雑対策</span>
+          <h3>路線再編・手荷物規制の実効性</h3>
+          <p style="margin: 0; font-size: 0.92rem;">運賃差だけではバスは空かない。今後2年で検討される乗り継ぎ無料化・ダイヤ再編、前乗り先払い、手荷物規制が本当に同時稼働するか。</p>
+        </article>
+        <article class="watch-item">
+          <span class="watch-num">POINT 05｜初年度の収支と交通量</span>
+          <h3>マイカー流入と+2,500人/日の現実</h3>
+          <p style="margin: 0; font-size: 0.92rem;">360円化で近隣市からのマイカー流入が増えて渋滞が悪化しないか、観光客が伸び悩んだ際に「市民200円」を維持できるかが最大の分岐点。</p>
+        </article>
+      </div>
+
+      <!-- INTERACTIVE REFLECTION -->
+      <div class="reflection-box">
+        <div>
+          <span class="section-label">THINKING TOOL｜思考整理ワーク</span>
+          <h3>あなたなら、どの「痛み」を引き受けますか？</h3>
+          <p class="standfirst" style="margin: 0; font-size: 0.96rem;">
+            正解のない3つのトレードオフについて、あなたの感覚に近い選択肢を選んでください。座談会の議論と照らし合わせながら、ご自身の立ち位置と向き合うべき反論を整理します。
+          </p>
+        </div>
+
+        <div class="stance-questions">
+          <div class="stance-q">
+            <span class="control-label">問い1：赤字約20億円と市民の不満への向き合い方</span>
+            <div class="stance-options" role="group" aria-label="問い1の選択">
+              <button type="button" class="stance-btn" data-q="1" data-val="citizen" onclick="selectStance(1, 'citizen')">市民200円・市外360円で、観光対策費を原因者負担にする方が納得感がある</button>
+              <button type="button" class="stance-btn" data-q="1" data-val="public" onclick="selectStance(1, 'public')">住民票で運賃を分けるべきではなく、一律値上げや公費補填で普遍性を守るべきだ</button>
+            </div>
+          </div>
+
+          <div class="stance-q">
+            <span class="control-label">問い2：運賃判定の仕組みと手続きのコスト</span>
+            <div class="stance-options" role="group" aria-label="問い2の選択">
+              <button type="button" class="stance-btn" data-q="2" data-val="auto" onclick="selectStance(2, 'auto')">運転士の負担と不正を防ぐには、マイナ連携・ICによる自動判定が現実的だ</button>
+              <button type="button" class="stance-btn" data-q="2" data-val="analog" onclick="selectStance(2, 'analog')">紙回数券の廃止や現金一律360円は、手続きできない高齢者を置き去りにする</button>
+            </div>
+          </div>
+
+          <div class="stance-q">
+            <span class="control-label">問い3：行政境界と近隣生活圏の線引き</span>
+            <div class="stance-options" role="group" aria-label="問い3の選択">
+              <button type="button" class="stance-btn" data-q="3" data-val="boundary" onclick="selectStance(3, 'boundary')">自治体の財政責任の単位が市境である以上、定期券や回数券の緩和策で線を引くしかない</button>
+              <button type="button" class="stance-btn" data-q="3" data-val="region" onclick="selectStance(3, 'region')">通院や買い物で往来する近隣生活者を観光客と同じ360円にする線は不自然だ</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="reflection-output" id="reflection-output" aria-live="polite">
+          <strong style="font-family: var(--font-label); font-size: var(--label-size); color: var(--primary); display: block; margin-bottom: var(--space-xs);">思考の座標（選択すると更新されます）</strong>
+          <p id="reflection-summary" style="margin: 0; font-size: 0.96rem; line-height: 1.65;">
+            上の3つの問いからご自身の考えに近いものを選ぶと、座談会のどの論点と共鳴し、同時にどのような「割り切れない宿題」を引き受けることになるかが表示されます。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="article-footer">
+      <p style="margin: 0;">
+        本記事は、京都市議会における市バス運賃条例改正案の可決（2026年12月8日）、国土交通大臣記者会見（同年12月11日）、京都市交通局の公式発表・経営計画案（同年12月21日更新）等の公表事実をもとに構成された誌上座談会です。登場する6名の議論は、都市工学・経済学・自治体実務・政治思想史・地域文化・生活者の多角的な視点から構造的論点を可視化するために編集されています。
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    /* Speaker Filter (keeps all speeches in DOM flow; highlights selected) */
+    function filterSpeaker(speakerKey) {
+      const buttons = document.querySelectorAll('.filter-buttons .btn');
+      buttons.forEach(function (btn) {
+        if (btn.getAttribute('data-speaker') === speakerKey) {
+          btn.classList.add('is-active');
+        } else {
+          btn.classList.remove('is-active');
+        }
+      });
+
+      const cards = document.querySelectorAll('.speech-card');
+      cards.forEach(function (card) {
+        if (speakerKey === 'all') {
+          card.classList.remove('is-dimmed');
+          card.classList.remove('is-highlighted');
+        } else if (card.getAttribute('data-speaker') === speakerKey) {
+          card.classList.remove('is-dimmed');
+          card.classList.add('is-highlighted');
+        } else {
+          card.classList.add('is-dimmed');
+          card.classList.remove('is-highlighted');
+        }
+      });
+
+      const statusEl = document.getElementById('filter-status-text');
+      const speakerNames = {
+        all: `現在：全員を標準表示`,
+        ohashi: `強調中：大橋 賢吾（都市インフラ設計者）`,
+        john: `強調中：ジョン・スミス（経済学者）`,
+        kimura: `強調中：木村 美咲（地方自治体職員）`,
+        hasumi: `強調中：蓮見 壮一郎（政治思想史）`,
+        shimada: `強調中：島田 文治（ローカル文化）`,
+        suzuki: `強調中：鈴木 恵美（生活者）`
+      };
+      if (statusEl) {
+        statusEl.textContent = speakerNames[speakerKey] || `現在：全員を標準表示`;
+      }
+    }
+
+    /* Interactive Fare Simulator */
+    function applySimPreset(preset) {
+      const presetBtns = document.querySelectorAll('.preset-row .btn');
+      presetBtns.forEach(function (b) {
+        if (b.getAttribute('data-preset') === preset) {
+          b.classList.add('is-active');
+        } else {
+          b.classList.remove('is-active');
+        }
+      });
+
+      const residencyEl = document.getElementById('sim-residency');
+      const methodEl = document.getElementById('sim-method');
+      const ridesRange = document.getElementById('sim-rides-range');
+      const ridesNum = document.getElementById('sim-rides-num');
+      const peopleRange = document.getElementById('sim-people-range');
+      const peopleNum = document.getElementById('sim-people-num');
+      if (!residencyEl || !methodEl || !ridesRange || !ridesNum || !peopleRange || !peopleNum) return;
+
+      if (preset === 'citizen-ic') {
+        residencyEl.value = `citizen`;
+        methodEl.value = `linked-ic`;
+        ridesRange.value = 20;
+        ridesNum.value = 20;
+        peopleRange.value = 1;
+        peopleNum.value = 1;
+      } else if (preset === 'citizen-cash') {
+        residencyEl.value = `citizen`;
+        methodEl.value = `cash`;
+        ridesRange.value = 10;
+        ridesNum.value = 10;
+        peopleRange.value = 1;
+        peopleNum.value = 1;
+      } else if (preset === 'suburb-hospital') {
+        residencyEl.value = `non-citizen`;
+        methodEl.value = `cash`;
+        ridesRange.value = 5;
+        ridesNum.value = 5;
+        peopleRange.value = 1;
+        peopleNum.value = 1;
+      } else if (preset === 'suburb-commute') {
+        residencyEl.value = `non-citizen`;
+        methodEl.value = `moepo`;
+        ridesRange.value = 16;
+        ridesNum.value = 16;
+        peopleRange.value = 1;
+        peopleNum.value = 1;
+      } else if (preset === 'student-qr') {
+        residencyEl.value = `non-citizen`;
+        methodEl.value = `qr-student`;
+        ridesRange.value = 12;
+        ridesNum.value = 12;
+        peopleRange.value = 1;
+        peopleNum.value = 1;
+      } else if (preset === 'tourist-family') {
+        residencyEl.value = `non-citizen`;
+        methodEl.value = `day-pass`;
+        ridesRange.value = 4;
+        ridesNum.value = 4;
+        peopleRange.value = 4;
+        peopleNum.value = 4;
+      }
+      updateSimulator();
+    }
+
+    function syncRidesFromSlider(val) {
+      const numEl = document.getElementById('sim-rides-num');
+      if (numEl) numEl.value = val;
+      clearPresetHighlight();
+      updateSimulator();
+    }
+
+    function syncRidesFromNumber(val) {
+      const rangeEl = document.getElementById('sim-rides-range');
+      let parsed = parseInt(val, 10);
+      if (isNaN(parsed)) parsed = 1;
+      if (parsed < 1) parsed = 1;
+      if (parsed > 40) parsed = 40;
+      if (rangeEl) rangeEl.value = parsed;
+      clearPresetHighlight();
+      updateSimulator();
+    }
+
+    function syncPeopleFromSlider(val) {
+      const numEl = document.getElementById('sim-people-num');
+      if (numEl) numEl.value = val;
+      clearPresetHighlight();
+      updateSimulator();
+    }
+
+    function syncPeopleFromNumber(val) {
+      const rangeEl = document.getElementById('sim-people-range');
+      let parsed = parseInt(val, 10);
+      if (isNaN(parsed)) parsed = 1;
+      if (parsed < 1) parsed = 1;
+      if (parsed > 6) parsed = 6;
+      if (rangeEl) rangeEl.value = parsed;
+      clearPresetHighlight();
+      updateSimulator();
+    }
+
+    function clearPresetHighlight() {
+      const presetBtns = document.querySelectorAll('.preset-row .btn');
+      presetBtns.forEach(function (b) { b.classList.remove('is-active'); });
+    }
+
+    function updateSimulator() {
+      const residencyEl = document.getElementById('sim-residency');
+      const methodEl = document.getElementById('sim-method');
+      const ridesRange = document.getElementById('sim-rides-range');
+      const peopleRange = document.getElementById('sim-people-range');
+      const ridesLabel = document.getElementById('sim-rides-label');
+      const headlineEl = document.getElementById('sim-headline');
+      const unitFareEl = document.getElementById('sim-unit-fare');
+      const totalLabelEl = document.getElementById('sim-total-label');
+      const totalFareEl = document.getElementById('sim-total-fare');
+      const deltaEl = document.getElementById('sim-delta-text');
+      const commentaryEl = document.getElementById('sim-commentary');
+      const altEl = document.getElementById('sim-alternative');
+
+      if (!residencyEl || !methodEl || !ridesRange || !peopleRange) return;
+
+      const residency = residencyEl.value;
+      const method = methodEl.value;
+      const rides = parseInt(ridesRange.value, 10) || 1;
+      const people = parseInt(peopleRange.value, 10) || 1;
+
+      let unitFare = 360;
+      let totalCost = 0;
+      let oldCost = 0;
+      let headline = ``;
+      let commentary = ``;
+      let altText = ``;
+      let unitLabel = ``;
+      let totalLabel = ``;
+
+      if (method === 'day-pass') {
+        if (ridesLabel) ridesLabel.textContent = `1日の乗車回数（回／日）`;
+        totalLabel = `1日合計（${people}人分）と現行比`;
+        totalCost = 1500 * people;
+        oldCost = 1100 * people;
+        unitFare = Math.round(1500 / rides);
+        unitLabel = `約${unitFare.toLocaleString()}円（1日券）`;
+        headline = `地下鉄・バス1日券（1,500円／人）`;
+        const payAsYouGo = 360 * rides * people;
+        if (residency === 'citizen') {
+          commentary = `京都市民が事前連携IC（200円）を使えば1日${rides}回で${(200 * rides * people).toLocaleString()}円のため、1日券は割高になります。`;
+        } else if (rides <= 4) {
+          commentary = `都度払い（360円×${rides}回＝${(360 * rides).toLocaleString()}円/人）の方が、1日券1,500円より1人あたり${(1500 - 360 * rides).toLocaleString()}円安くなります（${people}人で合計${(totalCost - payAsYouGo).toLocaleString()}円の差）。`;
+        } else {
+          commentary = `1日5回以上乗るため、都度払い（${payAsYouGo.toLocaleString()}円）より1日券（${totalCost.toLocaleString()}円）の方がお得です。ただし現行1日券（1,100円）からは${people}人で+${(totalCost - oldCost).toLocaleString()}円の負担増となります。`;
+        }
+        altText = `損益分岐点：市外利用者が都度払い（360円）と1日券（1,500円）を比べると、4回乗車（1,440円）までは都度払いが安く、5回目（1,800円）で1日券が逆転します。`;
+      } else {
+        if (ridesLabel) ridesLabel.textContent = `月間の市バス利用回数（回／月）`;
+        totalLabel = `月間合計（${people}人分）と現行比`;
+        oldCost = 230 * rides * people;
+
+        if (residency === 'citizen' && method === 'linked-ic') {
+          unitFare = 200;
+          totalCost = 200 * rides * people;
+          unitLabel = `200円`;
+          headline = `京都市民・事前連携IC（200円適用）`;
+          commentary = `マイナンバーカードと交通系ICの事前連携（最大5年）、または窓口での事前登録により1回200円となります。現行より1回あたり30円の値下げです。`;
+          altText = `注意点：京都市のマイナ取得率は約81％余り。ICを忘れたり現金で乗ったりすると、市民であっても一律360円（差額+160円/回）となります。`;
+        } else if (residency === 'citizen' && method === 'cash') {
+          unitFare = 360;
+          totalCost = 360 * rides * people;
+          unitLabel = `360円`;
+          headline = `京都市民・現金払い／未登録IC`;
+          commentary = `京都市に住民票があっても、事前登録した決済手段を使わない場合（現金払い等）は「市民以外と同額の360円」が適用されます。紙の回数券も廃止されます。`;
+          altText = `制度の隙間：マイナカード非保有者は対面窓口で登録可能ですが、不正防止のため更新期間が比較的短く、高齢市民の負担や更新漏れのリスクが指摘されています。`;
+        } else if (method === 'moepo') {
+          if (residency === 'citizen') {
+            unitFare = 200;
+            totalCost = 200 * rides * people;
+            unitLabel = `200円（市民優先）`;
+            headline = `京都市民・IC利用`;
+            commentary = `京都市民が事前連携ICを使う場合は1回200円が適用されます。`;
+            altText = `「もえポっ」は主に市外・一般IC利用者向けの回数連動型ポイント還元として位置づけられています。`;
+          } else if (rides >= 16) {
+            unitFare = 260;
+            totalCost = 260 * rides * people;
+            unitLabel = `実質260円`;
+            headline = `市外在住者・もえポっ（月16回以上）`;
+            commentary = `月16回以上の利用でポイント還元が効き、実質1回260円まで下がります（都度払い360円比 -100円/回）。ただし現行230円と比べると+30円/回の負担増です。`;
+            altText = `比較：月16回以上乗るなら、2か月有効の「前払いQR乗車券（32回7,400円＝実質約231円）」の方が1回あたり約29円安くなります。`;
+          } else if (rides >= 8) {
+            unitFare = 320;
+            totalCost = 320 * rides * people;
+            unitLabel = `実質320円`;
+            headline = `市外在住者・もえポっ（月8〜15回）`;
+            commentary = `月8回以上でポイント還元が適用され実質320円となりますが、現行230円からは1回あたり+90円（月${rides}回で+${(totalCost - oldCost).toLocaleString()}円）の上昇です。`;
+            altText = `注意点：事前登録や券売機等での対応に慣れていない場合、回数条件を満たしても還元を受け損ねる懸念があります。`;
+          } else {
+            unitFare = 360;
+            totalCost = 360 * rides * people;
+            unitLabel = `360円（還元対象外）`;
+            headline = `市外在住者・月7回以下（緩和策の隙間）`;
+            commentary = `月7回以下の利用では「もえポっ」の還元（月8回〜）に届きません。2か月32回のQR回数券も使い切れないため、緩和策が機能せず全額360円（1.8倍）の負担となります。`;
+            altText = `議論の盲点：お隣の市から週1回程度（月4〜5回）、通院の付き添いや介護で乗る生活者がこのゾーンに集中します。`;
+          }
+        } else if (method === 'qr-general') {
+          unitFare = Math.round(7400 / 32);
+          totalCost = Math.round((7400 / 32) * rides * people);
+          unitLabel = `約231円（32回券）`;
+          headline = `前払いQR乗車券（一般：32回 7,400円）`;
+          if (rides < 16) {
+            commentary = `有効期限は「2か月で32回（月平均16回以上）」です。月${rides}回ペースだと2か月で${rides * 2}回しか使えず、余った回数が失効するため、実質単価は360円を上回る恐れがあります（16回未満なら都度払いや別手段に注意）。`;
+          } else {
+            commentary = `2か月で32回を使い切れる場合、1回あたり約231.25円となり、現行の230円水準とほぼ同じ負担で乗車できます。`;
+          }
+          altText = `制約事項：前払いで7,400円を支払う必要があり、スマートフォン等のQR表示環境と「2か月以内に32回乗る」継続利用が前提です。`;
+        } else if (method === 'qr-student') {
+          unitFare = Math.round(3700 / 16);
+          totalCost = Math.round((3700 / 16) * rides * people);
+          unitLabel = `約231円（学生16回券）`;
+          headline = `前払いQR乗車券（大学生：16回 3,700円）`;
+          if (rides < 8) {
+            commentary = `有効期限は「2か月で16回（月平均8回以上）」です。月${rides}回だと2か月で${rides * 2}回のため、使い切れずに失効するリスクがあります。`;
+          } else {
+            commentary = `市外から京都の大学へ通う学生向けに新設された緩和策です。2か月で16回使い切れば1回約231.25円と、現行230円並みに抑えられます。`;
+          }
+          altText = `対象範囲：大学生等向けの16回券は少頻度でも使い切りやすい設計ですが、一般の社会人や通院者には32回券（7,400円）しか用意されていません。`;
+        } else {
+          unitFare = 360;
+          totalCost = 360 * rides * people;
+          unitLabel = `360円`;
+          headline = `市外在住者・観光客（都度払い）`;
+          commentary = `事前登録市民以外の通常運賃（360円）が適用されます。現行230円から1回あたり+130円（市民200円の1.8倍）となります。`;
+          altText = `緩和策の有無：定期券は現行230円基準で据え置かれます。月8回以上なら「もえポっ」、月16回以上なら「前払いQR乗車券（32回7,400円）」が選択肢になります。`;
+        }
+      }
+
+      const diff = totalCost - oldCost;
+      const diffSign = diff > 0 ? `+` : ``;
+      if (headlineEl) headlineEl.textContent = headline;
+      if (unitFareEl) unitFareEl.textContent = unitLabel;
+      if (totalLabelEl) totalLabelEl.textContent = totalLabel;
+      if (totalFareEl) {
+        totalFareEl.textContent = `${totalCost.toLocaleString()}円`;
+        totalFareEl.className = `sim-kpi-val ` + (diff > 0 ? `sim-delta-up` : (diff < 0 ? `sim-delta-down` : ``));
+      }
+      if (deltaEl) {
+        deltaEl.textContent = `現行（${oldCost.toLocaleString()}円）比 ${diffSign}${diff.toLocaleString()}円`;
+      }
+      if (commentaryEl) commentaryEl.textContent = commentary;
+      if (altEl) altEl.textContent = altText;
+    }
+
+    /* Interactive Stance Reflection */
+    const stanceState = { 1: null, 2: null, 3: null };
+
+    function selectStance(qNum, val) {
+      stanceState[qNum] = val;
+      const btns = document.querySelectorAll(`.stance-btn[data-q="${qNum}"]`);
+      btns.forEach(function (b) {
+        if (b.getAttribute('data-val') === val) {
+          b.classList.add('is-selected');
+        } else {
+          b.classList.remove('is-selected');
+        }
+      });
+      renderReflection();
+    }
+
+    function renderReflection() {
+      const summaryEl = document.getElementById('reflection-summary');
+      if (!summaryEl) return;
+
+      const count = [stanceState[1], stanceState[2], stanceState[3]].filter(Boolean).length;
+      if (count === 0) return;
+
+      let parts = [];
+      if (stanceState[1] === 'citizen') {
+        parts.push(`<strong>問い1（原因者負担）：</strong>ジョン・スミスや木村美咲の「対策費19億円を市民に押し付けない防波堤」という現実論に近い立場です。ただし、観光客減少時に市民へ跳ね返るリスクの処方箋が白紙である点に向き合う必要があります。`);
+      } else if (stanceState[1] === 'public') {
+        parts.push(`<strong>問い1（普遍的公共性）：</strong>蓮見壮一郎の「無記名の公共インフラを守る」原理に近い立場です。ただし、一律260円への引き上げによる市民のマイカー回帰や、財政補填への納税者の反発をどう抑えるかが課題となります。`);
+      }
+
+      if (stanceState[2] === 'auto') {
+        parts.push(`<strong>問い2（自動判定の必然）：</strong>木村美咲・大橋賢吾の「運転士の目視確認は現場が破綻する」という実務的必然を重視する視点です。一方、取得率約81％余りのもとで現金360円となる市民をどう救済するかが残ります。`);
+      } else if (stanceState[2] === 'analog') {
+        parts.push(`<strong>問い2（アナログ弱者保護）：</strong>島田文治の「手続きできないお年寄りを置き去りにしない」視点と重なります。対面窓口の拡充や紙媒体の維持には、現場コストと不正防止の壁をどう超えるかという問いが伴います。`);
+      }
+
+      if (stanceState[3] === 'boundary') {
+        parts.push(`<strong>問い3（自治体単位の限界）：</strong>一自治体の権限の範囲内で定期券据え置きやQR回数券等のパッチを当てる現実路線です。制度の複雑化による「案内コスト」と民間未賛同社の混在をどう乗り切るかが鍵になります。`);
+      } else if (stanceState[3] === 'region') {
+        parts.push(`<strong>問い3（生活圏の連続性）：</strong>鈴木恵美の「週1回の通院付き添いなど、市境で切れない生活者を360円にする不自然さ」に共鳴する立場です。この問題は、一自治体ではなく国・広域圏の観光交付金や法整備の必要性を浮かび上がらせます。`);
+      }
+
+      summaryEl.innerHTML = parts.join(`<br><br>`) + (count < 3 ? `<br><br><span style="color: var(--on-surface-variant);">（残り${3 - count}問も選択すると、全体の思考バランスが揃います）</span>` : ``);
+    }
+
+    /* Charts Initialization (reads CSS custom properties directly) */
+    function initCharts() {
+      if (typeof Chart === 'undefined') return;
+      const styles = getComputedStyle(document.documentElement);
+      const data1 = styles.getPropertyValue('--data-1').trim();
+      const data2 = styles.getPropertyValue('--data-2').trim();
+      const data3 = styles.getPropertyValue('--data-3').trim();
+      const data4 = styles.getPropertyValue('--data-4').trim();
+      const dataContext = styles.getPropertyValue('--data-context').trim();
+      const ink = styles.getPropertyValue('--on-surface').trim();
+      const variantInk = styles.getPropertyValue('--on-surface-variant').trim();
+      const gridColor = styles.getPropertyValue('--outline-variant').trim();
+      const labelFont = styles.getPropertyValue('--font-label').trim();
+
+      Chart.defaults.font.family = labelFont;
+      Chart.defaults.color = variantInk;
+
+      const fareCanvas = document.getElementById('fareChart');
+      if (fareCanvas) {
+        new Chart(fareCanvas, {
+          type: 'bar',
+          data: {
+            labels: [
+              `市民（事前連携IC）`,
+              `現行一律運賃（2026時点）`,
+              `市外 QR回数券（32回実質）`,
+              `本来必要運賃試算`,
+              `市外 もえポっ（月16回〜）`,
+              `市外 もえポっ（月8回〜）`,
+              `市外・市民現金払い`
+            ],
+            datasets: [{
+              label: `1回あたり実質運賃（円）`,
+              data: [200, 230, 231, 260, 260, 320, 360],
+              backgroundColor: [
+                data2,
+                dataContext,
+                data3,
+                data4,
+                data3,
+                data4,
+                data1
+              ],
+              borderWidth: 0,
+              borderRadius: 0
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: function (ctx) {
+                    return ` ${ctx.parsed.x}円`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                beginAtZero: true,
+                max: 400,
+                grid: { color: gridColor },
+                border: { color: ink },
+                ticks: {
+                  callback: function (value) { return value + `円`; }
+                }
+              },
+              y: {
+                grid: { display: false },
+                border: { color: ink },
+                ticks: { color: ink, font: { weight: '600', size: 12 } }
+              }
+            }
+          }
+        });
+      }
+
+      const financeCanvas = document.getElementById('financeChart');
+      if (financeCanvas) {
+        new Chart(financeCanvas, {
+          type: 'bar',
+          data: {
+            labels: [
+              `令和9年度 見込み赤字`,
+              `オーバーツーリズム対策経費`
+            ],
+            datasets: [{
+              label: `金額（億円）`,
+              data: [20, 19],
+              backgroundColor: [data1, data2],
+              borderWidth: 0,
+              borderRadius: 0,
+              barThickness: 54
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: function (ctx) {
+                    return ` 約${ctx.parsed.y}億円`;
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 25,
+                grid: { color: gridColor },
+                border: { color: ink },
+                ticks: {
+                  callback: function (value) { return value + `億円`; }
+                }
+              },
+              x: {
+                grid: { display: false },
+                border: { color: ink },
+                ticks: { color: ink, font: { weight: '600', size: 12 } }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    /* Scroll Reveal via IntersectionObserver */
+    function initReveal() {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.06 });
+
+      els.forEach(function (el) { observer.observe(el); });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      updateSimulator();
+      initCharts();
+      initReveal();
+    });
+  </script>
+</body>
+</html>
